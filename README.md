@@ -29,12 +29,16 @@ public/thumbs/<slug>.jpg     Index thumbnail
 |---|------|-----------|-------|
 | 01 | Atelier | forgeautomotive.co.uk | Next.js, GSAP ScrollTrigger, Lenis |
 | 02 | Margin | content.software | Next.js, WebGL, GSAP ScrollTrigger, Lenis |
+| 03 | Floe | igloo.inc | Next.js, Three.js, WebGL post-processing, Web Audio |
 
 ## Testing tools
 
 - `?debug=1` on a replica route shows a live readout of the values driving the main transition.
 - `?play=1` (Atelier) skips the intro and loops the approach-window transition slowly, so it can be
   watched on any device without scrolling.
+- Floe: `?p=0.5` jumps to a point in the film (0 to 1, skips the intro), `?play=1` auto-plays it.
+  All 3D is generated in `components/sites/floe/engine.ts`; textures are CC0 from Poly Haven.
+  Headless Chromium renders it with `--use-angle=swiftshader --enable-unsafe-swiftshader`.
 
 ## Lessons (apply to every replica)
 

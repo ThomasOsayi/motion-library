@@ -1,0 +1,171 @@
+/* Replica 03: Floe (ref: igloo.inc). Scoped under .floe; keyframes at top level. */
+
+@keyframes fl-blink { 50% { opacity: 0.25; } }
+@keyframes fl-ghost { from { transform: translate3d(0, 0, 0); } to { transform: translate3d(-6vw, 0, 0); } }
+
+html:has(.floe), body:has(.floe) { background: #a4a8b2; overflow: hidden; overscroll-behavior: none; height: 100%; }
+
+.floe {
+  --mono: var(--font-geist-mono), ui-monospace, monospace;
+  --display: var(--fl-display), "Arial Black", sans-serif;
+  --fg: #fff;
+  --pad: clamp(20px, 4vw, 52px);
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  color: var(--fg);
+  font-family: var(--mono);
+  font-size: 11px;
+  line-height: 1.35;
+  letter-spacing: 0.02em;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+
+  & .fl-canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; touch-action: none; }
+
+  /* loader */
+  & .fl-loader {
+    position: absolute; inset: 0; display: grid; place-items: center; background: #a4a8b2; z-index: 30;
+    transition: opacity 0.6s ease 0.1s, visibility 0s linear 0.7s;
+    & span { font-size: 12px; letter-spacing: 0.18em; opacity: 0.9; }
+    &[data-done="true"] { opacity: 0; visibility: hidden; }
+  }
+
+  /* header */
+  & .fl-head {
+    position: absolute; left: var(--pad); top: calc(var(--pad) - 6px); z-index: 10; pointer-events: none;
+    opacity: 0; transition: opacity 1.2s ease 2.6s;
+    &[data-on="true"] { opacity: 1; }
+  }
+  & .fl-logo {
+    pointer-events: auto; display: block; color: #fff; text-decoration: none;
+    font-family: var(--display); font-weight: 800; font-size: clamp(24px, 2.6vw, 34px); letter-spacing: -0.035em; line-height: 1;
+    text-shadow: 0 0 18px rgba(255, 255, 255, 0.25);
+  }
+  & .fl-copy {
+    margin-top: 16px; min-height: 5.4em; opacity: 0.92; white-space: pre;
+    transition: opacity 0.4s ease;
+    &[data-on="false"] { opacity: 0; }
+  }
+
+  /* sound */
+  & .fl-sound {
+    position: absolute; left: var(--pad); bottom: var(--pad); z-index: 10;
+    display: inline-flex; gap: 8px; align-items: center;
+    background: none; border: 0; color: #fff; font: inherit; cursor: pointer; padding: 6px 0;
+    opacity: 0; transition: opacity 1s ease 3.4s;
+    &[data-on="true"] { opacity: 0.9; }
+    &:hover { opacity: 1; }
+  }
+
+  /* projected labels */
+  & [data-label] {
+    position: absolute; left: 0; top: 0; z-index: 6; pointer-events: none; will-change: transform;
+    transition: opacity 0.35s ease;
+    &[data-on="false"] { opacity: 0; }
+    &[data-on="false"] * { pointer-events: none !important; }
+  }
+  & .fl-svg { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 5; pointer-events: none; }
+  & .fl-tagline {
+    fill: none; stroke: rgba(255, 255, 255, 0.7); stroke-width: 1; transition: opacity 0.4s;
+    &[data-on="false"] { opacity: 0; }
+  }
+  & .fl-tag span {
+    position: absolute; transform: translate(-50%, -50%);
+    display: grid; place-items: center; min-width: 22px; height: 15px; padding: 0 3px;
+    border: 1px solid rgba(255, 255, 255, 0.85); font-size: 9px; background: rgba(120, 126, 140, 0.25);
+    backdrop-filter: blur(2px);
+  }
+
+  & .fl-crys {
+    & .ln-a {
+      position: absolute; left: 0; top: 0; width: 120px; height: 1px; background: rgba(255, 255, 255, 0.75);
+      transform-origin: 0 0; transform: rotate(-28deg);
+    }
+    & .top {
+      position: absolute; left: 104px; top: -78px; white-space: nowrap; font-size: 11px; letter-spacing: 0.08em;
+      & small { display: block; margin-top: 4px; font-size: 10px; opacity: 0.75; }
+    }
+    & .bot {
+      position: absolute; left: -38px; top: 22px; white-space: nowrap; font-size: 10px; letter-spacing: 0.06em; text-transform: uppercase;
+      & span { display: block; opacity: 0.85; }
+      & button {
+        pointer-events: auto; margin: 3px 0 0; padding: 0; background: none; border: 0; color: #fff; font: inherit; letter-spacing: inherit;
+        text-transform: uppercase; cursor: pointer; animation: fl-blink 1.6s steps(2) infinite;
+        &:hover { animation: none; text-decoration: underline; }
+      }
+    }
+    &[data-side="l"] {
+      & .ln-a { transform: rotate(-152deg); }
+      & .top { left: auto; right: 104px; text-align: right; }
+    }
+  }
+
+  /* faint drifting background text */
+  & .fl-ghost {
+    position: absolute; inset: 0; z-index: 2; pointer-events: none; overflow: hidden;
+    opacity: 0; transition: opacity 1.2s ease;
+    &[data-on="true"] { opacity: 1; }
+    & span {
+      position: absolute; white-space: nowrap; font-size: clamp(28px, 4.4vw, 60px); letter-spacing: 0.14em; text-transform: uppercase;
+      color: rgba(255, 255, 255, 0.16); filter: blur(2.5px);
+      animation: fl-ghost 40s linear infinite alternate;
+      left: calc(4vw + var(--i) * 13vw); top: calc(16vh + var(--i) * 19vh);
+    }
+  }
+
+  /* closing carousel */
+  & .fl-carousel {
+    position: absolute; inset: 0; z-index: 8; pointer-events: none;
+    opacity: 0; transition: opacity 0.8s ease;
+    &[data-on="true"] { opacity: 1; & .arr, & .item[data-off="0"] { pointer-events: auto; } }
+    & .arr {
+      position: absolute; top: 46%; left: 19%; width: 54px; height: 20px; background: none; border: 0; cursor: pointer; padding: 0;
+      & i { position: absolute; left: 0; right: 0; top: 50%; height: 1px; background: rgba(255,255,255,0.85); }
+      & i::before { content: ""; position: absolute; left: 0; top: -4px; width: 8px; height: 8px; border-left: 1px solid #fff; border-bottom: 1px solid #fff; transform: rotate(45deg); transform-origin: 0 50%; }
+      &.r { left: auto; right: 19%; & i::before { left: auto; right: 0; border: 0; border-right: 1px solid #fff; border-top: 1px solid #fff; transform-origin: 100% 50%; } }
+      &:hover i { background: #fff; }
+    }
+    & .track { position: absolute; left: 50%; bottom: calc(var(--pad) + 6px); height: 36px; width: 0; }
+    & .item {
+      position: absolute; left: 0; top: 0; height: 36px; line-height: 36px; white-space: nowrap; color: #fff; text-decoration: none; font-size: 12px;
+      transform: translateX(calc(-50% + var(--o) * 170px)); transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.6s;
+      opacity: calc(1 - min(1, max(var(--o), calc(var(--o) * -1))) * 0.6);
+      &[data-off="2"], &[data-off="-2"] { opacity: 0; }
+      & .dim { position: absolute; left: 0; top: 0; opacity: 0.55; filter: blur(0.6px); }
+    }
+    & .br {
+      position: absolute; left: -62px; top: -2px; width: 124px; height: 40px; pointer-events: none;
+      background:
+        linear-gradient(#fff, #fff) 0 0 / 10px 1px no-repeat, linear-gradient(#fff, #fff) 0 0 / 1px 10px no-repeat,
+        linear-gradient(#fff, #fff) 100% 0 / 10px 1px no-repeat, linear-gradient(#fff, #fff) 100% 0 / 1px 10px no-repeat,
+        linear-gradient(#fff, #fff) 0 100% / 10px 1px no-repeat, linear-gradient(#fff, #fff) 0 100% / 1px 10px no-repeat,
+        linear-gradient(#fff, #fff) 100% 100% / 10px 1px no-repeat, linear-gradient(#fff, #fff) 100% 100% / 1px 10px no-repeat;
+    }
+  }
+
+  /* project panel */
+  & .fl-modal {
+    position: absolute; inset: 0; z-index: 20; display: grid; place-items: center; padding: 24px;
+    background: rgba(150, 155, 166, 0.35); backdrop-filter: blur(10px);
+    opacity: 0; visibility: hidden; transition: opacity 0.45s ease, visibility 0s linear 0.45s;
+    &[data-on="true"] { opacity: 1; visibility: visible; transition: opacity 0.45s ease; }
+    & article {
+      width: min(460px, 100%); padding: 28px 28px 24px; border: 1px solid rgba(255, 255, 255, 0.6);
+      background: rgba(120, 126, 140, 0.28); font-size: 12px; line-height: 1.55;
+      & header { display: flex; justify-content: space-between; gap: 16px; font-size: 10px; opacity: 0.8; text-transform: uppercase; }
+      & h2 { margin: 26px 0 4px; font-family: var(--display); font-weight: 800; font-size: clamp(30px, 6vw, 44px); letter-spacing: -0.03em; line-height: 1; }
+      & .kind { margin: 0 0 18px; opacity: 0.75; text-transform: uppercase; font-size: 10px; letter-spacing: 0.08em; }
+      & p { margin: 0 0 22px; }
+      & button { background: none; border: 0; color: #fff; font: inherit; cursor: pointer; padding: 0; opacity: 0.85; &:hover { opacity: 1; } }
+    }
+  }
+
+  @media (max-width: 760px) {
+    & .fl-crys .top { left: 70px; top: -64px; }
+    & .fl-crys .ln-a { width: 84px; }
+    & .fl-crys[data-side="l"] .top { right: 70px; }
+    & .fl-carousel .arr { left: 6%; &.r { right: 6%; } }
+    & .fl-carousel .item { transform: translateX(calc(-50% + var(--o) * 130px)); }
+  }
+}
