@@ -251,11 +251,20 @@ export default function Site() {
     const ctx = gsap.context(() => {
       /* HERO: title -> push into centre car -> cabin -> manifesto -> approach window */
       const boxes: { apply: () => void }[] = [];
+      const damage = document.querySelector<HTMLElement>(".repaint");
+      let flip = false;
       const win = makeBox(document.querySelector<HTMLElement>(".approach-win")!, { t: 50, r: 50, b: 50, l: 50 });
       boxes.push(win);
       const h = gsap.timeline({
         scrollTrigger: { trigger: ".hero-wrap", start: "top top", end: "bottom bottom", scrub: 0.8 },
         defaults: { ease: "none" },
+        // Some Windows GPU drivers mis-place Chromium's partial-repaint region (bottom-left
+        // anchored), leaving stale pixels elsewhere. Nudging a full-screen layer every frame
+        // forces a whole-viewport repaint while this sequence animates.
+        onUpdate: () => {
+          flip = !flip;
+          if (damage) damage.style.opacity = flip ? "0.999" : "1";
+        },
       });
       h.to(".hero-title .wd", { opacity: 1, filter: "blur(0px)", y: 0, stagger: 0.12, duration: 0.5, ease: "power2.out" }, 0)
         .to(".hero-cars", { yPercent: 8, scale: 1.06, duration: 1.4 }, 0)
@@ -490,6 +499,7 @@ export default function Site() {
         {/* HERO sequence */}
         <section className="hero-wrap">
           <div className="hero-sticky">
+            <div className="repaint" aria-hidden="true" />
             <div className="hero-cabin">
               <img src={img(IMAGES.cabin, 2200)} alt="" />
             </div>
