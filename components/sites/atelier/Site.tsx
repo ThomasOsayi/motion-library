@@ -384,6 +384,30 @@ export default function Site() {
 
       ScrollTrigger.addEventListener("refresh", () => boxes.forEach((b) => b.apply()));
 
+      // Debug readout (?debug=1): live values that drive the approach window
+      if (new URLSearchParams(location.search).has("debug")) {
+        const el = document.createElement("pre");
+        el.style.cssText = "position:fixed;left:8px;bottom:24px;z-index:9999;background:#000c;color:#0f0;font:12px/1.4 monospace;padding:8px;margin:0;pointer-events:none;white-space:pre";
+        document.body.appendChild(el);
+        const w = document.querySelector<HTMLElement>(".approach-win")!;
+        const tick = () => {
+          const r = w.getBoundingClientRect();
+          const host = w.parentElement!;
+          const st = h.scrollTrigger;
+          el.textContent = [
+            `build 4 | ${navigator.userAgent.match(/(Edg|Chrome)\/[\d.]+/g)?.join(" ")}`,
+            `viewport ${innerWidth}x${innerHeight} dpr ${devicePixelRatio} scrollY ${Math.round(scrollY)}`,
+            `host ${host.clientWidth}x${host.clientHeight} top ${Math.round(host.getBoundingClientRect().top)}`,
+            `p t${win.p.t.toFixed(1)} r${win.p.r.toFixed(1)} b${win.p.b.toFixed(1)} l${win.p.l.toFixed(1)}`,
+            `style ${w.style.left} ${w.style.top} ${w.style.width} ${w.style.height}`,
+            `rect L${Math.round(r.left)} T${Math.round(r.top)} W${Math.round(r.width)} H${Math.round(r.height)}`,
+            `tl ${h.progress().toFixed(3)} st ${st ? st.progress.toFixed(3) : "-"} ${st ? Math.round(st.start) + "-" + Math.round(st.end) : ""}`,
+          ].join("\n");
+          requestAnimationFrame(tick);
+        };
+        tick();
+      }
+
       /* Page progress */
       gsap.fromTo(
         ".progress i",
