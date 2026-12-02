@@ -12,7 +12,7 @@ export const CARS = {
 
 export const IMAGES = {
   cabin: "photo-1605647381739-9bba88b1c5d1",
-  approach: "photo-1706675804644-b6ac394294b2",
+  approach: "photo-1546450658-04cd1b7dfddf",
   statement: "photo-1621249493115-e0cebda66166",
   builds: "photo-1549207107-2704df6b92ab",
   stock: "photo-1593427934550-4742b652ac84",

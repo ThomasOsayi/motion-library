@@ -3,11 +3,10 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import Lenis from "lenis";
-import Grain from "./Grain";
 import { CARS, IMAGES, MARQUES, SERVICES, STEPS, img } from "./content";
 
 const TAGLINE = "Bespoke vehicles built on character, intent, and identity. Not simply modified.";
-const COPPER = "#c4835f";
+const COPPER = "rgb(204,75,55)";
 const FG = "#f2f1ed";
 const DIM = "rgba(242,241,237,0.18)";
 
@@ -374,7 +373,7 @@ export default function Site() {
   return (
     <div ref={root} className={`site atelier ${entered ? "is-entered" : ""}`}>
       <a href="#main" className="skip">Skip to content</a>
-      <Grain className="grain-fixed" />
+      <div className="carbon" aria-hidden="true"><div className="carbon-sheen" /></div>
 
       {/* Intro gate */}
       {!entered && (
