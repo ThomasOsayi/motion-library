@@ -17,7 +17,7 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={`${GeistSans.variable} ${serif.variable}`}>
+    <html lang="en" suppressHydrationWarning className={`${GeistSans.variable} ${serif.variable}`}>
       <body>{children}</body>
     </html>
   );

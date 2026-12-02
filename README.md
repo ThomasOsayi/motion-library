@@ -30,6 +30,7 @@ public/thumbs/<slug>.jpg     Index thumbnail
 | 01 | Atelier | forgeautomotive.co.uk | Next.js, GSAP ScrollTrigger, Lenis |
 | 02 | Margin | content.software | Next.js, WebGL, GSAP ScrollTrigger, Lenis |
 | 03 | Floe | igloo.inc | Next.js, Three.js, WebGL post-processing, Web Audio |
+| 04 | Thomas Osayi | vandanar.design | Next.js, WebGL, Three.js, Lenis, View Transitions |
 
 ## Testing tools
 

@@ -75,4 +75,23 @@ export const REPLICAS: Replica[] = [
     thumb: "/floe/thumb.jpg",
     added: "2026-12-02",
   },
+  {
+    slug: "osayi",
+    name: "Thomas Osayi",
+    reference: "https://vandanar.design/",
+    category: "Portfolio / Personal",
+    stack: ["Next.js", "WebGL", "Three.js", "Lenis", "View Transitions"],
+    techniques: [
+      "Ink-in-water fluid sim in the hero, footer and about photo tray",
+      "Liquid ink cursor: trailing drops melted by an SVG goo filter",
+      "Rotating title with four transition effects, letters lift from the cursor",
+      "Loader: orbiting ink drops that flood and lift away",
+      "Pinned three.js work reel: ink blooms, next project develops like a print",
+      "Scroll-filled statement, drifting skills band, sliding hello",
+      "Frosted glass dock menu, rolling letter hovers, leaning pills",
+      "Champagne glitter dark mode with a circular view-transition spill",
+    ],
+    thumb: "/osayi/thumb.jpg",
+    added: "2026-12-02",
+  },
 ];
