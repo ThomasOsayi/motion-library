@@ -3,7 +3,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import * as THREE from "three";
 import type { Engine as EngineT } from "./engine";
 import Scramble from "./Scramble";
-import { BRAND, GHOST, LINKS, PROJECTS } from "./content";
+import { BRAND, GHOST, LINKS, MANIFESTO, PROJECTS } from "./content";
 
 type UI = { section: number; copy: boolean; tags: boolean; carousel: boolean; ghost: boolean };
 const TEX = ["snow_diff", "snow_nor", "snow_rough", "rock_diff", "rock_nor"];
@@ -94,24 +94,32 @@ export default function Site() {
       const frame = () => {
         const s = scroll.current;
         const intro = (performance.now() - introT0.current) / 1000;
-        if (play && intro > 4) s.target = Math.min(1, s.target + 0.0011);
+        if (play && intro > 4) s.target += 0.0011;
+        const lap = Math.floor(s.cur);
         s.cur += (s.target - s.cur) * 0.065;
         if (Math.abs(s.target - s.cur) < 1e-5) s.cur = s.target;
-        e.update(s.cur, Math.max(0, intro));
+        // the film loops: past the mascot it wraps back to the igloo, which rebuilds
+        if (Math.floor(s.cur) > lap) e.rebuild = 0;
+        const p = s.cur - Math.floor(s.cur);
+        e.update(p, Math.max(0, intro));
         // HUD bookkeeping: only touch React when a flag flips
-        const p = s.cur;
         const next: UI = {
           section: e.section,
-          copy: e.section === 0 && intro > 3.6 && p < 0.16,
-          tags: e.section === 0 && intro > 3.9 && p < 0.09,
-          carousel: e.section === 3 && p > 0.93,
-          ghost: e.section === 1 || (e.section === 3 && p > 0.9),
+          copy: e.section === 0 && intro > 3.6 && p < 0.16 && e.rebuild > 0.9,
+          tags: e.section === 0 && intro > 3.9 && p < 0.1,
+          carousel: e.section === 3 && p > 0.915 && p < 0.955,
+          ghost: e.section === 1 || (e.section === 3 && p > 0.9 && p < 0.96),
         };
         if (next.section !== last.section || next.copy !== last.copy || next.tags !== last.tags || next.carousel !== last.carousel || next.ghost !== last.ghost) {
           last = next;
           setUi(next);
         }
         const pts: string[] = [];
+        root.current?.querySelectorAll<HTMLElement>(".fl-tag span").forEach((sp, k) => {
+          const i = e.tagIdx[k];
+          const txt = i === undefined ? "" : String(10 + ((i * 37) % 89));
+          if (sp.textContent !== txt) sp.textContent = txt;
+        });
         labelEls().forEach((node) => {
           const l = e.labels[node.dataset.label!];
           const on = !!l?.on;
@@ -137,7 +145,7 @@ export default function Site() {
     const can = () => performance.now() - introT0.current > 3600 && openRef.current < 0;
     const push = (dy: number) => {
       if (!can()) return;
-      scroll.current.target = Math.min(1, Math.max(0, scroll.current.target + dy / RANGE));
+      scroll.current.target = Math.max(Math.floor(scroll.current.cur), scroll.current.target + dy / RANGE);
     };
     const onWheel = (ev: WheelEvent) => {
       ev.preventDefault();
@@ -151,7 +159,7 @@ export default function Site() {
       ty = y;
     };
     const onKey = (ev: KeyboardEvent) => {
-      const map: Record<string, number> = { ArrowDown: 160, ArrowUp: -160, PageDown: 700, PageUp: -700, " ": 500, Home: -RANGE, End: RANGE };
+      const map: Record<string, number> = { ArrowDown: 160, ArrowUp: -160, PageDown: 700, PageUp: -700, " ": 500, Home: -RANGE };
       if (ev.key === "Escape") setOpen(-1);
       if (map[ev.key] !== undefined) {
         ev.preventDefault();
@@ -162,9 +170,14 @@ export default function Site() {
       const e = engine.current;
       if (!e) return;
       e.pointer.set((ev.clientX / innerWidth) * 2 - 1, -(ev.clientY / innerHeight) * 2 + 1);
+      e.pointerPx.set(ev.clientX, ev.clientY);
+      e.pointerOn = true;
       el.style.cursor = e.pick(ev.clientX, ev.clientY) >= 0 ? "pointer" : "";
     };
     const onResize = () => engine.current?.resize();
+    const onLeave = () => engine.current && (engine.current.pointerOn = false);
+    document.documentElement.addEventListener("pointerleave", onLeave);
+    addEventListener("blur", onLeave);
     addEventListener("wheel", onWheel, { passive: false });
     addEventListener("touchstart", onTouchStart, { passive: true });
     addEventListener("touchmove", onTouchMove, { passive: true });
@@ -180,6 +193,8 @@ export default function Site() {
       removeEventListener("keydown", onKey);
       removeEventListener("pointermove", onMove);
       removeEventListener("resize", onResize);
+      document.documentElement.removeEventListener("pointerleave", onLeave);
+      removeEventListener("blur", onLeave);
       engine.current?.dispose();
       audio.current?.ctx.close();
     };
@@ -237,12 +252,24 @@ export default function Site() {
         </div>
       </header>
 
+      <aside className="fl-manifesto" data-on={ui.copy}>
+        <Scramble text="////// Manifesto" on={ui.copy} />
+        <p>
+          <Scramble text={MANIFESTO} on={ui.copy} delay={0.2} speed={2.2} />
+        </p>
+      </aside>
+      <p className="fl-hint" data-on={ui.copy}>
+        <Scramble text="Scroll down to" on={ui.copy} delay={0.4} />
+        <br />
+        <Scramble text="discover." on={ui.copy} delay={0.5} />
+      </p>
+
       <svg className="fl-svg" aria-hidden="true">
         <polyline className="fl-tagline" data-on={ui.tags} points="" />
       </svg>
-      {[12, 24, 33, 41].map((n, i) => (
-        <div key={n} className="fl-tag" data-label={`tag${i}`}>
-          <span>{n}</span>
+      {[0, 1, 2, 3].map((i) => (
+        <div key={i} className="fl-tag" data-label={`tag${i}`}>
+          <span />
         </div>
       ))}
 

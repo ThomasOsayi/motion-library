@@ -62,6 +62,8 @@ export const REPLICAS: Replica[] = [
       "Virtual wheel scroll driving one 3D film",
       "Wireframe and node-network intro, white-flash swap to the rendered scene",
       "Procedural igloo from instanced blocks with light leaking through the joints",
+      "Cursor-driven break-apart: blocks lift and light floods out, with numbered tags",
+      "Endless loop: the film wraps back and the igloo rebuilds block by block",
       "Procedural snow terrain with slope-based rock",
       "White-out transitions with chromatic aberration",
       "Iridescent transmissive ice crystals with projected HUD labels",

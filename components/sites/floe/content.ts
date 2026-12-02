@@ -11,13 +11,6 @@ export const PROJECTS = [
     body: "A field journal app for people who work outside in the cold. Offline first, mittens friendly, and built with the crews who use it every morning.",
   },
   {
-    name: "Sastrugi",
-    code: "S 77°51' E 166°40'",
-    date: "18.06.2022",
-    kind: "Infrastructure",
-    body: "Routing and telemetry for remote sensor fleets. Ships data home when the link comes up and keeps working quietly when it does not.",
-  },
-  {
     name: "Névé",
     code: "N 46°33' E 07°58'",
     date: "09.02.2023",
@@ -31,14 +24,10 @@ export const PROJECTS = [
     kind: "Studio / Platform",
     body: "Open water in the middle of the ice. A platform for small communities to run their own shared services without a landlord.",
   },
-  {
-    name: "Firn",
-    code: "S 75°06' E 123°21'",
-    date: "14.01.2026",
-    kind: "Research",
-    body: "Long-horizon research on storage that lasts. Layer by layer, the way old snow turns into ice.",
-  },
 ];
+
+export const MANIFESTO =
+  "We build quiet, durable products for people who work in hard places, and back the small teams who do the same.";
 
 export const LINKS = [
   { label: "Library", href: "/" },
@@ -49,4 +38,4 @@ export const LINKS = [
 ];
 
 // Faint background lines in the descent sections
-export const GHOST = ["COLD START 01/5", "NON-LINEAR", "LAYER BY LAYER", "HOLD 02:14"];
+export const GHOST = ["COLD START 01/3", "NON-LINEAR", "LAYER BY LAYER", "HOLD 02:14"];

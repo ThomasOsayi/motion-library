@@ -101,7 +101,17 @@ export class Engine {
   wireDots!: THREE.Points;
   solidA = new THREE.Group();
   snowA!: THREE.Points;
-  blockTags: THREE.Vector3[] = [];
+  blocks: { pos: THREE.Vector3; quat: THREE.Quaternion; scale: THREE.Vector3; normal: THREE.Vector3; axis: THREE.Vector3; f: number; row: number; delay: number; drop: number; push: number }[] = [];
+  igloo!: THREE.InstancedMesh;
+  glowAttr!: THREE.InstancedBufferAttribute;
+  innerLight!: THREE.PointLight;
+  tunnelCount = 0;
+  R = 2;
+  H = 3;
+  pointerPx = new THREE.Vector2(-9999, -9999);
+  pointerOn = false;
+  rebuild = Infinity; // seconds since the film looped back to the igloo
+  tagIdx: number[] = [];
   // B
   crystals: THREE.Mesh[] = [];
   crystalY: number[] = [];
@@ -158,159 +168,169 @@ export class Engine {
   }
 
   /* ---------------- A: igloo ---------------- */
+  terrainH(x: number, z: number) {
+    const d = Math.hypot(x, z);
+    // the igloo sits on a rounded rise; the land falls away, then climbs into big rounded ranges
+    let y = -2.8 * smooth(3.3, 12, d);
+    y += (fbm2(x * 0.32 + 4, z * 0.32, 4) - 0.5) * 1.1 * smooth(2.9, 6, d);
+    y += (fbm2(x * 1.3, z * 1.3, 3) - 0.5) * 0.28 * smooth(3.0, 4.5, d);
+    y += (fbm2(x * 0.06 + 3, z * 0.06, 5) - 0.45) * 4 * smooth(10, 26, d);
+    const m = fbm2(x * 0.016 + 11, z * 0.016 - 4, 5);
+    y += Math.pow(m, 1.3) * 95 * smooth(45, 120, d);
+    return y;
+  }
+
   buildA(tx: Record<string, THREE.Texture>, env: THREE.Texture) {
     const s = this.sceneA;
     s.background = FOG_A.clone();
-    s.fog = new THREE.FogExp2(FOG_A.clone(), 0.011);
+    s.fog = new THREE.FogExp2(FOG_A.clone(), 0.0085);
     s.environment = env;
-    s.environmentIntensity = 0.2;
-    s.add(new THREE.HemisphereLight("#e3e8f2", "#5d6270", 0.95));
-    const sun = new THREE.DirectionalLight("#ffffff", 1.55);
-    sun.position.set(-9, 14, 6);
+    s.environmentIntensity = 0.25;
+    s.add(new THREE.HemisphereLight("#dfe5ef", "#454a56", 0.72));
+    const sun = new THREE.DirectionalLight("#f4f7ff", 1.15);
+    sun.position.set(-8, 13, 9);
     sun.castShadow = true;
     sun.shadow.mapSize.set(1024, 1024);
     const sc = sun.shadow.camera as THREE.OrthographicCamera;
-    sc.left = sc.bottom = -7;
-    sc.right = sc.top = 7;
+    sc.left = sc.bottom = -8;
+    sc.right = sc.top = 8;
     sc.near = 1;
-    sc.far = 40;
+    sc.far = 45;
     sun.shadow.bias = -0.0008;
-    sun.shadow.normalBias = 0.03;
+    sun.shadow.normalBias = 0.04;
     s.add(sun);
     s.add(this.solidA);
     s.add(this.wire);
 
-    // --- igloo blocks ---
-    const R = 2.45, rows = 7, maxPhi = (Math.PI / 2) * 0.9;
-    const tunnelTheta = -0.08; // points off to the camera's right, like the reference
+    // --- igloo: a tall ellipsoid dome of big rectangular blocks ---
+    const R = 2.15, H = 3.35, rows = 7, maxPhi = (Math.PI / 2) * 0.86;
+    const tunnelTheta = 0.05; // opens toward the camera's right
+    this.R = R;
+    this.H = H;
     const rand = rng(7);
     const mats: THREE.Matrix4[] = [];
-    const tint: number[] = [];
-    const add = (pos: THREE.Vector3, normal: THREE.Vector3, tangent: THREE.Vector3, sx: number, sy: number, sz: number, shade: number) => {
+    const add = (pos: THREE.Vector3, normal: THREE.Vector3, tangent: THREE.Vector3, sx: number, sy: number, sz: number, row: number) => {
       const m = basis(normal, tangent);
-      const rot = new THREE.Matrix4().makeRotationFromEuler(
-        new THREE.Euler((rand() - 0.5) * 0.08, (rand() - 0.5) * 0.08, (rand() - 0.5) * 0.06),
-      );
-      m.multiply(rot);
+      m.multiply(new THREE.Matrix4().makeRotationFromEuler(new THREE.Euler((rand() - 0.5) * 0.06, (rand() - 0.5) * 0.06, (rand() - 0.5) * 0.05)));
       m.scale(new THREE.Vector3(sx, sy, sz));
       m.setPosition(pos);
       mats.push(m);
-      tint.push(shade);
+      const b = { pos: pos.clone(), quat: new THREE.Quaternion(), scale: new THREE.Vector3(), normal: normal.clone().normalize(), axis: new THREE.Vector3(rand() - 0.5, rand() - 0.5, rand() - 0.5).normalize(), f: 0, row, delay: row * 0.12 + rand() * 0.35, drop: 5 + rand() * 5, push: 0.8 + rand() * 0.7 };
+      m.decompose(new THREE.Vector3(), b.quat, b.scale);
+      this.blocks.push(b);
     };
+    // arc-length spacing on the ellipse so rows are even
+    const prof = (ph: number) => new THREE.Vector2(R * Math.cos(ph), H * Math.sin(ph));
+    const samples: number[] = [0];
+    const N = 200;
+    for (let i = 1; i <= N; i++) samples.push(samples[i - 1] + prof((i / N) * maxPhi).distanceTo(prof(((i - 1) / N) * maxPhi)));
+    const total = samples[N];
+    const phAt = (len: number) => {
+      let i = 1;
+      while (i < N && samples[i] < len) i++;
+      return (i / N) * maxPhi;
+    };
+    const rowH = total / rows;
     for (let r = 0; r < rows; r++) {
-      const p0 = (r / rows) * maxPhi, p1 = ((r + 1) / rows) * maxPhi, ph = (p0 + p1) / 2;
-      const ringR = R * Math.cos(ph), y = R * Math.sin(ph);
+      const ph = phAt((r + 0.5) * rowH);
+      const pr = prof(ph);
+      const ringR = pr.x, y = pr.y;
       const circ = Math.PI * 2 * ringR;
-      const n = Math.max(4, Math.round(circ / (r === 0 ? 1.15 : 0.98)));
+      const n = Math.max(3, Math.round(circ / 1.25));
       for (let k = 0; k < n; k++) {
-        const th = ((k + (r % 2) * 0.5) / n) * Math.PI * 2 + (rand() - 0.5) * 0.03;
-        let dt = Math.abs(((th - tunnelTheta + Math.PI * 3) % (Math.PI * 2)) - Math.PI);
-        if (r < 3 && dt < 0.42) continue;
-        const normal = new THREE.Vector3(Math.cos(ph) * Math.cos(th), Math.sin(ph), Math.cos(ph) * Math.sin(th));
+        const th = ((k + (r % 2) * 0.5) / n) * Math.PI * 2 + (rand() - 0.5) * 0.02;
+        const dt = Math.abs(((th - tunnelTheta + Math.PI * 3) % (Math.PI * 2)) - Math.PI);
+        if (r < 2 && dt < 0.36) continue;
+        // ellipsoid surface normal
+        const normal = new THREE.Vector3((Math.cos(ph) / R) * Math.cos(th), Math.sin(ph) / H, (Math.cos(ph) / R) * Math.sin(th)).normalize();
         const tangent = new THREE.Vector3(-Math.sin(th), 0, Math.cos(th));
         const pos = new THREE.Vector3(ringR * Math.cos(th), y, ringR * Math.sin(th));
-        const out = (rand() - 0.3) * 0.06;
-        pos.addScaledVector(normal, out);
-        const sx = (circ / n) * (0.86 + rand() * 0.05);
-        const sy = R * (p1 - p0) * (0.83 + rand() * 0.06);
-        const sz = 0.5 + rand() * 0.08;
-        dt = 0;
-        add(pos, normal, tangent, sx, sy, sz, r === 0 ? 0.62 + rand() * 0.08 : 0.9 + rand() * 0.1);
+        pos.addScaledVector(normal, (rand() - 0.4) * 0.05);
+        add(pos, normal, tangent, (circ / n) * (0.9 + rand() * 0.04), rowH * (0.88 + rand() * 0.04), 0.58 + rand() * 0.06, r);
       }
     }
-    // cap
-    add(new THREE.Vector3(0, R * 0.99, 0), new THREE.Vector3(0, 1, 0), new THREE.Vector3(1, 0, 0), 0.75, 0.75, 0.4, 0.95);
-    // entrance tunnel: three arched slices
+    add(new THREE.Vector3(0, H * 0.985, 0), new THREE.Vector3(0, 1, 0), new THREE.Vector3(1, 0, 0), 1.0, 1.0, 0.45, rows);
+    // entrance tunnel: arched slices of blocks
     const tdir = new THREE.Vector3(Math.cos(tunnelTheta), 0, Math.sin(tunnelTheta));
     const tside = new THREE.Vector3(-tdir.z, 0, tdir.x);
-    for (let sl = 0; sl < 3; sl++) {
-      const dist = R * 0.92 + sl * 0.62;
-      const ar = 1.0;
-      const cnt = 5;
+    for (let sl = 0; sl < 2; sl++) {
+      const dist = R * 0.98 + sl * 0.72;
+      const ar = 0.98, cnt = 5;
       for (let k = 0; k < cnt; k++) {
         const a = ((k + 0.5) / cnt) * Math.PI;
         const nrm = tside.clone().multiplyScalar(Math.cos(a)).add(new THREE.Vector3(0, Math.sin(a), 0));
         const pos = tdir.clone().multiplyScalar(dist).addScaledVector(nrm, ar);
-        pos.y += 0.04;
-        add(pos, nrm, tdir, 0.6, (Math.PI * ar) / cnt * 0.9, 0.42, sl === 2 ? 0.8 : 0.92);
+        pos.y += 0.05;
+        add(pos, nrm, tdir, 0.66, ((Math.PI * ar) / cnt) * 0.9, 0.46, 0);
       }
     }
-    const blockGeo = new RoundedBoxGeometry(1, 1, 1, 3, 0.09);
-    const snowMap = tx.snow_diff, snowNor = tx.snow_nor;
-    const blockMat = new THREE.MeshStandardMaterial({
-      color: "#cdd2db",
-      normalMap: snowNor,
-      normalScale: new THREE.Vector2(0.9, 0.9),
-      roughness: 0.72,
-      emissive: new THREE.Color("#9fb0cc"),
-      emissiveIntensity: 0.08,
-    });
-    const blocks = new THREE.InstancedMesh(blockGeo, blockMat, mats.length);
-    mats.forEach((m, i) => {
-      blocks.setMatrixAt(i, m);
-      blocks.setColorAt(i, new THREE.Color().setScalar(tint[i]));
-    });
-    blocks.castShadow = true;
-    blocks.receiveShadow = true;
-    this.solidA.add(blocks);
+    this.tunnelCount = 10;
 
-    // inner light that leaks through the joints, plus the doorway glow
-    const glowMat = new THREE.MeshBasicMaterial({ color: new THREE.Color(2.4, 2.55, 2.9), toneMapped: false, side: THREE.BackSide });
-    const inner = new THREE.Mesh(new THREE.SphereGeometry(R * 0.85, 48, 24, 0, Math.PI * 2, 0, Math.PI / 2), glowMat);
+    const blockGeo = new RoundedBoxGeometry(1, 1, 1, 3, 0.07);
+    const nor = tx.rock_nor.clone();
+    nor.wrapS = nor.wrapT = THREE.RepeatWrapping;
+    nor.repeat.set(0.5, 0.5);
+    nor.needsUpdate = true;
+    const blockMat = new THREE.MeshStandardMaterial({ color: "#8d939e", normalMap: nor, normalScale: new THREE.Vector2(0.55, 0.55), roughness: 0.9 });
+    const glowCol = { value: new THREE.Color(0.85, 0.9, 1.05) };
+    blockMat.onBeforeCompile = (sh) => {
+      sh.uniforms.uGlowCol = glowCol;
+      sh.vertexShader = sh.vertexShader
+        .replace("#include <common>", "#include <common>\nattribute float aGlow; varying float vGlow; varying vec3 vLP; varying vec3 vLN;")
+        .replace("#include <begin_vertex>", "#include <begin_vertex>\nvGlow = aGlow; vLP = position; vLN = normal;");
+      sh.fragmentShader = sh.fragmentShader
+        .replace("#include <common>", "#include <common>\nuniform vec3 uGlowCol; varying float vGlow; varying vec3 vLP; varying vec3 vLN;")
+        .replace(
+          "#include <emissivemap_fragment>",
+          `#include <emissivemap_fragment>
+          float side = 1. - abs(normalize(vLN).z);
+          float inner = smoothstep(.5, -.5, vLP.z);
+          // joints and inner faces catch the light inside; lifted blocks glow
+          totalEmissiveRadiance += uGlowCol * (side * smoothstep(.0, 1., inner) * 1.0 + vGlow * (.25 + .8 * inner));`,
+        );
+    };
+    const im = new THREE.InstancedMesh(blockGeo, blockMat, mats.length);
+    mats.forEach((m, i) => im.setMatrixAt(i, m));
+    im.instanceMatrix.setUsage(THREE.DynamicDrawUsage);
+    this.glowAttr = new THREE.InstancedBufferAttribute(new Float32Array(mats.length), 1);
+    this.glowAttr.setUsage(THREE.DynamicDrawUsage);
+    blockGeo.setAttribute("aGlow", this.glowAttr);
+    im.castShadow = true;
+    im.receiveShadow = true;
+    im.frustumCulled = false;
+    this.igloo = im;
+    this.solidA.add(im);
+
+    // inner light that leaks through the joints and floods out where blocks lift
+    const glowMat = new THREE.MeshBasicMaterial({ color: new THREE.Color(2.3, 2.45, 2.8), toneMapped: false, side: THREE.BackSide });
+    const inner = new THREE.Mesh(new THREE.SphereGeometry(1, 48, 24, 0, Math.PI * 2, 0, Math.PI / 2), glowMat);
+    inner.scale.set(R * 0.84, H * 0.86, R * 0.84);
     this.solidA.add(inner);
+    const core = new THREE.Sprite(new THREE.SpriteMaterial({ map: radialTex([[0, "rgba(255,255,255,1)"], [0.4, "rgba(240,245,255,.6)"], [1, "rgba(240,245,255,0)"]]), color: new THREE.Color(1.4, 1.45, 1.6), toneMapped: false, transparent: true, depthWrite: false, fog: false }));
+    core.position.set(0, H * 0.45, 0);
+    core.scale.setScalar(R * 1.8);
+    this.solidA.add(core);
     const floorGlow = new THREE.Mesh(new THREE.CircleGeometry(R * 0.95, 48), new THREE.MeshBasicMaterial({ color: new THREE.Color(2, 2.1, 2.4), toneMapped: false }));
     floorGlow.rotation.x = -Math.PI / 2;
     floorGlow.position.y = 0.02;
     this.solidA.add(floorGlow);
     const tunnelGlow = new THREE.Mesh(
-      new THREE.CylinderGeometry(0.78, 0.78, 1.9, 24, 1, true, 0, Math.PI),
-      new THREE.MeshBasicMaterial({ color: new THREE.Color(1.8, 1.9, 2.2), toneMapped: false, side: THREE.BackSide }),
+      new THREE.CylinderGeometry(0.72, 0.72, 1.6, 24, 1, true, 0, Math.PI),
+      new THREE.MeshBasicMaterial({ color: new THREE.Color(1.7, 1.8, 2.1), toneMapped: false, side: THREE.BackSide }),
     );
     tunnelGlow.rotation.z = Math.PI / 2;
     tunnelGlow.rotation.y = -tunnelTheta;
-    tunnelGlow.position.copy(tdir.clone().multiplyScalar(R * 1.25));
+    tunnelGlow.position.copy(tdir.clone().multiplyScalar(R * 1.2));
     this.solidA.add(tunnelGlow);
-    const door = new THREE.PointLight("#dfe8ff", 6, 7, 1.6);
-    door.position.copy(tdir.clone().multiplyScalar(R * 2.1)).setY(0.6);
+    const door = new THREE.PointLight("#dfe8ff", 5, 6, 1.6);
+    door.position.copy(tdir.clone().multiplyScalar(R + 1.9)).setY(0.55);
     this.solidA.add(door);
+    this.innerLight = new THREE.PointLight("#e4ecff", 0, 9, 1.4);
+    this.innerLight.position.set(0, H * 0.5, 0);
+    this.solidA.add(this.innerLight);
 
-    // label anchors on a few blocks
-    for (const i of [Math.floor(mats.length * 0.22), Math.floor(mats.length * 0.43), Math.floor(mats.length * 0.12), Math.floor(mats.length * 0.6)]) {
-      this.blockTags.push(new THREE.Vector3().setFromMatrixPosition(mats[i]));
-    }
-
-    // --- terrain ---
-    const size = 320, seg = this.mobile ? 160 : 230;
-    const tg = new THREE.PlaneGeometry(size, size, seg, seg);
-    tg.rotateX(-Math.PI / 2);
-    const pos = tg.attributes.position as THREE.BufferAttribute;
-    for (let i = 0; i < pos.count; i++) {
-      const x = pos.getX(i), z = pos.getZ(i);
-      const d = Math.hypot(x, z);
-      // behind the igloo (away from camera) the range rises much higher
-      const back = smooth(0.2, -0.9, (x + z) / Math.max(d, 1e-3));
-      let y = (fbm2(x * 0.11, z * 0.11, 4) - 0.5) * 1.3 * smooth(3.2, 9, d);
-      y += (fbm2(x * 0.035 + 9, z * 0.035, 5) - 0.35) * 6 * smooth(10, 30, d);
-      y += ridge2(x * 0.018 + 3, z * 0.018 - 7, 6) * (12 + back * 40) * smooth(24, 100, d);
-      y -= 0.25 * (1 - smooth(2.6, 4.2, d));
-      pos.setY(i, y);
-    }
-    tg.computeVertexNormals();
-    // rock shows through on steep faces and high ridges
-    const nrm = tg.attributes.normal as THREE.BufferAttribute;
-    const cols = new Float32Array(pos.count * 3);
-    const snowC = new THREE.Color("#e6e9ef"), rockC = new THREE.Color("#5f6470"), tmp = new THREE.Color();
-    for (let i = 0; i < pos.count; i++) {
-      const x = pos.getX(i), z = pos.getZ(i), y = pos.getY(i);
-      const slope = 1 - nrm.getY(i);
-      const n = fbm2(x * 0.09, z * 0.09, 3);
-      const k = smooth(0.16, 0.42, slope + (n - 0.5) * 0.25) * smooth(4, 14, Math.hypot(x, z)) * (0.55 + 0.45 * smooth(2, 20, y));
-      tmp.copy(snowC).lerp(rockC, k);
-      cols[i * 3] = tmp.r;
-      cols[i * 3 + 1] = tmp.g;
-      cols[i * 3 + 2] = tmp.b;
-    }
-    tg.setAttribute("color", new THREE.BufferAttribute(cols, 3));
+    // --- terrain: a detailed near patch over a wide far field ---
+    const nor2 = tx.rock_nor;
     const rep = (t: THREE.Texture, n: number) => {
       const c = t.clone();
       c.wrapS = c.wrapT = THREE.RepeatWrapping;
@@ -318,43 +338,36 @@ export class Engine {
       c.needsUpdate = true;
       return c;
     };
-    const ground = new THREE.Mesh(
-      tg,
-      new THREE.MeshStandardMaterial({
-        color: "#ffffff",
-        vertexColors: true,
-        normalMap: rep(snowNor, 60),
-        normalScale: new THREE.Vector2(0.9, 0.9),
-        roughnessMap: rep(tx.snow_rough, 60),
-        roughness: 1,
-      }),
-    );
-    ground.receiveShadow = true;
-    this.solidA.add(ground);
-
-    // foreground drift mounds for depth
-    const moundMat = (ground.material as THREE.MeshStandardMaterial).clone();
-    moundMat.vertexColors = false;
-    moundMat.color.set("#e2e5eb");
-    const rr = rng(3);
-    for (let i = 0; i < 7; i++) {
-      const g = new THREE.SphereGeometry(1, 24, 12, 0, Math.PI * 2, 0, Math.PI / 2);
+    const snowC = new THREE.Color("#c3c7cf"), rockC = new THREE.Color("#50555f"), tmp = new THREE.Color();
+    const makeLand = (size: number, seg: number, drop: number, texRep: number, ns = 0.85) => {
+      const g = new THREE.PlaneGeometry(size, size, seg, seg);
+      g.rotateX(-Math.PI / 2);
       const p = g.attributes.position as THREE.BufferAttribute;
-      for (let j = 0; j < p.count; j++) {
-        const v = new THREE.Vector3().fromBufferAttribute(p, j);
-        const n = noise3(v.x * 2.2 + i, v.y * 2.2, v.z * 2.2);
-        v.multiplyScalar(0.8 + n * 0.45);
-        p.setXYZ(j, v.x, v.y, v.z);
+      for (let i = 0; i < p.count; i++) {
+        const x = p.getX(i), z = p.getZ(i);
+        p.setY(i, this.terrainH(x, z) - drop * (1 - smooth(size === 64 ? 0 : 26, 30, Math.hypot(x, z))));
       }
       g.computeVertexNormals();
-      const m = new THREE.Mesh(g, moundMat);
-      const ang = 0.15 + rr() * 1.2;
-      const dist = 6 + rr() * 5;
-      m.position.set(Math.cos(ang) * dist + 1.5, -0.35, Math.sin(ang) * dist + 1.5);
-      m.scale.set(1.6 + rr() * 2.2, 0.5 + rr() * 0.8, 1.4 + rr() * 2);
-      m.castShadow = m.receiveShadow = true;
-      this.solidA.add(m);
-    }
+      const nrm = g.attributes.normal as THREE.BufferAttribute;
+      const cols = new Float32Array(p.count * 3);
+      for (let i = 0; i < p.count; i++) {
+        const x = p.getX(i), z = p.getZ(i);
+        const slope = 1 - nrm.getY(i);
+        const n = fbm2(x * 0.12, z * 0.12, 3);
+        const k = clamp01(smooth(0.12, 0.4, slope + (n - 0.5) * 0.3) * smooth(3.2, 6, Math.hypot(x, z)) + smooth(8, 30, p.getY(i)) * 0.5 * n);
+        tmp.copy(snowC).lerp(rockC, k * 0.85).multiplyScalar(0.92 + n * 0.16);
+        cols.set([tmp.r, tmp.g, tmp.b], i * 3);
+      }
+      g.setAttribute("color", new THREE.BufferAttribute(cols, 3));
+      const mesh = new THREE.Mesh(
+        g,
+        new THREE.MeshStandardMaterial({ color: "#ffffff", vertexColors: true, normalMap: rep(nor2, texRep), normalScale: new THREE.Vector2(ns, ns), roughness: 0.95 }),
+      );
+      mesh.receiveShadow = true;
+      this.solidA.add(mesh);
+    };
+    makeLand(64, this.mobile ? 150 : 240, 0, 9);
+    makeLand(520, this.mobile ? 150 : 220, 0.35, 40, 0.4);
 
     // drifting snow
     this.snowA = this.makeSnow(1800, 30, 14, 0.06);
@@ -381,7 +394,7 @@ export class Engine {
     this.wire.add(this.wireIgloo);
     // glowing core for the wire stage
     const wcore = new THREE.Sprite(new THREE.SpriteMaterial({ map: radialTex([[0, "rgba(255,255,255,1)"], [0.25, "rgba(255,255,255,.5)"], [1, "rgba(255,255,255,0)"]]), transparent: true, depthWrite: false, fog: false }));
-    wcore.position.set(0, R * 0.95, 0);
+    wcore.position.set(0, H * 0.55, 0);
     wcore.scale.setScalar(2.2);
     this.wire.add(wcore);
     // network lattice
@@ -470,7 +483,7 @@ export class Engine {
     void rmap;
 
     const xs = [0.15, -0.7, 0.75, -0.45, 0.35];
-    for (let i = 0; i < 5; i++) {
+    for (let i = 0; i < 3; i++) {
       const g = new THREE.IcosahedronGeometry(1, 5);
       const p = g.attributes.position as THREE.BufferAttribute;
       const elong = 1.25 + (i % 3) * 0.25;
@@ -486,7 +499,7 @@ export class Engine {
       }
       g.computeVertexNormals();
       const m = new THREE.Mesh(g, i % 2 === 0 ? ice : rock);
-      const y = -5 - i * 7.6;
+      const y = -6 - i * 9;
       m.position.set(xs[i], y, 0);
       m.rotation.set(i * 0.7, i * 1.3, i * 0.4);
       const sc = 1.1 + (i % 2) * 0.25;
@@ -509,7 +522,7 @@ export class Engine {
       g.computeVertexNormals();
       const m = new THREE.Mesh(g, fr() < 0.5 ? ice : rock);
       const side = fr() < 0.5 ? -1 : 1;
-      m.position.set(side * (2.2 + fr() * 2.5), -2 - fr() * 40, -1.5 - fr() * 4);
+      m.position.set(side * (2.2 + fr() * 2.5), -2 - fr() * 30, -1.5 - fr() * 4);
       m.rotation.set(fr() * 6, fr() * 6, fr() * 6);
       s.add(m);
     }
@@ -761,6 +774,58 @@ export class Engine {
     return hit ? (hit.object.userData.idx as number) : -1;
   }
 
+  /** Cursor-driven break-apart, rebuild after a loop, and the numbered tags on lifted blocks. */
+  updateIgloo(cam: THREE.PerspectiveCamera, dt: number, interactive: boolean) {
+    const m = new THREE.Matrix4(), q = new THREE.Quaternion(), v = new THREE.Vector3(), sp = new THREE.Vector3();
+    const camDir = new THREE.Vector3().subVectors(cam.position, new THREE.Vector3(0, 1.5, 0)).normalize();
+    const radius = Math.max(150, this.w * 0.13);
+    if (this.rebuild < 10) this.rebuild += dt;
+    let lifted = 0;
+    const ranks: [number, number][] = [];
+    this.blocks.forEach((b, i) => {
+      let target = 0;
+      if (interactive && this.pointerOn && i < this.blocks.length - this.tunnelCount) {
+        sp.copy(b.pos).project(cam);
+        const sx = (sp.x * 0.5 + 0.5) * this.w, sy = (-sp.y * 0.5 + 0.5) * this.h;
+        const d = Math.hypot(sx - this.pointerPx.x, sy - this.pointerPx.y);
+        const facing = b.normal.dot(camDir);
+        target = smooth(radius, radius * 0.25, d) * smooth(-0.05, 0.3, facing);
+      }
+      b.f += (target - b.f) * (target > b.f ? 0.09 : 0.035);
+      const f = b.f * b.f * (3 - 2 * b.f);
+      v.copy(b.pos)
+        .addScaledVector(b.normal, f * (0.55 + b.push * 0.75))
+        .add(new THREE.Vector3(0, f * 0.35 * b.push, 0));
+      // rebuild after a loop: blocks drop back into place, bottom rows first
+      if (this.rebuild < 10) {
+        const k = smooth(b.delay, b.delay + 0.9, this.rebuild);
+        v.y += (1 - k) * (1 - k) * b.drop;
+        v.addScaledVector(b.normal, (1 - k) * 0.8);
+      }
+      q.copy(b.quat).multiply(new THREE.Quaternion().setFromAxisAngle(b.axis, f * 0.75 * b.push));
+      m.compose(v, q, b.scale);
+      this.igloo.setMatrixAt(i, m);
+      this.glowAttr.setX(i, f);
+      lifted += f;
+      if (f > 0.3) ranks.push([f, i]);
+    });
+    this.igloo.instanceMatrix.needsUpdate = true;
+    this.glowAttr.needsUpdate = true;
+    this.innerLight.intensity = Math.min(1, lifted / 4) * 9;
+    // tags follow the four most lifted blocks
+    ranks.sort((x, y) => y[0] - x[0]);
+    this.tagIdx = ranks.slice(0, 4).map((r) => r[1]);
+    for (let k = 0; k < 4; k++) {
+      const i = this.tagIdx[k];
+      if (i === undefined) {
+        this.project(new THREE.Vector3(), cam, "tag" + k, false);
+        continue;
+      }
+      this.igloo.getMatrixAt(i, m);
+      this.project(new THREE.Vector3().setFromMatrixPosition(m), cam, "tag" + k, true);
+    }
+  }
+
   /** p: scroll progress 0..1. intro: seconds since the intro started (Infinity once done). */
   update(p: number, intro: number) {
     const dt = Math.min(this.clock.getDelta(), 0.05);
@@ -779,6 +844,9 @@ export class Engine {
       white = Math.max(white, f * 0.92);
       ca = Math.max(ca, f * 0.6);
     }
+    // loop: end of the film whites out, the igloo rebuilds behind the fade
+    white = Math.max(white, smooth(0.955, 0.995, p));
+    if (this.rebuild < 1.2) white = Math.max(white, 1 - smooth(0.05, 1.1, this.rebuild));
     this.white = white;
     this.post.uniforms.uWhite.value = white;
     this.post.uniforms.uCA.value = ca;
@@ -794,16 +862,17 @@ export class Engine {
       const a = span(0, TL.w1, p);
       const e = a * a * (3 - 2 * a);
       const plunge = smooth(0.62, 1, a);
-      const pos = new THREE.Vector3(lerp(11.5, 8.6, e), lerp(3.0, 2.3, e), lerp(10.8, 8.0, e));
-      pos.lerp(new THREE.Vector3(10.2, 1.0, 9.6), plunge);
+      const ang = 0.96 + px * 0.05;
+      const dist = lerp(18.5, 15.5, e);
+      const pos = new THREE.Vector3(Math.cos(ang) * dist, lerp(2.4, 2.0, e), Math.sin(ang) * dist);
+      pos.lerp(new THREE.Vector3(6.6, 0.3, 9.4), plunge);
       // slow breathing drift so the hero is never static
-      pos.x += Math.sin(t * 0.15) * 0.12 + px * 0.35;
-      pos.y += Math.sin(t * 0.21) * 0.05 + py * 0.18;
+      pos.y += Math.sin(t * 0.21) * 0.05 + py * 0.15;
       cam.position.copy(pos);
-      const look = new THREE.Vector3(lerp(-3.4, -2.4, e), lerp(1.9, 1.5, e), lerp(-1.4, -1.0, e));
-      // portrait screens: keep the igloo centred instead of offset right
-      look.lerp(new THREE.Vector3(0.4, 1.3, 0.2), 1 - clamp01((cam.aspect - 0.6) / 0.8));
-      look.lerp(new THREE.Vector3(5.5, -1.6, 4.6), plunge);
+      const look = new THREE.Vector3(0.45, 1.55, -0.3);
+      // portrait screens: centre the igloo
+      look.lerp(new THREE.Vector3(0, 1.7, 0), 1 - clamp01((cam.aspect - 0.6) / 0.8));
+      look.lerp(new THREE.Vector3(2.4, -2.6, 4.6), plunge);
       cam.lookAt(look);
       if (wireOn) {
         this.wire.visible = true;
@@ -821,7 +890,7 @@ export class Engine {
         this.wire.visible = false;
         this.solidA.visible = true;
         this.snowA.visible = true;
-        (scene.fog as THREE.FogExp2).density = 0.011 + plunge * 0.09 + smooth(0.8, 1, a) * 0.2;
+        (scene.fog as THREE.FogExp2).density = 0.0085 + plunge * 0.09 + smooth(0.8, 1, a) * 0.2;
         (scene.background as THREE.Color).copy(FOG_A);
         // snowfall
         const sp = this.snowA.geometry.attributes.position as THREE.BufferAttribute;
@@ -833,8 +902,7 @@ export class Engine {
         }
         sp.needsUpdate = true;
         this.snowA.position.set(cam.position.x - 4, 0, cam.position.z - 4);
-        const tags = intro > 3.9 && a < 0.42;
-        this.blockTags.forEach((v, i) => this.project(v, cam, "tag" + i, tags));
+        this.updateIgloo(cam, dt, intro > 3.9 && a < 0.5);
       }
       this.bloom.strength = 0.55;
     } else if (p < TL.w2) {
@@ -842,7 +910,7 @@ export class Engine {
       scene = this.sceneB;
       cam = this.camB;
       const b = span(TL.w1, TL.w2, p);
-      const y = lerp(1, -40, b);
+      const y = lerp(1, -30, b);
       cam.position.set(px * 0.5, y + py * 0.3, 7.2);
       cam.lookAt(px * 0.2, y - 1.3, 0);
       this.crystals.forEach((m, i) => {
@@ -891,15 +959,16 @@ export class Engine {
       scene = this.sceneD;
       cam = this.camD;
       const d = span(TL.w3, 1, p);
-      const tilt = smooth(0.18, 0.78, d);
-      const pos = new THREE.Vector3(0, lerp(14, 2.9, tilt), lerp(0.01, 9.2, tilt));
+      const tilt = smooth(0.12, 0.58, d);
+      const rise = smooth(0.8, 1, d);
+      const pos = new THREE.Vector3(0, lerp(14, 2.9, tilt) + rise * 5, lerp(0.01, 9.2, tilt) - rise * 2);
       pos.x += px * 0.6 * tilt;
       pos.y += py * 0.3 * tilt;
       cam.position.copy(pos);
       cam.lookAt(0, lerp(0, 1.85, tilt), 0);
-      this.cloudMat.uniforms.uMorph.value = smooth(0.22, 0.85, d);
+      this.cloudMat.uniforms.uMorph.value = smooth(0.16, 0.66, d);
       this.cloudMat.uniforms.uTime.value = t;
-      this.cloudMat.uniforms.uSpin.value = (1 - smooth(0.22, 0.85, d)) * t * 0.15 + px * 0.25;
+      this.cloudMat.uniforms.uSpin.value = (1 - smooth(0.16, 0.66, d)) * t * 0.15 + px * 0.25;
       this.bloom.strength = 0.5;
     }
 

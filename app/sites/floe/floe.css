@@ -48,6 +48,19 @@ html:has(.floe), body:has(.floe) { background: #a4a8b2; overflow: hidden; oversc
     &[data-on="false"] { opacity: 0; }
   }
 
+  /* manifesto + hint */
+  & .fl-manifesto {
+    position: absolute; right: var(--pad); top: calc(var(--pad) - 4px); z-index: 10; width: 168px; text-align: right;
+    transition: opacity 0.4s ease;
+    &[data-on="false"] { opacity: 0; }
+    & p { margin: 16px 0 0; line-height: 1.3; }
+  }
+  & .fl-hint {
+    position: absolute; left: var(--pad); bottom: calc(var(--pad) + 34px); z-index: 10; margin: 0;
+    transition: opacity 0.4s ease;
+    &[data-on="false"] { opacity: 0; }
+  }
+
   /* sound */
   & .fl-sound {
     position: absolute; left: var(--pad); bottom: var(--pad); z-index: 10;
@@ -162,6 +175,7 @@ html:has(.floe), body:has(.floe) { background: #a4a8b2; overflow: hidden; oversc
   }
 
   @media (max-width: 760px) {
+    & .fl-manifesto { display: none; }
     & .fl-crys .top { left: 70px; top: -64px; }
     & .fl-crys .ln-a { width: 84px; }
     & .fl-crys[data-side="l"] .top { right: 70px; }
