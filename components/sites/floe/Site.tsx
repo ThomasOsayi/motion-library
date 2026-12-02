@@ -86,6 +86,7 @@ export default function Site() {
       const e = new Engine(el, tex);
       engine.current = e;
       setLoaded(1);
+      setTimeout(() => !disposed && e.warm(), 1200);
       setTimeout(() => {
         if (disposed) return;
         setReady(true);

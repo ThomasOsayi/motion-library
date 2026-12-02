@@ -143,10 +143,13 @@ export class Engine {
     const pmrem = new THREE.PMREMGenerator(r);
     const env = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
 
+    const T0 = performance.now();
     this.buildA(textures, env);
+    const T1 = performance.now();
     this.buildB(textures, env);
     this.buildC(textures, env);
     this.buildD(textures, env);
+    const T2 = performance.now();
 
     this.composer = new EffectComposer(r);
     this.renderPass = new RenderPass(this.sceneA, this.camA);
@@ -157,14 +160,23 @@ export class Engine {
     this.composer.addPass(this.post);
     this.composer.addPass(new OutputPass());
     this.resize();
-    // compile every scene now so the first switch does not hitch
+    // only the opening scene compiles up front; the rest warm up in the background (see warm())
+    r.compile(this.sceneA, this.camA);
+    console.info(`[floe] build A ${(T1 - T0) | 0}ms, B-D ${(T2 - T1) | 0}ms, compile A ${(performance.now() - T2) | 0}ms`);
+  }
+
+  /** Compile the later scenes without blocking, so the first switch does not hitch. */
+  async warm() {
+    const t = performance.now();
     for (const [s, c] of [
-      [this.sceneA, this.camA],
       [this.sceneB, this.camB],
       [this.sceneC, this.camC],
       [this.sceneD, this.camD],
-    ] as const)
-      r.compile(s, c);
+    ] as const) {
+      await this.renderer.compileAsync(s, c);
+      await new Promise((res) => setTimeout(res, 30));
+    }
+    console.info(`[floe] warm ${(performance.now() - t) | 0}ms`);
   }
 
   /* ---------------- A: igloo ---------------- */
