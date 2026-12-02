@@ -28,6 +28,7 @@ public/thumbs/<slug>.jpg     Index thumbnail
 | # | Name | Reference | Stack |
 |---|------|-----------|-------|
 | 01 | Atelier | forgeautomotive.co.uk | Next.js, GSAP ScrollTrigger, Lenis |
+| 02 | Margin | content.software | Next.js, WebGL, GSAP ScrollTrigger, Lenis |
 
 ## Dev
 
