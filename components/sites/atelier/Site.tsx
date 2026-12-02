@@ -4,15 +4,16 @@ import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import Lenis from "lenis";
 import Grain from "./Grain";
-import { IMAGES, SERVICES, STEPS, img } from "./content";
+import { CARS, IMAGES, MARQUES, SERVICES, STEPS, img } from "./content";
 
-const TAGLINE =
-  "Bespoke vehicles built on character, intent, and identity. Not simply modified.";
+const TAGLINE = "Bespoke vehicles built on character, intent, and identity. Not simply modified.";
+const COPPER = "#c4835f";
+const FG = "#f2f1ed";
+const DIM = "rgba(242,241,237,0.18)";
 
 /* ---------- small pieces ---------- */
 
 function Mark({ size = 26 }: { size?: number }) {
-  // Original monogram: two offset blades forming an H-like crest
   return (
     <svg width={size} height={size * 0.62} viewBox="0 0 42 26" fill="currentColor" aria-hidden="true">
       <path d="M0 26 L9 0 H15 L6 26 Z" />
@@ -26,7 +27,13 @@ function Logo({ word = true }: { word?: boolean }) {
   return (
     <span className="logo">
       <Mark />
-      {word && <span className="logo-word">HALDEN</span>}
+      {word && (
+        <span className="logo-word" aria-label="Halden">
+          {"HALDEN".split("").map((c, i) => (
+            <span className="lw" key={i} aria-hidden="true">{c}</span>
+          ))}
+        </span>
+      )}
     </span>
   );
 }
@@ -55,15 +62,29 @@ function Btn({ children, href = "#contact" }: { children: React.ReactNode; href?
   );
 }
 
-function Lines({ lines, className = "", as: Tag = "h2" }: { lines: string[]; className?: string; as?: "h1" | "h2" | "h3" | "p" }) {
+/** Splits text into word-wrapped character spans for the copper sweep reveal. */
+function Sweep({ text, as: Tag = "h2", className = "" }: { text: string; as?: "h2" | "h3"; className?: string }) {
   return (
-    <Tag className={`lines ${className}`} data-reveal="lines">
-      {lines.map((l, i) => (
-        <span className="line" key={i}>
-          <span>{l}</span>
+    <Tag className={`sweep ${className}`} aria-label={text}>
+      {text.split(" ").map((w, wi, arr) => (
+        <span className="sw-word" key={wi} aria-hidden="true">
+          {w.split("").map((c, ci) => (
+            <span className="sw" key={ci}>{c}</span>
+          ))}
+          {wi < arr.length - 1 ? " " : ""}
         </span>
       ))}
     </Tag>
+  );
+}
+
+function Words({ text, className = "" }: { text: string; className?: string }) {
+  return (
+    <>
+      {text.split(" ").map((w, i) => (
+        <span className={`wd ${className}`} key={i}>{w}{" "}</span>
+      ))}
+    </>
   );
 }
 
@@ -71,31 +92,47 @@ function Letters({ text, className = "" }: { text: string; className?: string })
   return (
     <h2 className={`letters ${className}`} data-reveal="letters" aria-label={text}>
       {text.split("").map((c, i) => (
-        <span className="ch" key={i} aria-hidden="true">
-          {c === " " ? " " : c}
-        </span>
+        <span className="ch" key={i} aria-hidden="true">{c === " " ? " " : c}</span>
       ))}
     </h2>
   );
+}
+
+/** Scrubbed copper sweep: chars go dim -> copper -> white as the trigger scrolls through. */
+function sweepTween(chars: Element[] | NodeListOf<Element>, st: ScrollTrigger.Vars) {
+  const list = gsap.utils.toArray<HTMLElement>(chars);
+  gsap.set(list, { color: DIM });
+  const tl = gsap.timeline({ scrollTrigger: { scrub: true, ...st } });
+  const each = 1 / Math.max(list.length, 1);
+  tl.to(list, { color: COPPER, duration: each * 3, stagger: each, ease: "none" }, 0).to(
+    list,
+    { color: FG, duration: each * 3, stagger: each, ease: "none" },
+    each * 3
+  );
+  return tl;
 }
 
 /* ---------- page ---------- */
 
 export default function Site() {
   const [entered, setEntered] = useState(false);
+  const [gateReady, setGateReady] = useState(false);
   const [menu, setMenu] = useState(false);
   const [step, setStep] = useState(0);
-  const [service, setService] = useState(0);
   const lenisRef = useRef<Lenis | null>(null);
   const root = useRef<HTMLDivElement>(null);
+  const headerRef = useRef<HTMLElement>(null);
 
   // Lenis + ScrollTrigger
   useEffect(() => {
     gsap.registerPlugin(ScrollTrigger);
-    const lenis = new Lenis({ duration: 1.15, smoothWheel: true });
+    const lenis = new Lenis({ duration: 1.2, smoothWheel: true });
     lenisRef.current = lenis;
     lenis.stop();
-    lenis.on("scroll", ScrollTrigger.update);
+    lenis.on("scroll", (l: Lenis) => {
+      ScrollTrigger.update();
+      headerRef.current?.classList.toggle("is-scrolled", l.scroll > 80);
+    });
     const tick = (t: number) => lenis.raf(t * 1000);
     gsap.ticker.add(tick);
     gsap.ticker.lagSmoothing(0);
@@ -106,24 +143,61 @@ export default function Site() {
     };
   }, []);
 
-  // Intro gate animation
+  // Intro gate: the tagline is revealed by the visitor's own scrolling
   useEffect(() => {
-    const ctx = gsap.context(() => {
-      const tl = gsap.timeline({ delay: 0.4 });
-      tl.from(".gate .logo", { opacity: 0, y: -10, duration: 0.8, ease: "power3.out" })
-        .fromTo(
-          ".gate .word",
-          { opacity: 0, filter: "blur(10px)" },
-          { opacity: 1, filter: "blur(0px)", duration: 0.6, stagger: 0.14, ease: "power2.out" },
-          "-=0.3"
-        )
-        .fromTo(".gate-progress i", { scaleX: 0 }, { scaleX: 1, duration: 2.2, ease: "none" }, "<")
-        .fromTo(".gate-actions > *", { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.7, stagger: 0.1, ease: "power3.out" });
-      gsap.set(".hero-title .line > span", { yPercent: 110 });
-      gsap.set(".hero-media", { opacity: 0, scale: 1.12 });
-    }, root);
-    return () => ctx.revert();
-  }, []);
+    if (entered) return;
+    const words = gsap.utils.toArray<HTMLElement>(".gate .word");
+    const bar = document.querySelector<HTMLElement>(".gate-progress i");
+    const N = words.length;
+    let target = 0;
+    let cur = 0;
+    let raf = 0;
+    let done = false;
+    let lastTouch = 0;
+    const push = (d: number) => {
+      target = Math.min(1, Math.max(0, target + d));
+    };
+    const onWheel = (e: WheelEvent) => push(e.deltaY / 2200);
+    const onTouchStart = (e: TouchEvent) => (lastTouch = e.touches[0].clientY);
+    const onTouchMove = (e: TouchEvent) => {
+      const y = e.touches[0].clientY;
+      push((lastTouch - y) / 900);
+      lastTouch = y;
+    };
+    const onKey = (e: KeyboardEvent) => {
+      if (["ArrowDown", "PageDown", " ", "Enter"].includes(e.key)) push(0.12);
+    };
+    const loop = () => {
+      cur += (target - cur) * 0.09;
+      words.forEach((w, i) => {
+        const t = Math.min(1, Math.max(0, cur * (N + 1.5) - i));
+        w.style.opacity = String(t);
+        w.style.filter = `blur(${(1 - t) * 9}px)`;
+      });
+      if (bar) bar.style.transform = `scaleX(${cur})`;
+      if (!done && cur > 0.985) {
+        done = true;
+        setGateReady(true);
+      }
+      raf = requestAnimationFrame(loop);
+    };
+    gsap.fromTo(".gate .logo", { opacity: 0, y: -8 }, { opacity: 1, y: 0, duration: 1, delay: 0.3, ease: "power3.out" });
+    gsap.set(headerRef.current, { autoAlpha: 0 });
+    gsap.set(".hero-car", { filter: "brightness(0)" });
+    gsap.set(".hero-title .wd, .manifesto .wd", { opacity: 0, filter: "blur(12px)", y: 14 });
+    window.addEventListener("wheel", onWheel, { passive: true });
+    window.addEventListener("touchstart", onTouchStart, { passive: true });
+    window.addEventListener("touchmove", onTouchMove, { passive: true });
+    window.addEventListener("keydown", onKey);
+    raf = requestAnimationFrame(loop);
+    return () => {
+      cancelAnimationFrame(raf);
+      window.removeEventListener("wheel", onWheel);
+      window.removeEventListener("touchstart", onTouchStart);
+      window.removeEventListener("touchmove", onTouchMove);
+      window.removeEventListener("keydown", onKey);
+    };
+  }, [entered]);
 
   const enter = useCallback(() => {
     gsap
@@ -134,51 +208,51 @@ export default function Site() {
           ScrollTrigger.refresh();
         },
       })
-      .to(".gate-inner", { opacity: 0, y: -20, duration: 0.6, ease: "power2.in" })
-      .to(".gate", { opacity: 0, duration: 0.6, ease: "power2.inOut" })
-      .to(".hero-media", { opacity: 1, scale: 1, duration: 1.8, ease: "power3.out" }, "-=0.3")
-      .to(".hero-title .line > span", { yPercent: 0, duration: 1.2, stagger: 0.12, ease: "power4.out" }, "-=1.5")
-      .from(".header", { opacity: 0, y: -16, duration: 0.8, ease: "power3.out" }, "<");
+      .to(".gate-actions", { opacity: 0, duration: 0.5 })
+      .to(headerRef.current, { autoAlpha: 1, duration: 0.8 }, 0)
+      .fromTo(".header .lw", { opacity: 0, y: 4 }, { opacity: 1, y: 0, duration: 0.5, stagger: 0.07 }, 0.4)
+      .to(".gate .logo", { opacity: 0, duration: 0.3 }, 0.4)
+      .to(".gate .word", { opacity: 0, filter: "blur(10px)", duration: 0.5, stagger: 0.07, ease: "power1.in" }, 0.6)
+      .to(".gate-progress", { opacity: 0, duration: 0.4 }, 0.6)
+      .set(".gate", { pointerEvents: "none" })
+      .to(".gate", { opacity: 0, duration: 0.4 })
+      .to(".hero-car", { filter: "brightness(1)", duration: 3.2, stagger: 0.15, ease: "power2.inOut" }, "-=0.2");
   }, []);
 
-  // Scroll-driven animations
+  // Scroll-driven choreography
   useEffect(() => {
     gsap.registerPlugin(ScrollTrigger);
     const ctx = gsap.context(() => {
-      // Hero pinned sequence
-      const htl = gsap.timeline({
-        scrollTrigger: { trigger: ".hero-wrap", start: "top top", end: "bottom bottom", scrub: 0.6 },
+      /* HERO: title -> push into centre car -> cabin -> manifesto -> approach window */
+      const h = gsap.timeline({
+        scrollTrigger: { trigger: ".hero-wrap", start: "top top", end: "bottom bottom", scrub: 0.8 },
+        defaults: { ease: "none" },
       });
-      htl
-        .to(".hero-title", { yPercent: -40, opacity: 0, ease: "none", duration: 0.35 }, 0)
-        .to(".hero-media", { scale: 0.86, opacity: 0, ease: "none", duration: 0.5 }, 0.05)
+      h.to(".hero-title .wd", { opacity: 1, filter: "blur(0px)", y: 0, stagger: 0.12, duration: 0.5, ease: "power2.out" }, 0)
+        .to(".hero-cars", { yPercent: 8, scale: 1.06, duration: 1.4 }, 0)
+        .fromTo(".hero-lede", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.6 }, 0.7)
+        .to(".hero-title, .hero-lede", { opacity: 0, y: -50, duration: 0.8, ease: "power1.in" }, 1.9)
+        .to(".hero-car.l", { xPercent: -140, opacity: 0, duration: 2, ease: "power2.in" }, 1.8)
+        .to(".hero-car.r", { xPercent: 140, opacity: 0, duration: 2, ease: "power2.in" }, 1.8)
+        .to(".hero-car.c", { scale: 7.5, duration: 2.4, ease: "power3.in" }, 1.8)
+        .fromTo(".hero-cabin", { opacity: 0, scale: 1.35 }, { opacity: 1, scale: 1, duration: 1.1, ease: "power2.out" }, 3.5)
+        .to(".hero-car.c", { opacity: 0, duration: 0.5 }, 3.9)
+        .to(".manifesto .wd", { opacity: 1, filter: "blur(0px)", y: 0, stagger: 0.1, duration: 0.5, ease: "power2.out" }, 4.4)
+        .to(".hero-cabin", { opacity: 0, duration: 1 }, 5.3)
         .fromTo(
-          ".manifesto .line > span",
-          { yPercent: 100, opacity: 0, filter: "blur(12px)" },
-          { yPercent: 0, opacity: 1, filter: "blur(0px)", stagger: 0.08, duration: 0.3, ease: "power2.out" },
-          0.42
+          ".approach-win",
+          { clipPath: "inset(50% 50% 50% 50%)" },
+          { clipPath: "inset(41% 39% 41% 39%)", duration: 0.5, ease: "power2.out" },
+          6.1
         )
-        .to(".manifesto", { opacity: 1, duration: 0.25 }, 0.75);
+        .to(".approach-win", { clipPath: "inset(0% 0% 0% 0%)", duration: 2, ease: "power2.inOut" }, 6.6)
+        .fromTo(".approach-img", { scale: 1.35 }, { scale: 1, duration: 2, ease: "power2.inOut" }, 6.6)
+        .to(".manifesto", { opacity: 0, filter: "blur(8px)", duration: 1.2 }, 6.8)
+        .to({}, { duration: 1.4 });
 
-      // Generic line reveals
-      gsap.utils.toArray<HTMLElement>('[data-reveal="lines"]').forEach((el) => {
-        if (el.closest(".hero-wrap")) return;
-        gsap.from(el.querySelectorAll(".line > span"), {
-          yPercent: 105,
-          duration: 1.1,
-          stagger: 0.09,
-          ease: "power4.out",
-          scrollTrigger: { trigger: el, start: "top 85%" },
-        });
-      });
+      /* Generic reveals */
       gsap.utils.toArray<HTMLElement>('[data-reveal="fade"]').forEach((el) => {
-        gsap.from(el, {
-          opacity: 0,
-          y: 24,
-          duration: 1,
-          ease: "power3.out",
-          scrollTrigger: { trigger: el, start: "top 88%" },
-        });
+        gsap.from(el, { opacity: 0, y: 24, duration: 1, ease: "power3.out", scrollTrigger: { trigger: el, start: "top 88%" } });
       });
       gsap.utils.toArray<HTMLElement>('[data-reveal="letters"]').forEach((el) => {
         gsap.from(el.querySelectorAll(".ch"), {
@@ -190,55 +264,79 @@ export default function Site() {
           scrollTrigger: { trigger: el, start: "top 88%" },
         });
       });
-
-      // Approach steps (sticky)
-      ScrollTrigger.create({
-        trigger: ".steps",
-        start: "top top",
-        end: "bottom bottom",
-        onUpdate: (s) => setStep(Math.min(STEPS.length - 1, Math.floor(s.progress * STEPS.length))),
+      gsap.utils.toArray<HTMLElement>('[data-reveal="lines"]').forEach((el) => {
+        gsap.from(el.querySelectorAll(".line > span"), {
+          yPercent: 105,
+          duration: 1.1,
+          stagger: 0.1,
+          ease: "power4.out",
+          scrollTrigger: { trigger: el, start: "top 85%" },
+        });
       });
 
-      // Statement word scrub
-      gsap.fromTo(
-        ".statement .w",
-        { opacity: 0.14 },
-        {
-          opacity: 1,
-          stagger: 0.05,
-          ease: "none",
-          scrollTrigger: { trigger: ".statement", start: "top 75%", end: "bottom 60%", scrub: true },
+      /* STEPS: sticky frame left, text scrolls right, next image grows from centre */
+      const blocks = gsap.utils.toArray<HTMLElement>(".step");
+      const frames = gsap.utils.toArray<HTMLElement>(".steps-img");
+      blocks.forEach((b, i) => {
+        ScrollTrigger.create({ trigger: b, start: "top 55%", end: "bottom 55%", onToggle: (s) => s.isActive && setStep(i) });
+        sweepTween(b.querySelectorAll(".sw"), { trigger: b, start: "top 80%", end: "top 30%" });
+        if (i > 0) {
+          gsap.fromTo(
+            frames[i],
+            { clipPath: "inset(50% 50% 50% 50%)" },
+            { clipPath: "inset(0% 0% 0% 0%)", ease: "none", scrollTrigger: { trigger: b, start: "top 95%", end: "top 25%", scrub: true } }
+          );
+          gsap.fromTo(
+            frames[i].querySelector("img"),
+            { scale: 1.4 },
+            { scale: 1, ease: "none", scrollTrigger: { trigger: b, start: "top 95%", end: "top 25%", scrub: true } }
+          );
         }
-      );
-
-      // Services (sticky)
-      ScrollTrigger.create({
-        trigger: ".services",
-        start: "top top",
-        end: "bottom bottom",
-        onUpdate: (s) => setService(Math.min(SERVICES.length - 1, Math.floor(s.progress * SERVICES.length))),
       });
 
-      // Ordinary
+      /* STATEMENT */
+      sweepTween(document.querySelectorAll(".statement .sw"), { trigger: ".statement", start: "top 75%", end: "bottom 70%" });
       gsap.fromTo(
-        ".strike",
-        { scaleX: 0 },
-        { scaleX: 1, ease: "none", scrollTrigger: { trigger: ".ordinary", start: "top 70%", end: "top 25%", scrub: true } }
+        ".statement-card",
+        { yPercent: 35 },
+        { yPercent: -35, ease: "none", scrollTrigger: { trigger: ".statement", start: "top bottom", end: "bottom top", scrub: true } }
       );
-      gsap.fromTo(
-        ".ord-ghost",
-        { opacity: 1 },
-        { opacity: 0.25, ease: "none", scrollTrigger: { trigger: ".ordinary", start: "top 55%", end: "top 15%", scrub: true } }
-      );
-      const st = gsap.timeline({
-        scrollTrigger: { trigger: ".stack", start: "top top", end: "bottom bottom", scrub: 0.5 },
-      });
-      st.fromTo(".stack-img.s1", { clipPath: "inset(100% 0 0 0)" }, { clipPath: "inset(0% 0 0 0)", ease: "none" })
-        .fromTo(".stack-img.s0 img", { scale: 1 }, { scale: 1.12, ease: "none" }, "<")
-        .fromTo(".stack-img.s2", { clipPath: "inset(100% 0 0 0)" }, { clipPath: "inset(0% 0 0 0)", ease: "none" })
-        .fromTo(".stack-img.s1 img", { scale: 1 }, { scale: 1.12, ease: "none" }, "<");
 
-      // Parallax full-bleed panels
+      /* SERVICES: split screen, sticky media wipes up */
+      const sblocks = gsap.utils.toArray<HTMLElement>(".svc");
+      const simgs = gsap.utils.toArray<HTMLElement>(".svc-img");
+      sblocks.forEach((b, i) => {
+        sweepTween(b.querySelectorAll(".sw"), { trigger: b, start: "top 80%", end: "top 30%" });
+        if (i > 0 && simgs[i]) {
+          gsap.fromTo(
+            simgs[i],
+            { clipPath: "inset(100% 0% 0% 0%)" },
+            { clipPath: "inset(0% 0% 0% 0%)", ease: "none", scrollTrigger: { trigger: b, start: "top bottom", end: "top top", scrub: true } }
+          );
+          gsap.fromTo(
+            simgs[i].querySelector("img"),
+            { scale: 1.25, yPercent: 8 },
+            { scale: 1, yPercent: 0, ease: "none", scrollTrigger: { trigger: b, start: "top bottom", end: "top top", scrub: true } }
+          );
+        }
+      });
+
+      /* ORDINARY -> car drives through -> ENDS HERE */
+      const o = gsap.timeline({
+        scrollTrigger: { trigger: ".ord", start: "top top", end: "bottom bottom", scrub: 0.6 },
+        defaults: { ease: "none" },
+      });
+      gsap.set(".ord-word .sw, .ord-end .sw", { color: DIM });
+      o.to(".ord-word .sw", { color: COPPER, stagger: 0.04, duration: 0.1 }, 0)
+        .to(".ord-word .sw", { color: FG, stagger: 0.04, duration: 0.1 }, 0.08)
+        .fromTo(".ord-car", { y: () => window.innerHeight * 1.05 }, { y: () => -window.innerHeight * 1.45, duration: 1 }, 0.25)
+        .to(".ord-word", { opacity: 0, duration: 0.05 }, 0.55)
+        .to(".ord-end", { opacity: 1, duration: 0.05 }, 0.6)
+        .to(".ord-end .sw", { color: COPPER, stagger: 0.03, duration: 0.08 }, 0.62)
+        .to(".ord-end .sw", { color: FG, stagger: 0.03, duration: 0.08 }, 0.68)
+        .fromTo(".ord-end p", { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.1 }, 0.78);
+
+      /* Panels parallax */
       gsap.utils.toArray<HTMLElement>(".panel-img").forEach((el) => {
         gsap.fromTo(
           el,
@@ -247,19 +345,15 @@ export default function Site() {
         );
       });
 
-      // Footer car rises
+      /* Footer */
       gsap.fromTo(
-        ".foot-car",
-        { yPercent: 25, opacity: 0.2 },
+        ".foot-cars",
+        { yPercent: 30, opacity: 0.3 },
         { yPercent: 0, opacity: 1, ease: "none", scrollTrigger: { trigger: ".footer", start: "top 90%", end: "bottom bottom", scrub: true } }
       );
-      gsap.fromTo(
-        ".foot-title .dim",
-        { opacity: 0.25 },
-        { opacity: 0.6, ease: "none", scrollTrigger: { trigger: ".footer", start: "top 60%", end: "bottom bottom", scrub: true } }
-      );
+      sweepTween(document.querySelectorAll(".foot-title .sw"), { trigger: ".footer", start: "top 70%", end: "top 20%" });
 
-      // Page progress line
+      /* Page progress */
       gsap.fromTo(
         ".progress i",
         { scaleX: 0 },
@@ -269,14 +363,13 @@ export default function Site() {
     return () => ctx.revert();
   }, []);
 
-  // Lock scroll while menu is open
   useEffect(() => {
     if (!entered) return;
     if (menu) lenisRef.current?.stop();
     else lenisRef.current?.start();
   }, [menu, entered]);
 
-  const toTop = () => lenisRef.current?.scrollTo(0, { duration: 2.2 });
+  const toTop = () => lenisRef.current?.scrollTo(0, { duration: 2.4 });
 
   return (
     <div ref={root} className={`site atelier ${entered ? "is-entered" : ""}`}>
@@ -286,29 +379,26 @@ export default function Site() {
       {/* Intro gate */}
       {!entered && (
         <div className="gate" role="dialog" aria-label="Enter site">
-          <div className="gate-inner">
-            <div className="gate-top"><Logo word={false} /></div>
-            <p className="gate-tagline">
-              {TAGLINE.split(" ").map((w, i) => (
-                <span className="word" key={i}>{w} </span>
-              ))}
-            </p>
-            <div className="gate-actions">
-              <div className="gate-btns">
-                <button onClick={enter}>Accept &amp; Enter</button>
-                <button onClick={enter}>Decline &amp; Enter</button>
-              </div>
-              <p className="gate-note">
-                This demo sets no analytics cookies. Either choice enters the site.
-              </p>
+          <div className="gate-top"><Logo word={false} /></div>
+          <p className="gate-tagline">
+            {TAGLINE.split(" ").map((w, i) => (
+              <span className="word" key={i}>{w} </span>
+            ))}
+          </p>
+          <div className={`gate-actions ${gateReady ? "ready" : ""}`}>
+            <div className="gate-btns">
+              <button onClick={enter} tabIndex={gateReady ? 0 : -1}>Accept &amp; Enter</button>
+              <button onClick={enter} tabIndex={gateReady ? 0 : -1}>Decline &amp; Enter</button>
             </div>
+            <p className="gate-note">This demo sets no analytics cookies. Either choice enters the site.</p>
           </div>
           <div className="gate-progress"><i /></div>
+          <p className="gate-hint" aria-hidden="true">Scroll</p>
         </div>
       )}
 
       {/* Header */}
-      <header className="header">
+      <header className="header" ref={headerRef}>
         <Socials />
         <a href="#" className="header-logo" aria-label="Halden home" onClick={(e) => { e.preventDefault(); toTop(); }}>
           <Logo />
@@ -321,9 +411,7 @@ export default function Site() {
 
       {/* Menu */}
       <div id="menu" className={`menu ${menu ? "open" : ""}`} aria-hidden={!menu}>
-        <div className="menu-bg" aria-hidden="true">
-          <span /><span /><span />
-        </div>
+        <div className="menu-bg" aria-hidden="true"><span /><span /><span /></div>
         <div className="menu-top">
           <Socials />
           <Logo />
@@ -339,146 +427,134 @@ export default function Site() {
             </a>
           ))}
         </nav>
-        <div className="menu-sub">
-          <a href="#">Legal</a>
-          <a href="#">Cookie settings</a>
-        </div>
-        <div className="menu-foot">
-          <span>© 2026 Halden Atelier</span>
-          <span>Fictional demo build</span>
-        </div>
+        <div className="menu-sub"><a href="#">Legal</a><a href="#">Cookie settings</a></div>
+        <div className="menu-foot"><span>© 2026 Halden Atelier</span><span>Fictional demo build</span></div>
       </div>
 
       <main id="main">
-        {/* Hero + manifesto */}
+        {/* HERO sequence */}
         <section className="hero-wrap">
           <div className="hero-sticky">
-            <div className="hero-media">
-              <img src={img(IMAGES.hero, 2400)} alt="Black sports car lit in a dark studio" />
-              <div className="hero-shade" />
+            <div className="hero-cabin">
+              <img src={img(IMAGES.cabin, 2200)} alt="" />
             </div>
-            <Lines as="h1" className="hero-title serif" lines={["For Those Who", "Refuse Ordinary"]} />
+            <h1 className="hero-title serif"><Words text="For Those Who" /><br /><Words text="Refuse Ordinary" /></h1>
+            <div className="hero-cars">
+              <img className="hero-car l" src={CARS.left} alt="Dark SUV, front view" />
+              <img className="hero-car c" src={CARS.center} alt="White performance hatch, front view" />
+              <img className="hero-car r" src={CARS.right} alt="Black coupe with red accents, front view" />
+            </div>
+            <p className="hero-lede">A private automotive atelier for bespoke styling, performance and craft.</p>
             <div className="manifesto">
-              <Lines className="serif" lines={["We Don’t Modify Cars", "We Build Them For You"]} />
+              <h2 className="serif"><Words text="We Don’t Modify Cars" /><br /><Words text="We Build Them For You" /></h2>
             </div>
-          </div>
-        </section>
-
-        {/* Intro + approach */}
-        <section className="intro">
-          <p className="intro-lede" data-reveal="fade">
-            A private automotive atelier for bespoke styling, performance and craft.
-          </p>
-          <div className="approach">
-            <Lines className="serif h2" lines={["Our Approach", "To Every Build"]} />
-            <div className="approach-copy" data-reveal="fade">
-              <p>Every decision is deliberate. Every detail answers to your taste, your lifestyle and your standards.</p>
-              <Btn>Start your project</Btn>
-            </div>
-          </div>
-        </section>
-
-        {/* Steps */}
-        <section className="steps" style={{ height: `${STEPS.length * 100}vh` }}>
-          <div className="steps-sticky">
-            {STEPS.map((s, i) => (
-              <div key={s.title} className="steps-bg" data-active={i === step}>
-                <img src={img(s.image, 1200)} alt="" />
+            <div className="approach-win">
+              <img className="approach-img" src={img(IMAGES.approach, 2400)} alt="" />
+              <div className="approach-shade" />
+              <h2 className="serif approach-title">Our<br />Approach To<br />Every Build</h2>
+              <div className="approach-copy">
+                <p>Every decision is deliberate. Every detail answers to your taste, your lifestyle and your standards.</p>
+                <Btn>Start your project</Btn>
               </div>
-            ))}
-            <div className="steps-grid">
-              <div className="steps-frame">
-                {STEPS.map((s, i) => (
-                  <div key={s.title} className="steps-img" data-active={i === step} data-past={i < step}>
-                    <img src={img(s.image, 1400)} alt={s.title} />
-                  </div>
-                ))}
-              </div>
-              <div className="steps-text">
-                {STEPS.map((s, i) => (
-                  <div key={s.title} className="step" data-active={i === step}>
-                    <div className="count"><span>{String(i + 1).padStart(2, "0")}</span> / {String(STEPS.length).padStart(2, "0")}</div>
-                    <h3 className="serif h2 mask"><span>{s.title}</span></h3>
-                    <p className="mask-p">{s.body}</p>
-                    <Btn>Start your project</Btn>
-                  </div>
-                ))}
+              <div className="marquee" aria-hidden="true">
+                <div className="marquee-track">
+                  {[...MARQUES, ...MARQUES].map((m, i) => (
+                    <span key={i} className={`mq mq-${m.style}`}>{m.name}</span>
+                  ))}
+                </div>
               </div>
             </div>
           </div>
         </section>
 
-        {/* Statement */}
-        <section className="statement">
-          <h2 className="serif statement-text">
-            {"A car should speak before it moves. Every line, every material, every finish is chosen."
-              .split(" ")
-              .map((w, i) => (
-                <span className="w" key={i}>{w} </span>
+        {/* STEPS */}
+        <section className="steps">
+          <div className="steps-bg" aria-hidden="true">
+            <div className="steps-bg-sticky">
+              {STEPS.map((s, i) => (
+                <div key={s.title} className="steps-bg-layer" data-active={i === step}>
+                  <img src={img(s.image, 1000)} alt="" />
+                </div>
               ))}
-          </h2>
-          <div className="statement-side" data-reveal="fade">
-            <p>
-              Our services are shaped with intent, from exterior styling and interior refinement to performance,
-              detailing and bespoke finishes. Each one sharpens the car’s character without overpowering it.
-            </p>
-            <Btn>Start your project</Btn>
+            </div>
           </div>
-        </section>
-
-        {/* Services */}
-        <section className="services" style={{ height: `${SERVICES.length * 100}vh` }}>
-          <div className="services-sticky">
-            {SERVICES.map((s, i) => (
-              <div key={s.title} className="svc-bg" data-active={i === service}>
-                <img src={img(s.image, 2200)} alt="" />
+          <div className="steps-cols">
+            <div className="steps-left">
+              <div className="steps-sticky">
+                <div className="steps-frame">
+                  {STEPS.map((s) => (
+                    <div key={s.title} className="steps-img">
+                      <img src={img(s.image, 1400)} alt={s.title} />
+                    </div>
+                  ))}
+                </div>
               </div>
-            ))}
-            <div className="svc-shade" />
-            <div className="svc-content">
-              {SERVICES.map((s, i) => (
-                <div key={s.title} className="svc" data-active={i === service}>
-                  <div className="eyebrow">Service</div>
-                  <h3 className="serif h2 mask"><span>{s.title}</span></h3>
-                  <p className="mask-p">{s.body}</p>
+            </div>
+            <div className="steps-right">
+              {STEPS.map((s, i) => (
+                <div key={s.title} className="step">
+                  <div className="count"><span>{String(i + 1).padStart(2, "0")}</span> / {String(STEPS.length).padStart(2, "0")}</div>
+                  <Sweep as="h3" className="serif h2" text={s.title} />
+                  <p>{s.body}</p>
                   <Btn>Start your project</Btn>
                 </div>
               ))}
             </div>
-            <ol className="svc-list">
-              {SERVICES.map((s, i) => (
-                <li key={s.title} data-active={i === service}>
-                  <span>{String(i + 1).padStart(2, "0")}</span>
-                  {s.title}
-                </li>
-              ))}
-            </ol>
           </div>
         </section>
 
-        {/* Ordinary ends here */}
-        <section className="ordinary">
-          <div className="ord-head">
-            <h2 className="serif ord-title">
-              <span className="ord-ghost">Ordinary<i className="strike" /></span>
-              <span className="line"><span><em>E</em>nds Here</span></span>
-            </h2>
-            <p data-reveal="fade">
-              Complete expressions of taste, intent and individuality, shaped through detail, restraint and presence.
-            </p>
+        {/* STATEMENT */}
+        <section className="statement">
+          <div className="statement-main">
+            <Sweep className="serif statement-text" text="A car should speak before it moves. Every line, every material, every finish is chosen." />
+            <div className="statement-side" data-reveal="fade">
+              <p>
+                Our services are shaped with intent, from exterior styling and interior refinement to performance,
+                detailing and bespoke finishes. Each one sharpens the car’s character without overpowering it.
+              </p>
+              <Btn>Start your project</Btn>
+            </div>
           </div>
+          <div className="statement-card"><img src={img(IMAGES.statement, 1000)} alt="Wheel detail on a dark car" /></div>
         </section>
-        <section className="stack">
-          <div className="stack-sticky">
-            {IMAGES.stack.map((id, i) => (
-              <div key={id} className={`stack-img s${i}`}>
-                <img src={img(id, 2200)} alt="" />
+
+        {/* SERVICES */}
+        <section className="svcs">
+          <div className="svcs-text">
+            {SERVICES.map((s) => (
+              <div key={s.title} className="svc">
+                <img className="svc-inline" src={img(s.image, 900)} alt="" />
+                <div className="eyebrow">Service</div>
+                <Sweep as="h3" className="serif h2" text={s.title} />
+                <p>{s.body}</p>
+                <Btn>Start your project</Btn>
               </div>
             ))}
           </div>
+          <div className="svcs-media">
+            <div className="svcs-sticky">
+              {SERVICES.map((s) => (
+                <div key={s.title} className="svc-img">
+                  <img src={img(s.image, 1600)} alt={s.title} />
+                </div>
+              ))}
+            </div>
+          </div>
         </section>
 
-        {/* Builds */}
+        {/* ORDINARY / ENDS HERE */}
+        <section className="ord">
+          <div className="ord-sticky">
+            <Sweep className="serif ord-word" text="Ordinary" />
+            <div className="ord-end">
+              <Sweep className="serif" text="Ends Here" />
+              <p>Complete expressions of taste, intent and individuality, shaped through detail, restraint and presence.</p>
+            </div>
+            <img className="ord-car" src={CARS.top} alt="Red car seen from above" />
+          </div>
+        </section>
+
+        {/* BUILDS */}
         <section className="panel" id="builds">
           <img className="panel-img" src={img(IMAGES.builds, 2400)} alt="Red sports car headlight detail" />
           <div className="panel-shade" />
@@ -489,7 +565,7 @@ export default function Site() {
           </div>
         </section>
 
-        {/* Stock */}
+        {/* STOCK */}
         <section className="panel" id="stock">
           <img className="panel-img" src={img(IMAGES.stock, 2400)} alt="Line of performance cars parked at night" />
           <div className="panel-shade" />
@@ -500,17 +576,17 @@ export default function Site() {
           </div>
         </section>
 
-        {/* Footer */}
+        {/* FOOTER */}
         <footer className="footer" id="contact">
           <div className="foot-top">
             <div className="eyebrow" data-reveal="fade">Are you ready to</div>
-            <h2 className="serif foot-title" data-reveal="lines">
-              <span className="line"><span>Refuse</span></span>
-              <span className="line"><span className="dim">Ordinary</span></span>
-            </h2>
+            <Sweep className="serif foot-title" text="Refuse" />
+            <h2 className="serif foot-title dim">Ordinary</h2>
           </div>
-          <div className="foot-car">
-            <img src={img(IMAGES.footer, 2400)} alt="Sports car tail lights at night" />
+          <div className="foot-cars" aria-hidden="true">
+            <img src={CARS.left} alt="" />
+            <img src={CARS.center} alt="" />
+            <img src={CARS.right} alt="" />
           </div>
           <div className="foot-bar">
             <span>© 2026 Halden Atelier. Fictional demo.</span>

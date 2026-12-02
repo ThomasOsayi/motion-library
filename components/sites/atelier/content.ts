@@ -2,17 +2,32 @@
 export const img = (id: string, w = 1600) =>
   `https://images.unsplash.com/${id}?auto=format&fit=crop&w=${w}&q=80`;
 
+// Car cut-outs live in /public/atelier (Unsplash photos, backgrounds removed)
+export const CARS = {
+  left: "/atelier/car-left.webp",
+  center: "/atelier/car-right.webp",
+  right: "/atelier/car-center.webp",
+  top: "/atelier/car-top.webp",
+};
+
 export const IMAGES = {
-  hero: "photo-1719467292463-9a9a3490d69e",
+  cabin: "photo-1605647381739-9bba88b1c5d1",
+  approach: "photo-1706675804644-b6ac394294b2",
+  statement: "photo-1621249493115-e0cebda66166",
   builds: "photo-1549207107-2704df6b92ab",
   stock: "photo-1593427934550-4742b652ac84",
-  footer: "photo-1730490854502-a3488e961e71",
-  stack: [
-    "photo-1485291571150-772bcfc10da5",
-    "photo-1673473300808-d85ecd5e8414",
-    "photo-1621249493115-e0cebda66166",
-  ],
 };
+
+// Placeholder marques for the logo strip (fictional)
+export const MARQUES = [
+  { name: "NORDLINE", style: "wide" },
+  { name: "Vesper", style: "serif" },
+  { name: "AURUM", style: "spaced" },
+  { name: "Kestrel", style: "italic" },
+  { name: "OBSIDIAN", style: "wide" },
+  { name: "Halcyon", style: "serif" },
+  { name: "MERIDIAN", style: "spaced" },
+];
 
 export const STEPS = [
   {
