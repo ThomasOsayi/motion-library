@@ -1,0 +1,43 @@
+.lib {
+  --fg: #f2f1ed;
+  --muted: rgba(242, 241, 237, 0.55);
+  --line: rgba(242, 241, 237, 0.14);
+  min-height: 100vh;
+  padding: 0 clamp(16px, 4vw, 56px);
+  background: #0a0a0a;
+  color: var(--fg);
+
+  .lib-head, .lib-foot {
+    display: flex; justify-content: space-between; padding: 26px 0;
+    font-size: 10px; font-weight: 600; letter-spacing: 0.3em; text-transform: uppercase;
+  }
+  .lib-count, .lib-foot { color: var(--muted); }
+
+  .lib-hero { padding: 14vh 0 10vh; display: grid; grid-template-columns: 1.4fr 1fr; gap: 6vw; align-items: end; border-bottom: 1px solid var(--line); }
+  .lib-hero h1 { font-family: var(--font-serif), serif; font-weight: 400; font-size: clamp(48px, 7vw, 108px); line-height: 0.98; letter-spacing: -0.02em; }
+  .lib-hero em { color: var(--muted); }
+  .lib-hero p { font-size: 17px; line-height: 1.5; color: var(--muted); max-width: 440px; }
+
+  .lib-list { list-style: none; }
+  .lib-row {
+    display: grid; grid-template-columns: 48px 280px 1fr 40px; gap: 32px; align-items: start;
+    padding: 36px 0; border-bottom: 1px solid var(--line); transition: background 0.4s;
+  }
+  .lib-row:hover { background: rgba(255, 255, 255, 0.02); }
+  .lib-num { font-family: var(--font-serif), serif; font-size: 22px; color: var(--muted); }
+  .lib-thumb { aspect-ratio: 16 / 10; overflow: hidden; background: #111; }
+  .lib-thumb img { width: 100%; height: 100%; object-fit: cover; transition: transform 1s cubic-bezier(0.16, 1, 0.3, 1); }
+  .lib-row:hover .lib-thumb img { transform: scale(1.05); }
+  .lib-info h2 { font-family: var(--font-serif), serif; font-weight: 400; font-size: clamp(34px, 3.6vw, 52px); line-height: 1; margin-bottom: 14px; }
+  .lib-meta { display: flex; flex-wrap: wrap; gap: 8px 22px; font-size: 13px; color: var(--muted); margin-bottom: 18px; }
+  .lib-tags { list-style: none; display: flex; flex-wrap: wrap; gap: 8px; }
+  .lib-tags li { font-size: 11px; padding: 6px 10px; border: 1px solid var(--line); border-radius: 100px; color: var(--muted); }
+  .lib-go { font-size: 28px; justify-self: end; transition: transform 0.4s; }
+  .lib-row:hover .lib-go { transform: translateX(6px); }
+
+  @media (max-width: 820px) {
+    .lib-hero { grid-template-columns: 1fr; }
+    .lib-row { grid-template-columns: 1fr; gap: 16px; }
+    .lib-num, .lib-go { display: none; }
+  }
+}
