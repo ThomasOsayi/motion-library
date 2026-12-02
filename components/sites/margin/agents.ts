@@ -180,7 +180,8 @@ export class Swarm {
       const len = b.chars.length;
       const pre = b.el.tagName === "PRE";
       // measured on the reference: headings land almost at once, paragraphs and tables inside ~0.7s
-      const dur = (pre ? Math.min(0.6, Math.max(0.3, len / 1800)) : Math.min(0.7, Math.max(0.12, len / 520))) * rand(0.85, 1.1);
+      // capped so any block, however long, is written within ~0.6s of its writer arriving
+      const dur = (pre ? Math.min(0.5, Math.max(0.25, len / 2400)) : Math.min(0.6, Math.max(0.12, len / 520))) * rand(0.9, 1.05);
       a.rate = len / dur;
       a.state = "in";
       this.agents.push(a);
@@ -236,7 +237,7 @@ export class Swarm {
           a.tx = c.x;
           a.ty = c.y;
         }
-        if (a.t > 0.2 || Math.hypot(a.tx - a.x, a.ty - a.y) < 14) {
+        if (a.ghost || a.t > 0.2 || Math.hypot(a.tx - a.x, a.ty - a.y) < 14) {
           a.state = "write";
           a.t = 0;
           a.ease = 0.45;

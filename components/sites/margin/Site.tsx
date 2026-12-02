@@ -153,24 +153,31 @@ export default function Site() {
     r.classList.add("is-ready");
 
     const triggers: ScrollTrigger[] = [];
+    let io: IntersectionObserver | null = null;
+    // keep section triggers in step with layout changes (studio scale, fonts, accordion)
+    let rt = 0;
+    const ro = new ResizeObserver(() => {
+      clearTimeout(rt);
+      rt = window.setTimeout(() => ScrollTrigger.refresh(), 150);
+    });
+    ro.observe(r);
     const start = () => {
       // hero: the headline phrases, pills and TOC are written by several agents at once
       const hero = els.filter((e) => e.closest(".hero"));
       hero.forEach((e, i) => s.write(blocks.get(e)!, 60 + i * 55 + Math.random() * 120));
 
-      els
-        .filter((e) => !e.closest(".hero"))
-        .forEach((e) => {
-          const b = blocks.get(e)!;
-          triggers.push(
-            ScrollTrigger.create({
-              trigger: e,
-              start: "top 97%",
-              once: true,
-              onEnter: () => s.write(b, Math.random() * 160),
-            })
-          );
-        });
+      // IntersectionObserver reads live layout, so blocks start on time even after the
+      // studio mock rescales and shifts everything below it (stale ScrollTrigger positions did not)
+      io = new IntersectionObserver(
+        (entries) =>
+          entries.forEach((en) => {
+            if (!en.isIntersecting) return;
+            io?.unobserve(en.target);
+            s.write(blocks.get(en.target as HTMLElement)!, Math.random() * 120);
+          }),
+        { rootMargin: "0px 0px -3% 0px" }
+      );
+      els.filter((e) => !e.closest(".hero")).forEach((e) => io!.observe(e));
 
       // idle agents drifting through each section as it arrives
       r.querySelectorAll<HTMLElement>("[data-sec]").forEach((sec, i) => {
@@ -253,6 +260,9 @@ export default function Site() {
 
     return () => {
       triggers.forEach((t) => t.kill());
+      io?.disconnect();
+      ro.disconnect();
+      clearTimeout(rt);
       tw.scrollTrigger?.kill();
       tw.kill();
       st?.scrollTrigger?.kill();
