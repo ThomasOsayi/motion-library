@@ -4,6 +4,10 @@ A growing library of award-level websites (mostly from Awwwards) rebuilt 1:1 in 
 scroll choreography and transitions, with brand, copy and photography swapped out so each
 one is a clean starting point for client work.
 
+## Pattern catalog
+
+Reusable pieces of every replica, with brand fit, cost and mobile behaviour, are listed in [PATTERNS.md](PATTERNS.md). New client sites are assembled from it.
+
 ## Structure
 
 ```
