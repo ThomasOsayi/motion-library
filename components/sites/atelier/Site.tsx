@@ -111,6 +111,33 @@ function sweepTween(chars: Element[] | NodeListOf<Element>, st: ScrollTrigger.Va
   return tl;
 }
 
+/* ---------- reveal boxes ----------
+   A resizing overflow:hidden box whose inner layer is counter-offset so content stays put.
+   Used instead of animated clip-path: Chrome can mis-paint clip-path on large sticky
+   layers mid-scroll, while plain layout changes always repaint correctly. */
+type Box = { t: number; r: number; b: number; l: number };
+function makeBox(win: HTMLElement, start: Box) {
+  const inner = win.querySelector<HTMLElement>(".bx-inner");
+  const p = { ...start };
+  const apply = () => {
+    const host = win.parentElement;
+    if (!host || !inner) return;
+    const W = host.clientWidth;
+    const H = host.clientHeight;
+    const L = (p.l / 100) * W, T = (p.t / 100) * H, R = (p.r / 100) * W, B = (p.b / 100) * H;
+    win.style.left = `${L}px`;
+    win.style.top = `${T}px`;
+    win.style.width = `${Math.max(0, W - L - R)}px`;
+    win.style.height = `${Math.max(0, H - T - B)}px`;
+    inner.style.left = `${-L}px`;
+    inner.style.top = `${-T}px`;
+    inner.style.width = `${W}px`;
+    inner.style.height = `${H}px`;
+  };
+  apply();
+  return { p, apply };
+}
+
 /* ---------- page ---------- */
 
 export default function Site() {
@@ -223,6 +250,9 @@ export default function Site() {
     gsap.registerPlugin(ScrollTrigger);
     const ctx = gsap.context(() => {
       /* HERO: title -> push into centre car -> cabin -> manifesto -> approach window */
+      const boxes: { apply: () => void }[] = [];
+      const win = makeBox(document.querySelector<HTMLElement>(".approach-win")!, { t: 50, r: 50, b: 50, l: 50 });
+      boxes.push(win);
       const h = gsap.timeline({
         scrollTrigger: { trigger: ".hero-wrap", start: "top top", end: "bottom bottom", scrub: 0.8 },
         defaults: { ease: "none" },
@@ -239,13 +269,8 @@ export default function Site() {
         .to(".hero-car.c", { opacity: 0, duration: 0.5 }, 3.9)
         .to(".manifesto .wd", { opacity: 1, filter: "blur(0px)", y: 0, stagger: 0.1, duration: 0.5, ease: "power2.out" }, 4.4)
         .to(".hero-cabin", { opacity: 0, duration: 1 }, 5.3)
-        .fromTo(
-          ".approach-win",
-          { "--ct": 50, "--cr": 50, "--cb": 50, "--cl": 50 },
-          { "--ct": 41, "--cr": 39, "--cb": 41, "--cl": 39, duration: 0.5, ease: "power2.out" },
-          6.1
-        )
-        .to(".approach-win", { "--ct": 0, "--cr": 0, "--cb": 0, "--cl": 0, duration: 3.2, ease: "sine.inOut" }, 6.6)
+        .fromTo(win.p, { t: 50, r: 50, b: 50, l: 50 }, { t: 41, r: 39, b: 41, l: 39, duration: 0.5, ease: "power2.out", onUpdate: win.apply, immediateRender: false }, 6.1)
+        .fromTo(win.p, { t: 41, r: 39, b: 41, l: 39 }, { t: 0, r: 0, b: 0, l: 0, duration: 3.2, ease: "sine.inOut", onUpdate: win.apply, immediateRender: false }, 6.6)
         .fromTo(".approach-img", { scale: 1.35 }, { scale: 1, duration: 3.2, ease: "sine.inOut" }, 6.6)
         .to(".manifesto", { opacity: 0, filter: "blur(8px)", duration: 1.2 }, 6.8)
         .to({}, { duration: 1.4 });
@@ -281,10 +306,12 @@ export default function Site() {
         ScrollTrigger.create({ trigger: b, start: "top 55%", end: "bottom 55%", onToggle: (s) => s.isActive && setStep(i) });
         sweepTween(b.querySelectorAll(".sw"), { trigger: b, start: "top 80%", end: "top 30%" });
         if (i > 0) {
+          const bx = makeBox(frames[i], { t: 50, r: 50, b: 50, l: 50 });
+          boxes.push(bx);
           gsap.fromTo(
-            frames[i],
-            { "--ct": 50, "--cr": 50, "--cb": 50, "--cl": 50 },
-            { "--ct": 0, "--cr": 0, "--cb": 0, "--cl": 0, ease: "none", scrollTrigger: { trigger: b, start: "top 95%", end: "top 25%", scrub: true } }
+            bx.p,
+            { t: 50, r: 50, b: 50, l: 50 },
+            { t: 0, r: 0, b: 0, l: 0, ease: "none", onUpdate: bx.apply, scrollTrigger: { trigger: b, start: "top 95%", end: "top 25%", scrub: true } }
           );
           gsap.fromTo(
             frames[i].querySelector("img"),
@@ -308,10 +335,12 @@ export default function Site() {
       sblocks.forEach((b, i) => {
         sweepTween(b.querySelectorAll(".sw"), { trigger: b, start: "top 80%", end: "top 30%" });
         if (i > 0 && simgs[i]) {
+          const bx = makeBox(simgs[i], { t: 100, r: 0, b: 0, l: 0 });
+          boxes.push(bx);
           gsap.fromTo(
-            simgs[i],
-            { "--ct": 100, "--cr": 0, "--cb": 0, "--cl": 0 },
-            { "--ct": 0, "--cr": 0, "--cb": 0, "--cl": 0, ease: "none", scrollTrigger: { trigger: b, start: "top bottom", end: "top top", scrub: true } }
+            bx.p,
+            { t: 100, r: 0, b: 0, l: 0 },
+            { t: 0, r: 0, b: 0, l: 0, ease: "none", onUpdate: bx.apply, scrollTrigger: { trigger: b, start: "top bottom", end: "top top", scrub: true } }
           );
           gsap.fromTo(
             simgs[i].querySelector("img"),
@@ -352,6 +381,8 @@ export default function Site() {
         { yPercent: 0, opacity: 1, ease: "none", scrollTrigger: { trigger: ".footer", start: "top 90%", end: "bottom bottom", scrub: true } }
       );
       sweepTween(document.querySelectorAll(".foot-title .sw"), { trigger: ".footer", start: "top 70%", end: "top 20%" });
+
+      ScrollTrigger.addEventListener("refresh", () => boxes.forEach((b) => b.apply()));
 
       /* Page progress */
       gsap.fromTo(
@@ -449,6 +480,7 @@ export default function Site() {
               <h2 className="serif"><Words text="We Don’t Modify Cars" /><br /><Words text="We Build Them For You" /></h2>
             </div>
             <div className="approach-win">
+             <div className="bx-inner">
               <img className="approach-img" src={img(IMAGES.approach, 2400)} alt="" />
               <div className="approach-shade" />
               <h2 className="serif approach-title">Our<br />Approach To<br />Every Build</h2>
@@ -462,6 +494,7 @@ export default function Site() {
                     <span key={i} className={`mq mq-${m.style}`}>{m.name}</span>
                   ))}
                 </div>
+              </div>
               </div>
             </div>
           </div>
@@ -484,7 +517,7 @@ export default function Site() {
                 <div className="steps-frame">
                   {STEPS.map((s) => (
                     <div key={s.title} className="steps-img">
-                      <img src={img(s.image, 1400)} alt={s.title} />
+                      <div className="bx-inner"><img src={img(s.image, 1400)} alt={s.title} /></div>
                     </div>
                   ))}
                 </div>
@@ -535,7 +568,7 @@ export default function Site() {
             <div className="svcs-sticky">
               {SERVICES.map((s) => (
                 <div key={s.title} className="svc-img">
-                  <img src={img(s.image, 1600)} alt={s.title} />
+                  <div className="bx-inner"><img src={img(s.image, 1600)} alt={s.title} /></div>
                 </div>
               ))}
             </div>
