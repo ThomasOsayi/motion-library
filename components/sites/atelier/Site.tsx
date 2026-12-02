@@ -245,8 +245,8 @@ export default function Site() {
           { "--ct": 41, "--cr": 39, "--cb": 41, "--cl": 39, duration: 0.5, ease: "power2.out" },
           6.1
         )
-        .to(".approach-win", { "--ct": 0, "--cr": 0, "--cb": 0, "--cl": 0, duration: 2, ease: "power2.inOut" }, 6.6)
-        .fromTo(".approach-img", { scale: 1.35 }, { scale: 1, duration: 2, ease: "power2.inOut" }, 6.6)
+        .to(".approach-win", { "--ct": 0, "--cr": 0, "--cb": 0, "--cl": 0, duration: 3.2, ease: "sine.inOut" }, 6.6)
+        .fromTo(".approach-img", { scale: 1.35 }, { scale: 1, duration: 3.2, ease: "sine.inOut" }, 6.6)
         .to(".manifesto", { opacity: 0, filter: "blur(8px)", duration: 1.2 }, 6.8)
         .to({}, { duration: 1.4 });
 
