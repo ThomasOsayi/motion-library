@@ -30,6 +30,23 @@ public/thumbs/<slug>.jpg     Index thumbnail
 | 01 | Atelier | forgeautomotive.co.uk | Next.js, GSAP ScrollTrigger, Lenis |
 | 02 | Margin | content.software | Next.js, WebGL, GSAP ScrollTrigger, Lenis |
 
+## Testing tools
+
+- `?debug=1` on a replica route shows a live readout of the values driving the main transition.
+- `?play=1` (Atelier) skips the intro and loops the approach-window transition slowly, so it can be
+  watched on any device without scrolling.
+
+## Lessons (apply to every replica)
+
+- Never tween `clip-path` strings with GSAP: browsers shorten `inset()` values and GSAP pairs numbers
+  in order, so edges snap. Resize an `overflow: hidden` box and counter-offset its inner layer instead.
+- Keep GPU load low on full-screen pinned layers: no filters on full-viewport layers, no big
+  `scale()` on filtered images, no `will-change` on many elements, bake brightness into images.
+- Some Windows GPU drivers mis-place Chromium's partial repaint region (stale pixels outside a
+  bottom-left box). During heavy pinned sequences, nudge a full-screen layer each frame.
+- Verify on real hardware (Windows laptop, Edge, touchpad) at 1910x1035 as well as headless at
+  1280x800 and 390px. Log values at fine scroll steps; screenshots alone miss jumps.
+
 ## Dev
 
 ```
