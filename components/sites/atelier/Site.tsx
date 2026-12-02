@@ -230,7 +230,8 @@ export default function Site() {
       h.to(".hero-title .wd", { opacity: 1, filter: "blur(0px)", y: 0, stagger: 0.12, duration: 0.5, ease: "power2.out" }, 0)
         .to(".hero-cars", { yPercent: 8, scale: 1.06, duration: 1.4 }, 0)
         .fromTo(".hero-lede", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.6 }, 0.7)
-        .to(".hero-title, .hero-lede", { opacity: 0, y: -50, duration: 0.8, ease: "power1.in" }, 1.9)
+        .to(".hero-title .wd", { opacity: 0, filter: "blur(14px)", stagger: 0.08, duration: 0.45, ease: "power1.in" }, 1.75)
+        .to(".hero-lede", { opacity: 0, filter: "blur(8px)", duration: 0.5 }, 1.75)
         .to(".hero-car.l", { xPercent: -140, opacity: 0, duration: 2, ease: "power2.in" }, 1.8)
         .to(".hero-car.r", { xPercent: 140, opacity: 0, duration: 2, ease: "power2.in" }, 1.8)
         .to(".hero-car.c", { scale: 7.5, duration: 2.4, ease: "power3.in" }, 1.8)
@@ -240,11 +241,11 @@ export default function Site() {
         .to(".hero-cabin", { opacity: 0, duration: 1 }, 5.3)
         .fromTo(
           ".approach-win",
-          { clipPath: "inset(50% 50% 50% 50%)" },
-          { clipPath: "inset(41% 39% 41% 39%)", duration: 0.5, ease: "power2.out" },
+          { "--ct": 50, "--cr": 50, "--cb": 50, "--cl": 50 },
+          { "--ct": 41, "--cr": 39, "--cb": 41, "--cl": 39, duration: 0.5, ease: "power2.out" },
           6.1
         )
-        .to(".approach-win", { clipPath: "inset(0% 0% 0% 0%)", duration: 2, ease: "power2.inOut" }, 6.6)
+        .to(".approach-win", { "--ct": 0, "--cr": 0, "--cb": 0, "--cl": 0, duration: 2, ease: "power2.inOut" }, 6.6)
         .fromTo(".approach-img", { scale: 1.35 }, { scale: 1, duration: 2, ease: "power2.inOut" }, 6.6)
         .to(".manifesto", { opacity: 0, filter: "blur(8px)", duration: 1.2 }, 6.8)
         .to({}, { duration: 1.4 });
@@ -282,8 +283,8 @@ export default function Site() {
         if (i > 0) {
           gsap.fromTo(
             frames[i],
-            { clipPath: "inset(50% 50% 50% 50%)" },
-            { clipPath: "inset(0% 0% 0% 0%)", ease: "none", scrollTrigger: { trigger: b, start: "top 95%", end: "top 25%", scrub: true } }
+            { "--ct": 50, "--cr": 50, "--cb": 50, "--cl": 50 },
+            { "--ct": 0, "--cr": 0, "--cb": 0, "--cl": 0, ease: "none", scrollTrigger: { trigger: b, start: "top 95%", end: "top 25%", scrub: true } }
           );
           gsap.fromTo(
             frames[i].querySelector("img"),
@@ -309,8 +310,8 @@ export default function Site() {
         if (i > 0 && simgs[i]) {
           gsap.fromTo(
             simgs[i],
-            { clipPath: "inset(100% 0% 0% 0%)" },
-            { clipPath: "inset(0% 0% 0% 0%)", ease: "none", scrollTrigger: { trigger: b, start: "top bottom", end: "top top", scrub: true } }
+            { "--ct": 100, "--cr": 0, "--cb": 0, "--cl": 0 },
+            { "--ct": 0, "--cr": 0, "--cb": 0, "--cl": 0, ease: "none", scrollTrigger: { trigger: b, start: "top bottom", end: "top top", scrub: true } }
           );
           gsap.fromTo(
             simgs[i].querySelector("img"),

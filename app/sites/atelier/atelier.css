@@ -115,14 +115,14 @@
   .hero-cars { position: absolute; left: 0; right: 0; top: 50%; transform: translateY(-46%); display: flex; justify-content: center; align-items: flex-end; gap: 2.5vw; z-index: 2; will-change: transform; }
   .hero-car { height: auto; will-change: transform, filter, opacity; }
   .hero-car.l { width: 25vw; }
-  .hero-car.c { width: 26vw; transform-origin: 50% 30%; position: relative; z-index: 2; }
+  .hero-car.c { width: 26vw; transform-origin: 50% 17%; position: relative; z-index: 2; }
   .hero-car.r { width: 25vw; }
   .hero-lede { position: absolute; left: 50%; top: 79vh; transform: translateX(-50%); width: min(340px, 80vw); text-align: center; font-size: 15px; line-height: 1.45; color: var(--fg); z-index: 3; }
   .hero-cabin { position: absolute; inset: 0; z-index: 1; opacity: 0; }
   .hero-cabin img { width: 100%; height: 100%; object-fit: cover; filter: brightness(0.55); }
   .manifesto { position: absolute; inset: 0; display: grid; place-items: center; text-align: center; z-index: 4; pointer-events: none; }
   .manifesto h2 { font-size: clamp(40px, 5.4vw, 84px); line-height: 1.04; }
-  .approach-win { position: absolute; inset: 0; z-index: 5; clip-path: inset(50% 50% 50% 50%); overflow: hidden; }
+  .approach-win { position: absolute; inset: 0; z-index: 5; overflow: hidden; --ct: 50; --cr: 50; --cb: 50; --cl: 50; }
   .approach-img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
   .approach-shade { position: absolute; inset: 0; background: linear-gradient(90deg, rgba(0,0,0,0.55), rgba(0,0,0,0.1) 60%, rgba(0,0,0,0.45)), linear-gradient(0deg, rgba(0,0,0,0.55), transparent 45%); }
   .approach-title { position: absolute; left: var(--gutter); top: 13vh; font-size: clamp(48px, 6.4vw, 100px); line-height: 1; }
@@ -138,7 +138,7 @@
 
   /* ---------- steps ---------- */
   .steps { position: relative; background: #111; }
-  .steps-bg { position: absolute; inset: 0; overflow: hidden; }
+  .steps-bg { position: absolute; inset: 0; }
   .steps-bg-sticky { position: sticky; top: 0; height: 100vh; overflow: hidden; }
   .steps-bg-layer { position: absolute; inset: -80px; opacity: 0; transition: opacity 1.2s var(--ease); }
   .steps-bg-layer[data-active="true"] { opacity: 1; }
@@ -148,6 +148,7 @@
   .steps-sticky { position: sticky; top: 0; height: 100vh; display: flex; align-items: center; justify-content: flex-end; }
   .steps-frame { position: relative; width: min(100%, 470px); aspect-ratio: 4 / 5; overflow: hidden; }
   .steps-img { position: absolute; inset: 0; overflow: hidden; }
+  .steps-img + .steps-img { --ct: 50; --cr: 50; --cb: 50; --cl: 50; }
   .steps-img img { width: 100%; height: 100%; object-fit: cover; }
   .step { min-height: 100vh; display: flex; flex-direction: column; justify-content: center; gap: 22px; align-items: flex-start; max-width: 440px; }
   .count { font-family: var(--serif); font-size: 20px; color: var(--muted); }
@@ -170,6 +171,8 @@
   .svcs-media { position: relative; }
   .svcs-sticky { position: sticky; top: 0; height: 100vh; overflow: hidden; }
   .svc-img { position: absolute; inset: 0; overflow: hidden; }
+  .svc-img + .svc-img { --ct: 100; }
+  .approach-win, .steps-img, .svc-img { clip-path: inset(calc(var(--ct, 0) * 1%) calc(var(--cr, 0) * 1%) calc(var(--cb, 0) * 1%) calc(var(--cl, 0) * 1%)); }
   .svc-img img { width: 100%; height: 100%; object-fit: cover; }
 
   /* ---------- ordinary ---------- */
@@ -196,9 +199,9 @@
   .foot-top .eyebrow { margin-bottom: 26px; }
   .foot-title { font-size: clamp(52px, 6.4vw, 100px); line-height: 1; }
   .foot-title.dim { color: rgba(242,241,237,0.45); }
-  .foot-cars { margin-top: auto; display: flex; justify-content: center; align-items: flex-end; gap: 1vw; transform-origin: bottom; padding-bottom: 6vh; }
-  .foot-cars img { width: 30vw; filter: brightness(0.75); }
-  .foot-cars img:nth-child(2) { width: 32vw; filter: brightness(0.9); }
+  .foot-cars { margin-top: auto; display: flex; justify-content: center; align-items: flex-end; gap: 1vw; transform-origin: bottom; margin-bottom: -3vh; }
+  .foot-cars img { width: 33vw; filter: brightness(0.75); }
+  .foot-cars img:nth-child(2) { width: 36vw; filter: brightness(0.9); }
   .foot-bar { position: absolute; left: 0; right: 0; bottom: 0; z-index: 3; display: flex; justify-content: space-between; align-items: center; padding: 22px var(--gutter) 28px; font-size: 8px; color: var(--muted); background: linear-gradient(0deg, #000 40%, transparent); }
   .foot-bar .btn { font-size: 10px; }
 
