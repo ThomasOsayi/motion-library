@@ -242,7 +242,7 @@ export default function Site() {
       .to(".gate-progress", { opacity: 0, duration: 0.4 }, 0.6)
       .set(".gate", { pointerEvents: "none" })
       .to(".gate", { opacity: 0, duration: 0.4 })
-      .to(".hero-car", { filter: "brightness(1)", duration: 3.2, stagger: 0.15, ease: "power2.inOut" }, "-=0.2");
+      .to(".hero-car", { filter: "brightness(1)", duration: 3.2, stagger: 0.15, ease: "power2.inOut", clearProps: "filter" }, "-=0.2");
   }, []);
 
   // Scroll-driven choreography
@@ -264,7 +264,7 @@ export default function Site() {
         .to(".hero-lede", { opacity: 0, filter: "blur(8px)", duration: 0.5 }, 1.75)
         .to(".hero-car.l", { xPercent: -140, opacity: 0, duration: 2, ease: "power2.in" }, 1.8)
         .to(".hero-car.r", { xPercent: 140, opacity: 0, duration: 2, ease: "power2.in" }, 1.8)
-        .to(".hero-car.c", { scale: 7.5, duration: 2.4, ease: "power3.in" }, 1.8)
+        .to(".hero-car.c", { scale: 4.2, duration: 2.2, ease: "power3.in" }, 1.8)
         .fromTo(".hero-cabin", { opacity: 0, scale: 1.35 }, { opacity: 1, scale: 1, duration: 1.1, ease: "power2.out" }, 3.5)
         .to(".hero-car.c", { opacity: 0, duration: 0.5 }, 3.9)
         .to(".manifesto .wd", { opacity: 1, filter: "blur(0px)", y: 0, stagger: 0.1, duration: 0.5, ease: "power2.out" }, 4.4)
@@ -506,7 +506,7 @@ export default function Site() {
             <div className="steps-bg-sticky">
               {STEPS.map((s, i) => (
                 <div key={s.title} className="steps-bg-layer" data-active={i === step}>
-                  <img src={img(s.image, 1000)} alt="" />
+                  <img src={img(s.image, 48)} alt="" />
                 </div>
               ))}
             </div>

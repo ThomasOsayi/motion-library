@@ -22,10 +22,10 @@
   }
   .sw-word { display: inline-block; white-space: nowrap; }
   .sw { display: inline; }
-  .wd { display: inline-block; white-space: pre; will-change: filter, opacity, transform; }
+  .wd { display: inline-block; white-space: pre; }
 
   /* forged-carbon backdrop with a slow moving sheen */
-  .carbon { position: fixed; inset: 0; z-index: 0; pointer-events: none; background: #0d0d0d url("/atelier/forged-carbon.jpg") repeat; background-size: 900px; filter: brightness(1.18); }
+  .carbon { position: fixed; inset: 0; z-index: 0; pointer-events: none; background: #0d0d0d url("/atelier/forged-carbon.jpg") repeat; background-size: 900px; }
   .carbon-sheen { position: absolute; inset: -20%; background: radial-gradient(ellipse 40% 35% at 50% 50%, rgba(255,255,255,0.045), transparent 70%); animation: sheen 18s ease-in-out infinite alternate; }
   main { position: relative; z-index: 1; }
 
@@ -38,7 +38,7 @@
   .btn {
     display: inline-flex; align-items: center; justify-content: center;
     height: 46px; padding: 0 26px; border: 1px solid var(--line);
-    background: rgba(242, 241, 237, 0.05); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+    background: rgba(242, 241, 237, 0.05); 
     position: relative; overflow: hidden; isolation: isolate; color: var(--fg);
     transition: color 0.5s var(--ease), border-color 0.5s var(--ease);
   }
@@ -112,14 +112,15 @@
   .hero-sticky { position: sticky; top: 0; height: 100vh; overflow: hidden; }
   .hero-sticky::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: radial-gradient(ellipse at 50% 60%, transparent 40%, rgba(0,0,0,0.6) 100%); }
   .hero-title { position: absolute; top: 15vh; left: 0; right: 0; text-align: center; font-size: clamp(48px, 6.2vw, 96px); line-height: 1; z-index: 3; }
-  .hero-cars { position: absolute; left: 0; right: 0; top: 50%; transform: translateY(-46%); display: flex; justify-content: center; align-items: flex-end; gap: 2.5vw; z-index: 2; will-change: transform; }
-  .hero-car { height: auto; will-change: transform, filter, opacity; }
+  .hero-cars { position: absolute; left: 0; right: 0; top: 50%; transform: translateY(-46%); display: flex; justify-content: center; align-items: flex-end; gap: 2.5vw; z-index: 2; }
+  .hero-car { height: auto; }
   .hero-car.l { width: 25vw; }
   .hero-car.c { width: 26vw; transform-origin: 50% 17%; position: relative; z-index: 2; }
   .hero-car.r { width: 25vw; }
   .hero-lede { position: absolute; left: 50%; top: 79vh; transform: translateX(-50%); width: min(340px, 80vw); text-align: center; font-size: 15px; line-height: 1.45; color: var(--fg); z-index: 3; }
   .hero-cabin { position: absolute; inset: 0; z-index: 1; opacity: 0; }
-  .hero-cabin img { width: 100%; height: 100%; object-fit: cover; filter: brightness(0.55); }
+  .hero-cabin img { width: 100%; height: 100%; object-fit: cover; }
+  .hero-cabin::after { content: ""; position: absolute; inset: 0; background: rgba(0,0,0,0.45); }
   .manifesto { position: absolute; inset: 0; display: grid; place-items: center; text-align: center; z-index: 4; pointer-events: none; }
   .manifesto h2 { font-size: clamp(40px, 5.4vw, 84px); line-height: 1.04; }
   .approach-win { position: absolute; left: 50%; top: 50%; width: 0; height: 0; z-index: 5; overflow: hidden; }
@@ -140,9 +141,10 @@
   .steps { position: relative; background: #111; }
   .steps-bg { position: absolute; inset: 0; }
   .steps-bg-sticky { position: sticky; top: 0; height: 100vh; overflow: hidden; }
-  .steps-bg-layer { position: absolute; inset: -80px; opacity: 0; transition: opacity 1.2s var(--ease); }
+  .steps-bg-layer { position: absolute; inset: 0; opacity: 0; transition: opacity 1.2s var(--ease); }
   .steps-bg-layer[data-active="true"] { opacity: 1; }
-  .steps-bg-layer img { width: 100%; height: 100%; object-fit: cover; filter: blur(46px) brightness(0.5) saturate(0.7); }
+  .steps-bg-layer img { width: 100%; height: 100%; object-fit: cover; }
+  .steps-bg-layer::after { content: ""; position: absolute; inset: 0; background: rgba(10,10,12,0.55); }
   .steps-cols { position: relative; display: grid; grid-template-columns: 1fr 1fr; gap: 6vw; max-width: 1320px; margin: 0 auto; padding: 0 var(--gutter); }
   .steps-left { position: relative; }
   .steps-sticky { position: sticky; top: 0; height: 100vh; display: flex; align-items: center; justify-content: flex-end; }
@@ -182,7 +184,7 @@
   .ord-end { position: absolute; top: 34vh; left: 0; right: 0; display: flex; flex-direction: column; align-items: center; gap: 22px; text-align: center; opacity: 0; padding: 0 var(--gutter); }
   .ord-end h2 { font-size: clamp(64px, 8.4vw, 132px); }
   .ord-end p { color: var(--fg); max-width: 330px; font-size: 15px; }
-  .ord-car { position: absolute; left: 50%; top: 0; height: 125vh; width: auto; max-width: none; margin-left: calc(-125vh * 394 / 844 / 2); z-index: 3; filter: drop-shadow(0 40px 60px rgba(0,0,0,0.8)); will-change: transform; }
+  .ord-car { position: absolute; left: 50%; top: 0; height: 125vh; width: auto; max-width: none; margin-left: calc(-125vh * 394 / 844 / 2); z-index: 3; }
 
   /* ---------- panels ---------- */
   .panel { position: relative; height: 120vh; overflow: hidden; display: grid; place-items: end center; padding-bottom: 14vh; }
@@ -200,8 +202,8 @@
   .foot-title { font-size: clamp(52px, 6.4vw, 100px); line-height: 1; }
   .foot-title.dim { color: rgba(242,241,237,0.45); }
   .foot-cars { margin-top: auto; display: flex; justify-content: center; align-items: flex-end; gap: 1vw; transform-origin: bottom; margin-bottom: -3vh; }
-  .foot-cars img { width: 33vw; filter: brightness(0.75); }
-  .foot-cars img:nth-child(2) { width: 36vw; filter: brightness(0.9); }
+  .foot-cars img { width: 33vw; opacity: 0.75; }
+  .foot-cars img:nth-child(2) { width: 36vw; opacity: 0.9; }
   .foot-bar { position: absolute; left: 0; right: 0; bottom: 0; z-index: 3; display: flex; justify-content: space-between; align-items: center; padding: 22px var(--gutter) 28px; font-size: 8px; color: var(--muted); background: linear-gradient(0deg, #000 40%, transparent); }
   .foot-bar .btn { font-size: 10px; }
 
