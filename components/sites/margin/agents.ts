@@ -14,6 +14,7 @@ export type Block = {
   pill: boolean;
   started: boolean;
   done: boolean;
+  left?: number; // chunks still being written
   onDone?: () => void;
 };
 
@@ -32,10 +33,16 @@ export type Agent = {
   life: number;
   scale: number;
   ghost: boolean;
+  sx?: number; // timed flights: start point and duration (swoop in, park, swoop out)
+  sy?: number;
+  dur?: number;
+  from?: number; // chunk writers: char range [from, to] and own caret
+  to?: number;
+  pos?: number;
 };
 
 /** Most cursors visible at once; extra blocks are written by invisible "ghost" writers. */
-const MAX_LIVE = 12;
+const MAX_LIVE = 40; // the reference bursts to 10-43 cursors as a section enters, all gone within ~1.5s
 
 const rand = (a: number, b: number) => a + Math.random() * (b - a);
 const pick = <T,>(a: T[]) => a[Math.floor(Math.random() * a.length)];
@@ -139,7 +146,7 @@ export class Swarm {
     el.innerHTML = ghost ? "" : `${ARROW}<span>AGENT ${String(this.counter++).padStart(2, "0")}</span>`;
     this.layer.appendChild(el);
     const scale = Math.random() < 0.18 ? rand(1.12, 1.3) : Math.random() < 0.15 ? rand(0.78, 0.9) : 1;
-    return { el, x: 0, y: 0, tx: 0, ty: 0, ease: 0.2, state: "in", rate: 0, acc: 0, t: 0, life: 0, scale, ghost };
+    return { el, x: 0, y: 0, tx: 0, ty: 0, ease: 0.12, state: "in", rate: 0, acc: 0, t: 0, life: 0, scale, ghost };
   }
 
   private origin(): { ox: number; oy: number } {
@@ -157,7 +164,81 @@ export class Swarm {
     return { x: x - ox, y: r.top - oy + r.height * 0.55 };
   }
 
-  /** Sends one agent to write a block. */
+  /** Splits a block's characters into short phrases (word boundaries), like the reference,
+      where many cursors each type a few words in place rather than one cursor racing across lines. */
+  private chunks(b: Block): [number, number][] {
+    const out: [number, number][] = [];
+    const n = b.chars.length;
+    let start = 0;
+    let target = Math.round(rand(14, 30));
+    for (let i = 1; i <= n; i++) {
+      const atWord = i === n || !(b.chars[i].previousSibling && b.chars[i].previousSibling!.nodeType === 1);
+      if (i === n || (i - start >= target && atWord)) {
+        out.push([start, i - 1]);
+        start = i;
+        target = Math.round(rand(14, 30));
+      }
+    }
+    return out;
+  }
+
+  private spawnWriter(b: Block, from: number, to: number, dur: number, delay: number) {
+    setTimeout(() => {
+      const a = this.makeAgent(undefined, this.live() >= MAX_LIVE);
+      a.block = b;
+      a.from = from;
+      a.to = to;
+      a.pos = from;
+      const target = this.charPos(b, from);
+      if (!target) {
+        for (let i = from; i <= to; i++) b.chars[i]?.classList.add("on");
+        this.chunkDone(b);
+        a.el.remove();
+        return;
+      }
+      // measured on the reference: cursors swoop in from ~300-700px away (often off-screen),
+      // decelerate, park while their phrase types, then swoop away
+      const ang = rand(0, Math.PI * 2);
+      const dist = rand(420, 900);
+      a.sx = a.x = target.x + Math.cos(ang) * dist;
+      a.sy = a.y = target.y + Math.sin(ang) * dist * 0.75;
+      a.tx = target.x;
+      a.ty = target.y;
+      a.dur = rand(0.28, 0.42);
+      a.rate = (to - from + 1) / dur;
+      a.state = "in";
+      this.agents.push(a);
+    }, delay);
+  }
+
+  private charPos(b: Block, i: number): { x: number; y: number } | null {
+    const c = b.chars[i];
+    if (!c) return null;
+    const r = c.getBoundingClientRect();
+    const { ox, oy } = this.origin();
+    return { x: r.left - ox, y: r.top - oy + r.height * 0.55 };
+  }
+
+  private chunkDone(b: Block) {
+    b.left = (b.left ?? 1) - 1;
+    if (b.left <= 0) this.complete(b);
+  }
+
+  private reveal(b: Block, i: number, rate: number) {
+    const c = b.chars[i];
+    if (!c) return;
+    c.classList.add("on");
+    for (const m of b.marks) {
+      if (!m.drawn && i >= m.start && i <= m.end) {
+        m.drawn = true;
+        m.el.style.setProperty("--hl-d", `${Math.max(0.12, (m.end - m.start + 1) / rate)}s`);
+        m.el.classList.add("drawn");
+      }
+    }
+  }
+
+  /** Writes a block: pills get one cursor (their fill follows it), everything else is split
+      into phrases written in parallel by several cursors. */
   write(b: Block, delay = 0) {
     if (b.started) return;
     b.started = true;
@@ -165,27 +246,32 @@ export class Swarm {
       this.finish(b);
       return;
     }
-    if (b.pill) b.el.style.setProperty("--pw", "0px");
-    setTimeout(() => {
-      const a = this.makeAgent(undefined, this.live() >= MAX_LIVE);
-      const target = this.caret(b);
-      if (!target) return this.finish(b);
-      const ang = rand(0, Math.PI * 2);
-      const dist = rand(90, 260);
-      a.x = target.x + Math.cos(ang) * dist;
-      a.y = target.y + Math.sin(ang) * dist * 0.6;
-      a.tx = target.x;
-      a.ty = target.y;
-      a.block = b;
-      const len = b.chars.length;
-      const pre = b.el.tagName === "PRE";
-      // measured on the reference: headings land almost at once, paragraphs and tables inside ~0.7s
-      // capped so any block, however long, is written within ~0.6s of its writer arriving
-      const dur = (pre ? Math.min(0.5, Math.max(0.25, len / 2400)) : Math.min(0.6, Math.max(0.12, len / 520))) * rand(0.9, 1.05);
-      a.rate = len / dur;
-      a.state = "in";
-      this.agents.push(a);
-    }, delay);
+    if (b.pill) {
+      b.el.style.setProperty("--pw", "0px");
+      setTimeout(() => {
+        const a = this.makeAgent(undefined, this.live() >= MAX_LIVE);
+        const target = this.caret(b);
+        if (!target) return this.finish(b);
+        const ang = rand(0, Math.PI * 2);
+        const dist = rand(40, 110);
+        a.x = target.x + Math.cos(ang) * dist;
+        a.y = target.y + Math.sin(ang) * dist * 0.6;
+        a.tx = target.x;
+        a.ty = target.y;
+        a.block = b;
+        a.rate = b.chars.length / rand(0.3, 0.45);
+        a.state = "in";
+        this.agents.push(a);
+      }, delay);
+      return;
+    }
+    const parts = this.chunks(b);
+    b.left = parts.length;
+    parts.forEach(([f, t], k) => {
+      // phrases land within ~0.15-0.35s each, staggered slightly, so a block finishes inside ~0.7s
+      const dur = Math.min(0.35, Math.max(0.12, (t - f + 1) / 90)) * rand(0.85, 1.1);
+      this.spawnWriter(b, f, t, dur, delay + k * rand(10, 35) + rand(0, 60));
+    });
   }
 
   /** Idle agents that drift through an area of the page (page-relative rect). */
@@ -197,9 +283,9 @@ export class Swarm {
         const a = this.makeAgent();
         a.x = area.x + rand(0, area.w);
         a.y = area.y + rand(0, area.h);
-        a.tx = a.x + rand(-160, 160);
-        a.ty = a.y + rand(-120, 120);
-        a.ease = 0.035;
+        a.tx = a.x;
+        a.ty = a.y;
+        a.ease = 0.2;
         a.state = "wander";
         a.life = rand(0.5, 1.0);
         this.agents.push(a);
@@ -219,9 +305,13 @@ export class Swarm {
   dismiss(a: Agent) {
     a.state = "out";
     a.t = 0;
-    a.tx = a.x + rand(-140, 140);
-    a.ty = a.y + rand(40, 120);
-    a.ease = 0.06;
+    const ang = rand(0, Math.PI * 2);
+    const dist = rand(350, 750);
+    a.sx = a.x;
+    a.sy = a.y;
+    a.tx = a.x + Math.cos(ang) * dist;
+    a.ty = a.y + Math.sin(ang) * dist * 0.75;
+    a.dur = rand(0.32, 0.45);
     a.el.classList.add("gone");
   }
 
@@ -231,7 +321,32 @@ export class Swarm {
     for (let i = this.agents.length - 1; i >= 0; i--) {
       const a = this.agents[i];
       a.t += dt;
-      if (a.state === "in" && a.block) {
+      if (a.state === "in" && a.block && a.pos !== undefined) {
+        const c = this.charPos(a.block, a.pos);
+        if (c) {
+          a.tx = c.x;
+          a.ty = c.y;
+        }
+        if (a.ghost || a.t >= (a.dur ?? 0.3)) {
+          a.state = "write";
+          a.t = 0;
+          a.x = a.tx;
+          a.y = a.ty;
+          a.dur = undefined;
+          a.ease = 0;
+        }
+      } else if (a.state === "write" && a.block && a.pos !== undefined && a.to !== undefined) {
+        const b = a.block;
+        a.acc += a.rate * dt;
+        let n = Math.floor(a.acc);
+        a.acc -= n;
+        // the reference's cursors park while their phrase types in (median speed 0), then leave
+        while (n-- > 0 && a.pos <= a.to) this.reveal(b, a.pos++, a.rate);
+        if (a.pos > a.to) {
+          this.chunkDone(b);
+          this.dismiss(a);
+        }
+      } else if (a.state === "in" && a.block) {
         const c = this.caret(a.block);
         if (c) {
           a.tx = c.x;
@@ -240,7 +355,7 @@ export class Swarm {
         if (a.ghost || a.t > 0.2 || Math.hypot(a.tx - a.x, a.ty - a.y) < 14) {
           a.state = "write";
           a.t = 0;
-          a.ease = 0.45;
+          a.ease = 0.1;
         }
       } else if (a.state === "write" && a.block) {
         const b = a.block;
@@ -274,19 +389,27 @@ export class Swarm {
         }
       } else if (a.state === "wander") {
         if (a.t > a.life) this.dismiss(a);
-        else if (Math.random() < 0.02) {
-          a.tx += rand(-180, 180);
-          a.ty += rand(-120, 120);
+        else if (Math.random() < 0.006) {
+          // occasional short hop, like an idle cursor repositioning
+          a.tx += rand(-40, 40);
+          a.ty += rand(-24, 24);
         }
       } else if (a.state === "out") {
-        if (a.t > 0.4) {
+        if (a.t > (a.dur ?? 0.4)) {
           a.el.remove();
           this.agents.splice(i, 1);
           continue;
         }
       }
-      a.x += (a.tx - a.x) * a.ease;
-      a.y += (a.ty - a.y) * a.ease;
+      if (a.dur !== undefined && a.sx !== undefined && a.sy !== undefined && (a.state === "in" || a.state === "out")) {
+        const k = Math.min(1, a.t / a.dur);
+        const e = a.state === "in" ? 1 - Math.pow(1 - k, 3) : k * k * k;
+        a.x = a.sx + (a.tx - a.sx) * e;
+        a.y = a.sy + (a.ty - a.sy) * e;
+      } else {
+        a.x += (a.tx - a.x) * a.ease;
+        a.y += (a.ty - a.y) * a.ease;
+      }
       a.el.style.transform = `translate3d(${a.x.toFixed(1)}px, ${a.y.toFixed(1)}px, 0) scale(${a.scale})`;
       if (a.state !== "out" && !a.el.classList.contains("on")) a.el.classList.add("on");
     }

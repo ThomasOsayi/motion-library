@@ -23,22 +23,25 @@ float n(vec2 p){
 float fbm(vec2 p){
   float v = 0., a = .5;
   mat2 r = mat2(.8,-.6,.6,.8);
-  for(int i=0;i<5;i++){ v += a*n(p); p = r*p*2.02 + 3.1; a *= .5; }
+  for(int i=0;i<4;i++){ v += a*n(p); p = r*p*2.02 + 3.1; a *= .5; }
   return v;
 }
 
 void main(){
   vec2 p = (gl_FragCoord.xy - .5*uRes) / max(uRes.x * .62, uRes.y);
   p.y -= uS;
-  float t = uT * .045;
+  float t = uT * .075;
 
+  // pointer: the whole field leans toward it, and a broad lens bulges and swirls around it
   vec2 d = p - uM;
-  float sw = exp(-dot(d,d) * 7.) * uMs;
-  p += vec2(-d.y, d.x) * sw * .9;
+  float fall = exp(-dot(d,d) * 2.6);
+  p -= uM * .48;
+  p -= d * fall * .8 * uMs;
+  p += vec2(-d.y, d.x) * fall * 1.6 * uMs;
 
-  vec2 q = vec2(fbm(p*1.7 + vec2(0., t)), fbm(p*1.7 + vec2(5.2, 1.3) - t*.7));
-  vec2 r = vec2(fbm(p*1.9 + 3.8*q + vec2(1.7, 9.2) + t*1.3), fbm(p*1.9 + 3.8*q + vec2(8.3, 2.8) - t));
-  float f = fbm(p*1.7 + 3.4*r);
+  vec2 q = vec2(fbm(p*1.0 + vec2(0., t)), fbm(p*1.0 + vec2(5.2, 1.3) - t*.7));
+  vec2 r = vec2(fbm(p*1.1 + 2.6*q + vec2(1.7, 9.2) + t*1.2), fbm(p*1.1 + 2.6*q + vec2(8.3, 2.8) - t));
+  float f = fbm(p*1.0 + 2.4*r);
 
   vec3 paper = vec3(.945, .525, .953);
   vec3 lav   = vec3(.79, .60, .95);
@@ -56,6 +59,7 @@ void main(){
   c = mix(c, blue,  smoothstep(.60, .88, q.x) * .45);
   c = mix(c, mint,  smoothstep(.64, .84, r.y * q.x * 1.9) * .8);
   c = mix(c, paper, smoothstep(.62, .3, f) * .35);
+  c = mix(c, lav, fall * .32 * uMs);
 
   gl_FragColor = vec4(c, 1.);
 }`;
@@ -103,12 +107,16 @@ export default function Iridescence() {
     resize();
     addEventListener("resize", resize);
 
-    let mx = 0, my = 0, tx = 0, ty = 0, ms = 0, tms = 0, last = 0;
+    let mx = 0, my = 0, tx = 0, ty = 0, ms = 0, tms = 0.25, last = 0, px = 0, py = 0;
     const onMove = (e: PointerEvent) => {
       const m = Math.max(innerWidth * 0.62, innerHeight);
       tx = (e.clientX - innerWidth / 2) / m;
       ty = -(e.clientY - innerHeight / 2) / m;
-      tms = 1;
+      // stir harder the faster the pointer moves
+      const sp = Math.hypot(e.clientX - px, e.clientY - py);
+      px = e.clientX;
+      py = e.clientY;
+      tms = Math.min(1, 0.45 + sp / 40);
       last = performance.now();
     };
     addEventListener("pointermove", onMove, { passive: true });
@@ -118,10 +126,10 @@ export default function Iridescence() {
     let raf = 0;
     let first = true;
     const frame = (now: number) => {
-      if (now - last > 900) tms = 0;
-      mx += (tx - mx) * 0.06;
-      my += (ty - my) * 0.06;
-      ms += (tms - ms) * 0.03;
+      if (now - last > 700) tms = 0.25;
+      mx += (tx - mx) * 0.07;
+      my += (ty - my) * 0.07;
+      ms += (tms - ms) * (tms > ms ? 0.08 : 0.02);
       gl.uniform2f(uRes, canvas.width, canvas.height);
       gl.uniform1f(uT, reduce ? 20 : (now - t0) / 1000 + 20);
       gl.uniform2f(uM, mx, my);
