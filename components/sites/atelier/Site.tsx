@@ -393,6 +393,30 @@ export default function Site() {
 
       ScrollTrigger.addEventListener("refresh", () => boxes.forEach((b) => b.apply()));
 
+      // Auto-play (?play=1): skip the gate and loop the approach-window transition slowly,
+      // driven by real page scrolling, so it can be observed on any machine without input.
+      if (new URLSearchParams(location.search).has("play")) {
+        const go = () => {
+          const st = h.scrollTrigger;
+          if (!st) return;
+          const span = st.end - st.start;
+          const a0 = st.start + span * (5.9 / 11.4);
+          const a1 = st.start + span * (9.9 / 11.4);
+          const t0 = performance.now();
+          const step = (t: number) => {
+            const k = ((t - t0) / 16000) % 1;
+            const y = a0 + (a1 - a0) * (k < 0.85 ? k / 0.85 : 1);
+            lenisRef.current?.scrollTo(y, { immediate: true, force: true });
+            requestAnimationFrame(step);
+          };
+          requestAnimationFrame(step);
+        };
+        setTimeout(() => {
+          document.querySelector<HTMLButtonElement>(".gate-btns button")?.click();
+          setTimeout(go, 5500);
+        }, 800);
+      }
+
       // Debug readout (?debug=1): live values that drive the approach window
       if (new URLSearchParams(location.search).has("debug")) {
         const el = document.createElement("pre");
