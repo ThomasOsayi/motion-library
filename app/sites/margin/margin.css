@@ -136,7 +136,8 @@ html:has(.margin) { background: #f186f3; color-scheme: light; }
       padding: 2px 4px 2px 5px; background: var(--c); color: var(--ink); border-radius: 1px;
     }
     &.on { opacity: 1; }
-    &.gone { opacity: 0; transition: opacity 0.45s; }
+    &.gone { opacity: 0; transition: opacity 0.3s; }
+    &.ghost { display: none; }
     &.a-cream { --c: var(--cream); }
     &.a-magenta { --c: var(--magenta); }
     &.a-green { --c: var(--green); }
@@ -155,7 +156,7 @@ html:has(.margin) { background: #f186f3; color-scheme: light; }
   .logo { --chip: var(--logo-hl, var(--lime)); display: flex; margin: calc(-0.15 * var(--r)) calc(-0.5 * var(--r)); padding: calc(0.15 * var(--r)) calc(0.5 * var(--r)); color: var(--ink); text-decoration: none; }
   .logo-in { display: flex; align-items: center; gap: calc(0.55 * var(--r)); }
   .logo-mark { width: calc(1.7857 * var(--r)); height: auto; display: block; }
-  .logo-word { font-family: var(--serif); font-style: italic; font-weight: 500; font-size: calc(2.2 * var(--r)); line-height: 0.82; letter-spacing: -0.07em; padding-right: calc(0.35 * var(--r)); position: relative; top: -0.04em; }
+  .logo-word { font-family: var(--serif); font-style: italic; font-weight: 650; font-size: calc(2.2 * var(--r)); line-height: 0.82; letter-spacing: -0.07em; padding-right: calc(0.35 * var(--r)); position: relative; top: -0.04em; }
   .reach {
     margin: -0.4em -0.6em; padding: 0.4em 0.6em; cursor: pointer;
     font-family: var(--mono); font-size: 10px; line-height: 1; letter-spacing: 0.1em; color: var(--ink);
@@ -336,7 +337,7 @@ html:has(.margin) { background: #f186f3; color-scheme: light; }
     a { text-decoration: none; } }
   .wordmark {
     position: absolute; left: calc(-7.9 * var(--r)); top: calc(21.4 * var(--r)); z-index: 0; pointer-events: none;
-    font-family: var(--serif); font-style: italic; font-weight: 500; font-size: calc(49.2 * var(--r)); line-height: 0.8; letter-spacing: -0.075em; white-space: nowrap; font-stretch: 88%;
+    font-family: var(--serif); font-style: italic; font-weight: 700; font-size: calc(49.2 * var(--r)); line-height: 0.8; letter-spacing: -0.075em; white-space: nowrap; font-stretch: 88%;
   }
 
   /* ---------- notes ---------- */

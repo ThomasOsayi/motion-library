@@ -167,7 +167,7 @@ export default function Site() {
               trigger: e,
               start: "top 97%",
               once: true,
-              onEnter: () => s.write(b, Math.random() * 260),
+              onEnter: () => s.write(b, Math.random() * 160),
             })
           );
         });
@@ -183,7 +183,7 @@ export default function Site() {
               const rr = sec.getBoundingClientRect();
               const o = r.getBoundingClientRect();
               const top = Math.max(rr.top, 0) - o.top;
-              s.wander({ x: 0, y: top + innerHeight * 0.15, w: innerWidth * 0.95, h: innerHeight * 0.75 }, innerWidth < 768 ? 4 : 7 + (i % 3));
+              s.wander({ x: 0, y: top + innerHeight * 0.15, w: innerWidth * 0.95, h: innerHeight * 0.75 }, innerWidth < 768 ? 2 : 3);
             },
           })
         );

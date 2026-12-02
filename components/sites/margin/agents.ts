@@ -31,7 +31,11 @@ export type Agent = {
   t: number; // seconds in current state
   life: number;
   scale: number;
+  ghost: boolean;
 };
+
+/** Most cursors visible at once; extra blocks are written by invisible "ghost" writers. */
+const MAX_LIVE = 12;
 
 const rand = (a: number, b: number) => a + Math.random() * (b - a);
 const pick = <T,>(a: T[]) => a[Math.floor(Math.random() * a.length)];
@@ -123,14 +127,19 @@ export class Swarm {
     b.onDone?.();
   }
 
-  private makeAgent(color?: AgentColor): Agent {
+  /** Cursors currently on their way in, writing or drifting (not leaving, not ghosts). */
+  live() {
+    return this.agents.filter((a) => a.state !== "out" && !a.ghost).length;
+  }
+
+  private makeAgent(color?: AgentColor, ghost = false): Agent {
     const el = document.createElement("div");
     const c = color ?? pick(COLORS);
-    el.className = `agent a-${c}`;
-    el.innerHTML = `${ARROW}<span>AGENT ${String(this.counter++).padStart(2, "0")}</span>`;
+    el.className = `agent a-${c}${ghost ? " ghost" : ""}`;
+    el.innerHTML = ghost ? "" : `${ARROW}<span>AGENT ${String(this.counter++).padStart(2, "0")}</span>`;
     this.layer.appendChild(el);
     const scale = Math.random() < 0.18 ? rand(1.12, 1.3) : Math.random() < 0.15 ? rand(0.78, 0.9) : 1;
-    return { el, x: 0, y: 0, tx: 0, ty: 0, ease: 0.14, state: "in", rate: 0, acc: 0, t: 0, life: 0, scale };
+    return { el, x: 0, y: 0, tx: 0, ty: 0, ease: 0.2, state: "in", rate: 0, acc: 0, t: 0, life: 0, scale, ghost };
   }
 
   private origin(): { ox: number; oy: number } {
@@ -158,11 +167,11 @@ export class Swarm {
     }
     if (b.pill) b.el.style.setProperty("--pw", "0px");
     setTimeout(() => {
-      const a = this.makeAgent();
+      const a = this.makeAgent(undefined, this.live() >= MAX_LIVE);
       const target = this.caret(b);
       if (!target) return this.finish(b);
       const ang = rand(0, Math.PI * 2);
-      const dist = rand(120, 380);
+      const dist = rand(90, 260);
       a.x = target.x + Math.cos(ang) * dist;
       a.y = target.y + Math.sin(ang) * dist * 0.6;
       a.tx = target.x;
@@ -170,7 +179,8 @@ export class Swarm {
       a.block = b;
       const len = b.chars.length;
       const pre = b.el.tagName === "PRE";
-      const dur = (pre ? Math.min(0.8, Math.max(0.35, len / 1400)) : Math.min(0.95, Math.max(0.28, len / 420))) * rand(0.85, 1.15);
+      // measured on the reference: headings land almost at once, paragraphs and tables inside ~0.7s
+      const dur = (pre ? Math.min(0.6, Math.max(0.3, len / 1800)) : Math.min(0.7, Math.max(0.12, len / 520))) * rand(0.85, 1.1);
       a.rate = len / dur;
       a.state = "in";
       this.agents.push(a);
@@ -182,14 +192,15 @@ export class Swarm {
     if (this.reduce) return;
     for (let i = 0; i < n; i++) {
       setTimeout(() => {
+        if (this.live() >= MAX_LIVE / 2) return;
         const a = this.makeAgent();
         a.x = area.x + rand(0, area.w);
         a.y = area.y + rand(0, area.h);
         a.tx = a.x + rand(-160, 160);
         a.ty = a.y + rand(-120, 120);
-        a.ease = 0.025;
+        a.ease = 0.035;
         a.state = "wander";
-        a.life = rand(1.1, 2.4);
+        a.life = rand(0.5, 1.0);
         this.agents.push(a);
       }, i * rand(40, 140));
     }
@@ -208,8 +219,9 @@ export class Swarm {
     a.state = "out";
     a.t = 0;
     a.tx = a.x + rand(-140, 140);
-    a.ty = a.y + rand(40, 140);
-    a.ease = 0.04;
+    a.ty = a.y + rand(40, 120);
+    a.ease = 0.06;
+    a.el.classList.add("gone");
   }
 
   private loop(now: number) {
@@ -224,7 +236,7 @@ export class Swarm {
           a.tx = c.x;
           a.ty = c.y;
         }
-        if (a.t > 0.28 || Math.hypot(a.tx - a.x, a.ty - a.y) < 14) {
+        if (a.t > 0.2 || Math.hypot(a.tx - a.x, a.ty - a.y) < 14) {
           a.state = "write";
           a.t = 0;
           a.ease = 0.45;
@@ -266,8 +278,7 @@ export class Swarm {
           a.ty += rand(-120, 120);
         }
       } else if (a.state === "out") {
-        if (a.t > 0.25) a.el.classList.add("gone");
-        if (a.t > 0.75) {
+        if (a.t > 0.4) {
           a.el.remove();
           this.agents.splice(i, 1);
           continue;
