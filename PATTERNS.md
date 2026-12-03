@@ -30,6 +30,7 @@ Fields: **Feel** = brand moods it suits. **Cost** = runtime weight (light / medi
 | hero-scroll-defocus | Pre-blurred copies of the hero photo fade in as the hero scrolls away, the device blurs with it | any photo hero | light | same | `homeroom/Site.tsx` `defocus` | homeroom |
 | bg-organic-dissolve | WebGL dissolve between colours or images with an fbm-noise front along a direction, driven by scroll | home, lifestyle, food, editorial | light GPU, renders only on change | same | `lib/patterns/dissolve.ts` (`makeDissolve`) | homeroom catalog |
 | hero-scroll-film | Pinned hero: a canvas film scrubbed by scroll (frame sequence or photos that push in and crossfade), hook for drawn overlays, next section covers it at half speed | B2B, logistics, industrial, automotive, any product story | light (one 2D canvas, redraws on change, DPR cap 1.5) | same, cover-fitted | `lib/patterns/scroll-film.ts` | dockline |
+| hero-arch-reveal | Deep-colour curtain with an arch-shaped window that rises and grows until the hero photo fills the screen (resized box, never clip-path tweens) | real estate, hotels, villas, spas, weddings, quiet luxury | light (one box resized per frame) | same, starts 40 to 50vw wide | `lib/patterns/arch-reveal.ts` | velaro |
 | hero-gate | Intro gate: tagline words blur in as the visitor scrolls, then Accept / Decline | luxury, exclusive, membership | light | same | `components/sites/atelier/Site.tsx` "Intro gate" | atelier |
 
 ## Text
@@ -45,6 +46,7 @@ Fields: **Feel** = brand moods it suits. **Cost** = runtime weight (light / medi
 | text-typer | Types phrases, pauses, smart-backspaces to the shared prefix, loops; humanised timing | prompts, search bars, AI products | light | same | `lib/patterns/typer.ts` | homeroom section 2 |
 | text-quote-tabs | Quote carousel on a 6s timer: an orange ring sweeps round the active person card, words rise in one by one | testimonials, press, founders | light | tabs scroll sideways | `homeroom/Site.tsx` "section 3" + `.s3-*` CSS | homeroom |
 | text-char-sweep | Heading splits into characters that fade in left to right behind a lime leading edge; cycle mode fades out for scroll captions, reveal mode keeps the text | B2B, tech, energetic brands | light (one span per char) | same | `lib/patterns/char-sweep.ts` | dockline |
+| text-curve | Words set along a rising semicircle section edge that fan out as you scroll | editorial, hospitality, real estate, wellness | light (text positions only) | larger second curve on phones | `lib/patterns/curve-text.tsx` | velaro |
 | text-agent-type | Blocks typed in by cursors with highlighter marks drawn as the caret passes | SaaS, writing tools, AI | medium | simplified | `margin/agents.ts` | margin |
 
 ## Scroll sections
@@ -61,6 +63,8 @@ Fields: **Feel** = brand moods it suits. **Cost** = runtime weight (light / medi
 | scroll-video-rail | Rail of 9:16 testimonial cards; the most visible one plays and opens its quote; mouse drag with inertia | testimonials, UGC, creators | light (photos) / medium (video) | swipe, snap | `homeroom/Site.tsx` "testimonial rail" | homeroom |
 | scroll-sketch-draw | A single-stroke line drawing draws itself on behind a section (pathLength=1 + dashoffset) | home, architecture, craft, hospitality | light | same | `components/sites/homeroom/Sketch.tsx` + `drawOn` | homeroom quotes, footer |
 | scroll-mosaic-assemble | A tile index blown up 2x that scroll-scrubs into a gapless colour mosaic, with self-drawn grid lines that travel with the tiles; centre card shrinks into the logo tile | bright brands, agencies, kids, education, category or services index | light (transforms only) | own vector table, works at 390px | `lib/patterns/mosaic-assemble.ts` | kiteframe |
+| scroll-arch-sections | Semicircle and arch-topped sections that rise over pinned photos; a big title sits inside the arch | real estate, hospitality, spas, interiors | light | same | `components/sites/velaro/Sections.tsx` | velaro |
+| scroll-location-track | Horizontal location strip with a drawn route line and travel times to nearby places | real estate, hotels, venues, local services | light (SVG) | drag to see more | `components/sites/velaro/Sections.tsx` | velaro |
 | scroll-panels | Parallax panels with letter-stagger titles | galleries, collections | light | same | `atelier/Site.tsx` "Panels parallax" | atelier |
 
 ## Navigation and chrome
@@ -84,6 +88,8 @@ Fields: **Feel** = brand moods it suits. **Cost** = runtime weight (light / medi
 | nav-glass-pill | Floating frosted pill nav with a lime primary button, dropdowns with a list left and detail right, side drawer on small screens | B2B, SaaS, modern corporate | light | burger + drawer | `components/sites/dockline/Nav.tsx` | dockline |
 | ui-notch-tabs | Curved notch tabs joining sections (hanging and cut-out variants) | any sectioned landing page | light | same | `Notch` in `components/sites/dockline/bits.tsx` + `.notch` CSS | dockline |
 | ui-tile-hover-outline | Tile illustrations flip from solid shapes to white outlines on hover with small moves (quotes slide in, swatches swap, curve handles slide) | bright brands, indexes, category grids | light (SVG) | tap shows default | `components/sites/kiteframe/Tiles.tsx` | kiteframe |
+| ui-rotating-badge | Circular text badge logo that spins idly and speeds up with scroll velocity | hospitality, boutique brands, real estate, cafes | light | reads native scroll speed | `lib/patterns/rotating-badge.tsx` | velaro |
+| ui-cookie-card | Elegant cookie card with a script heading and Accept / Decline text links | any premium site | light | full width | `components/sites/velaro/Site.tsx` "cookie" + frame in `ui.tsx` | velaro |
 | ui-app-mock | Scaled interactive app mock with a demo cursor | SaaS landing pages | light | scaled | `components/sites/margin/Studio.tsx` | margin |
 
 ## Shared rules (from README "Lessons")
