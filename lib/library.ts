@@ -117,4 +117,23 @@ export const REPLICAS: Replica[] = [
     thumb: "/homeroom/thumb.jpg",
     added: "2026-12-02",
   },
+  {
+    slug: "dockline",
+    name: "Dockline",
+    reference: "https://terminal-industries.com/",
+    category: "B2B SaaS / Logistics",
+    stack: ["Next.js", "GSAP ScrollTrigger", "Lenis", "Canvas 2D"],
+    techniques: [
+      "Pinned 300svh hero with a scroll-scrubbed canvas film that moves at half speed as the next section covers it",
+      "Captions that sweep in and out with a lime leading edge; 'scroll to explore' follows the mouse",
+      "Frosted pill nav with list-and-detail dropdowns, side drawer under 1024px",
+      "Curved notch tabs between sections, hanging and cut-out variants",
+      "Three entry-path cards that widen left to right; lime underline wipe on button hover",
+      "Working savings calculator with sample assumptions and count-up totals",
+      "Feature steps: text darkens with scroll while a sticky photo swaps; swipe carousel on phones",
+      "Tab-driven card rail where the active card widens; tabbed FAQ accordion",
+    ],
+    thumb: "/dockline/thumb.jpg",
+    added: "2026-12-03",
+  },
 ];

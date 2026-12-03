@@ -29,6 +29,7 @@ Fields: **Feel** = brand moods it suits. **Cost** = runtime weight (light / medi
 | hero-phone-in-photo | A live app screen mapped onto the phone in a still photo with a projective matrix3d, plus a CSS phone body, shadow and glass; stacks under the copy when they would collide | apps, SaaS, marketplaces, any product with a phone UI | light | photo fills the top, phone zoomed in | `lib/patterns/quad.ts` + `components/sites/homeroom/Site.tsx` "hero: photo, phone in the photo" | homeroom |
 | hero-scroll-defocus | Pre-blurred copies of the hero photo fade in as the hero scrolls away, the device blurs with it | any photo hero | light | same | `homeroom/Site.tsx` `defocus` | homeroom |
 | bg-organic-dissolve | WebGL dissolve between colours or images with an fbm-noise front along a direction, driven by scroll | home, lifestyle, food, editorial | light GPU, renders only on change | same | `lib/patterns/dissolve.ts` (`makeDissolve`) | homeroom catalog |
+| hero-scroll-film | Pinned hero: a canvas film scrubbed by scroll (frame sequence or photos that push in and crossfade), hook for drawn overlays, next section covers it at half speed | B2B, logistics, industrial, automotive, any product story | light (one 2D canvas, redraws on change, DPR cap 1.5) | same, cover-fitted | `lib/patterns/scroll-film.ts` | dockline |
 | hero-gate | Intro gate: tagline words blur in as the visitor scrolls, then Accept / Decline | luxury, exclusive, membership | light | same | `components/sites/atelier/Site.tsx` "Intro gate" | atelier |
 
 ## Text
@@ -43,6 +44,7 @@ Fields: **Feel** = brand moods it suits. **Cost** = runtime weight (light / medi
 | text-scramble | Glyphs decode into the text left to right | tech, crypto, HUD labels | light | same | `components/sites/floe/Scramble.tsx` | floe |
 | text-typer | Types phrases, pauses, smart-backspaces to the shared prefix, loops; humanised timing | prompts, search bars, AI products | light | same | `lib/patterns/typer.ts` | homeroom section 2 |
 | text-quote-tabs | Quote carousel on a 6s timer: an orange ring sweeps round the active person card, words rise in one by one | testimonials, press, founders | light | tabs scroll sideways | `homeroom/Site.tsx` "section 3" + `.s3-*` CSS | homeroom |
+| text-char-sweep | Heading splits into characters that fade in left to right behind a lime leading edge; cycle mode fades out for scroll captions, reveal mode keeps the text | B2B, tech, energetic brands | light (one span per char) | same | `lib/patterns/char-sweep.ts` | dockline |
 | text-agent-type | Blocks typed in by cursors with highlighter marks drawn as the caret passes | SaaS, writing tools, AI | medium | simplified | `margin/agents.ts` | margin |
 
 ## Scroll sections
@@ -77,6 +79,9 @@ Fields: **Feel** = brand moods it suits. **Cost** = runtime weight (light / medi
 | ui-hotspots | Glass dots on a photo with ring pings; hover peeks, click pins a product callout that places itself above or below and hides dots it covers | furniture, fashion, real estate, shoppable images | light | tap | `components/sites/homeroom/screen.ts` (`open`, `layout`, `arrive`) | homeroom |
 | ui-before-after | Draggable before/after splitter with keyboard support, a blurred loading intro, a sweep reveal and letter drops | renovation, cleaning, detailing, beauty, design | light | drag (vertical scroll still works) | `homeroom/screen.ts` (`makeBA`) | homeroom |
 | ui-guide-popup | Lead magnet dialog: opens after 8s or 40% scroll, remembers dismissal for a week, auto carousel, inline validation, confetti success | any lead gen | light | full width | `homeroom/Site.tsx` "guide popup" + `lib/patterns/confetti.ts` | homeroom (`?guide=1`) |
+| ui-roi-calc | Savings / ROI calculator: inputs to line items with assumptions in one place, currency formatting, count-up totals, sample-assumption note | B2B, SaaS, solar, insurance, any service with a payback story | light | stacked | `lib/patterns/roi-calc.ts` + `components/sites/dockline/Calc.tsx` | dockline |
+| nav-glass-pill | Floating frosted pill nav with a lime primary button, dropdowns with a list left and detail right, side drawer on small screens | B2B, SaaS, modern corporate | light | burger + drawer | `components/sites/dockline/Nav.tsx` | dockline |
+| ui-notch-tabs | Curved notch tabs joining sections (hanging and cut-out variants) | any sectioned landing page | light | same | `Notch` in `components/sites/dockline/bits.tsx` + `.notch` CSS | dockline |
 | ui-app-mock | Scaled interactive app mock with a demo cursor | SaaS landing pages | light | scaled | `components/sites/margin/Studio.tsx` | margin |
 
 ## Shared rules (from README "Lessons")

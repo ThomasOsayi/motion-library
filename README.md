@@ -36,6 +36,7 @@ public/thumbs/<slug>.jpg     Index thumbnail
 | 03 | Floe | igloo.inc | Next.js, Three.js, WebGL post-processing, Web Audio |
 | 04 | Thomas Osayi | vandanar.design | Next.js, WebGL, Three.js, Lenis, View Transitions |
 | 05 | Homeroom | firstchair.app | Next.js, GSAP ScrollTrigger, Lenis, WebGL |
+| 06 | Dockline | terminal-industries.com | Next.js, GSAP ScrollTrigger, Lenis, Canvas 2D |
 
 ## Testing tools
 
