@@ -60,6 +60,7 @@ Fields: **Feel** = brand moods it suits. **Cost** = runtime weight (light / medi
 | scroll-phone-coverflow | Phone frame fixed in the centre, room cards slide under it in 3D (rotateY, scale, blurred far cards), drag or arrows, title rolls, cards fan out on entry | apps, catalogues, portfolios of screens | medium | swipe + pill pagination | `homeroom/Site.tsx` "phone catalog" + `.cat` CSS | homeroom |
 | scroll-video-rail | Rail of 9:16 testimonial cards; the most visible one plays and opens its quote; mouse drag with inertia | testimonials, UGC, creators | light (photos) / medium (video) | swipe, snap | `homeroom/Site.tsx` "testimonial rail" | homeroom |
 | scroll-sketch-draw | A single-stroke line drawing draws itself on behind a section (pathLength=1 + dashoffset) | home, architecture, craft, hospitality | light | same | `components/sites/homeroom/Sketch.tsx` + `drawOn` | homeroom quotes, footer |
+| scroll-mosaic-assemble | A tile index blown up 2x that scroll-scrubs into a gapless colour mosaic, with self-drawn grid lines that travel with the tiles; centre card shrinks into the logo tile | bright brands, agencies, kids, education, category or services index | light (transforms only) | own vector table, works at 390px | `lib/patterns/mosaic-assemble.ts` | kiteframe |
 | scroll-panels | Parallax panels with letter-stagger titles | galleries, collections | light | same | `atelier/Site.tsx` "Panels parallax" | atelier |
 
 ## Navigation and chrome
@@ -82,6 +83,7 @@ Fields: **Feel** = brand moods it suits. **Cost** = runtime weight (light / medi
 | ui-roi-calc | Savings / ROI calculator: inputs to line items with assumptions in one place, currency formatting, count-up totals, sample-assumption note | B2B, SaaS, solar, insurance, any service with a payback story | light | stacked | `lib/patterns/roi-calc.ts` + `components/sites/dockline/Calc.tsx` | dockline |
 | nav-glass-pill | Floating frosted pill nav with a lime primary button, dropdowns with a list left and detail right, side drawer on small screens | B2B, SaaS, modern corporate | light | burger + drawer | `components/sites/dockline/Nav.tsx` | dockline |
 | ui-notch-tabs | Curved notch tabs joining sections (hanging and cut-out variants) | any sectioned landing page | light | same | `Notch` in `components/sites/dockline/bits.tsx` + `.notch` CSS | dockline |
+| ui-tile-hover-outline | Tile illustrations flip from solid shapes to white outlines on hover with small moves (quotes slide in, swatches swap, curve handles slide) | bright brands, indexes, category grids | light (SVG) | tap shows default | `components/sites/kiteframe/Tiles.tsx` | kiteframe |
 | ui-app-mock | Scaled interactive app mock with a demo cursor | SaaS landing pages | light | scaled | `components/sites/margin/Studio.tsx` | margin |
 
 ## Shared rules (from README "Lessons")

@@ -136,4 +136,22 @@ export const REPLICAS: Replica[] = [
     thumb: "/dockline/thumb.jpg",
     added: "2026-12-03",
   },
+  {
+    slug: "kiteframe",
+    name: "Kiteframe",
+    reference: "https://brand.dropbox.com/",
+    category: "Brand guidelines / Bold colour",
+    stack: ["Next.js", "CSS transforms", "SVG"],
+    techniques: [
+      "Scroll-scrubbed mosaic assembly: tiles shrink from 2x while moving in along their own vectors",
+      "Grid lines drawn by twin boxes that move with the tiles, kept 1px by counter-scaling",
+      "Corner transform-origins so tiles meet at a centre hole",
+      "Three-state centre card that shrinks into the logo tile",
+      "Load-in: grid lines grow out, logo outline draws, fills and moves to the corner",
+      "Hover illustrations turn from solid to white outline (quotes slide in, swatches swap, day turns to night, curve handles slide)",
+      "Pulsing scroll chevrons; snaps to the end when scrolling stops near it",
+    ],
+    thumb: "/kiteframe/thumb.jpg",
+    added: "2026-12-03",
+  },
 ];
