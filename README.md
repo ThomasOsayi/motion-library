@@ -35,6 +35,7 @@ public/thumbs/<slug>.jpg     Index thumbnail
 | 02 | Margin | content.software | Next.js, WebGL, GSAP ScrollTrigger, Lenis |
 | 03 | Floe | igloo.inc | Next.js, Three.js, WebGL post-processing, Web Audio |
 | 04 | Thomas Osayi | vandanar.design | Next.js, WebGL, Three.js, Lenis, View Transitions |
+| 05 | Homeroom | firstchair.app | Next.js, GSAP ScrollTrigger, Lenis, WebGL |
 
 ## Testing tools
 
@@ -44,6 +45,8 @@ public/thumbs/<slug>.jpg     Index thumbnail
 - Floe: `?p=0.5` jumps to a point in the film (0 to 1, skips the intro), `?play=1` auto-plays it.
   All 3D is generated in `components/sites/floe/engine.ts`; textures are CC0 from Poly Haven.
   Headless Chromium renders it with `--use-angle=swiftshader --enable-unsafe-swiftshader`.
+
+- Homeroom: `?guide=1` opens the guide popup right away, `?guide=0` never shows it (use it for captures).
 
 ## Lessons (apply to every replica)
 
