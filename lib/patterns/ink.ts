@@ -21,7 +21,12 @@ export type InkOpts = {
   /** Foam colour, CSS hex. */
   foamColor?: string;
 };
-export type Ink = { dropAt: (x: number, y: number, amt: number) => void; destroy: () => void };
+export type Ink = {
+  dropAt: (x: number, y: number, amt: number) => void;
+  /** Drag a virtual finger along points (0..1 of the host), e.g. an intro swipe that clears foam. */
+  wipe: (pts: [number, number][], ms?: number) => void;
+  destroy: () => void;
+};
 type Env = { motion: () => boolean; dark: () => boolean; onMotion: (fn: (on: boolean) => void) => void; onTheme: (fn: () => void) => void };
 
 const rand = (a: number, b: number) => a + Math.random() * (b - a);
@@ -77,7 +82,7 @@ void main(){
   if (uFill > 0.0) {
     // foam creeps back from its edges, a little everywhere
     float n = noise(uv * 3.0 + uTime * 0.05);
-    ink = mix(ink, 0.95 + 0.25 * n, uFill * (0.15 + 6.0 * blur));
+    ink = mix(ink, 0.95 + 0.25 * n, uFill * (0.2 + 1.5 * blur));
   }
   if (uPull > 0.0) {
     // portrait: a soft uneven pool floods in, fastest next to ink that is already there
@@ -126,8 +131,9 @@ void main(){
     // suds over glossy paint: wiped areas show the photo and catch sparkles of light
     vec3 paint = texture2D(uPhoto, photoUv(uv)).rgb;
     float cover = smoothstep(0.08, 0.7, d);
-    float bub = noise(uv * uRes / (7.0 * uPx)) * 0.6 + noise(uv * uRes / (3.0 * uPx)) * 0.4;
-    vec3 foam = uFoamCol * (0.82 + 0.2 * bub) - vec3(0.06) * smoothstep(0.7, 1.4, d);
+    vec2 fp = uv * uRes / uPx;
+    float bub = noise(fp / 22.0 + uTime * 0.03) * 0.55 + noise(fp / 9.0 - uTime * 0.02) * 0.3 + noise(fp / 4.0) * 0.15;
+    vec3 foam = uFoamCol * (0.9 + 0.12 * bub) - vec3(0.05) * smoothstep(0.75, 1.5, d);
     vec3 col = mix(paint, foam, cover);
     col += edge * 0.18 * (1.0 - cover) - edge * 0.08 * cover;
     vec3 n = normalize(vec3(-gx * 3.0, -gy * 3.0, 0.4));
@@ -524,13 +530,55 @@ export function makeInk(
   addEventListener("pointerup", onUp);
   addEventListener("pointercancel", onUp);
 
+  const along = (pts: [number, number][], k: number): [number, number] => {
+    if (pts.length < 2) return pts[0];
+    const f = k * (pts.length - 1), i = Math.min(pts.length - 2, Math.floor(f)), t = f - i;
+    return [pts[i][0] + (pts[i + 1][0] - pts[i][0]) * t, pts[i][1] + (pts[i + 1][1] - pts[i][1]) * t];
+  };
+  let wipeT = 0;
+  const wipe = (pts: [number, number][], ms = 1400) => {
+    const set = (k: number) => {
+      const p = along(pts, k);
+      mouse.x = p[0] * W;
+      mouse.y = p[1] * H;
+    };
+    set(0);
+    mouse.px = mouse.x;
+    mouse.py = mouse.y;
+    mouse.inside = true;
+    mouse.down = true;
+    const end = () => {
+      mouse.down = false;
+      mouse.inside = false;
+    };
+    if (!env.motion()) {
+      for (let i = 1; i <= 90; i++) {
+        set(i / 90);
+        step(false);
+      }
+      end();
+      draw();
+      return;
+    }
+    const t0 = performance.now();
+    const go = () => {
+      const k = Math.min(1, (performance.now() - t0) / ms);
+      set(k * k * (3 - 2 * k));
+      if (k < 1) wipeT = window.setTimeout(go, 16);
+      else end();
+    };
+    go();
+  };
+
   return {
+    wipe,
     dropAt: (x, y, amt) => {
       drop(x / W, 1 - y / H, amt, rand(-0.002, 0.002), rand(-0.002, 0.002));
       if (!env.motion()) settle(40);
     },
     destroy: () => {
       dead = true;
+      clearTimeout(wipeT);
       stop();
       io.disconnect();
       document.removeEventListener("visibilitychange", onVis);
