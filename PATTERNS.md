@@ -19,8 +19,9 @@ Fields: **Feel** = brand moods it suits. **Cost** = runtime weight (light / medi
 
 | id | Pattern | Feel | Cost | Mobile | Where | Demo |
 |---|---|---|---|---|---|---|
-| bg-ink-water | Ink-in-water WebGL sim: curl-noise current, cursor stirs, clicks and timed drops; light = ink in milk, dark = champagne glitter | editorial, beauty, fashion, portfolio, luxury | medium GPU | tap to drop, sim at 0.55 res | `components/sites/osayi/ink.ts` (`makeInk`) | osayi |
-| bg-ink-develop | Same sim over a photo: ink floods an uneven pool and develops the photo like a darkroom print | photography, portrait, about sections | medium GPU | tap to drop | `ink.ts` with `{ target: img }` | osayi about |
+| bg-ink-water | Ink-in-water WebGL sim: curl-noise current, cursor stirs, clicks and timed drops; light = ink in milk, dark = champagne glitter | editorial, beauty, fashion, portfolio, luxury | medium GPU | tap to drop, sim at 0.55 res | `lib/patterns/ink.ts` (`makeInk`) | osayi |
+| bg-ink-develop | Same sim over a photo: ink floods an uneven pool and develops the photo like a darkroom print | photography, portrait, about sections | medium GPU | tap to drop | `lib/patterns/ink.ts` with `{ target: img }` | osayi about |
+| bg-foam-wipe | Suds cover glossy paint; cursor or a finger swipe wipes them away, the shine sparkles, foam creeps back | car wash, detailing, cleaning, auto, spa | medium GPU | swipe to wipe (vertical still scrolls) | `lib/patterns/ink.ts` with `{ target: img, foam: 0.0015, stir: -6, touch: true }` | Majestic Car Wash redesign |
 | bg-iridescent | Full-screen domain-warped noise in a pastel palette, leans and swirls toward the cursor | SaaS, AI, creative tools, soft tech | light-medium GPU, half res | idle drift | `components/sites/margin/Iridescence.tsx` | margin |
 | bg-carbon | Fixed full-screen texture plate (forged carbon) behind dark luxury content | automotive, watches, high-end goods | light | same | `app/sites/atelier/atelier.css` ".carbon" | atelier |
 | hero-3d-film | Real-time Three.js film on one virtual scroll: scenes stitched by white-outs with chromatic aberration, bloom, generated audio | flagship launches, venture studios, games, web3 | heavy GPU | lower DPR, fewer particles | `components/sites/floe/engine.ts` | floe |

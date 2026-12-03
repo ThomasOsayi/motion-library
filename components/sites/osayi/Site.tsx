@@ -1,7 +1,7 @@
 "use client";
 import { Fragment, useEffect, useRef, type ReactNode } from "react";
 import Lenis from "lenis";
-import { makeInk, type Ink } from "./ink";
+import { makeInk, type Ink } from "@/lib/patterns/ink";
 import { initReel } from "./reel";
 import {
   ABOUT_LEAD, ABOUT_SIDE, BAND, CITY, EMAIL, FILTERS, HERO_WHO, LINKEDIN, LINKEDIN_SHORT, MENU, NAME, PROJECTS, ROLES, ROLE_HOLD, STATEMENT, WORK_INTRO,

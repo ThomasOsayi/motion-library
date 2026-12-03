@@ -1,4 +1,5 @@
-/* Ink in water, plain WebGL. A float texture holds ink density. Every step carries it along a slow
+/* Pattern: bg-ink-water / bg-ink-develop / bg-foam-wipe (see PATTERNS.md). Self-contained, no deps.
+   Ink in water, plain WebGL. A float texture holds ink density. Every step carries it along a slow
    curl-noise current, adds what the cursor stirs in and what drops land, and lets it fade.
    A display pass paints it as ink in milk (light) or champagne glitter in night water (dark).
    With a target photo the ink slowly floods an uneven pool and develops the photo like a print. */
@@ -13,6 +14,12 @@ export type InkOpts = {
   radius?: number;
   push?: number;
   sim?: number;
+  /** Foam mode: the field starts full and creeps back (refill speed, ~0.004); the target photo shows where it is wiped away. */
+  foam?: number;
+  /** Let touch drags stir too (foam wiping on phones). Vertical drags still scroll. */
+  touch?: boolean;
+  /** Foam colour, CSS hex. */
+  foamColor?: string;
 };
 export type Ink = { dropAt: (x: number, y: number, amt: number) => void; destroy: () => void };
 type Env = { motion: () => boolean; dark: () => boolean; onMotion: (fn: (on: boolean) => void) => void; onTheme: (fn: () => void) => void };
@@ -39,7 +46,7 @@ const VS = `attribute vec2 aPos; void main(){ gl_Position = vec4(aPos, 0.0, 1.0)
 const STEP = `precision highp float;
 uniform sampler2D uPrev, uTarget;
 uniform vec2 uRes, uMouseVel;
-uniform float uTime, uAspect, uDecay, uPull, uFlow;
+uniform float uTime, uAspect, uDecay, uPull, uFlow, uFill;
 uniform vec4 uMouse;
 uniform vec4 uDrops[4];
 uniform vec4 uDropVel[4];
@@ -67,6 +74,11 @@ void main(){
   float blur = (texture2D(uPrev, src + vec2(px.x, 0.0)).r + texture2D(uPrev, src - vec2(px.x, 0.0)).r
               + texture2D(uPrev, src + vec2(0.0, px.y)).r + texture2D(uPrev, src - vec2(0.0, px.y)).r) * 0.25;
   float ink = mix(c0, blur, 0.012 * uFlow) * uDecay + add;
+  if (uFill > 0.0) {
+    // foam creeps back from its edges, a little everywhere
+    float n = noise(uv * 3.0 + uTime * 0.05);
+    ink = mix(ink, 0.95 + 0.25 * n, uFill * (0.15 + 6.0 * blur));
+  }
   if (uPull > 0.0) {
     // portrait: a soft uneven pool floods in, fastest next to ink that is already there
     float pool = smoothstep(0.52, 0.16, length((uv - vec2(0.5, 0.53)) * vec2(1.0, 1.12)) + (noise(uv * 2.4 + uTime * 0.04) - 0.5) * 0.3);
@@ -78,7 +90,8 @@ void main(){
 const SHOW = `precision highp float;
 uniform sampler2D uInk, uPhoto;
 uniform vec2 uRes;
-uniform float uVig, uPortrait, uAsp, uPAsp, uDark, uTime, uPx, uFlow;
+uniform float uVig, uPortrait, uAsp, uPAsp, uDark, uTime, uPx, uFlow, uFoam;
+uniform vec3 uFoamCol;
 ${NOISE}
 float den(vec2 t){ return texture2D(uInk, t).r; }
 float h1(vec2 p){ vec3 q = fract(vec3(p.xyx) * 0.1031); q += dot(q, q.yzx + 33.33); return fract((q.x + q.y) * q.z); }
@@ -109,6 +122,21 @@ void main(){
   float gy = den(uv + vec2(0.0, e.y)) - den(uv - vec2(0.0, e.y));
   float edge = clamp(length(vec2(gx, gy)) * 6.0, 0.0, 1.0);
   float asp = uRes.x / uRes.y;
+  if (uFoam > 0.5) {
+    // suds over glossy paint: wiped areas show the photo and catch sparkles of light
+    vec3 paint = texture2D(uPhoto, photoUv(uv)).rgb;
+    float cover = smoothstep(0.08, 0.7, d);
+    float bub = noise(uv * uRes / (7.0 * uPx)) * 0.6 + noise(uv * uRes / (3.0 * uPx)) * 0.4;
+    vec3 foam = uFoamCol * (0.82 + 0.2 * bub) - vec3(0.06) * smoothstep(0.7, 1.4, d);
+    vec3 col = mix(paint, foam, cover);
+    col += edge * 0.18 * (1.0 - cover) - edge * 0.08 * cover;
+    vec3 n = normalize(vec3(-gx * 3.0, -gy * 3.0, 0.4));
+    float wet = smoothstep(0.02, 0.3, d) * (1.0 - cover);
+    float g = glit(uv, floor(uTime * 1.4) * 3.1, (1.0 - cover) * 0.05 + wet * 0.5, n);
+    col += vec3(1.0, 0.98, 0.95) * g * 0.5;
+    gl_FragColor = vec4(col, 1.0);
+    return;
+  }
   if (uDark > 0.5) {
     vec3 night = vec3(0.059, 0.059, 0.067);
     night += 0.016 * (1.0 - smoothstep(0.1, 0.85, length(uv - 0.5) * 1.3)) * uVig;
@@ -242,7 +270,7 @@ export function makeInk(
     gl.bindFramebuffer(gl.FRAMEBUFFER, fb);
     gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.TEXTURE_2D, tex, 0);
     const ok = gl.checkFramebufferStatus(gl.FRAMEBUFFER) === gl.FRAMEBUFFER_COMPLETE;
-    gl.clearColor(0, 0, 0, 1);
+    gl.clearColor(o.foam ? 1 : 0, 0, 0, 1);
     gl.clear(gl.COLOR_BUFFER_BIT);
     gl.bindFramebuffer(gl.FRAMEBUFFER, null);
     return { tex, fb, ok };
@@ -273,6 +301,8 @@ export function makeInk(
   const F = fmt;
 
   const SIM = o.sim || 0.55;
+  const fc = (o.foamColor || "#eef0f3").replace("#", "");
+  const foamRGB: [number, number, number] = [0, 2, 4].map((i) => Math.pow(parseInt(fc.slice(i, i + 2), 16) / 255, 1)) as [number, number, number];
   let A: RT | null = null, B: RT | null = null, W = 0, H = 0, sw = 0, shh = 0, dpr = 1;
   const build = () => {
     const r = host.getBoundingClientRect();
@@ -349,7 +379,8 @@ export function makeInk(
     gl.uniform1f(u.uAspect, W / H);
     gl.uniform1f(u.uDecay, o.decay || F.decay);
     gl.uniform1f(u.uFlow, o.flow ?? 1);
-    gl.uniform1f(u.uPull, photo ? o.pull || 0.03 : 0);
+    gl.uniform1f(u.uPull, photo && !o.foam ? o.pull || 0.03 : 0);
+    gl.uniform1f(u.uFill, o.foam || 0);
     gl.uniform4f(u.uMouse, mouse.x / W, 1 - mouse.y / H, amount, radius);
     gl.uniform2f(u.uMouseVel, clamp(mvx, -0.03, 0.03) * (o.push || 0.8), clamp(mvy, -0.03, 0.03) * (o.push || 0.8));
     gl.uniform4fv(u.uDrops, DV);
@@ -373,7 +404,9 @@ export function makeInk(
     gl.activeTexture(gl.TEXTURE0);
     gl.uniform2f(u.uRes, canvas.width, canvas.height);
     gl.uniform1f(u.uVig, o.target ? 0 : 1);
-    gl.uniform1f(u.uPortrait, photo ? 1 : 0);
+    gl.uniform1f(u.uFoam, o.foam ? 1 : 0);
+    gl.uniform3f(u.uFoamCol, ...foamRGB);
+    gl.uniform1f(u.uPortrait, photo && !o.foam ? 1 : 0);
     gl.uniform1f(u.uAsp, W / H);
     gl.uniform1f(u.uPAsp, pAsp);
     gl.uniform1f(u.uDark, env.dark() ? 1 : 0);
@@ -457,7 +490,7 @@ export function makeInk(
     setTimeout(() => hint.classList.add("gone"), 2500);
   };
   const onMove = (e: PointerEvent) => {
-    if (e.pointerType === "touch" || !visible) return;
+    if ((e.pointerType === "touch" && !(o.touch && mouse.down)) || !visible) return;
     const p = pos(e);
     mouse.inside = p.x > 0 && p.y > 0 && p.x < p.r.width && p.y < p.r.height;
     if (mouse.px < 0 || !mouse.inside) {
@@ -476,14 +509,20 @@ export function makeInk(
     const p = pos(e);
     lastTouch = simTime;
     hideHint();
-    if (e.pointerType !== "touch") mouse.down = true;
-    drop(p.x / W, 1 - p.y / H, 1.2, 0, 0);
+    if (e.pointerType !== "touch" || o.touch) mouse.down = true;
+    if (o.touch && e.pointerType === "touch") {
+      mouse.px = mouse.x = p.x;
+      mouse.py = mouse.y = p.y;
+      mouse.inside = true;
+    }
+    if (!o.foam) drop(p.x / W, 1 - p.y / H, 1.2, 0, 0);
     if (!env.motion()) settle(50);
   };
   const onUp = () => (mouse.down = false);
   addEventListener("pointermove", onMove, { passive: true });
   host.addEventListener("pointerdown", onDown);
   addEventListener("pointerup", onUp);
+  addEventListener("pointercancel", onUp);
 
   return {
     dropAt: (x, y, amt) => {
@@ -499,6 +538,7 @@ export function makeInk(
       removeEventListener("pointermove", onMove);
       host.removeEventListener("pointerdown", onDown);
       removeEventListener("pointerup", onUp);
+      removeEventListener("pointercancel", onUp);
       gl.getExtension("WEBGL_lose_context")?.loseContext();
     },
   };
