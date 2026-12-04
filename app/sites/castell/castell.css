@@ -1,0 +1,448 @@
+/* Castell: replica 27 (reference: landonorris.com). Everything is scoped under .castell.
+   Sizes follow the reference's fluid rem: 16px at a 1728px design width (48px on phones), so rem == design px / 16. */
+html:has(.castell) {
+  --cs-fluid: clamp(992px, 100vw, 1920px);
+  font-size: calc(var(--cs-fluid) / 1728 * 16);
+  background: #f8f8f3; color-scheme: light;
+}
+@media (max-width: 991px) { html:has(.castell) { --cs-fluid: clamp(768px, 100vw, 991px); font-size: calc(var(--cs-fluid) / 1728 * 20); } }
+@media (max-width: 767px) { html:has(.castell) { --cs-fluid: clamp(480px, 100vw, 767px); font-size: calc(var(--cs-fluid) / 1728 * 20); } }
+@media (max-width: 479px) { html:has(.castell) { --cs-fluid: clamp(320px, 100vw, 479px); font-size: calc(var(--cs-fluid) / 1728 * 48); } }
+html:has(.castell) body { background: #f8f8f3; color: #282c20; overflow-x: clip; margin: 0; }
+html:has(.castell).lenis, html:has(.castell).lenis body { height: auto; }
+html:has(.castell.is-locked) { overflow: hidden; }
+
+.castell {
+  --black: #111112; --cream: #efefe5; --dg: #282c20; --dg1: #3b3c38; --dg2: #535450; --gl: #ebeee0; --ow1: #dde1d2; --ow2: #b4b8a5;
+  --g1: #ebeee0; --g2: #c8cbbd; --gon: #b9bbad; --lime-off: #b2c73a; --lime: #d2ff00; --white: #f4f4ed; --bg: #f8f8f3;
+  --e: cubic-bezier(.65, .05, 0, 1); --d: .75s;
+  --sans: var(--cs-sans), "Arial Narrow", Arial, sans-serif;
+  --serif: var(--cs-serif), "Times New Roman", serif;
+  --wide: var(--cs-wide), Georgia, serif;
+  --script: var(--cs-script), cursive;
+  --pad: 1.25rem; --gap: 1.25rem;
+  position: relative; font-family: var(--sans); color: var(--dg); background: var(--bg);
+  -webkit-font-smoothing: antialiased; overflow-x: clip; font-synthesis: none;
+}
+@media (max-width: 767px) { .castell { --pad: 1rem; } }
+.castell *, .castell *::before, .castell *::after { box-sizing: border-box; margin: 0; padding: 0; }
+.castell img { display: block; max-width: none; }
+.castell a { color: inherit; text-decoration: none; }
+.castell button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; }
+.castell svg { display: block; }
+.castell ::selection { background: var(--lime); color: var(--black); }
+.castell :focus-visible { outline: 2px solid var(--lime); outline-offset: 2px; }
+
+/* type */
+.castell .eyebrow { font-size: .578rem; font-weight: 700; text-transform: uppercase; letter-spacing: .02em; font-variation-settings: "wdth" 100; line-height: 1.1; }
+.castell .serif-w { font-family: var(--serif); font-weight: 400; color: var(--lime-off); letter-spacing: -.02em; }
+.castell .body { font-size: 1.2rem; line-height: 1.25; font-weight: 500; }
+.castell .quote { font-family: var(--wide); font-variation-settings: "wdth" 112; font-size: 1.55rem; line-height: 1; letter-spacing: .045em; font-weight: 400; }
+.castell .quote b { font-weight: 600; color: #fff; }
+.castell .impact { font-size: 7.9375rem; line-height: .906; font-weight: 660; font-variation-settings: "wdth" 93; letter-spacing: -.0625rem; text-transform: uppercase; }
+.castell .impact strong { font-family: var(--serif); font-weight: 400; font-size: 8.25rem; line-height: .83; letter-spacing: -.1875rem; color: var(--lime-off); }
+.castell .h2 { display: flex; flex-direction: column; font-size: 4.5rem; line-height: .86; text-transform: uppercase; }
+.castell .h2 b { font-weight: 700; font-variation-settings: "wdth" 92; letter-spacing: -.06rem; }
+.castell .h2 .serif-w { font-size: 1.07em; line-height: .84; }
+.castell .h2.c { align-items: center; text-align: center; }
+
+/* roll: letters roll up to a copy of themselves */
+.castell .roll { display: inline-flex; overflow: hidden; line-height: 1.15; vertical-align: top; }
+.castell .roll > span { display: inline-block; text-shadow: 0 1.15em currentColor; transition: transform .6s var(--e); transition-delay: calc(var(--i) * .022s); }
+.castell a:hover > .roll > span, .castell button:hover > .roll > span, .castell .roll:hover > span { transform: translateY(-1.15em); }
+
+/* primary button: an ink blob rises inside, label rolls, arrow swaps */
+.castell .cs-pbtn { position: relative; display: inline-flex; align-items: center; gap: .55rem; height: 3rem; padding: 0 .75rem 0 1.05rem; border-radius: .5rem; background: var(--lime); color: var(--dg); font-size: .95rem; font-weight: 700; text-transform: uppercase; font-variation-settings: "wdth" 85; overflow: hidden; isolation: isolate; }
+.castell .cs-pbtn-fill { position: absolute; left: 50%; top: 100%; width: 140%; aspect-ratio: 1; border-radius: 50%; background: var(--dg); transform: translate(-50%, 0) scale(.2); transition: transform .7s var(--e), top .7s var(--e); z-index: -1; }
+.castell .cs-pbtn:hover .cs-pbtn-fill { top: -40%; transform: translate(-50%, 0) scale(1); }
+.castell .cs-pbtn:hover { color: var(--lime); transition: color .3s .1s; }
+.castell .cs-pbtn-ic { position: relative; width: .9rem; height: .9rem; overflow: hidden; }
+.castell .cs-pbtn-ic svg { width: 100%; height: 100%; transition: transform .6s var(--e); }
+.castell .cs-pbtn:hover .cs-pbtn-ic svg { animation: cs-arr .6s var(--e); }
+@keyframes cs-arr { 0% { transform: none; } 45% { transform: translate(120%, -120%); } 46% { transform: translate(-120%, 120%); } 100% { transform: none; } }
+
+/* GL canvas */
+.castell .cs-gl { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 2; pointer-events: none; display: block; }
+.castell .topo { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; display: block; --topo: rgba(203, 203, 185, .75); }
+
+/* nav */
+.castell .cs-nav { position: fixed; inset: 0 0 auto 0; z-index: 60; display: flex; justify-content: space-between; align-items: flex-start; padding: var(--pad); pointer-events: none; }
+.castell .cs-nav > * { pointer-events: auto; }
+.castell .cs-brand { width: 8.2rem; transform-origin: 0 0; transition: transform var(--d) var(--e); }
+.castell .cs-brand svg { width: 100%; height: auto; overflow: visible; }
+.castell .cs-brand .wm-a { font-family: var(--wide); font-variation-settings: "wdth" 112; font-size: 33.5px; font-weight: 400; fill: var(--dg); transition: fill var(--d) var(--e); }
+.castell .cs-brand .wm-b { font-family: var(--sans); font-variation-settings: "wdth" 100; font-size: 33.5px; font-weight: 800; fill: var(--dg); transition: fill var(--d) var(--e); letter-spacing: -.5px; }
+.castell .cs-mark { position: absolute; left: 50%; top: 1.85rem; width: 3.1rem; transform: translateX(-50%); color: var(--dg); transition: color var(--d) var(--e), opacity .4s; }
+.castell .cs-nav-btns { display: flex; gap: .7rem; transform-origin: 100% 0; transition: transform var(--d) var(--e); }
+.castell .cs-store { display: inline-flex; align-items: center; gap: .6rem; height: 3.7rem; padding: 0 1.05rem 0 1.15rem; border-radius: .55rem; background: var(--lime); color: var(--dg); font-size: 1.32rem; font-weight: 700; text-transform: uppercase; font-variation-settings: "wdth" 85; letter-spacing: -.01em; }
+.castell .cs-store-ic { width: 1.1rem; height: 1.25rem; display: block; transform-origin: 50% 0; }
+.castell .cs-store-ic svg { width: 100%; height: 100%; }
+.castell .cs-store:hover .cs-store-ic { animation: cs-bag .8s var(--e); }
+@keyframes cs-bag { 0% { transform: none; } 25% { transform: rotate(-14deg) translateY(-8%); } 55% { transform: rotate(10deg); } 80% { transform: rotate(-4deg); } 100% { transform: none; } }
+.castell .cs-ham { position: relative; width: 3.7rem; height: 3.7rem; border: 2px solid var(--dg); border-radius: .66rem; overflow: hidden; isolation: isolate; transition: border-color var(--d) var(--e), background-color var(--d) var(--e); }
+.castell .cs-ham-fill { position: absolute; inset: -2px; background: var(--lime); border-radius: 40% 40% 0 0 / 30% 30% 0 0; transform: translateY(110%); transition: transform .6s var(--e), border-radius .6s var(--e); z-index: -1; }
+.castell .cs-ham:hover .cs-ham-fill, .castell.menu-open .cs-ham-fill { transform: none; border-radius: 0; }
+.castell .cs-ham i { position: absolute; height: 2px; background: var(--dg); left: 50%; top: 50%; transition: transform .6s var(--e), width .6s var(--e), background-color var(--d); }
+.castell .cs-ham i:nth-of-type(1) { width: 38%; transform: translate(-30%, -.32rem); }
+.castell .cs-ham i:nth-of-type(2) { width: 38%; transform: translate(-70%, .26rem); }
+.castell .cs-ham:hover i:nth-of-type(1) { transform: translate(-70%, -.32rem); }
+.castell .cs-ham:hover i:nth-of-type(2) { transform: translate(-30%, .26rem); }
+.castell.menu-open .cs-ham { border-color: var(--lime); }
+.castell.menu-open .cs-ham i { background: var(--dg) !important; width: 34%; }
+.castell.menu-open .cs-ham i:nth-of-type(1) { transform: translate(-50%, 0) rotate(45deg); }
+.castell.menu-open .cs-ham i:nth-of-type(2) { transform: translate(-50%, 0) rotate(-45deg); }
+.castell .cs-nav.is-small .cs-brand { transform: scale(.833); }
+.castell .cs-nav:not(.is-small) .cs-brand { transform: scale(1); }
+.castell .cs-nav.is-top .cs-brand { transform: scale(1.2) translate(0, 0); width: 8.2rem; }
+.castell .cs-nav.is-top .cs-nav-btns { transform: scale(1.2); }
+.castell .cs-nav:not(.is-top) .cs-nav-btns { transform: scale(1); }
+.castell .cs-nav.is-top .cs-store { }
+/* light tone: over dark sections */
+.castell .cs-nav[data-tone="light"] .wm-a { fill: var(--g2); }
+.castell .cs-nav[data-tone="light"] .wm-b { fill: var(--g1); }
+.castell .cs-nav[data-tone="light"] .cs-mark { color: var(--white); }
+.castell .cs-nav[data-tone="light"] .cs-ham { border-color: var(--white); background: var(--white); }
+.castell .cs-nav.is-past .cs-mark { opacity: 0; pointer-events: none; }
+.castell.menu-open .cs-nav .wm-a { fill: var(--g2); }
+.castell.menu-open .cs-nav .wm-b { fill: var(--g1); }
+.castell.menu-open .cs-nav .cs-ham { background: var(--lime); }
+
+/* menu */
+.castell .cs-menu { position: fixed; inset: 0; z-index: 55; background: var(--dg); color: var(--white); display: grid; grid-template-columns: 1fr 1fr; padding: 5.4rem 1.6rem 1.6rem; visibility: hidden; --topo: rgba(210, 255, 0, .08); }
+.castell .cs-menu .topo { --topo: rgba(210, 255, 0, .08); }
+.castell .cs-menu-grid { position: relative; display: grid; grid-template-columns: 1fr 1fr; gap: 2rem 2.2rem; width: 41rem; align-self: start; margin-top: .4rem; }
+.castell .cs-menu-ph { aspect-ratio: .93; overflow: hidden; background: #3c4130; }
+.castell .cs-menu-ph img { width: 100%; height: 100%; object-fit: cover; filter: grayscale(1) contrast(.95); opacity: .85; mix-blend-mode: luminosity; }
+.castell .cs-menu-ph:first-child { background: #50593f; }
+.castell .cs-menu-ph:first-child img { filter: none; mix-blend-mode: normal; opacity: 1; object-fit: contain; transform: scale(1.18) translateY(4%); }
+.castell .cs-menu-links { position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; font-size: 4.6rem; line-height: .86; font-weight: 700; text-transform: uppercase; font-variation-settings: "wdth" 92; letter-spacing: -.05rem; margin-top: -3rem; }
+.castell .cs-menu-links a { position: relative; display: block; overflow: hidden; padding: 0 .2rem; }
+.castell .cs-ml-in { display: block; transition: color .3s; }
+.castell .cs-menu-links a:hover .cs-ml-in { color: var(--lime); }
+.castell .cs-menu-links a.is-cur .cs-ml-in { color: var(--ow2); }
+.castell .cs-ml-squig { position: absolute; left: 10%; top: 38%; width: 80%; height: .3em; fill: none; stroke: var(--lime); stroke-width: 4; stroke-linecap: round; overflow: visible; }
+.castell .cs-menu-team { display: flex; flex-direction: column; align-items: center; gap: .5rem; margin-top: 2.4rem; font-size: .578rem; font-weight: 700; letter-spacing: .02em; color: var(--ow2); }
+.castell .cs-menu-team .laurel { width: 2.8rem; color: var(--ow2); }
+.castell .cs-menu-foot { position: absolute; right: 0; width: 50%; bottom: 1.6rem; display: flex; flex-direction: column; align-items: center; gap: 1.4rem; }
+.castell .cs-menu-foot div { display: flex; gap: 1.8rem; }
+.castell .cs-menu-foot .eyebrow { font-size: .65rem; }
+
+/* loader / page transition */
+.castell .cs-trans { position: fixed; inset: 0; z-index: 80; pointer-events: none; color: var(--dg); }
+.castell .cs-trans-bg { position: absolute; left: 0; right: 0; bottom: 0; height: 100%; background: var(--lime); }
+.castell .cs-trans-mono { position: absolute; left: 50%; top: 50%; width: 4.1rem; transform: translate(-50%, -50%); }
+.castell .cs-trans-btn { position: absolute; left: 50%; bottom: 2.4rem; transform: translateX(-50%); font-size: .8rem; font-variation-settings: "wdth" 85; pointer-events: auto; color: var(--dg); }
+.castell .cs-rotate { display: none; }
+@media (max-width: 900px) and (orientation: landscape) and (max-height: 500px) and (hover: none) {
+  .castell .cs-rotate { position: fixed; inset: 0; z-index: 90; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1rem; background: var(--lime); text-align: center; font-weight: 700; text-transform: uppercase; font-size: 1.2rem; }
+  .castell .cs-rotate svg { width: 4rem; }
+}
+
+/* head: hero then message (one pinned stage) */
+.castell .s-head { position: relative; height: 200vh; z-index: 1; }
+.castell .head-stage { position: sticky; top: 0; height: 100vh; overflow: hidden; }
+.castell .head-bg { position: absolute; inset: 0; background: var(--dg); }
+.castell .head-bg .topo { --topo: rgba(178, 199, 58, .16); }
+.castell .msg { position: absolute; inset: 0; }
+.castell .msg > * { z-index: 1; }
+.castell .msg-eye { position: absolute; left: 50%; top: calc(50% - 18.8rem); transform: translateX(-50%); color: var(--white); white-space: nowrap; }
+.castell .msg-mq { position: absolute; left: 0; right: 0; top: calc(50% - 7.6rem); }
+.castell .mq-row { display: flex; width: max-content; white-space: nowrap; will-change: transform; }
+.castell .mq-row span { display: block; padding-right: .3em; }
+.castell .mq-a { font-family: var(--serif); font-size: 8.25rem; line-height: .95; color: var(--lime-off); text-transform: uppercase; letter-spacing: -.1875rem; }
+.castell .mq-b { font-size: 7.94rem; line-height: .95; font-weight: 660; font-variation-settings: "wdth" 93; text-transform: uppercase; color: var(--ow1); letter-spacing: -.0625rem; margin-top: -.1rem; }
+.castell .msg-card { position: absolute; left: 50%; top: 50%; width: 44.4rem; height: 28.5rem; transform: translate(-50%, -50%); }
+.castell .msg-sig { position: absolute; left: calc(50% - 12rem); top: calc(50% - 21.6rem); width: 31.5rem; color: var(--lime); z-index: 4 !important; pointer-events: none; }
+.castell .msg-sig path { stroke-dasharray: 1; stroke-dashoffset: 1; }
+.castell .hero-ui { position: absolute; inset: 0; z-index: 4; pointer-events: none; }
+.castell .hero-ui > * { pointer-events: auto; }
+.castell .hero-title { display: none; }
+.castell .race-card { position: absolute; left: var(--pad); bottom: var(--pad); width: 7.45rem; color: var(--dg2); }
+.castell .race-eye { margin-bottom: .25rem; color: var(--dg2); }
+.castell .race-box { position: relative; height: 14.2rem; display: flex; flex-direction: column; align-items: center; padding: 1.6rem .75rem .9rem; }
+.castell .race-frame { position: absolute; inset: 0; width: 100%; height: 100%; fill: none; stroke: var(--dg2); stroke-width: 1; vector-effect: non-scaling-stroke; overflow: visible; }
+.castell .race-row { position: relative; display: flex; flex-direction: column; align-items: center; gap: .8rem; text-align: center; color: var(--dg2); }
+.castell .race-row .eyebrow span { margin-left: .3em; }
+.castell .race-map { width: 2.9rem; color: var(--g2); margin: .6rem 0 .5rem; transition: color .4s; }
+.castell .race-row:hover .race-map { color: var(--dg); }
+.castell .race-line { display: block; width: 100%; height: 1px; background: var(--dg2); margin: .45rem 0 1rem; }
+.castell .race-row.is-2 { gap: .45rem; cursor: default; }
+.castell .race-row .laurel { width: 5.6rem; color: var(--g2); --laurel-cut: #f8f8f3; transition: color .4s; }
+.castell .race-row.is-2:hover .laurel { color: var(--dg2); }
+.castell .lock-btn { display: none; }
+
+/* statement */
+.castell .s-state { position: relative; z-index: 3; background: var(--dg); color: var(--white); padding: 2rem var(--pad) 14rem; margin-top: -1px; }
+.castell .s-state .topo { --topo: rgba(178, 199, 58, .16); }
+.castell .state-in { position: relative; display: flex; flex-direction: column; align-items: center; text-align: center; }
+.castell .state-team { display: flex; flex-direction: column; align-items: center; gap: .6rem; color: var(--ow2); margin-bottom: 4.6rem; }
+.castell .state-team .laurel { width: 3.3rem; color: var(--ow2); --laurel-cut: var(--dg); }
+.castell .s-state .impact { max-width: 80rem; color: var(--ow1); }
+.castell [data-lines] .ln { display: block; overflow: hidden; padding-bottom: .04em; margin-bottom: -.04em; }
+.castell [data-lines] .ln > span { display: inline-block; }
+
+/* gallery: pinned horizontal track */
+.castell .s-gal { position: relative; z-index: 3; background: var(--dg); }
+.castell .gal-pin { position: relative; height: 100vh; overflow: hidden; background: var(--gbg, var(--dg)); }
+.castell .gal-pin .topo { --topo: var(--gtopo, rgba(178, 199, 58, .16)); }
+.castell .gal-track { position: absolute; top: 0; left: 0; height: 100%; width: 275rem; will-change: transform; }
+.castell .gal-ph, .castell .gal-q { position: absolute; left: calc(var(--x) * 1rem); top: calc(var(--y) * 1rem + 50vh - 33.75rem); }
+.castell .gal-ph { width: calc(var(--w) * 1rem); }
+.castell .gal-ph figcaption { color: var(--gcap, #8e9180); margin-bottom: .55rem; }
+.castell .gal-img { position: relative; aspect-ratio: var(--r); overflow: hidden; background: #3b3f2f; }
+.castell .gal-img img { position: absolute; left: 0; top: -8%; width: 100%; height: 116%; object-fit: cover; }
+.castell .gal-tone { position: absolute; inset: 0; background: #6c7160; mix-blend-mode: color; opacity: var(--tone, 0); pointer-events: none; }
+.castell .gal-ph.is-tint .gal-tone { --tone: 1; }
+.castell .gal-ph.is-tint .gal-img img { filter: contrast(.85) brightness(1.05); }
+.castell .gal-stat { display: flex; margin-top: 1.2rem; border: 1px solid rgba(255, 255, 255, .45); width: fit-content; color: rgba(255, 255, 255, .8); }
+.castell .gal-stat span { display: grid; place-items: center; width: 3.2rem; height: 3rem; font-size: 1.4rem; }
+.castell .gal-stat span + span { border-left: 1px solid rgba(255, 255, 255, .45); }
+.castell .gal-stat svg { width: 1.9rem; }
+.castell .gal-q { width: 21rem; color: var(--gq, rgba(239, 239, 229, .7)); }
+.castell .gal-q .quote b { color: var(--gqb, #fff); }
+.castell .gal-sig { width: 4.2rem; margin-top: 1.4rem; color: var(--lime-off); }
+
+/* on track / off track */
+.castell .s-onoff { position: relative; z-index: 3; height: 300vh; background: var(--white); }
+.castell .oo-pin { position: sticky; top: 0; height: 100vh; overflow: hidden; }
+.castell .oo-photo { position: absolute; left: 0; right: 0; bottom: 0; height: 0; overflow: hidden; }
+.castell .oo-photo-in { position: absolute; left: 0; right: 0; bottom: 0; height: 100vh; }
+.castell .oo-photo-in img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%; filter: brightness(.42) contrast(1.1); }
+.castell .oo-fig { position: absolute; bottom: 0; pointer-events: none; }
+.castell .oo-fig img { display: block; width: 100%; height: auto; }
+.castell .oo-l { left: -6%; width: 50rem; bottom: -8rem; }
+.castell .oo-r { right: -7%; width: 44rem; bottom: -18rem; }
+.castell .oo-r img { transform: scaleX(-1); }
+.castell .oo-cols { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); display: flex; gap: 2.4rem; z-index: 2; }
+.castell .oo-col { position: relative; display: flex; flex-direction: column; align-items: center; text-align: center; width: 21rem; }
+.castell .oo-h { display: flex; flex-direction: column; align-items: center; font-size: 7rem; line-height: .84; text-transform: uppercase; }
+.castell .oo-h .serif-w { color: var(--dg); font-size: 1.05em; line-height: .82; }
+.castell .oo-h b { font-weight: 700; font-variation-settings: "wdth" 92; letter-spacing: -.12rem; }
+.castell .oo-col p { font-size: 1rem; line-height: 1.25; font-weight: 500; margin-top: 1.3rem; max-width: 17rem; }
+.castell .oo-sq { display: grid; place-items: center; width: 3.2rem; height: 3.2rem; border-radius: .4rem; background: var(--lime); margin-top: 1.9rem; transition: transform .5s var(--e); }
+.castell .oo-sq svg { width: 1.1rem; }
+.castell .oo-col:hover .oo-sq { transform: rotate(-12deg) scale(1.08); }
+.castell .oo-scrib { position: absolute; left: -2rem; top: 1.2rem; width: 15rem; fill: none; stroke: var(--lime); stroke-width: 9; stroke-linecap: round; stroke-linejoin: round; overflow: visible; }
+.castell .oo-scrib path { stroke-dasharray: 1; stroke-dashoffset: 1; }
+
+/* helmets */
+.castell .s-helm { position: relative; z-index: 3; background: var(--black); color: var(--white); padding: 21rem var(--pad) 12rem; border-radius: 0 0 50% 50% / 0 0 5.5rem 5.5rem; margin-top: -1px; }
+.castell .helm-head { display: grid; grid-template-columns: 1fr 1fr; align-items: end; margin-bottom: 7rem; }
+.castell .helm-head .h2 { font-size: 4.6rem; }
+.castell .helm-head .body { max-width: 24.5rem; color: var(--white); font-size: 1.2rem; }
+.castell .helm-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--gap); align-items: start; }
+.castell .helm-col { display: flex; flex-direction: column; gap: var(--gap); }
+.castell .helm-col:nth-child(even) { margin-top: 12.5rem; }
+.castell .helm-card { position: relative; display: block; aspect-ratio: 1; overflow: hidden; }
+.castell .helm-frame { position: absolute; inset: 0; width: 100%; height: 100%; fill: none; stroke: #3a3a3b; stroke-width: 1; vector-effect: non-scaling-stroke; z-index: 2; pointer-events: none; }
+.castell .helm-reveal { position: absolute; inset: 0; clip-path: ellipse(0% 0% at 50% 0%); transform: scale(1.15); transition: clip-path var(--d) var(--e), transform var(--d) var(--e); }
+.castell .helm-reveal img { width: 100%; height: 100%; object-fit: cover; filter: brightness(.7); }
+.castell .helm-card:hover .helm-reveal { clip-path: ellipse(100% 120% at 50% 0%); transform: scale(1); }
+.castell .helm-img { position: absolute; left: 12%; top: 6%; width: 76%; height: 76%; object-fit: contain; transition: transform var(--d) var(--e); }
+.castell .helm-card:hover .helm-img { transform: scale(1.1); }
+.castell .helm-label { position: absolute; right: .9rem; bottom: .95rem; z-index: 3; font-size: .6rem; }
+.castell .helm-label em { font-style: normal; color: var(--lime); margin-left: .5em; }
+.castell .helm-more { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 2.2rem; margin-top: 18rem; }
+.castell .helm-more .laurel { width: 3.4rem; color: var(--lime-off); --laurel-cut: var(--black); }
+.castell .helm-more .quote { color: var(--white); font-size: 1.75rem; }
+
+/* store */
+.castell .s-store { position: relative; z-index: 2; background: var(--white); height: 100vh; min-height: 62rem; margin-top: -5.5rem; padding-top: 5.5rem; overflow: hidden; }
+.castell .store-copy { position: relative; z-index: 2; padding: 6.6rem 0 0 11rem; width: 50rem; }
+.castell .store-eye { display: flex; align-items: center; gap: .5rem; font-size: .95rem; font-variation-settings: "wdth" 85; margin-bottom: 1.8rem; }
+.castell .store-eye svg { width: .9rem; }
+.castell .store-h { display: flex; flex-direction: column; font-size: 7.9375rem; line-height: .86; text-transform: uppercase; margin-bottom: 2.4rem; }
+.castell .store-h b { font-weight: 700; font-variation-settings: "wdth" 92; letter-spacing: -.25rem; }
+.castell .store-h .serif-w { color: var(--dg); font-size: 1.06em; letter-spacing: -.12rem; }
+.castell .store-copy .body { max-width: 33rem; font-size: 1.4rem; margin-bottom: 2.4rem; }
+.castell .store-col { position: absolute; inset: 0; pointer-events: none; }
+.castell .st-it { position: absolute; }
+.castell .st-main { left: 54rem; top: 5.5rem; width: 39.4rem; height: 42.4rem; overflow: hidden; }
+.castell .st-main img { width: 100%; height: 100%; object-fit: cover; }
+.castell .st-gold { left: 86.8rem; top: 7.5rem; width: 22rem; height: 17.5rem; background: linear-gradient(115deg, #8a6a1e, #e8c96a 28%, #b88f2c 46%, #f6e29a 62%, #a37a22 84%, #6e521a); display: flex; flex-direction: column; align-items: center; justify-content: center; color: #5a4210; box-shadow: inset 0 0 3rem rgba(0, 0, 0, .25); }
+.castell .gold-script { font-family: var(--script); font-size: 5rem; line-height: 1; text-shadow: 0 1px 0 rgba(255, 240, 190, .6); }
+.castell .gold-sub { font-size: .6rem; font-weight: 700; letter-spacing: .4em; text-transform: uppercase; margin-top: .4rem; }
+.castell .gold-sig { position: absolute; right: 1rem; bottom: 1rem; width: 5rem; color: #4a360c; opacity: .8; }
+.castell .st-tee1 { left: 0; top: 37.8rem; width: 13.3rem; height: 11.8rem; background: #ececea; display: grid; place-items: center; }
+.castell .st-tee2 { left: 42.7rem; top: 41.8rem; width: 14.2rem; height: 18rem; background: #ececea; display: grid; place-items: center; }
+.castell .st-tee1 svg { width: 120%; } .castell .st-tee2 svg { width: 85%; }
+.castell .st-num { left: 73.5rem; top: 45rem; font-size: 6rem; font-style: italic; font-weight: 900; font-variation-settings: "wdth" 125; letter-spacing: -.3rem; background: linear-gradient(180deg, #fff6c0, #d8a92c 45%, #fff2a6 55%, #9c741a); -webkit-background-clip: text; background-clip: text; color: transparent; -webkit-text-stroke: 1px #6b4f12; }
+.castell .s-store .topo { --topo: rgba(203, 203, 185, .8); }
+
+/* partners */
+.castell .s-part { position: relative; z-index: 2; background: var(--white); padding: 14rem 0 14rem; overflow: hidden; }
+.castell .part-head { position: relative; display: grid; grid-template-columns: 26rem 1fr; align-items: center; gap: 0 1.5rem; padding: 0 var(--pad); }
+.castell .part-head .body { max-width: 24rem; font-size: 1.1rem; margin-left: 15rem; }
+.castell .part-script { position: absolute; left: 1rem; top: -7rem; font-family: var(--script); font-size: 19rem; line-height: 1; color: var(--lime); transform: rotate(-12deg); pointer-events: none; white-space: nowrap; z-index: 2; }
+.castell .part-script > span { display: block; overflow: hidden; width: var(--sw, 0%); padding: 0 .1em .25em 0; }
+.castell .part-mq { margin-top: 4.6rem; overflow: hidden; }
+.castell .part-row { display: flex; width: max-content; align-items: center; gap: 7.6rem; padding-left: 2rem; will-change: transform; }
+.castell .pl { font-size: 1.65rem; white-space: nowrap; color: var(--dg); line-height: 1; }
+.castell .pl-0 { font-family: var(--wide); font-variation-settings: "wdth" 112; letter-spacing: .08em; }
+.castell .pl-1 { font-weight: 800; font-style: italic; font-variation-settings: "wdth" 125; letter-spacing: -.04em; }
+.castell .pl-2 { font-family: var(--serif); font-size: 2rem; }
+.castell .pl-3 { font-weight: 300; letter-spacing: .4em; font-variation-settings: "wdth" 125; }
+.castell .pl-4 { font-weight: 900; font-size: 2.1rem; letter-spacing: -.06em; }
+.castell .pl-5 { border: 2px solid currentColor; padding: .15em .4em; font-family: var(--wide); font-size: 1.3rem; }
+.castell .pl-6 { font-style: italic; font-weight: 800; text-transform: uppercase; font-variation-settings: "wdth" 80; }
+.castell .pl-7 { font-weight: 500; letter-spacing: .25em; font-variation-settings: "wdth" 112; }
+.castell .pl-8 { font-family: var(--script); font-size: 2.2rem; }
+
+/* socials */
+.castell .s-soc { position: relative; z-index: 2; background: linear-gradient(180deg, var(--white) 0%, var(--white) 72%, #e6f8a0 86%, var(--lime) 100%); padding: 10rem 0 22rem; text-align: center; overflow: hidden; }
+.castell .soc-head { display: flex; flex-direction: column; align-items: center; gap: 1.6rem; }
+.castell .soc-head > svg { width: 2.6rem; color: var(--dg2); }
+.castell .soc-fan { position: relative; height: 34rem; margin-top: 2rem; perspective: 140rem; perspective-origin: 50% 0%; }
+.castell .soc-ring { position: absolute; left: 50%; top: 2rem; width: 0; height: 0; perspective: 90rem; }
+.castell .soc-card { position: absolute; left: -10rem; top: 0; width: 20rem; height: 27rem; border-radius: 1.6rem; overflow: hidden; backface-visibility: hidden; background: #ddd; transform-origin: 50% 0; }
+.castell .soc-card img { width: 100%; height: 100%; object-fit: cover; }
+.castell .soc-follow { margin-top: 2rem; font-size: 2rem; color: var(--dg); }
+.castell .soc-links { display: flex; justify-content: center; gap: 1.8rem; margin-top: 2.2rem; }
+.castell .soc-links .eyebrow { font-size: .95rem; font-variation-settings: "wdth" 85; }
+
+/* footer */
+.castell .s-foot { position: relative; z-index: 2; background: var(--lime); padding: 0 var(--pad) 0; margin-top: -1px; }
+.castell .foot-card { position: relative; background: var(--dg); color: var(--white); border-radius: 1.7rem; height: calc(100vh - 7rem); min-height: 50rem; overflow: hidden; --topo: rgba(210, 255, 0, .07); }
+.castell .foot-tab { position: absolute; left: 50%; top: -2.6rem; width: 27rem; height: 2.7rem; transform: translateX(-50%); fill: var(--dg); }
+.castell .s-foot { padding-top: 2.6rem; }
+.castell .foot-card { overflow: visible; }
+.castell .foot-card .topo { border-radius: 1.7rem; }
+.castell .foot-title { position: absolute; left: 50%; top: 10rem; transform: translateX(-50%); text-align: center; }
+.castell .foot-h { font-size: 6.2rem; line-height: .86; text-transform: uppercase; white-space: nowrap; }
+.castell .foot-h b { font-weight: 700; font-variation-settings: "wdth" 92; letter-spacing: -.15rem; }
+.castell .foot-h .serif-w { font-size: 1.07em; }
+.castell .foot-sig { position: absolute; left: 34%; top: -4rem; width: 13rem; color: var(--lime); }
+.castell .foot-fig { position: absolute; inset: 0; overflow: hidden; border-radius: 1.7rem; pointer-events: none; }
+.castell .foot-fig img { position: absolute; left: 50%; bottom: -18.7rem; width: 38rem; height: auto; display: block; transform: translateX(-50%); }
+.castell .foot-col { position: absolute; top: 50%; display: flex; flex-direction: column; align-items: center; font-size: 1.95rem; line-height: 1.02; font-weight: 700; text-transform: uppercase; font-variation-settings: "wdth" 92; }
+.castell .foot-col .eyebrow { color: var(--ow2); margin-bottom: 1rem; font-size: .578rem; }
+.castell .foot-l { left: 18%; transform: translateX(-50%); } .castell .foot-r { right: 18%; transform: translateX(50%); }
+.castell .foot-col .is-lime { color: var(--lime); font-size: 1.2rem; margin-top: 2.2rem; }
+.castell .foot-logos { position: absolute; left: 2rem; right: 2rem; bottom: 4.2rem; display: flex; justify-content: space-between; align-items: center; }
+.castell .foot-logos .pl { color: var(--lime-off); font-size: 1.3rem; }
+.castell .foot-logos .pl:nth-child(4), .castell .foot-logos .pl:nth-child(5) { visibility: hidden; }
+.castell .foot-cta { position: absolute; left: 50%; bottom: 1.8rem; transform: translateX(-50%); }
+.castell .foot-bar { display: flex; justify-content: space-between; align-items: center; gap: 2rem; padding: .9rem 0; font-size: .7rem; font-weight: 600; }
+.castell .foot-bar p:first-child span { font-weight: 400; }
+.castell .foot-bar a { margin-left: 1.3rem; text-transform: uppercase; font-weight: 700; }
+.castell .foot-note { font-weight: 400; text-align: center; opacity: .8; }
+
+/* ---------- phones ---------- */
+@media (max-width: 767px) {
+  .castell .cs-nav { padding: 1.3rem; }
+  .castell .cs-brand { display: none; }
+  .castell .cs-nav-btns { width: 100%; justify-content: space-between; transform: none !important; }
+  .castell .cs-store { height: 4.6rem; padding: 0 1.4rem; font-size: 1.45rem; border-radius: .6rem; }
+  .castell .cs-store-ic { width: 1.4rem; height: 1.6rem; }
+  .castell .cs-ham { width: 4.6rem; height: 4.6rem; border-radius: .8rem; }
+  .castell .cs-mark { display: none; }
+  .castell .hero-title { display: flex; position: absolute; left: 0; right: 0; top: 5.6rem; flex-direction: column; align-items: center; gap: .8rem; color: var(--dg); pointer-events: none; }
+  .castell .hero-title-mono { width: 2.6rem; }
+  .castell .hero-title-name { display: flex; align-items: baseline; gap: .1em; font-size: 2.2rem; line-height: 1; text-transform: uppercase; margin-top: 1.1rem; }
+  .castell .hero-title-name .serif-w { font-family: var(--wide); font-variation-settings: "wdth" 112; color: var(--dg); font-size: 1.05em; letter-spacing: .02em; }
+  .castell .hero-title-name b { font-weight: 800; letter-spacing: -.03em; }
+  .castell .hero-title .eyebrow { font-size: .8rem; }
+  .castell .race-card { display: none; }
+  .castell .lock-btn { display: flex; align-items: center; gap: 1.2rem; position: absolute; right: 1.3rem; bottom: 1.3rem; }
+  .castell .lock-btn .eyebrow { font-size: .8rem; color: var(--white); text-shadow: 0 0 6px rgba(0, 0, 0, .3); }
+  .castell .lock-btn i { display: grid; place-items: center; width: 4rem; height: 4rem; border-radius: .6rem; background: var(--lime); color: var(--dg); }
+  .castell .lock-btn i svg { width: 2.4rem; }
+  .castell .lock-btn[aria-pressed="true"] i { background: var(--dg); color: var(--lime); }
+
+  .castell .msg-eye { top: calc(50% - 21rem); font-size: .8rem; }
+  .castell .msg-card { width: 22rem; height: 28.5rem; top: calc(50% - 4rem); }
+  .castell .msg-mq { top: calc(50% + 12rem); }
+  .castell .mq-a { font-size: 3.6rem; letter-spacing: -.1rem; }
+  .castell .mq-b { font-size: 3.4rem; }
+  .castell .msg-sig { left: calc(50% - 9rem); top: calc(50% - 24rem); width: 24rem; }
+
+  .castell .s-state { padding: 6rem 1rem 12rem; }
+  .castell .state-team { margin-bottom: 3.6rem; }
+  .castell .state-team .eyebrow { font-size: .8rem; }
+  .castell .s-state .impact { font-size: 3.6rem; letter-spacing: -.05rem; }
+  .castell .impact strong { font-size: 3.75rem; letter-spacing: -.1rem; }
+
+  .castell .s-gal { background: var(--dg); }
+  .castell .gal-pin { height: auto; overflow: visible; }
+  .castell .gal-track { position: relative; width: 100%; height: auto; display: flex; flex-direction: column; padding: 4rem 0 8rem; gap: 6rem; transform: none !important; }
+  .castell .gal-ph, .castell .gal-q { position: relative; left: auto; top: auto; }
+  .castell .gal-ph { width: calc(min(var(--w), 22) * 1rem + 4rem); }
+  .castell .gal-ph:nth-child(3n + 1) { margin-left: 3rem; }
+  .castell .gal-ph:nth-child(3n + 2) { margin-left: auto; margin-right: 1.5rem; }
+  .castell .gal-ph:nth-child(3n) { margin-left: 8rem; }
+  .castell .gal-ph figcaption { font-size: .7rem; }
+  .castell .gal-q { width: 24rem; margin-left: 3rem; }
+  .castell .gal-q .quote { font-size: 1.9rem; }
+
+  .castell .s-onoff { height: 240vh; }
+  .castell .oo-cols { gap: 1rem; top: 38%; }
+  .castell .oo-col { width: 16rem; }
+  .castell .oo-h { font-size: 4.8rem; }
+  .castell .oo-col p { font-size: 1.15rem; max-width: 15rem; }
+  .castell .oo-scrib { width: 11rem; left: -1.6rem; }
+  .castell .oo-l { width: 26rem; left: -8rem; bottom: -3rem; }
+  .castell .oo-r { width: 26rem; right: -9rem; bottom: -10rem; }
+
+  .castell .s-helm { padding: 14rem 1rem 9rem; border-radius: 0 0 50% 50% / 0 0 3rem 3rem; }
+  .castell .helm-head { grid-template-columns: 1fr 1fr; gap: 1rem; margin-bottom: 4rem; align-items: start; }
+  .castell .helm-head .h2 { font-size: 3rem; }
+  .castell .helm-head .body { font-size: 1.15rem; }
+  .castell .helm-grid { grid-template-columns: 1fr 1fr; }
+  .castell .helm-col { display: contents; }
+  .castell .helm-card { margin-top: 0 !important; }
+  .castell .helm-label { font-size: .75rem; right: .6rem; bottom: .7rem; }
+  .castell .helm-more { margin-top: 10rem; }
+  .castell .helm-more .quote { font-size: 1.6rem; }
+
+  .castell .s-store { height: auto; min-height: 0; padding: 9rem 1rem 26rem; margin-top: -3rem; }
+  .castell .store-copy { padding: 4rem 0 0 0; width: 100%; }
+  .castell .store-eye { font-size: .9rem; }
+  .castell .store-h { font-size: 4.2rem; letter-spacing: -.1rem; }
+  .castell .store-h b { letter-spacing: -.12rem; }
+  .castell .store-copy .body { font-size: 1.15rem; max-width: 18rem; }
+  .castell .st-main { left: auto; right: 0; top: 10rem; width: 14rem; height: 18rem; }
+  .castell .st-gold { left: auto; right: -4rem; top: 4rem; width: 12rem; height: 9rem; }
+  .castell .gold-script { font-size: 2.6rem; }
+  .castell .st-tee1 { top: auto; bottom: 6rem; left: 0; width: 11rem; height: 10rem; }
+  .castell .st-tee2 { left: auto; right: 9rem; top: auto; bottom: 10rem; width: 9rem; height: 11rem; }
+  .castell .st-num { left: auto; right: 1.5rem; top: auto; bottom: 13rem; font-size: 3.4rem; }
+
+  .castell .s-part { padding: 8rem 0; }
+  .castell .part-head { grid-template-columns: 1fr 1fr; }
+  .castell .part-head .h2 { font-size: 3rem; }
+  .castell .part-head .body { margin-left: 0; font-size: 1.1rem; }
+  .castell .part-script { font-size: 12rem; top: -7rem; }
+  .castell .part-row { gap: 4rem; }
+
+  .castell .s-soc { padding: 8rem 0 16rem; }
+  .castell .soc-fan { height: 22rem; }
+  .castell .soc-ring { perspective: 60rem; }
+  .castell .soc-card { width: 13rem; height: 18rem; left: -6.5rem; border-radius: 1.2rem; }
+  .castell .soc-follow { font-size: 1.6rem; }
+  .castell .soc-links .eyebrow { font-size: .8rem; }
+
+  .castell .foot-card { height: auto; min-height: 70rem; padding-bottom: 2rem; }
+  .castell .foot-tab { width: 16rem; }
+  .castell .foot-logos { position: absolute; top: 2rem; bottom: auto; left: 1.5rem; right: 1.5rem; overflow: hidden; }
+  .castell .foot-logos .pl:nth-child(n + 4) { display: none; }
+  .castell .foot-col { top: 9rem; font-size: 1.7rem; }
+  .castell .foot-l { left: 28%; } .castell .foot-r { right: 28%; }
+  .castell .foot-title { top: 31rem; }
+  .castell .foot-h { font-size: 3.6rem; }
+  .castell .foot-sig { width: 8rem; top: -3rem; }
+  .castell .foot-fig img { width: 26rem; bottom: -12.6rem; }
+  .castell .foot-cta { bottom: 1.4rem; }
+  .castell .foot-bar { flex-direction: column; gap: .5rem; text-align: center; font-size: .8rem; padding: 1.2rem 0; }
+  .castell .cs-menu { grid-template-columns: 1fr; padding: 8rem 1.3rem 2rem; }
+  .castell .cs-menu-grid { display: none; }
+  .castell .cs-menu-links { font-size: 5.4rem; margin-top: 0; }
+  .castell .cs-menu-foot { width: 100%; }
+  .castell .cs-menu-foot .eyebrow { font-size: .9rem; }
+}
+
+/* reduced motion: static page */
+.castell.is-static .cs-trans { display: none; }
+.castell.is-static .part-script > span { width: 100%; }
+@media (prefers-reduced-motion: reduce) {
+  .castell .roll > span, .castell .helm-reveal, .castell .helm-img { transition: none; }
+}
