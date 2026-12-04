@@ -1,58 +1,32 @@
-import Link from "next/link";
+import fs from "fs";
+import path from "path";
 import { REPLICAS } from "@/lib/library";
+import LibraryIndex, { type PatternRef } from "@/components/library/Index";
 import "./library.css";
 
+// The index reads PATTERNS.md at build time, so the pattern orbit and counts grow with the catalog.
+function readPatterns(): { patterns: PatternRef[]; groups: { name: string; count: number }[] } {
+  let md = "";
+  try { md = fs.readFileSync(path.join(process.cwd(), "PATTERNS.md"), "utf8"); } catch { return { patterns: [], groups: [] }; }
+  const slugs = new Set(REPLICAS.map((r) => r.slug));
+  const patterns: PatternRef[] = [];
+  const groups: { name: string; count: number }[] = [];
+  let group = "";
+  for (const line of md.split("\n")) {
+    const h = line.match(/^## (.+)/);
+    if (h) { group = h[1].trim(); if (!/rules/i.test(group)) groups.push({ name: group, count: 0 }); continue; }
+    if (!line.startsWith("| ") || line.startsWith("| id") || line.startsWith("|---")) continue;
+    const cells = line.split("|").slice(1, -1).map((c) => c.trim());
+    const id = cells[0];
+    if (!id || !/^[a-z0-9-]+$/.test(id)) continue;
+    const demoWord = (cells[cells.length - 1] || "").split(/[\s(`]/)[0].toLowerCase();
+    patterns.push({ id, name: cells[1] || id, demo: slugs.has(demoWord) ? demoWord : null });
+    if (groups.length) groups[groups.length - 1].count++;
+  }
+  return { patterns, groups: groups.filter((g) => g.count > 0) };
+}
+
 export default function Library() {
-  return (
-    <div className="lib">
-      <header className="lib-head">
-        <span className="lib-mark">Motion Library</span>
-        <span className="lib-count">{String(REPLICAS.length).padStart(2, "0")} replicas</span>
-      </header>
-
-      <section className="lib-hero">
-        <h1>
-          Award-level UI,
-          <br />
-          <em>rebuilt to reuse.</em>
-        </h1>
-        <p>
-          Each entry recreates the layout, scroll choreography and transitions of a site we admire. Brand, copy and
-          photography are swapped out, so every build is a clean starting point for client work.
-        </p>
-      </section>
-
-      <ol className="lib-list">
-        {REPLICAS.map((r, i) => (
-          <li key={r.slug}>
-            <Link href={`/sites/${r.slug}`} className="lib-row">
-              <span className="lib-num">{String(i + 1).padStart(2, "0")}</span>
-              <div className="lib-thumb">
-                <img src={r.thumb} alt={`${r.name} preview`} />
-              </div>
-              <div className="lib-info">
-                <h2>{r.name}</h2>
-                <div className="lib-meta">
-                  <span>{r.category}</span>
-                  <span>Ref: {new URL(r.reference).hostname.replace("www.", "")}</span>
-                  <span>{r.stack.join(" · ")}</span>
-                </div>
-                <ul className="lib-tags">
-                  {r.techniques.map((t) => (
-                    <li key={t}>{t}</li>
-                  ))}
-                </ul>
-              </div>
-              <span className="lib-go" aria-hidden="true">→</span>
-            </Link>
-          </li>
-        ))}
-      </ol>
-
-      <footer className="lib-foot">
-        <span>Internal reference library</span>
-        <span>Photography via Unsplash</span>
-      </footer>
-    </div>
-  );
+  const { patterns, groups } = readPatterns();
+  return <LibraryIndex replicas={REPLICAS} patterns={patterns} groups={groups} />;
 }
