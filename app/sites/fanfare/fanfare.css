@@ -1,0 +1,477 @@
+/* Fanfare: replica after iventions.com. All rules scoped under .fanfare, classes prefixed ff-. */
+.fanfare {
+  --u: calc(100vw / 192);
+  --col: calc((100vw - 4 * var(--u)) / 12);
+  --pad: calc(3.2 * var(--u));
+  --gap: calc(2.4 * var(--u));
+  --cream: #eae3dc;
+  --paper: #f3efeb;
+  --ink: #1e1e1e;
+  --lime: #e0ff98;
+  --lilac: #9c93e8;
+  --violet: #8072ff;
+  --eo: cubic-bezier(0.25, 1, 0.5, 1);
+  --eio: cubic-bezier(0.76, 0, 0.24, 1);
+  position: relative;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--ff-sans), "Helvetica Neue", Arial, sans-serif;
+  font-weight: 400;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: clip;
+}
+@media (max-width: 1199px) { .fanfare { --u: calc(100vw / 128); } }
+@media (max-width: 767px) { .fanfare { --u: calc(100vw / 39); --pad: calc(1.6 * var(--u)); --gap: calc(1.6 * var(--u)); } }
+
+.fanfare *, .fanfare *::before, .fanfare *::after { box-sizing: border-box; }
+.fanfare h1, .fanfare h2, .fanfare h3, .fanfare h4, .fanfare p, .fanfare ul, .fanfare li, .fanfare dl, .fanfare dd, .fanfare dt, .fanfare blockquote, .fanfare figure, .fanfare address { margin: 0; padding: 0; font-weight: inherit; list-style: none; font-style: normal; }
+.fanfare a { color: inherit; text-decoration: none; }
+.fanfare button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; }
+.fanfare img { display: block; max-width: none; }
+.fanfare .ff-serif { font-family: var(--ff-serif), Georgia, serif; font-weight: 300; }
+.fanfare .ff-ln { display: block; overflow: hidden; padding-bottom: 0.06em; margin-bottom: -0.06em; }
+.fanfare .ff-ln > span { display: block; }
+.fanfare .ff-note { font-size: calc(1.1 * var(--u)); text-transform: uppercase; letter-spacing: 0.06em; font-weight: 500; opacity: 0.6; }
+
+/* loader */
+.fanfare .ff-loader { position: fixed; inset: 0; z-index: 200; background: #f3efe9; pointer-events: none; }
+
+/* chrome */
+.fanfare .ff-logo {
+  position: fixed; z-index: 121; top: calc(1.8 * var(--u)); left: 50%; transform: translateX(-50%);
+  font-family: var(--ff-wide), sans-serif; font-weight: 800; font-variation-settings: "wdth" 125;
+  font-size: calc(2.5 * var(--u)); letter-spacing: -0.03em; line-height: 1; color: #f3efe9; mix-blend-mode: difference;
+}
+.fanfare .ff-logo span { display: block; }
+.fanfare .ff-head { position: fixed; z-index: 120; inset: 0 0 auto 0; height: calc(6 * var(--u)); pointer-events: none; }
+.fanfare .ff-tab {
+  position: absolute; top: 0; height: 100%; width: calc(16.35 * var(--u)); background: var(--lime); pointer-events: auto;
+  display: flex; align-items: center; gap: calc(2.4 * var(--u)); color: #141415;
+  font-size: calc(1.4 * var(--u)); font-weight: 500; letter-spacing: 0.02em; text-transform: uppercase; line-height: 1;
+}
+.fanfare .ff-tab-menu { left: 0; border-radius: 0 0 calc(2.4 * var(--u)) 0; padding-left: var(--pad); }
+.fanfare .ff-tab-proj { right: 0; border-radius: 0 0 0 calc(2.4 * var(--u)); justify-content: center; }
+.fanfare .ff-burger { position: relative; width: calc(3.2 * var(--u)); height: calc(0.8 * var(--u)); display: flex; flex-direction: column; justify-content: space-between; flex-shrink: 0; }
+.fanfare .ff-burger i { display: block; height: 1px; width: 100%; background: currentColor; transition: transform 0.5s var(--eo), width 0.5s var(--eo); }
+.fanfare .ff-tab.is-x .ff-burger i { position: absolute; top: 50%; left: 50%; width: calc(1.25 * var(--u) * 1.6); }
+.fanfare .ff-tab.is-x .ff-burger i:first-child { transform: translate(-50%, -50%) rotate(-45deg); }
+.fanfare .ff-tab.is-x .ff-burger i:last-child { transform: translate(-50%, -50%) rotate(45deg); }
+.fanfare .ff-roll { display: inline-grid; overflow: hidden; vertical-align: top; line-height: 1.15; }
+.fanfare .ff-roll > span { grid-area: 1 / 1; transition: transform 0.7s var(--eo); white-space: nowrap; }
+.fanfare .ff-roll-b { transform: translateY(105%); }
+.fanfare .ff-tab:hover .ff-roll-a, .fanfare .ff-btn:hover .ff-roll-a { transform: translateY(-105%); }
+.fanfare .ff-tab:hover .ff-roll-b, .fanfare .ff-btn:hover .ff-roll-b { transform: none; }
+
+.fanfare .ff-veil { position: fixed; inset: 0; z-index: 99; background: rgba(0, 0, 0, 0.32); opacity: 0; pointer-events: none; transition: opacity 0.8s var(--eio) 0.2s; }
+.fanfare.is-menu .ff-veil, .fanfare.is-contact .ff-veil { opacity: 1; pointer-events: auto; transition-delay: 0s; }
+
+.fanfare .ff-menu, .fanfare .ff-contact { position: fixed; inset: 0; z-index: 100; visibility: hidden; pointer-events: none; }
+.fanfare.is-menu .ff-menu, .fanfare.is-contact .ff-contact { pointer-events: auto; }
+.fanfare .ff-menu-wipe, .fanfare .ff-contact-wipe { position: absolute; inset: 0; background: var(--lime); }
+.fanfare .ff-menu-list { position: absolute; right: var(--pad); bottom: calc(1.4 * var(--u)); text-align: right; }
+.fanfare .ff-menu-list li { font-size: calc(8 * var(--u)); line-height: 0.88; letter-spacing: -0.03em; font-weight: 400; color: #101417; }
+.fanfare .ff-menu-list a { display: block; overflow: hidden; padding: 0.02em 0 0.16em; margin-bottom: -0.12em; transition: opacity 0.4s var(--eo); }
+.fanfare .ff-menu-list a span { display: block; transform: translateY(110%); transition: transform 0.45s var(--eio); }
+.fanfare.is-menu .ff-menu-list a span { transform: none; transition: transform 1s var(--eo) calc(0.35s + var(--i) * 0.045s); }
+.fanfare .ff-menu-list:hover a { opacity: 0.4; }
+.fanfare .ff-menu-list a:hover { opacity: 1; }
+.fanfare .ff-contact-in { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); width: calc(60 * var(--u)); text-align: center; }
+.fanfare .ff-contact-k { font-size: calc(3.6 * var(--u)); letter-spacing: -0.04em; }
+.fanfare .ff-contact-h { font-size: calc(8 * var(--u)); line-height: 1; letter-spacing: -0.03em; font-weight: 500; margin-top: calc(2.4 * var(--u)); }
+.fanfare .ff-contact-p { font-size: calc(2.4 * var(--u)); line-height: 1.4; font-weight: 300; margin: calc(3.2 * var(--u)) auto 0; max-width: calc(44 * var(--u)); }
+.fanfare .ff-contact-mail { display: inline-block; margin-top: calc(3.2 * var(--u)); font-size: calc(2.4 * var(--u)); font-weight: 500; border-bottom: 1px solid currentColor; }
+
+/* cursors */
+.fanfare .ff-play { position: fixed; left: 0; top: 0; z-index: 90; pointer-events: none; display: flex; flex-direction: column; align-items: center; gap: calc(0.8 * var(--u)); margin: calc(-2.4 * var(--u)) 0 0 calc(-2.4 * var(--u)); width: calc(4.8 * var(--u)); }
+.fanfare .ff-play-dot { width: calc(4.8 * var(--u)); height: calc(4.8 * var(--u)); border-radius: 50%; background: #fff; display: grid; place-items: center; transform: scale(0); transition: transform 0.6s var(--eo); }
+.fanfare .ff-play-dot svg { width: 40%; fill: #111; }
+.fanfare .ff-play-t { font-size: calc(1.2 * var(--u)); font-weight: 600; letter-spacing: 0.02em; text-transform: uppercase; color: #fff; opacity: 0; transform: translateY(100%); transition: 0.6s var(--eo); }
+.fanfare .ff-play.is-on .ff-play-dot { transform: none; }
+.fanfare .ff-play.is-on .ff-play-t { opacity: 1; transform: none; }
+.fanfare .ff-cursor { position: fixed; left: 0; top: 0; z-index: 90; pointer-events: none; width: calc(18 * var(--u)); height: calc(18 * var(--u)); margin: calc(-9 * var(--u)) 0 0 calc(-9 * var(--u)); }
+.fanfare .ff-cursor::before { content: ""; position: absolute; inset: 0; border-radius: 50%; background: var(--lime); transform: scale(0); transition: transform 0.5s var(--eo); }
+.fanfare .ff-cursor.is-on::before { transform: scale(1); }
+.fanfare .ff-cursor span { position: absolute; inset: 0; display: grid; place-items: center; font-size: calc(1.2 * var(--u)); font-weight: 600; letter-spacing: 0.02em; text-transform: uppercase; opacity: 0; transition: opacity 0.3s; }
+.fanfare .ff-cursor.is-on[data-dir="next"] .ff-cursor-n, .fanfare .ff-cursor.is-on[data-dir="prev"] .ff-cursor-p { opacity: 1; }
+
+/* hero */
+.fanfare .ff-hero { position: relative; height: 230vh; }
+.fanfare .ff-hero-pin { position: sticky; top: 0; height: 100vh; overflow: hidden; background: var(--cream); }
+.fanfare .ff-beams { position: absolute; inset: 0; }
+.fanfare .ff-hero-grid { position: absolute; inset: 0; display: grid; grid-template-rows: 1fr 1fr 1fr; padding: 0 var(--pad) var(--pad); }
+.fanfare .ff-hero-row { grid-row: 2; align-self: center; position: relative; z-index: 1; display: flex; justify-content: space-between; align-items: center; }
+.fanfare .ff-hero h1 { font-size: calc(4.8 * var(--u)); line-height: 1.1; letter-spacing: -0.02em; font-weight: 500; width: calc(42.1 * var(--u)); }
+.fanfare .ff-hero h2 { font-size: calc(2.4 * var(--u)); line-height: 1.4; font-weight: 300; width: calc(44 * var(--u)); }
+.fanfare .ff-hero-wm { grid-row: 3; align-self: end; width: 100%; height: auto; aspect-ratio: 1856 / 266; mix-blend-mode: overlay; overflow: visible; }
+.fanfare .ff-hero-wm text, .fanfare .ff-foot-wm { font-family: var(--ff-wide), sans-serif; font-weight: 800; font-variation-settings: "wdth" 125; }
+.fanfare .ff-hero-wm text { font-size: 336px; fill: #151515; }
+.fanfare .ff-mcard { display: none; }
+.fanfare .ff-card {
+  position: absolute; z-index: 2; left: 50%; top: 50%; width: calc(52.5 * var(--u)); height: calc(33.75 * var(--u));
+  border-radius: calc(2.4 * var(--u)); overflow: hidden; background: var(--ink); --cap: calc(1.95 * var(--u));
+  transform: translate(-50%, -50%) perspective(1400px) rotateX(calc(var(--rx, 0deg) * var(--tilt, 1))) rotateY(calc(var(--ry, 0deg) * var(--tilt, 1))) rotate(var(--rot, -2deg));
+  transition: --rx 0.3s; cursor: none;
+}
+.fanfare .ff-card-in { position: absolute; inset: 0; }
+.fanfare .ff-card-black { position: absolute; inset: 0; z-index: 4; display: grid; place-items: center; background: var(--ink); transition: opacity 0.9s var(--eo); }
+.fanfare .ff-card-black span { font-family: var(--ff-wide), sans-serif; font-weight: 800; font-variation-settings: "wdth" 125; font-size: calc(3 * var(--u)); letter-spacing: -0.03em; color: var(--lime); }
+.fanfare .ff-card-black.is-off { opacity: 0; }
+.fanfare .ff-reel, .fanfare .ff-wedge, .fanfare .ff-aerial { position: absolute; inset: 0; opacity: 0; transition: opacity 0.7s var(--eo); }
+.fanfare .ff-reel.is-on, .fanfare .ff-wedge.is-on, .fanfare .ff-aerial.is-on { opacity: 1; z-index: 1; }
+.fanfare .ff-reel img, .fanfare .ff-wedge img, .fanfare .ff-aerial img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.fanfare .ff-reel-cap { position: absolute; left: 0; right: 0; top: 50%; text-align: center; color: #fff; font-size: var(--cap); font-weight: 500; letter-spacing: -0.035em; line-height: 1; transform: translateY(-20%); opacity: 0; transition: transform 0.9s var(--eo), opacity 0.6s; }
+.fanfare .ff-reel.is-on .ff-reel-cap { transform: translateY(-50%); opacity: 1; }
+.fanfare .ff-wedge { background: var(--lilac); }
+.fanfare .ff-wedge-img { position: absolute; inset: 0; }
+.fanfare .ff-wedge-list { position: absolute; left: 0; right: 0; top: 0; text-align: center; }
+.fanfare .ff-wedge-list p { font-size: calc(16 * var(--u)); line-height: 0.95; letter-spacing: -0.035em; font-weight: 500; color: #ddd8ff; }
+.fanfare .ff-wedge-list p.is-hot { color: var(--lime); }
+.fanfare .ff-aerial-bar { position: absolute; right: var(--pad); bottom: calc(2.4 * var(--u)); width: calc(44 * var(--u)); display: flex; align-items: center; justify-content: space-between; color: #f3efeb; }
+.fanfare .ff-aerial-bar .ff-serif { font-size: calc(3.6 * var(--u)); letter-spacing: -0.04em; }
+.fanfare .ff-mute { display: flex; align-items: center; gap: calc(1.2 * var(--u)); font-size: calc(1.2 * var(--u)); font-weight: 600; text-transform: uppercase; letter-spacing: 0.02em; color: #fff; }
+.fanfare .ff-mute i { width: calc(4.8 * var(--u)); height: calc(4.8 * var(--u)); border-radius: 50%; background: #fff; }
+
+/* statement */
+.fanfare .ff-state { position: relative; height: 200vh; background: var(--lime); }
+.fanfare .ff-state-pin { position: sticky; top: 0; height: 100vh; display: grid; place-items: center; }
+.fanfare .ff-state-text {
+  width: calc(150 * var(--u)); text-align: center; font-size: calc(16 * var(--u)); line-height: 0.9; letter-spacing: -0.035em; font-weight: 500;
+  color: transparent; background-size: cover; background-position: 50% 0%; -webkit-background-clip: text; background-clip: text; padding-bottom: 0.1em;
+}
+.fanfare .ff-state-text span { display: block; }
+
+/* projects */
+.fanfare .ff-projects { position: relative; height: 100vh; overflow: hidden; background: #111; color: #fff; }
+@media (hover: hover) and (pointer: fine) { .fanfare .ff-projects { cursor: none; } }
+.fanfare .ff-slide { position: absolute; inset: 0; }
+.fanfare .ff-slide + .ff-slide { visibility: hidden; }
+.fanfare .ff-slide-clip { position: absolute; top: 0; bottom: 0; right: 0; width: 100%; overflow: hidden; }
+.fanfare .ff-slide-img { position: absolute; top: 0; right: 0; width: 100vw; height: 100%; object-fit: cover; }
+.fanfare .ff-slide-shade { position: absolute; inset: 0; background: linear-gradient(rgba(0,0,0,0.12), rgba(0,0,0,0.38)); }
+.fanfare .ff-mask { overflow: hidden; }
+.fanfare .ff-mask > span { display: block; }
+.fanfare .ff-slide-title { position: absolute; left: calc(var(--pad) + 4 * var(--col)); width: calc(8 * var(--col) - var(--gap)); top: calc(50% + 2.4 * var(--u)); font-size: calc(8 * var(--u)); line-height: 0.92; letter-spacing: -0.03em; font-weight: 500; padding-bottom: 0.08em; }
+.fanfare .ff-slide-meta > * { position: absolute; bottom: var(--pad); }
+.fanfare .ff-slide-meta .ff-serif { font-size: calc(3.6 * var(--u)); line-height: 1.1; letter-spacing: -0.04em; font-weight: 400; }
+.fanfare .ff-slide-meta .ff-serif:nth-child(1) { left: calc(var(--pad) + 4 * var(--col)); }
+.fanfare .ff-slide-meta .ff-serif:nth-child(2) { left: calc(var(--pad) + 6 * var(--col)); }
+.fanfare .ff-slide-desc { left: calc(var(--pad) + 9 * var(--col)); width: calc(3 * var(--col) - var(--gap)); font-size: calc(2.4 * var(--u)); line-height: 1.4; font-weight: 300; }
+.fanfare .ff-proj-k { position: absolute; z-index: 3; left: var(--pad); top: calc(50% + 2.4 * var(--u)); font-size: calc(3.6 * var(--u)); line-height: 1.12; letter-spacing: -0.04em; font-weight: 400; }
+.fanfare .ff-prog { position: absolute; z-index: 3; left: calc(var(--pad) + 4 * var(--col)); right: var(--pad); bottom: calc(9.6 * var(--u)); height: 1px; background: rgba(255,255,255,0.4); }
+.fanfare .ff-prog i { position: absolute; inset: 0; background: var(--lime); transform: scaleX(0); transform-origin: left; }
+.fanfare .ff-btn { display: inline-flex; align-items: center; background: #fff; color: var(--ink); border-radius: calc(0.8 * var(--u)); padding: calc(1.5 * var(--u)) calc(1.65 * var(--u)); font-size: calc(1.2 * var(--u)); font-weight: 500; letter-spacing: 0.02em; text-transform: uppercase; line-height: 1; transition: background 0.4s var(--eo), transform 0.4s var(--eo); }
+.fanfare .ff-btn:hover { background: var(--lime); transform: scale(1.06); }
+.fanfare .ff-proj-btn { position: absolute; z-index: 3; left: var(--pad); bottom: var(--pad); }
+.fanfare .ff-proj-arrows { display: none; }
+.fanfare .ff-sq { display: inline-grid; place-items: center; background: #fff; color: var(--ink); border-radius: calc(0.6 * var(--u)); width: calc(3.6 * var(--u)); height: calc(3.6 * var(--u)); transition: background 0.4s var(--eo); }
+.fanfare .ff-sq svg { width: 45%; }
+.fanfare .ff-sq:hover { background: var(--lime); }
+
+/* clients */
+.fanfare .ff-clients { position: relative; background: var(--ink); color: #fff; padding: 50vh var(--pad); display: grid; grid-template-columns: repeat(12, 1fr); column-gap: var(--gap); }
+.fanfare .ff-clients-k { grid-column: 1 / 5; grid-row: 1; position: sticky; top: 50%; align-self: start; transform: translateY(-50%); }
+.fanfare .ff-clients-k .ff-serif { font-size: calc(2.8 * var(--u)); letter-spacing: -0.03em; font-weight: 400; }
+.fanfare .ff-clients-k .ff-note { margin-top: calc(1.2 * var(--u)); }
+.fanfare .ff-clients-list { grid-column: 6 / 11; grid-row: 1; }
+.fanfare .ff-client { font-size: calc(6.4 * var(--u)); line-height: 1.02; letter-spacing: -0.025em; font-weight: 500; transition: color 0.35s var(--eo); }
+.fanfare .ff-client.is-on { color: var(--lime); }
+.fanfare .ff-clients-mark { grid-column: 11 / 13; grid-row: 1; position: sticky; top: 50%; align-self: start; height: calc(10 * var(--u)); transform: translateY(-50%); }
+.fanfare .ff-clients-mark span { position: absolute; right: 0; top: 50%; transform: translateY(-30%); opacity: 0; color: var(--lime); white-space: nowrap; transition: opacity 0.4s var(--eo), transform 0.6s var(--eo); }
+.fanfare .ff-clients-mark span.is-on { opacity: 1; transform: translateY(-50%); }
+.fanfare .ff-mk-a { font-family: var(--ff-wide), sans-serif; font-weight: 800; font-variation-settings: "wdth" 125; font-size: calc(2.4 * var(--u)); letter-spacing: -0.04em; text-transform: uppercase; }
+.fanfare .ff-mk-b { font-family: var(--ff-serif), serif; font-style: italic; font-size: calc(3.4 * var(--u)); letter-spacing: -0.03em; }
+.fanfare .ff-mk-c { font-size: calc(1.5 * var(--u)); font-weight: 600; letter-spacing: 0.24em; text-transform: uppercase; border: 1.5px solid currentColor; padding: 0.5em 0.8em; }
+.fanfare .ff-mk-d { font-size: calc(3 * var(--u)); font-weight: 300; letter-spacing: -0.04em; text-transform: lowercase; }
+
+/* services */
+.fanfare .ff-svcs { position: relative; background: var(--ink); }
+.fanfare .ff-svc { position: relative; height: 100vh; padding: calc(8 * var(--u)) var(--pad) var(--pad); display: grid; grid-template-columns: repeat(12, 1fr); column-gap: var(--gap); overflow: hidden; }
+.fanfare .ff-svc-l { grid-column: 1 / 9; display: flex; flex-direction: column; justify-content: space-between; height: 100%; }
+.fanfare .ff-svc-name, .fanfare .ff-svc-num { font-size: calc(16 * var(--u)); line-height: 0.9; letter-spacing: -0.03em; font-weight: 500; }
+.fanfare .ff-svc-row { display: flex; gap: var(--gap); max-width: calc(94.4 * var(--u) - var(--pad)); margin-top: min(calc(20.3 * var(--u)), 18.8vh); }
+.fanfare .ff-svc-num { flex: 1; }
+.fanfare .ff-svc-txt { flex: 1; padding-top: 0.6em; }
+.fanfare .ff-svc-sub { font-size: calc(4.8 * var(--u)); line-height: 1.16; letter-spacing: -0.035em; width: 105%; }
+.fanfare .ff-svc-body { font-size: calc(2.4 * var(--u)); line-height: 1.4; font-weight: 300; margin-top: calc(3.2 * var(--u)); max-width: calc(46 * var(--u)); }
+.fanfare .ff-svc-body-m { display: none; }
+.fanfare .ff-cta { display: inline-flex; align-items: center; gap: calc(3.2 * var(--u)); margin-left: calc(50.4 * var(--u) - var(--pad)); margin-bottom: calc(3 * var(--u)); font-size: calc(4.8 * var(--u)); font-weight: 500; letter-spacing: -0.02em; line-height: 1.1; white-space: nowrap; }
+.fanfare .ff-cta .ff-sq { width: calc(5.4 * var(--u)); height: calc(5.4 * var(--u)); border-radius: calc(0.8 * var(--u)); }
+.fanfare .ff-cta:hover .ff-sq { background: var(--ink); color: #fff; }
+.fanfare .ff-svc-img { grid-column: 9 / 13; align-self: start; aspect-ratio: 400 / 430; border-radius: calc(4 * var(--u)); overflow: hidden; }
+.fanfare .ff-svc-img img { width: 100%; height: 100%; object-fit: cover; }
+
+/* case notes */
+.fanfare .ff-notes { position: relative; z-index: 10; height: 220vh; background: var(--lilac); }
+.fanfare .ff-notes-pin { position: sticky; top: 0; height: 100vh; overflow: hidden; }
+.fanfare .ff-notes-sheet { position: absolute; inset: 0; background: var(--paper); clip-path: polygon(0% 50%, 110% 50%, 0% 50%, 0% 100%, 0% 0%); }
+.fanfare .ff-note-slide { position: absolute; inset: 0; opacity: 0; transition: opacity 0.6s var(--eo); pointer-events: none; }
+.fanfare .ff-note-slide.is-on { opacity: 1; pointer-events: auto; }
+.fanfare .ff-notes-meta { position: absolute; left: var(--pad); top: calc(10.4 * var(--u)); display: grid; grid-template-columns: repeat(4, calc(2 * var(--col))); }
+.fanfare .ff-notes-meta dt { font-size: calc(1.1 * var(--u)); font-weight: 500; letter-spacing: 0.04em; text-transform: uppercase; }
+.fanfare .ff-notes-meta dd { font-size: calc(2.4 * var(--u)); font-weight: 300; margin-top: calc(0.6 * var(--u)); }
+.fanfare .ff-notes-q { position: absolute; left: var(--pad); top: 50%; transform: translateY(-50%); width: calc(64 * var(--u)); font-size: calc(4.5 * var(--u)); line-height: 1.3; letter-spacing: -0.035em; }
+.fanfare .ff-notes-who { position: absolute; left: calc(var(--pad) + 4 * var(--col)); top: 50%; transform: translateY(-50%); display: flex; flex-direction: column; gap: calc(0.6 * var(--u)); }
+.fanfare .ff-notes-who b { font-size: calc(2.4 * var(--u)); font-weight: 500; }
+.fanfare .ff-notes-who span { font-size: calc(1.6 * var(--u)); font-weight: 400; opacity: 0.7; }
+.fanfare .ff-notes-mark { position: absolute; left: calc(var(--pad) + 8 * var(--col)); top: 50%; transform: translateY(-50%) rotate(-6deg); font-family: var(--ff-wide), sans-serif; font-weight: 800; font-variation-settings: "wdth" 125; font-size: calc(2.2 * var(--u)); line-height: 0.95; letter-spacing: -0.03em; text-transform: uppercase; text-align: center; }
+.fanfare .ff-notes-img { position: absolute; right: var(--pad); top: 50%; transform: translateY(-50%); width: calc(12.3 * var(--u)); height: calc(12.3 * var(--u)); object-fit: cover; border-radius: calc(0.8 * var(--u)); }
+.fanfare .ff-notes-nav { position: absolute; left: var(--pad); bottom: var(--pad); display: flex; gap: calc(0.8 * var(--u)); }
+.fanfare .ff-notes-count { position: absolute; left: calc(var(--pad) + 2 * var(--col)); bottom: calc(var(--pad) + 0.8 * var(--u)); font-size: calc(1.2 * var(--u)); font-weight: 500; }
+.fanfare .ff-notes-btn { position: absolute; right: var(--pad); bottom: var(--pad); }
+
+/* stats */
+.fanfare .ff-stats { position: relative; height: 400vh; background: var(--paper); }
+.fanfare .ff-stats-pin { position: sticky; top: 0; height: 100vh; overflow: hidden; }
+.fanfare .ff-stat-kicker { position: absolute; left: 0; right: 0; top: calc(50% - 30 * var(--u)); text-align: center; font-size: calc(2.8 * var(--u)); letter-spacing: -0.03em; font-weight: 400; }
+.fanfare .ff-stat-col { position: absolute; left: 0; width: 100%; top: calc(50% - 18 * var(--u)); text-align: center; will-change: transform; }
+.fanfare .ff-stat-col p { height: calc(36 * var(--u)); display: flex; align-items: center; justify-content: center; font-size: calc(24 * var(--u)); line-height: 1; letter-spacing: -0.05em; font-weight: 500; }
+.fanfare .ff-stat-col sup { font-size: 0.3em; line-height: 0; align-self: flex-start; margin-top: calc(7 * var(--u)); margin-left: 0.08em; letter-spacing: 0; }
+.fanfare .ff-stat-col-out { color: #fff; }
+.fanfare .ff-stat-col-in { color: var(--lime); }
+.fanfare .ff-stat-card { position: absolute; z-index: 2; left: 50%; top: 50%; width: calc(60 * var(--u)); height: calc(40 * var(--u)); border-radius: calc(2.4 * var(--u)); overflow: hidden; transform: translate(-50%, -50%) rotate(-4deg); background: #ccc; }
+.fanfare .ff-stat-card > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity 0.6s var(--eo); }
+.fanfare .ff-stat-card > img.is-on { opacity: 1; }
+.fanfare .ff-stat-inner { position: absolute; left: 50%; top: 50%; width: 100vw; height: 100vh; margin: -50vh 0 0 -50vw; transform: rotate(4deg); pointer-events: none; }
+.fanfare .ff-stat-l, .fanfare .ff-stat-r { position: absolute; top: 50%; transform: translateY(-50%); width: calc(3 * var(--col) - var(--gap)); text-align: center; }
+.fanfare .ff-stat-l { left: var(--pad); height: calc(12 * var(--u)); }
+.fanfare .ff-stat-r { right: var(--pad); height: calc(10 * var(--u)); }
+.fanfare .ff-stat-l p, .fanfare .ff-stat-r p { position: absolute; left: 0; right: 0; top: 50%; transform: translateY(-30%); opacity: 0; transition: opacity 0.5s var(--eo), transform 0.7s var(--eo); }
+.fanfare .ff-stat-l p.is-on, .fanfare .ff-stat-r p.is-on { opacity: 1; transform: translateY(-50%); }
+.fanfare .ff-stat-l p { font-size: calc(4.8 * var(--u)); line-height: 1.05; letter-spacing: -0.03em; font-weight: 500; }
+.fanfare .ff-stat-r p { font-size: calc(2.2 * var(--u)); line-height: 1.4; font-weight: 300; padding: 0 calc(3 * var(--u)); }
+.fanfare .ff-stat-note { position: absolute; left: var(--pad); bottom: var(--pad); }
+.fanfare .ff-stats-m { display: none; }
+
+/* cities */
+.fanfare .ff-cities { position: relative; background: var(--violet); display: grid; grid-template-columns: repeat(12, 1fr); column-gap: var(--gap); padding: 0 var(--pad); }
+.fanfare .ff-cities-list { grid-column: 1 / 7; grid-row: 1; padding: calc(10 * var(--u)) 0 calc(14 * var(--u)); }
+.fanfare .ff-cities-list li { font-size: calc(16 * var(--u)); line-height: 0.98; letter-spacing: -0.035em; font-weight: 500; color: var(--lime); }
+.fanfare .ff-cities-side { grid-column: 7 / 13; grid-row: 1; position: sticky; top: 0; height: 100vh; align-self: start; }
+.fanfare .ff-cities-txt { padding-top: calc(10 * var(--u)); width: calc(4 * var(--col)); }
+.fanfare .ff-cities-txt h3 { font-size: calc(4.8 * var(--u)); line-height: 1; letter-spacing: -0.03em; font-weight: 500; }
+.fanfare .ff-cities-txt p { font-size: calc(2 * var(--u)); line-height: 1.4; font-weight: 300; margin-top: calc(2.4 * var(--u)); max-width: calc(46 * var(--u)); }
+.fanfare .ff-globe { position: absolute; right: calc(-6 * var(--u)); bottom: calc(-22 * var(--u)); width: calc(88 * var(--u)); height: calc(88 * var(--u)); }
+.fanfare .ff-cities-m { display: none; }
+
+/* journal */
+.fanfare .ff-journal { position: relative; isolation: isolate; background: var(--paper); padding: calc(16 * var(--u)) var(--pad); }
+.fanfare .ff-journal::before { content: ""; position: absolute; inset: 0; z-index: 1; background: rgba(0, 0, 0, 0.55); opacity: 0; pointer-events: none; transition: opacity 0.6s var(--eo); }
+.fanfare .ff-journal.is-dim::before { opacity: 1; }
+.fanfare .ff-journal-head { display: grid; grid-template-columns: repeat(12, 1fr); column-gap: var(--gap); }
+.fanfare .ff-journal-head h3 { grid-column: 1 / 8; font-size: calc(16 * var(--u)); line-height: 0.9; letter-spacing: -0.04em; font-weight: 500; }
+.fanfare .ff-journal-side { grid-column: 8 / 11; padding-top: calc(1 * var(--u)); }
+.fanfare .ff-journal-side p { font-size: calc(2 * var(--u)); line-height: 1.4; font-weight: 300; margin-bottom: calc(2.4 * var(--u)); }
+.fanfare .ff-journal-list { display: grid; grid-template-columns: repeat(12, 1fr); column-gap: var(--gap); margin-top: calc(12 * var(--u)); }
+.fanfare .ff-journal-btn-m { display: none; }
+.fanfare .ff-post { position: relative; display: block; grid-column: span 3; min-height: calc(30 * var(--u)); }
+.fanfare .ff-post:nth-child(1) { grid-column: 2 / 5; }
+.fanfare .ff-post:nth-child(2) { grid-column: 6 / 9; }
+.fanfare .ff-post:nth-child(3) { grid-column: 10 / 13; }
+.fanfare .ff-post-dot { position: absolute; left: calc(-7.2 * var(--u)); top: calc(0.4 * var(--u)); width: calc(4.8 * var(--u)); height: calc(4.8 * var(--u)); border-radius: 50%; background: var(--c); transition: opacity 0.3s; }
+.fanfare .ff-post-circle { position: absolute; z-index: -1; left: calc(-4.8 * var(--u)); top: calc(2.8 * var(--u)); width: calc(4.8 * var(--u)); height: calc(4.8 * var(--u)); border-radius: 50%; background: var(--c); transform: translate(-50%, -50%); opacity: 0; transition: width 0.4s var(--eio), height 0.4s var(--eio), left 0.8s var(--eo), top 0.8s var(--eo), opacity 0.2s 0.3s; }
+.fanfare .ff-post-in { position: relative; display: block; }
+.fanfare .ff-post-date { display: block; font-size: calc(1.1 * var(--u)); font-weight: 500; letter-spacing: 0.02em; }
+.fanfare .ff-post-t { display: block; margin-top: calc(1.6 * var(--u)); font-size: calc(3.2 * var(--u)); line-height: 1.08; letter-spacing: -0.035em; }
+.fanfare .ff-post-b { display: block; font-size: calc(1.5 * var(--u)); line-height: 1.4; font-weight: 300; margin-top: calc(2.4 * var(--u)); max-height: 0; overflow: hidden; opacity: 0; transition: opacity 0.4s, max-height 0.6s var(--eo); }
+@media (hover: hover) and (min-width: 768px) {
+  .fanfare .ff-post:hover { z-index: 3; }
+  .fanfare .ff-post:hover .ff-post-circle { opacity: 1; width: calc(72.3 * var(--u)); height: calc(72.3 * var(--u)); left: 50%; top: 50%; transition: width 0.4s var(--eio), height 0.4s var(--eio), left 0.8s var(--eo), top 0.8s var(--eo), opacity 0.1s; }
+  .fanfare .ff-post:hover .ff-post-dot { opacity: 0; }
+  .fanfare .ff-post:hover .ff-post-t { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.12em; }
+  .fanfare .ff-post:hover .ff-post-b { max-height: 20em; opacity: 1; }
+}
+
+/* contact */
+.fanfare .ff-hello { position: sticky; top: 0; z-index: 0; height: 100vh; overflow: hidden; display: grid; place-items: center; }
+.fanfare .ff-hello img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.fanfare .ff-hello::before { content: ""; position: absolute; inset: 0; z-index: 1; background: rgba(20, 14, 8, 0.28); }
+.fanfare .ff-hello-t { z-index: 2; }
+.fanfare .ff-hello-t { position: relative; font-size: calc(16 * var(--u)); line-height: 1; letter-spacing: -0.04em; font-weight: 500; color: var(--lime); padding-bottom: 0.04em; border-bottom: calc(0.3 * var(--u)) solid var(--lime); transition: transform 0.6s var(--eo); }
+.fanfare .ff-hello-t:hover { transform: scale(1.04); }
+
+/* footer */
+.fanfare .ff-foot { position: relative; z-index: 1; min-height: 100vh; background: var(--ink); color: #fff; padding: calc(6.4 * var(--u)) var(--pad) 0; display: flex; flex-direction: column; overflow: hidden; }
+.fanfare .ff-foot-grid { display: grid; grid-template-columns: repeat(12, 1fr); column-gap: var(--gap); }
+.fanfare .ff-foot-badge { grid-column: 1 / 3; width: calc(7.2 * var(--u)); height: calc(7.2 * var(--u)); border-radius: 50%; border: 1.5px solid var(--lime); display: grid; place-items: center; font-family: var(--ff-wide), sans-serif; font-weight: 800; font-variation-settings: "wdth" 125; font-size: calc(2 * var(--u)); color: var(--lime); }
+.fanfare .ff-foot-main { grid-column: 3 / 9; }
+.fanfare .ff-foot-h { font-size: calc(4.8 * var(--u)); line-height: 1.05; letter-spacing: -0.03em; font-weight: 500; }
+.fanfare .ff-foot-main address { margin-top: calc(6.4 * var(--u)); font-size: calc(1.5 * var(--u)); line-height: 1.5; font-weight: 300; }
+.fanfare .ff-foot-col { grid-column: span 2; display: flex; flex-direction: column; }
+.fanfare .ff-foot-k { font-size: calc(1.1 * var(--u)); font-weight: 500; letter-spacing: 0.04em; text-transform: uppercase; margin-bottom: calc(2.4 * var(--u)); }
+.fanfare .ff-foot-col a { font-size: calc(2.7 * var(--u)); line-height: 1.16; letter-spacing: -0.02em; transition: opacity 0.3s; }
+.fanfare .ff-foot-col:hover a { opacity: 0.45; }
+.fanfare .ff-foot-col a:hover { opacity: 1; }
+.fanfare .ff-foot-legal { margin-top: auto; padding-top: calc(8 * var(--u)); display: flex; gap: calc(2.4 * var(--u)); font-size: calc(1.1 * var(--u)); font-weight: 500; letter-spacing: 0.04em; text-transform: uppercase; }
+.fanfare .ff-foot-copy { margin-left: auto; text-transform: none; letter-spacing: 0; font-weight: 400; opacity: 0.75; }
+.fanfare .ff-foot-wm {
+  margin: calc(1.6 * var(--u)) -20vw 0; text-align: center; white-space: nowrap; font-size: calc(27 * var(--u)); line-height: 0.82; letter-spacing: -0.04em;
+  color: transparent; background: linear-gradient(90deg, var(--ink) 18%, #c8e486 34%, var(--lime) 45%, var(--lime) 60%, #c8e486 70%, var(--ink) 84%); -webkit-background-clip: text; background-clip: text;
+}
+
+/* tablet */
+@media (max-width: 1199px) and (min-width: 768px) {
+  .fanfare .ff-svc-name, .fanfare .ff-svc-num { font-size: calc(13 * var(--u)); }
+}
+
+/* phone */
+@media (max-width: 767px) {
+  .fanfare .ff-logo { left: var(--pad); top: calc(1.5 * var(--u)); transform: none; font-size: calc(2.1 * var(--u)); }
+  .fanfare .ff-head { height: calc(4.2 * var(--u)); }
+  .fanfare .ff-tab-proj { display: none; }
+  .fanfare .ff-tab-menu { left: auto; right: 0; width: calc(7.5 * var(--u)); padding: 0; justify-content: center; border-radius: 0 0 0 calc(1.6 * var(--u)); }
+  .fanfare .ff-tab-label { display: none; }
+  .fanfare .ff-burger { width: calc(2.4 * var(--u)); height: calc(0.6 * var(--u)); }
+  .fanfare .ff-tab.is-x .ff-burger i { width: calc(1.6 * var(--u)); }
+  .fanfare .ff-menu-list { right: var(--pad); bottom: calc(3.2 * var(--u)); }
+  .fanfare .ff-menu-list li { font-size: calc(5.6 * var(--u)); }
+  .fanfare .ff-contact-in { width: calc(100% - 2 * var(--pad)); }
+  .fanfare .ff-contact-h { font-size: calc(4.8 * var(--u)); }
+  .fanfare .ff-contact-p, .fanfare .ff-contact-mail { font-size: calc(1.7 * var(--u)); }
+  .fanfare .ff-contact-k { font-size: calc(2.4 * var(--u)); }
+  .fanfare .ff-play, .fanfare .ff-cursor { display: none; }
+
+  .fanfare .ff-hero { height: 100svh; }
+  .fanfare .ff-hero-pin { position: relative; height: 100svh; }
+  .fanfare .ff-hero-grid { grid-template-rows: 1fr auto 1fr; padding: calc(1.6 * var(--u)) var(--pad); }
+  .fanfare .ff-hero-row { flex-direction: column; gap: calc(2.6 * var(--u)); }
+  .fanfare .ff-hero h1 { width: 100%; text-align: center; font-size: calc(4.6 * var(--u)); }
+  .fanfare .ff-hero h2 { width: 100%; text-align: center; font-size: calc(1.75 * var(--u)); line-height: 1.3; }
+  .fanfare .ff-hero h2 .ff-ln { display: inline; }
+  .fanfare .ff-hero h2 .ff-ln > span { display: inline; }
+  .fanfare .ff-mcard { display: block; position: relative; width: 100%; aspect-ratio: 16 / 9; border-radius: calc(1.6 * var(--u)); overflow: hidden; background: var(--ink); }
+  .fanfare .ff-mcard img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity 0.8s; }
+  .fanfare .ff-mcard img.is-on { opacity: 1; }
+  .fanfare .ff-card { display: none; }
+
+  .fanfare .ff-state { height: auto; }
+  .fanfare .ff-state-pin { position: relative; height: auto; min-height: 100svh; padding: calc(8 * var(--u)) var(--pad); }
+  .fanfare .ff-state-text { width: 100%; font-size: calc(5 * var(--u)); line-height: 0.95; }
+  .fanfare .ff-state-text span { display: inline; }
+
+  .fanfare .ff-projects { height: 100svh; }
+  .fanfare .ff-proj-k { top: calc(12 * var(--u)); font-size: calc(2.2 * var(--u)); }
+  .fanfare .ff-proj-k br { display: none; }
+  .fanfare .ff-slide-title { left: var(--pad); right: var(--pad); width: auto; top: calc(15.6 * var(--u)); font-size: calc(3.4 * var(--u)); line-height: 1; }
+  .fanfare .ff-slide-meta .ff-serif { bottom: auto; top: calc(32 * var(--u)); font-size: calc(2.2 * var(--u)); }
+  .fanfare .ff-slide-meta .ff-serif:nth-child(1) { left: var(--pad); }
+  .fanfare .ff-slide-meta .ff-serif:nth-child(2) { left: 50%; }
+  .fanfare .ff-slide-desc { left: var(--pad); right: var(--pad); width: auto; bottom: calc(9.6 * var(--u)); font-size: calc(1.7 * var(--u)); }
+  .fanfare .ff-prog { left: var(--pad); bottom: calc(7.6 * var(--u)); }
+  .fanfare .ff-proj-btn { bottom: calc(1.6 * var(--u)); }
+  .fanfare .ff-proj-arrows { display: flex; gap: calc(0.6 * var(--u)); position: absolute; z-index: 3; right: var(--pad); bottom: calc(1.6 * var(--u)); }
+  .fanfare .ff-proj-arrows .ff-sq, .fanfare .ff-notes-nav .ff-sq { width: calc(4.2 * var(--u)); height: calc(4.2 * var(--u)); }
+  .fanfare .ff-btn { font-size: calc(1.2 * var(--u)); padding: calc(1.5 * var(--u)) calc(1.6 * var(--u)); }
+
+  .fanfare .ff-clients { display: block; padding: calc(10 * var(--u)) var(--pad); }
+  .fanfare .ff-clients-k { position: static; transform: none; margin-bottom: calc(6.4 * var(--u)); }
+  .fanfare .ff-clients-k .ff-serif { font-size: calc(2.2 * var(--u)); }
+  .fanfare .ff-client { font-size: calc(3.3 * var(--u)); line-height: 1.12; }
+  .fanfare .ff-clients-mark { display: none; }
+
+  .fanfare .ff-svc { height: auto; display: flex; flex-direction: column; padding: calc(8 * var(--u)) var(--pad); }
+  .fanfare .ff-svc-l { display: contents; }
+  .fanfare .ff-svc-name { order: 1; font-size: calc(5 * var(--u)); padding-bottom: calc(4.8 * var(--u)); }
+  .fanfare .ff-svc-row { order: 2; margin-top: 0; max-width: none; }
+  .fanfare .ff-svc-num { font-size: calc(5 * var(--u)); flex: 0 0 calc(10.4 * var(--u)); }
+  .fanfare .ff-svc-txt { padding-top: 0.1em; }
+  .fanfare .ff-svc-sub { font-size: calc(2.7 * var(--u)); width: auto; }
+  .fanfare .ff-svc-txt .ff-svc-body { display: none; }
+  .fanfare .ff-svc-img { order: 3; width: 60%; margin: calc(4.4 * var(--u)) 0 0 auto; aspect-ratio: 232 / 250; border-radius: calc(1.6 * var(--u)); }
+  .fanfare .ff-svc-body-m { order: 4; display: block; font-size: calc(1.7 * var(--u)); margin-top: calc(3 * var(--u)); }
+  .fanfare .ff-cta { order: 5; margin: calc(6.4 * var(--u)) 0 0; font-size: calc(2.8 * var(--u)); gap: calc(1.6 * var(--u)); }
+  .fanfare .ff-cta .ff-sq { width: calc(5 * var(--u)); height: calc(5 * var(--u)); }
+
+  .fanfare .ff-notes { height: auto; }
+  .fanfare .ff-notes-pin { position: relative; height: auto; }
+  .fanfare .ff-notes-sheet { position: relative; clip-path: none; padding: calc(8 * var(--u)) var(--pad) calc(6 * var(--u)); }
+  .fanfare .ff-note-slide { position: relative; display: none; opacity: 1; text-align: center; }
+  .fanfare .ff-note-slide.is-on { display: flex; flex-direction: column; align-items: center; }
+  .fanfare .ff-notes-meta, .fanfare .ff-notes-q, .fanfare .ff-notes-who, .fanfare .ff-notes-mark, .fanfare .ff-notes-img { position: static; transform: none; }
+  .fanfare .ff-notes-meta { grid-template-columns: 1fr 1fr; gap: calc(2.4 * var(--u)); width: 100%; text-align: left; }
+  .fanfare .ff-notes-meta dd { font-size: calc(1.8 * var(--u)); }
+  .fanfare .ff-notes-q { width: 100%; font-size: calc(2.8 * var(--u)); margin-top: calc(8 * var(--u)); }
+  .fanfare .ff-notes-mark { margin-top: calc(6 * var(--u)); font-size: calc(1.8 * var(--u)); transform: rotate(-6deg); }
+  .fanfare .ff-notes-who { margin-top: calc(4 * var(--u)); align-items: center; }
+  .fanfare .ff-notes-who b { font-size: calc(1.8 * var(--u)); }
+  .fanfare .ff-notes-who span { font-size: calc(1.4 * var(--u)); }
+  .fanfare .ff-notes-img { margin-top: calc(3.2 * var(--u)); width: calc(6.4 * var(--u)); height: calc(6.4 * var(--u)); }
+  .fanfare .ff-notes-nav, .fanfare .ff-notes-count, .fanfare .ff-notes-btn { position: static; }
+  .fanfare .ff-notes-sheet { display: flex; flex-wrap: wrap; align-items: center; gap: calc(1.2 * var(--u)); }
+  .fanfare .ff-note-slide.is-on { flex: 0 0 100%; margin-bottom: calc(4 * var(--u)); }
+  .fanfare .ff-notes-btn { order: 1; flex: 0 0 auto; }
+  .fanfare .ff-notes-count { order: 2; flex: 1; text-align: center; }
+  .fanfare .ff-notes-nav { order: 3; }
+
+  .fanfare .ff-stats { height: auto; }
+  .fanfare .ff-stats-pin { display: none; }
+  .fanfare .ff-stats-m { display: block; padding: calc(6 * var(--u)) 0 calc(8 * var(--u)) var(--pad); }
+  .fanfare .ff-stat-kicker-m { font-size: calc(2.2 * var(--u)); letter-spacing: -0.03em; font-weight: 400; }
+  .fanfare .ff-stats-row { display: flex; gap: calc(2.4 * var(--u)); overflow-x: auto; scroll-snap-type: x mandatory; padding: calc(4 * var(--u)) var(--pad) calc(3 * var(--u)) 0; scrollbar-width: none; }
+  .fanfare .ff-stat-m { flex: 0 0 calc(26.5 * var(--u)); scroll-snap-align: start; }
+  .fanfare .ff-stat-m-n { font-size: calc(9.4 * var(--u)); line-height: 1; letter-spacing: -0.05em; font-weight: 500; }
+  .fanfare .ff-stat-m-n sup { font-size: 0.32em; vertical-align: top; line-height: 1; }
+  .fanfare .ff-stat-m img { width: 100%; aspect-ratio: 265 / 167; object-fit: cover; border-radius: calc(1.6 * var(--u)); margin-top: calc(0.4 * var(--u)); }
+  .fanfare .ff-stat-m-l { font-size: calc(3.2 * var(--u)); letter-spacing: -0.03em; font-weight: 500; margin-top: calc(2.4 * var(--u)); }
+  .fanfare .ff-stat-m-d { font-size: calc(1.7 * var(--u)); line-height: 1.35; font-weight: 300; margin-top: calc(1 * var(--u)); }
+
+  .fanfare .ff-cities { display: block; padding: 0; }
+  .fanfare .ff-cities-list, .fanfare .ff-globe { display: none; }
+  .fanfare .ff-cities-side { position: static; height: auto; }
+  .fanfare .ff-cities-txt { width: auto; padding: calc(8 * var(--u)) var(--pad) 0; }
+  .fanfare .ff-cities-txt h3 { font-size: calc(3.4 * var(--u)); }
+  .fanfare .ff-cities-txt p { font-size: calc(1.7 * var(--u)); }
+  .fanfare .ff-cities-m { display: block; padding: calc(6.4 * var(--u)) var(--pad) 0; overflow: hidden; }
+  .fanfare .ff-regions li { position: relative; padding-left: calc(3.4 * var(--u)); margin-bottom: calc(2.8 * var(--u)); }
+  .fanfare .ff-regions li::before { content: ""; position: absolute; left: 0; top: calc(0.9 * var(--u)); width: calc(1.8 * var(--u)); height: calc(1.8 * var(--u)); border-radius: 50%; background: rgba(255,255,255,0.18); }
+  .fanfare .ff-regions li.is-on::before { background: var(--lime); }
+  .fanfare .ff-regions .ff-serif { font-size: calc(2.2 * var(--u)); text-decoration: underline; text-underline-offset: 0.15em; font-weight: 400; }
+  .fanfare .ff-regions span { display: block; margin-top: calc(1 * var(--u)); font-size: calc(1.3 * var(--u)); line-height: 1.4; }
+  .fanfare .ff-regions li:not(.is-on) span { display: none; }
+  .fanfare .ff-globe-m { display: block; width: calc(36 * var(--u)); height: calc(36 * var(--u)); margin: calc(2 * var(--u)) auto calc(-8 * var(--u)); }
+
+  .fanfare .ff-journal { padding: calc(8 * var(--u)) var(--pad); }
+  .fanfare .ff-journal-head { display: block; }
+  .fanfare .ff-journal-head h3 { font-size: calc(5 * var(--u)); }
+  .fanfare .ff-journal-side { padding-top: calc(4 * var(--u)); }
+  .fanfare .ff-journal-side p { font-size: calc(1.7 * var(--u)); }
+  .fanfare .ff-journal-side .ff-btn { display: none; }
+  .fanfare .ff-journal-list { display: block; margin-top: calc(6.4 * var(--u)); }
+  .fanfare .ff-post { min-height: 0; padding-left: calc(6.2 * var(--u)); margin-bottom: calc(4 * var(--u)); }
+  .fanfare .ff-post-dot { left: 0; top: 0; }
+  .fanfare .ff-post-circle { display: none; }
+  .fanfare .ff-post-t { font-size: calc(2.3 * var(--u)); margin-top: calc(1 * var(--u)); }
+  .fanfare .ff-journal-btn-m { display: flex; justify-content: center; width: 100%; padding: calc(1.6 * var(--u)); }
+
+  .fanfare .ff-hello { height: 100svh; }
+  .fanfare .ff-hello-t { font-size: calc(5.2 * var(--u)); }
+
+  .fanfare .ff-foot { min-height: 0; padding-top: calc(3 * var(--u)); }
+  .fanfare .ff-foot-grid { grid-template-columns: calc(10.8 * var(--u)) 1fr; row-gap: calc(8 * var(--u)); column-gap: calc(1.6 * var(--u)); }
+  .fanfare .ff-foot-badge { grid-column: 1; width: calc(6.4 * var(--u)); height: calc(6.4 * var(--u)); font-size: calc(1.6 * var(--u)); }
+  .fanfare .ff-foot-main { grid-column: 2; }
+  .fanfare .ff-foot-h { font-size: calc(3.2 * var(--u)); }
+  .fanfare .ff-foot-main address { font-size: calc(1.4 * var(--u)); margin-top: calc(4 * var(--u)); }
+  .fanfare .ff-foot-col { grid-column: 1 / -1; display: grid; grid-template-columns: calc(10.8 * var(--u)) 1fr; column-gap: calc(1.6 * var(--u)); }
+  .fanfare .ff-foot-k { grid-column: 1; grid-row: 1 / 20; font-size: calc(1.2 * var(--u)); padding-top: 0.5em; }
+  .fanfare .ff-foot-col a { grid-column: 2; font-size: calc(2.2 * var(--u)); }
+  .fanfare .ff-foot-legal { flex-direction: column; gap: calc(0.8 * var(--u)); padding-left: calc(12.4 * var(--u)); padding-top: calc(6 * var(--u)); font-size: calc(1.2 * var(--u)); }
+  .fanfare .ff-foot-copy { margin: calc(1.6 * var(--u)) 0 0; font-size: calc(1.3 * var(--u)); line-height: 1.4; }
+  .fanfare .ff-foot-wm { font-size: calc(10 * var(--u)); margin: calc(4 * var(--u)) -20vw calc(3 * var(--u)); }
+}
+
+/* reduced motion: static layouts */
+.fanfare.ff-rm .ff-hero { height: 100vh; }
+.fanfare.ff-rm .ff-state { height: 100vh; }
+.fanfare.ff-rm .ff-notes { height: 100vh; }
+.fanfare.ff-rm .ff-notes-sheet { clip-path: none; }
+.fanfare.ff-rm .ff-stats { height: auto; }
+.fanfare.ff-rm .ff-stats-pin { display: none; }
+.fanfare.ff-rm .ff-stats-m { display: block; padding: calc(8 * var(--u)) var(--pad); }
+.fanfare.ff-rm .ff-stats-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--gap); margin-top: calc(4 * var(--u)); }
+.fanfare.ff-rm .ff-stat-m img { width: 100%; aspect-ratio: 265 / 167; object-fit: cover; border-radius: calc(1.6 * var(--u)); }
+.fanfare.ff-rm .ff-stat-m-n { font-size: calc(9 * var(--u)); font-weight: 500; letter-spacing: -0.05em; }
+.fanfare.ff-rm .ff-stat-m-l { font-size: calc(3.2 * var(--u)); font-weight: 500; margin-top: calc(1.6 * var(--u)); }
+@media (max-width: 767px) { .fanfare.ff-rm .ff-hero { height: 100svh; } .fanfare.ff-rm .ff-stats-row { display: flex; } }
+@media (prefers-reduced-motion: reduce) {
+  .fanfare *, .fanfare *::before, .fanfare *::after { transition-duration: 0.01s !important; }
+}
