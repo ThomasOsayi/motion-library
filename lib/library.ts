@@ -1162,4 +1162,21 @@ export const REPLICAS: Replica[] = [
     thumb: "/ashgrove/thumb.jpg",
     added: "2026-12-04",
   },
+  {
+    slug: "quarry",
+    name: "Quarry",
+    reference: "https://moto-card.com/",
+    category: "Fintech / Members card",
+    stack: ["Next.js", "GSAP ScrollTrigger", "Lenis", "three.js", "Canvas 2D"],
+    techniques: [
+      "Brushed-metal three.js card on a plinth that lifts, turns over and stands up on a pinned scroll",
+      "Photo tiles that fly toward the viewer in CSS 3D depth behind the card",
+      "Dotted globe drawn on canvas from Natural Earth land points, spun by scroll, with booking chips",
+      "Two columns of amounts running in opposite directions behind a headline",
+      "Concierge photo that opens from an inset on a pin",
+      "Hover list that swaps a photo preview, accordion FAQ",
+    ],
+    thumb: "/quarry/thumb.jpg",
+    added: "2026-12-04",
+  },
 ];
