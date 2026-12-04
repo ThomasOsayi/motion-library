@@ -1587,4 +1587,21 @@ export const REPLICAS: Replica[] = [
     thumb: "/noravale/thumb.jpg",
     added: "2026-12-04",
   },
+  {
+    slug: "bellbird",
+    name: "Club Bellbird",
+    reference: "https://clubcharlestown.com.au/",
+    category: "Hospitality / Community club",
+    stack: ["Next.js", "GSAP ScrollTrigger", "Lenis", "CSS scroll snap"],
+    techniques: [
+      "Two-tier sticky header whose top bar tucks away on scroll",
+      "Inset hero card with a settling photo and an oval sister-venue badge springing in",
+      "Word band that runs on its own and speeds up with scroll velocity",
+      "Arch and quarter-round photos opening upward with a slow image settle",
+      "Snapping events carousel with autoplay and dots, typographic sample posters",
+      "Pill call-to-action that widens into place and a staggered photo strip with parallax",
+    ],
+    thumb: "/bellbird/thumb.jpg",
+    added: "2026-12-04",
+  },
 ];
