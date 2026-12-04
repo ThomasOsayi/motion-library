@@ -118,6 +118,7 @@ public/<slug>/thumb.jpg      Index thumbnail (also the book cover)
 | 80 | The Juniper Club | thebendclub.com | Next.js, GSAP ScrollTrigger, Lenis |
 | 81 | Grand Hotel Solaria | vesuvio.it | Next.js, GSAP ScrollTrigger, Lenis, SVG |
 | 82 | Ash Creek Wagyu | kingriver.com.au | Next.js, GSAP ScrollTrigger, Lenis, CSS 3D |
+| 83 | Chomp Burgers | cravburgers.shop | Next.js, GSAP ScrollTrigger, MotionPath, Lenis, SVG |
 
 ## Testing tools
 

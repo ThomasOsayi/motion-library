@@ -1553,4 +1553,21 @@ export const REPLICAS: Replica[] = [
     thumb: "/ashcreek/thumb.jpg",
     added: "2026-12-04",
   },
+  {
+    slug: "chomp",
+    name: "Chomp Burgers",
+    reference: "https://cravburgers.shop/",
+    category: "Food / Burger shop",
+    stack: ["Next.js", "GSAP ScrollTrigger", "MotionPath", "Lenis", "SVG"],
+    techniques: [
+      "Giant condensed headline split around a drawn googly-eyed burger whose eyes follow the cursor and blink",
+      "Fat white-outlined sticker tags popping in with a back ease",
+      "Fan of photo cards spreading as it rises, side cards drifting at different speeds",
+      "Wavy red and yellow bands, a waving mascot with drawn hands",
+      "Drawn ingredients flying in around a stacked headline on scroll",
+      "Dashed delivery route with a plane following it via MotionPath, city cards popping in, and a fat wordmark footer with ingredients bouncing onto it",
+    ],
+    thumb: "/chomp/thumb.jpg",
+    added: "2026-12-04",
+  },
 ];
