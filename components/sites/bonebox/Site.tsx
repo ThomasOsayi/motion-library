@@ -8,7 +8,7 @@ import { Flip } from "gsap/Flip";
 import Lenis from "lenis";
 import { makeBlockDither, blockOrder, MARK_B, REST_B } from "@/lib/patterns/block-dither";
 import { makeBlockIntro } from "@/lib/patterns/block-intro";
-import { makeScramble, type Scramble } from "@/lib/patterns/scramble-text";
+import { makeScramble, type Scramble } from "@/lib/patterns/scramble-label";
 import { makeFilm, CLIPS, FILM_LEN } from "./film";
 import { Bar, CursorLabel, Header, Loader, Main, Reel, Stack, WorkButton } from "./Sections";
 import { drawIcon, tileReveal } from "./motion";
