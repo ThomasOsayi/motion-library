@@ -244,3 +244,20 @@ studied headless first so only sites that render cleanly made the list. Claimed 
 Also looked at and passed on today: almadalabel.com (thin store page), deltacafes.com (cookie wall over every frame),
 millemannwines.fr (one-screen intro), namawell.com (popup locked headless), hoteldutassosorrento.com (server error),
 schlosshotel-kitzbuehel.com and seedjewelry.com (consent modal locked the page), vensaone.com (teaser), mrcresidencesbocaraton.com (did not load), delice.ca (blank headless).
+
+## 2026-12-04 (scheduled daily run, 3 picks)
+
+awwwards.com refused connections from this cloud session again (proxy 502 and connection reset), and every Site of the Year
+and Site of the Month winner that published lists name is already in the library, rejected, or a browser game (bruno-simon.com,
+Site of the Month Jan 2026). So this run went to Awwwards Sites of the Day, Honorable Mentions and listed sites that fill the
+catalog's empty client types: vet / pet care, yoga / wellness studio and event venues. Each was opened live in headless Chromium.
+Claimed up front so parallel runs skip them.
+
+| Site | Source | C | R | N | P | Decision | Why |
+|---|---|---|---|---|---|---|---|
+| kindredpetcare.com | Awwwards-listed (service page) | 4 | 5 | 4 | 5 | building | Local vet clinic: giant wordmark over a video hero, glass service cards, appointment pill. First vet / pet replica. |
+| iventions.com | Site of the Day + Developer Award; CSSDA Website of the Year finalist 2025 | 5 | 4 | 5 | 4 | building | Events and venues agency: angled colour planes that swing with scroll, giant split wordmark, menu tab. Fits venues, event planners, B2B. |
+| yogabynina.com | Honorable Mention | 4 | 5 | 4 | 5 | building | Yoga teacher: stepped serif title over soft blurred glows, flower seal, pill buttons. First yoga / wellness studio replica. |
+| diggs.pet | Awwwards-listed | 3 | 3 | 2 | 4 | rejected | Standard pet store behind a sale popup and cookie wall. |
+| cooperpetcare.com | Awwwards-listed | 3 | 3 | 2 | 4 | rejected | Now redirects to an unrelated Dutch pet food shop. |
+| flowerdose.com, oh-les-fleurs.fr | Awwwards-listed (florists) | ? | ? | ? | 1 | rejected | Did not load from here (502, tunnel failure). |
