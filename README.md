@@ -109,6 +109,7 @@ public/<slug>/thumb.jpg      Index thumbnail (also the book cover)
 | 71 | Verity Dentistry | rejuv-health.com | Next.js, GSAP ScrollTrigger, Lenis |
 | 72 | Solano | terrenohotel.com | Next.js, GSAP ScrollTrigger, Lenis, SVG |
 | 73 | Lumea Private Island | velaaprivateisland.com | Next.js, GSAP ScrollTrigger, Lenis |
+| 74 | Vesper Tattoo | sondertattoolondon.com | Next.js, GSAP ScrollTrigger, Lenis, SVG |
 
 ## Testing tools
 

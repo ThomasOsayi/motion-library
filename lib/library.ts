@@ -1391,4 +1391,23 @@ export const REPLICAS: Replica[] = [
     thumb: "/lumea/thumb.jpg",
     added: "2026-12-04",
   },
+  {
+    slug: "vesper",
+    name: "Vesper Tattoo",
+    reference: "https://sondertattoolondon.com/",
+    category: "Local / Tattoo studio",
+    stack: ["Next.js", "GSAP ScrollTrigger", "Lenis", "SVG"],
+    techniques: [
+      "Cursor trail of hand-drawn tattoo flash that pops in and fades over a spaced serif wordmark",
+      "Rounded green ethos card with drifting photos and words that darken as you read",
+      "Pinned values list that rolls one word at a time with a changing caption",
+      "Giant italic marquee, then artist cards that stack and shrink back as the next one slides over",
+      "Fanned tarot cards with drawn frames, style rows that reveal two tilted work photos on hover",
+      "Pinned card that spins in 3D while side cards slide in",
+      "Labour of love wall: giant sticky words with placeholder review cards drifting past, FAQ accordion",
+      "Work strips that expand on hover and a gradient-filled wordmark footer, fixed Book a Session button",
+    ],
+    thumb: "/vesper/thumb.jpg",
+    added: "2026-12-04",
+  },
 ];
