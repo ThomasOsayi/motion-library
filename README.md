@@ -57,6 +57,11 @@ public/thumbs/<slug>.jpg     Index thumbnail
 | 24 | Halvorsen Museum | getty.edu/tracingart | Next.js, Three.js, GSAP, Lenis |
 | 25 | Relay Editions | shopify.com/editions/winter2026 | Next.js, GSAP ScrollTrigger, Lenis, Canvas 2D |
 | 26 | Maison Orrery | cartier-waw-0225.dev.60fps.fr | Next.js, Three.js, GSAP, Lenis |
+| 27 | Kestrel Barbers | myrendezvous.ca | Next.js, GSAP ScrollTrigger, Lenis |
+| 28 | Avelar Cafés | deltacafes.com | Next.js, GSAP ScrollTrigger, Lenis, SVG |
+| 29 | Mareka River Collection | tengilemalamala.com | Next.js, GSAP ScrollTrigger, Lenis |
+| 30 | Pello | noho.ink | Next.js, GSAP ScrollTrigger, Lenis |
+| 31 | Paddock 41 | 363sudbury.com | Next.js, GSAP |
 
 ## Testing tools
 

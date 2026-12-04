@@ -51,6 +51,10 @@ Fields: **Feel** = brand moods it suits. **Cost** = runtime weight (light / medi
 | bg-snowfall | Canvas 2D snow with twinkling four-point glints; pointer leans the wind; pauses off screen | winter campaigns, seasonal drops, holiday | light | lower density | `lib/patterns/snowfall.ts` (`makeSnowfall`) | relay |
 | gate-age-split | Legal-age gate: question split into two huge lines that rise from masks, Yes/No lean to the pointer, Yes slides the lines apart and remembers the answer; focus trapped | spirits, wine, cannabis, nightlife | light | same | `lib/patterns/age-gate.ts` (`makeAgeGate`) | vellara |
 | card-notch-circle | Rounded card with a square bite out of one corner and a circle (arrow or dot) sitting in it; bite painted in the page colour with radial-gradient fillets, no clip-path, works over photos; `revealCircles()` scales circles in | law, consulting, finance, premium services, teaser cards | light | same, smaller bite | `lib/patterns/notch-card.tsx` (`NotchCorner`, `revealCircles`) | halberg |
+| wheel-slides | One-screen hero that never scrolls: each wheel notch, swipe or arrow key crossfades to the next photo while it drifts, timer bar, momentum cooldown | automotive, clubs, hospitality, launches | light | swipe to change | `lib/patterns/wheel-slides.ts` | paddock |
+| hero-tab-autoplay | Full-bleed hero cycling three photos with timed tabs (thumb, number, line that fills) and a glass card stack on the right | heritage brands, food, retail | light | tabs stay, cards hide | `avelar/Site.tsx` "hero autoplay" | avelar |
+| sticky-thumb-cover | Small clip thumbnail stays pinned under the hero headline while a rounded full-bleed photo slides up over it and grows to full width | local services, salons, barbers, studios | light | same | `kestrel.css` `.ks-thumbtrack` | kestrel |
+| split-tile-hero | Text half plus a panel of coloured photo tiles in three columns drifting at different speeds (photos multiply into their colour) | furniture, products, playful retail | light | tiles stack under the text | `pello/Site.tsx` "hero columns drift" | pello |
 
 ## Text
 
@@ -77,6 +81,9 @@ Fields: **Feel** = brand moods it suits. **Cost** = runtime weight (light / medi
 | text-blur-words | Paragraph words start blurred and sharpen one at a time on entry, reading or random order; inline icons kept | editorial, fashion, luxury, statements | light | same | `lib/patterns/blur-words.ts` (`blurWords`) | umbra |
 | text-slice | Heading cut into N horizontal strips (overflow boxes, no clip-path), each a full copy; reveals slide the copies out of step for a glitchy film-gate look | cinematic, glitch, fashion, music | light | same | `lib/patterns/slice-text.ts` (`makeSliceText`) | arden |
 | intro-year-countdown | Preloader: current year's digits rise in, then count down to the founding year; returns a timeline to extend | heritage, family businesses, wineries, anniversaries | light | same, smaller | `lib/patterns/year-countdown.ts` (`yearCountdown`) | volpe |
+| rise-words | Giant italic serif headings split into words that rise out of their own line boxes on enter | barbers, fashion, editorial | light | same | `kestrel/Site.tsx` "split headings" | kestrel |
+| inline-chips | Statement sentence with tiny inline photo chips that pop in while the words fill from grey | products, sustainability, about pages | light | same | `pello/Site.tsx` "statement chips" | pello |
+| word-fill | Long serif paragraphs whose words fill from faint to full as they scroll through | hospitality, luxury, storytelling | light | same | `mareka/Site.tsx` `data-fill` | mareka |
 
 ## Scroll sections
 
@@ -116,6 +123,13 @@ Fields: **Feel** = brand moods it suits. **Cost** = runtime weight (light / medi
 | scroll-chapter-step | One gesture moves one chapter on a full-screen experience with no page scroll (wheel burst, swipe, keys), locked until `unlock()`, trackpad inertia ignored | luxury launches, 3D stories, product films | light | swipe | `lib/patterns/chapter-scroll.ts` (`chapterScroll`) | orrery |
 | scroll-torn-edge | Seeded torn-paper SVG edge with a fibre strip between artwork and paper; same seed on server and client | editorial, craft, heritage, zines | light | same | `lib/patterns/torn-edge.tsx` (`TornEdge`) | relay |
 | text-word-orbit | Fibonacci sphere of words projected each frame with hairline links; drag to spin, eases to idle | AI products, tags, skills, integrations | light-medium | narrower sphere | `lib/patterns/word-orbit.ts` (`wordOrbit`) | relay |
+| orbit-photos | Collage of snapshots and objects drifting round hairline ellipses around a centre photo, pointer lean, speeds up with scroll | heritage, family businesses, history pages | light | smaller rings | `lib/patterns/orbit-photos.ts` | avelar |
+| depth-field | Items scattered at depths round a centred message; each drifts at its own speed on scroll and leans from the cursor | quizzes, conservation, product clouds | light | scroll drift only | `lib/patterns/depth-field.ts` | avelar |
+| veil-cards | Image cards revealed by a cream veil sliding off from below (box height, not clip-path) | hospitality, real estate, portfolios | light | same | `mareka/Site.tsx` `.mk-veil` | mareka |
+| cursor-gallery | Full-width crossfade gallery: the cursor becomes a Prev / Next disc depending on the half you are over, counter and caption | wildlife, travel, photography | light | arrow buttons | `mareka/Site.tsx` "gallery cursor" | mareka |
+| phone-tilt | CSS phone mockup that tilts and rises through its section, numbered points around it | apps, bookings, services with an app | light | points stack | `kestrel/Site.tsx` `.ks-tilt` | kestrel |
+| counter-strips | Two portrait strips sliding opposite ways with scroll around a centred magazine block | magazines, community, team pages | light | same | `avelar/Site.tsx` "portrait strips" | avelar |
+| draw-lineart | SVG line drawing whose strokes draw themselves as the section scrolls in, photos drifting at the sides | sustainability, craft, origin stories | light | same | `avelar/Site.tsx` "sustainability drawing" | avelar |
 
 ## Navigation and chrome
 
@@ -149,6 +163,10 @@ Fields: **Feel** = brand moods it suits. **Cost** = runtime weight (light / medi
 | nav-chapter-dots | Frosted edge pill with a dot per chapter; current dot stretches into a reading-progress track; click jumps | long scrolly stories, reports, case studies | light | slimmer pill | `lib/patterns/chapter-dots.ts` (`makeChapterDots`) | halvorsen |
 | ui-hold-fill | Hold-to-progress button (mouse, touch, Space/Enter) exposing `--hold` and is-holding/is-done classes | hold & pour moments, playful demos, confirm actions | light | same | `lib/patterns/hold-fill.ts` (`holdFill`) | vellara |
 | ui-app-mock | Scaled interactive app mock with a demo cursor | SaaS landing pages | light | scaled | `components/sites/margin/Studio.tsx` | margin |
+| tile-expand | Bento tile grows into a full detail panel from its exact rect and shrinks back on close (box resize) | clubs, dashboards, portfolios, menus | light | panel fills the screen | `lib/patterns/tile-expand.ts` | paddock |
+| bento-dash | Explore button turns a one-screen hero into a staggered bento dashboard of tiles over the dimmed slideshow | clubs, venues, small brands with few pages | light | tiles stack and scroll | `paddock/Site.tsx` "dashboard" | paddock |
+| pill-nav-mark | Glass pill navigation split round a centred logo mark, round menu and language buttons either side | heritage brands, food, corporate | light | mark only | `avelar.css` `.av-nav` | avelar |
+| side-drawer | Location or product details in a drawer sliding in from the right over a scrim, Escape to close | local services, retail | light | full width | `kestrel/Site.tsx` `.ks-drawer` | kestrel |
 
 ## Shared rules (from README "Lessons")
 
