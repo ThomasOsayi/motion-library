@@ -1,58 +1,37 @@
-import Link from "next/link";
+import fs from "fs";
+import path from "path";
+import { Courier_Prime, Oswald, Playfair_Display } from "next/font/google";
 import { REPLICAS } from "@/lib/library";
+import Shelf, { type PatternRef } from "@/components/library/Shelf";
 import "./library.css";
+
+const type = Courier_Prime({ subsets: ["latin"], weight: ["400", "700"], variable: "--ml-type" });
+const cond = Oswald({ subsets: ["latin"], weight: ["400", "600"], variable: "--ml-cond" });
+const display = Playfair_Display({ subsets: ["latin"], weight: ["400", "700", "900"], style: ["normal", "italic"], variable: "--ml-display" });
+
+// The catalog is read from PATTERNS.md at build time, so the card catalog grows with the library.
+function readPatterns(): PatternRef[] {
+  let md = "";
+  try { md = fs.readFileSync(path.join(process.cwd(), "PATTERNS.md"), "utf8"); } catch { return []; }
+  const slugs = new Set(REPLICAS.map((r) => r.slug));
+  const out: PatternRef[] = [];
+  let group = "";
+  for (const line of md.split("\n")) {
+    const h = line.match(/^## (.+)/);
+    if (h) { group = /rules/i.test(h[1]) ? "" : h[1].trim(); continue; }
+    if (!group || !line.startsWith("| ") || line.startsWith("| id") || line.startsWith("|---")) continue;
+    const c = line.split("|").slice(1, -1).map((x) => x.trim());
+    if (!c[0] || !/^[a-z0-9-]+$/.test(c[0])) continue;
+    const demoWord = (c[c.length - 1] || "").split(/[\s(`]/)[0].toLowerCase();
+    out.push({ id: c[0], name: (c[1] || c[0]).replace(/`/g, ""), feel: c[2] || "", cost: c[3] || "", group, demo: slugs.has(demoWord) ? demoWord : null });
+  }
+  return out;
+}
 
 export default function Library() {
   return (
-    <div className="lib">
-      <header className="lib-head">
-        <span className="lib-mark">Motion Library</span>
-        <span className="lib-count">{String(REPLICAS.length).padStart(2, "0")} replicas</span>
-      </header>
-
-      <section className="lib-hero">
-        <h1>
-          Award-level UI,
-          <br />
-          <em>rebuilt to reuse.</em>
-        </h1>
-        <p>
-          Each entry recreates the layout, scroll choreography and transitions of a site we admire. Brand, copy and
-          photography are swapped out, so every build is a clean starting point for client work.
-        </p>
-      </section>
-
-      <ol className="lib-list">
-        {REPLICAS.map((r, i) => (
-          <li key={r.slug}>
-            <Link href={`/sites/${r.slug}`} className="lib-row">
-              <span className="lib-num">{String(i + 1).padStart(2, "0")}</span>
-              <div className="lib-thumb">
-                <img src={r.thumb} alt={`${r.name} preview`} />
-              </div>
-              <div className="lib-info">
-                <h2>{r.name}</h2>
-                <div className="lib-meta">
-                  <span>{r.category}</span>
-                  <span>Ref: {new URL(r.reference).hostname.replace("www.", "")}</span>
-                  <span>{r.stack.join(" · ")}</span>
-                </div>
-                <ul className="lib-tags">
-                  {r.techniques.map((t) => (
-                    <li key={t}>{t}</li>
-                  ))}
-                </ul>
-              </div>
-              <span className="lib-go" aria-hidden="true">→</span>
-            </Link>
-          </li>
-        ))}
-      </ol>
-
-      <footer className="lib-foot">
-        <span>Internal reference library</span>
-        <span>Photography via Unsplash</span>
-      </footer>
+    <div className={`${type.variable} ${cond.variable} ${display.variable}`}>
+      <Shelf replicas={REPLICAS} patterns={readPatterns()} />
     </div>
   );
 }

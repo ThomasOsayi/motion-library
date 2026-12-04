@@ -11,12 +11,13 @@ Reusable pieces of every replica, with brand fit, cost and mobile behaviour, are
 ## Structure
 
 ```
-app/page.tsx                 Library index (reads lib/library.ts)
+app/page.tsx                 Library index: the 3D reading room (reads lib/library.ts and PATTERNS.md)
+components/library/          Shelf.tsx (bookshelf, reader, card catalog) and books.ts (wing + spine per slug)
 app/sites/<slug>/page.tsx    One route per replica
 app/sites/<slug>/<slug>.css  Replica styles, all nested under .<slug>
 components/sites/<slug>/     Replica components and content
 lib/library.ts               Registry: add one entry per replica
-public/thumbs/<slug>.jpg     Index thumbnail
+public/<slug>/thumb.jpg      Index thumbnail (also the book cover)
 ```
 
 ## Rules for new replicas
@@ -26,6 +27,10 @@ public/thumbs/<slug>.jpg     Index thumbnail
 - Scope every style under the replica's root class so sites never collide.
 - Use Unsplash (or client) imagery and write fresh copy.
 - Register the site in `lib/library.ts` with its reference URL and the techniques it shows.
+- Shelve it as a book: registering it in `lib/library.ts` puts it on the index shelves automatically
+  (wing guessed from its category, spine colour hashed from the slug). For a proper spine, add the slug to
+  `WING_OF` and `SPINES` in `components/library/books.ts` with the replica's own background, ink colour and
+  type style (`serif`, `cond`, `display`, `sans` or `type`). Its thumbnail becomes the book's reader page.
 
 ## Replicas
 
@@ -67,6 +72,26 @@ public/thumbs/<slug>.jpg     Index thumbnail
 | 34 | Toolshed | osmo.supply | Next.js, GSAP ScrollTrigger, Lenis, Canvas 2D |
 | 35 | Bonebox | lamalama.com | Next.js, WebGL2, GSAP, Lenis |
 | 36 | Frostline | kelvinzero.com | Next.js, Three.js, GSAP ScrollTrigger, Lenis |
+| 37 | Kestrel Barbers | myrendezvous.ca | Next.js, GSAP ScrollTrigger, Lenis |
+| 38 | Avelar Cafés | deltacafes.com | Next.js, GSAP ScrollTrigger, Lenis, SVG |
+| 39 | Mareka River Collection | tengilemalamala.com | Next.js, GSAP ScrollTrigger, Lenis |
+| 40 | Pello | noho.ink | Next.js, GSAP ScrollTrigger, Lenis |
+| 41 | Paddock 41 | 363sudbury.com | Next.js, GSAP |
+| 42 | Bellino | delice.ca | Next.js, GSAP ScrollTrigger, Lenis, SVG |
+| 43 | Evermore Health | functionhealth.com | Next.js, GSAP ScrollTrigger, Lenis |
+| 44 | Hold Up! Tape Co. | sweet-tape.com | Next.js, GSAP ScrollTrigger, Lenis, SVG |
+| 45 | Casa Olea | casamomo.at | Next.js, GSAP ScrollTrigger, Lenis, SVG |
+| 46 | Wren & Ink | sondertattoolondon.com | Next.js, GSAP ScrollTrigger, Lenis |
+| 47 | Voltbun | thunder-buns.com | Next.js, GSAP ScrollTrigger, Lenis, SVG |
+| 48 | Villa Ondina | hotelaurelia.online | Next.js, GSAP ScrollTrigger, Lenis |
+| 49 | Anvl | ironflow.pro | Next.js, Three.js, GSAP ScrollTrigger, Lenis |
+| 50 | Baseline Method | reconnectmethod.fr | Next.js, GSAP ScrollTrigger, Lenis, SVG |
+| 51 | Northstead Realty | internestrealty.com | Next.js, GSAP ScrollTrigger, Lenis |
+| 52 | Hazel's Hives | nettiesbees.com | Next.js, GSAP ScrollTrigger, Lenis, SVG |
+| 53 | Goblin Sours | sour.gg | Next.js, GSAP ScrollTrigger, Lenis, SVG |
+| 54 | Vennholt Kola | letzkola.lu/en | Next.js, GSAP ScrollTrigger, Lenis, SVG |
+| 55 | Tuned | dialedcoffee.com | Next.js, Three.js, GSAP ScrollTrigger, Lenis |
+| 56 | Rally House | breakpoint-club.com | Next.js, GSAP ScrollTrigger, Lenis |
 
 ## Testing tools
 

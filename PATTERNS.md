@@ -17,6 +17,7 @@ Fields: **Feel** = brand moods it suits. **Cost** = runtime weight (light / medi
 | cursor-magic-ring | 100px outline ring with `mix-blend-mode: difference` trailing the pointer; over `[data-magic]` targets it snaps to the centre, takes the target's size and fills | luxury, food and drink, heritage, editorial | light (1 node) | hidden (fine pointers only) | `lib/patterns/magic-cursor.ts` (`makeMagicCursor`) | volpe |
 | cursor-follow-tag | Name tag with a pointer arrow rests in a card and follows the mouse while over it, like a multiplayer cursor | team pages, speakers, design tools | light | off | `lib/patterns/follow-tag.ts` (`followTag`) | brightside speakers |
 | cursor-dot-label | Easing 7px dot with a small uppercase label; opens to a hairline ring over links, shows arrows over `[data-cursor="rotate"]`, `setTheme` for light backgrounds | luxury, watches, fashion, quiet editorial | light (1 node) | hidden | `lib/patterns/dot-cursor.ts` (`makeDotCursor`) | orrery |
+| bee-cursor | A buzzing SVG bee that lazily follows the pointer with a wobble, toggled from a floating button | playful, local, food, kids | light | off (toggle only) | `components/sites/hazel/Site.tsx` "bee cursor" | hazel |
 
 ## Backgrounds and heroes
 
@@ -71,6 +72,20 @@ Fields: **Feel** = brand moods it suits. **Cost** = runtime weight (light / medi
 | bg-snowfall | Canvas 2D snow with twinkling four-point glints; pointer leans the wind; pauses off screen | winter campaigns, seasonal drops, holiday | light | lower density | `lib/patterns/snowfall.ts` (`makeSnowfall`) | (unused since relay rebuild) |
 | gate-age-split | Legal-age gate: question split into two huge lines that rise from masks, Yes/No lean to the pointer, Yes slides the lines apart and remembers the answer; focus trapped | spirits, wine, cannabis, nightlife | light | same | `lib/patterns/age-gate.ts` (`makeAgeGate`) | vellara |
 | card-notch-circle | Rounded card with a square bite out of one corner and a circle (arrow or dot) sitting in it; bite painted in the page colour with radial-gradient fillets, no clip-path, works over photos; `revealCircles()` scales circles in | law, consulting, finance, premium services, teaser cards | light | same, smaller bite | `lib/patterns/notch-card.tsx` (`NotchCorner`, `revealCircles`) | halberg |
+| wheel-slides | One-screen hero that never scrolls: each wheel notch, swipe or arrow key crossfades to the next photo while it drifts, timer bar, momentum cooldown | automotive, clubs, hospitality, launches | light | swipe to change | `lib/patterns/wheel-slides.ts` | paddock |
+| hero-tab-autoplay | Full-bleed hero cycling three photos with timed tabs (thumb, number, line that fills) and a glass card stack on the right | heritage brands, food, retail | light | tabs stay, cards hide | `avelar/Site.tsx` "hero autoplay" | avelar |
+| sticky-thumb-cover | Small clip thumbnail stays pinned under the hero headline while a rounded full-bleed photo slides up over it and grows to full width | local services, salons, barbers, studios | light | same | `kestrel.css` `.ks-thumbtrack` | kestrel |
+| split-tile-hero | Text half plus a panel of coloured photo tiles in three columns drifting at different speeds (photos multiply into their colour) | furniture, products, playful retail | light | tiles stack under the text | `pello/Site.tsx` "hero columns drift" | pello |
+| blob-mask | Photo inside a soft organic blob that slowly breathes and bulges toward the cursor (SVG clipPath path rewritten per frame, never a CSS clip-path string) | restaurants, food, wellness, playful brands | light | same | `lib/patterns/blob-mask.tsx` | bellino |
+| split-title-hero | Two halves of the brand name in opposite corners of a full-bleed photo that drift apart as you scroll, the photo sinking behind | hospitality, rentals, boutiques | light | same | `olea/Site.tsx` "hero" | olea |
+| botanical-frieze | Huge spaced serif wordmark over a row of public-domain prints that rise at different speeds | tattoo, beauty, florists, salons | light | fewer prints | `wren.css` `.wr-bots` | wren |
+| door-reveal | Two carved door leaves swing open in 3D (rotateY) onto a hero photo, then a script title wipes in | luxury hospitality, venues, weddings | light | same | `components/sites/ondina/Site.tsx` | ondina |
+| forge-ingot | WebGL rounded bar with fbm noise cracks that glow hotter with scroll, plus additive embers; pinned hero hands off to the headline | bold coaching, fitness, industrial, launches | heavy (one WebGL scene) | smaller bar | `components/sites/anvl/forge.ts` | anvl |
+| lane-monogram | One letter path stroked many times in alternating colours inside an SVG mask so it reads as running-track lanes; draws in with dash offsets | sport, coaching, clinics, transport | light | same | `components/sites/baseline/Site.tsx` `Lanes` | baseline |
+| code-can | Three.js drinks can whose label is painted on a canvas texture, driven by one scrubbed proxy through several sections and re-labelled per flavour | beverages, CPG launches | heavy (one WebGL scene) | smaller can | `components/sites/tuned/can.ts` | tuned |
+| framed-hero | Hero photo opens from an inset rounded frame, crossfades, then shrinks slightly on scroll; condensed title with outlined last words | sport clubs, gyms, venues | light | same | `components/sites/rally/Site.tsx` | rally |
+| dot-world-map | Land dots from Natural Earth (world-atlas) baked into a string grid, country pins on an equirectangular projection, compass and live local time | real estate, travel, logistics, global firms | light | labels on the active pin only | `components/sites/northstead/content.ts` + `Site.tsx` | northstead |
+| code-bags | Product packaging drawn in SVG from two colours, a motif and a score, so a whole catalogue needs no photos | candy, snacks, CPG, mock shops | light | same | `components/sites/goblin/Site.tsx` `Bag` | goblin |
 
 ## Text
 
@@ -97,6 +112,14 @@ Fields: **Feel** = brand moods it suits. **Cost** = runtime weight (light / medi
 | text-blur-words | Paragraph words start blurred and sharpen one at a time on entry, reading or random order; inline icons kept | editorial, fashion, luxury, statements | light | same | `lib/patterns/blur-words.ts` (`blurWords`) | umbra |
 | text-slice | Heading cut into N horizontal strips (overflow boxes, no clip-path), each a full copy; reveals slide the copies out of step for a glitchy film-gate look | cinematic, glitch, fashion, music | light | same | `lib/patterns/slice-text.ts` (`makeSliceText`) | arden |
 | intro-year-countdown | Preloader: current year's digits rise in, then count down to the founding year; returns a timeline to extend | heritage, family businesses, wineries, anniversaries | light | same, smaller | `lib/patterns/year-countdown.ts` (`yearCountdown`) | volpe |
+| rise-words | Giant italic serif headings split into words that rise out of their own line boxes on enter | barbers, fashion, editorial | light | same | `kestrel/Site.tsx` "split headings" | kestrel |
+| inline-chips | Statement sentence with tiny inline photo chips that pop in while the words fill from grey | products, sustainability, about pages | light | same | `pello/Site.tsx` "statement chips" | pello |
+| word-fill | Long serif paragraphs whose words fill from faint to full as they scroll through | hospitality, luxury, storytelling | light | same | `mareka/Site.tsx` `data-fill` | mareka |
+| wave-text | Words riding a thick wavy band (SVG textPath on a stroked path) that speeds up with scroll and wraps seamlessly | loud DTC, events, kids brands | light | same | `holdup/Site.tsx` "wavy marquee" | holdup |
+| arc-title | A heading set along the top of a circle over a round photo or plate | restaurants, menus, badges | light | same | `bellino/Site.tsx` `Arc` | bellino |
+| track-tighten | Stacked value words whose letter spacing closes from wide to tight as each scrolls in | studios, values, manifestos | light | same | `wren/Site.tsx` ".wr-value" | wren |
+| outline-tail | Condensed headline whose last words are outlined with an explicit stroke colour (not currentColor, which vanishes when the fill is transparent) | sport, streetwear, events | light | same | `app/sites/rally/rally.css` `em` | rally |
+| word-light | Long paragraph or quote whose words go from pale to ink (or 15% to 100% opacity) one by one on scroll | any editorial or local brand | light | same | `components/sites/rally/Site.tsx`, `baseline`, `hazel` | rally |
 
 ## Scroll sections
 
@@ -147,6 +170,29 @@ Fields: **Feel** = brand moods it suits. **Cost** = runtime weight (light / medi
 | text-marker-title | Lines rise from a slight tilt with overshoot, then a highlighter swipes across the strong words | bold B2B, health, campaigns | light | 5 deg tilt | `lib/patterns/marker-title.ts` | apotheka |
 | text-scramble-glyphs | Text resolves out of random glyphs with block characters at the front; `scrambleTo` swaps content | dev tools, tech, terminal | light | same | `lib/patterns/scramble-text.ts` | kinetica |
 | text-scramble-label | Mono label types in as symbols, resolves a beat behind, `hide()` reverses, width held; for rotating header messages and cursor labels | tech, agencies, terminal moods | light | same | `lib/patterns/scramble-label.ts` (`makeScramble`) | bonebox |
+| orbit-photos | Collage of snapshots and objects drifting round hairline ellipses around a centre photo, pointer lean, speeds up with scroll | heritage, family businesses, history pages | light | smaller rings | `lib/patterns/orbit-photos.ts` | avelar |
+| depth-field | Items scattered at depths round a centred message; each drifts at its own speed on scroll and leans from the cursor | quizzes, conservation, product clouds | light | scroll drift only | `lib/patterns/depth-field.ts` | avelar |
+| veil-cards | Image cards revealed by a cream veil sliding off from below (box height, not clip-path) | hospitality, real estate, portfolios | light | same | `mareka/Site.tsx` `.mk-veil` | mareka |
+| cursor-gallery | Full-width crossfade gallery: the cursor becomes a Prev / Next disc depending on the half you are over, counter and caption | wildlife, travel, photography | light | arrow buttons | `mareka/Site.tsx` "gallery cursor" | mareka |
+| phone-tilt | CSS phone mockup that tilts and rises through its section, numbered points around it | apps, bookings, services with an app | light | points stack | `kestrel/Site.tsx` `.ks-tilt` | kestrel |
+| counter-strips | Two portrait strips sliding opposite ways with scroll around a centred magazine block | magazines, community, team pages | light | same | `avelar/Site.tsx` "portrait strips" | avelar |
+| draw-lineart | SVG line drawing whose strokes draw themselves as the section scrolls in, photos drifting at the sides | sustainability, craft, origin stories | light | same | `avelar/Site.tsx` "sustainability drawing" | avelar |
+| color-carousel | Pinned row of round cards sliding sideways; the whole section's colour eases to the centred card's colour | menus, specials, product ranges | light | native swipe, still recolours | `lib/patterns/color-carousel.ts` | bellino |
+| circle-stack | Stat or feature circles that roll in with a tilt and overlap like stacked plates | restaurants, history, about pages | light | same | `bellino/Site.tsx` "stat circles" | bellino |
+| scrapbook | Taped photos, sticky notes and kraft cards that slap down with a bounce as they enter; to-do items tick themselves | DTC, kids, crafts, community | light | stacked | `holdup/Site.tsx` "scrapbook" | holdup |
+| sticky-photo-steps | Steps scroll past a sticky photo that crossfades to match the step in view | clinics, services, onboarding | light | sticky top photo | `evermore/Site.tsx` ".ev-how" | evermore |
+| room-swap | Pinned full-bleed photo that swaps room and labels per third of its scroll, progress dashes | rentals, hotels, real estate | light | same | `olea/Site.tsx` "rooms" | olea |
+| stack-panels | Full-height coloured panels that stick and stack over each other (artists, services, team) | studios, agencies, teams | light | same | `wren.css` `.wr-artist` | wren |
+| flip-card | A card that flips on scroll from a monogram back to a photo between two lines of a heading | studios, brands, reveals | light | same | `wren/Site.tsx` ".wr-flip" | wren |
+| mini-dash-cards | Step cards with tiny live UIs (range bar, results list, checklist) that react on hover | health, SaaS, finance | light | same | `evermore/Site.tsx` `MockRange` | evermore |
+| sticky-story | One GSAP timeline scrubbed across a tall track behind a sticky 100vh stage: silhouettes rise and sink, a single product changes per chapter, chapter counter and dot nav jump to labels | local brands with a story, drinks, heritage | medium | same, tighter layout | `components/sites/vennholt/Site.tsx` | vennholt |
+| depth-cloud | Pinned field of scattered photos that each fly past the camera at their own depth while a central title holds | teams, coaches, studios, communities | medium (many images) | smaller photos | `components/sites/rally/Site.tsx` "coach cloud" | rally |
+| sink-stack | Sticky product cards with stepped tops; each one scales down and dims as the next slides over it | templates, plans, case studies | light | plain list | `components/sites/anvl/Site.tsx` | anvl |
+| band-reveal | A photo cut into horizontal bands that slide in from alternating sides | coaching, fitness, editorial | light | same | `components/sites/baseline/Site.tsx` `.bl-band` | baseline |
+| door-split | Pinned pair of dark doors with a gold monogram that part on scroll onto a room that grows and brightens | real estate, hotels, premium launches | light | same | `components/sites/northstead/Site.tsx` `.ns-door` | northstead |
+| grade-scale | A colour scale slider (buttons plus a hidden range input) that refills an SVG jar and swaps tasting notes | food, drink, cosmetics, paint | light | same | `components/sites/hazel/Site.tsx` | hazel |
+| sideways-menu | Pinned section whose track of product cards scrolls sideways, cards counter-tilting as they pass | restaurants, menus, collections | light | vertical stack | `components/sites/voltbun/Site.tsx` | voltbun |
+| tilt-carousel | Drag carousel whose cards tilt in 3D by distance from the centre, with a progress line | hotels, experiences, galleries | light | swipe | `components/sites/ondina/Site.tsx` | ondina |
 
 ## Navigation and chrome
 
@@ -185,6 +231,24 @@ Fields: **Feel** = brand moods it suits. **Cost** = runtime weight (light / medi
 | input-loop-gesture | Recognises a hand-drawn closed loop (sweep angle, roundness, closure), `onNear` and `onLoop` | gates, games, playful CTAs, unlocks | light | touch | `lib/patterns/loop-gesture.ts` | nullpoint |
 | util-svg-texture | SVG and canvas lettering rasterised to bitmaps through a 3-at-a-time queue with progress, so illustrated WebGL ships as code and drives a real preloader | illustrated WebGL, comics, generative art | light at load | smaller textures | `lib/patterns/svg-texture.ts` | moko |
 | ui-app-mock | Scaled interactive app mock with a demo cursor | SaaS landing pages | light | scaled | `components/sites/margin/Studio.tsx` | margin |
+| tile-expand | Bento tile grows into a full detail panel from its exact rect and shrinks back on close (box resize) | clubs, dashboards, portfolios, menus | light | panel fills the screen | `lib/patterns/tile-expand.ts` | paddock |
+| bento-dash | Explore button turns a one-screen hero into a staggered bento dashboard of tiles over the dimmed slideshow | clubs, venues, small brands with few pages | light | tiles stack and scroll | `paddock/Site.tsx` "dashboard" | paddock |
+| pill-nav-mark | Glass pill navigation split round a centred logo mark, round menu and language buttons either side | heritage brands, food, corporate | light | mark only | `avelar.css` `.av-nav` | avelar |
+| side-drawer | Location or product details in a drawer sliding in from the right over a scrim, Escape to close | local services, retail | light | full width | `kestrel/Site.tsx` `.ks-drawer` | kestrel |
+| physics-pile | Products or buttons drop in, pile up with gravity and collisions, and can be grabbed and thrown; clicks still follow links | DTC footers, playful brands, kids | light | smaller bodies | `lib/patterns/physics-pile.ts` | holdup |
+| row-preview | Big list rows that show a photo card trailing the cursor with lag and tilt | styles, services, menus, portfolios | light | off on touch | `lib/patterns/row-preview.ts` | wren |
+| auto-tabs | Feature tabs that auto-advance with a progress bar until the visitor picks one; photo, glass card and detail column change together | SaaS, clinics, services | light | tabs scroll sideways | `evermore/Site.tsx` "tabs" | evermore |
+| canned-chat | Ask-us-anything pill that opens a small chat answering from prepared replies by keyword (no AI, no backend) | salons, studios, local services | light | collapses to a button | `wren/Site.tsx` "ask" | wren |
+| pull-tab | A paper tab hanging from the top edge that pulls down and drops a sticky note | playful brands, promos | light | same | `holdup.css` `.hu-pull` | holdup |
+| bookshelf-3d | Items as CSS 3D books (spine, top, cover and page faces) on lit wooden shelves; hover pulls a book out and turns it to show its cover, a lamp and the camera follow the cursor, search darkens non-matches | indexes, portfolios, menus, libraries of anything | medium | flat swipeable shelves | `components/library/Shelf.tsx` + `app/library.css` | index |
+| book-reader | Clicked item rises from where it sat and opens like a book: cover swings on its hinge to become the left page, details on the right, arrows turn to the next item | case studies, product details, portfolios | light | stacked card | `components/library/Shelf.tsx` "reader" | index |
+| card-catalog | Wooden drawers per category; opening one deals typed index cards into a tray, with a photo preview on hover | pattern indexes, menus, archives, FAQs | light | 2-column drawers | `components/library/Shelf.tsx` "catalog" | index |
+| hidden-cells | Small hexagon cells hidden across the page with a found counter in a fixed pill | playful local brands, campaigns | light | same | `components/sites/hazel/Site.tsx` `Cell` | hazel |
+| hive-mode | A themed dark-mode switch that swaps CSS variables for the whole page | any brand with a personality | light | same | `app/sites/hazel/hazel.css` `.is-hive` | hazel |
+| season-switch | Pill toggle that swaps hero media and the header badge (summer and winter) | hotels, resorts, seasonal venues | light | same | `components/sites/ondina/Site.tsx` | ondina |
+| sticker-buttons | Tilted flat sticker buttons that flip their tilt and recolour on hover, plus self-drawing flickering lightning strokes | fast casual food, streetwear, youth brands | light | same | `components/sites/voltbun/Site.tsx` | voltbun |
+| cart-toast | Cart counter that bumps in the header plus a toast that counts down to free shipping | e-commerce | light | full-width toast | `components/sites/goblin/Site.tsx` | goblin |
+| sourness-filter | Three meter cards that filter the product grid and scroll to it | e-commerce with a scale (spice, strength, roast) | light | stacked | `components/sites/goblin/Site.tsx` | goblin |
 
 ## Shared rules (from README "Lessons")
 

@@ -5,7 +5,8 @@
   "scripts": {
     "dev": "next dev",
     "build": "next build",
-    "start": "next start"
+    "start": "next start",
+    "postinstall": "node scripts/patch-next-font.js"
   },
   "dependencies": {
     "@fontsource/uncut-sans": "^5.2.5",
