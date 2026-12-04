@@ -1,0 +1,155 @@
+/* Casa Olea: replica 35 (casamomo.at). All rules scoped under .olea */
+
+html.ol-locked { overflow: hidden; }
+
+.olea {
+  --dark: #13150c;
+  --dark-2: #1c1f13;
+  --cream: #f3e8c9;
+  --butter: #f2e0a2;
+  --ink: #2a2a1c;
+  --g: 26px;
+  --serif: var(--ol-serif), Georgia, serif;
+  --sans: var(--ol-sans), Helvetica, Arial, sans-serif;
+  background: var(--dark);
+  color: var(--cream);
+  font-family: var(--sans);
+  font-size: 15px;
+  line-height: 1.4;
+  overflow-x: clip;
+  -webkit-font-smoothing: antialiased;
+
+  & *, & *::before, & *::after { box-sizing: border-box; }
+  & a { color: inherit; text-decoration: none; }
+  & button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; }
+  & img { display: block; max-width: 100%; }
+  & h1, & h2, & h3, & p, & ul { margin: 0; }
+  & ul { padding: 0; list-style: none; }
+  & :focus-visible { outline: 1px solid var(--butter); outline-offset: 3px; }
+
+  & .ol-book { display: inline-flex; align-items: center; gap: 6px; background: var(--butter); color: var(--ink); font-size: 12px; font-weight: 500; padding: 7px 12px; border-radius: 3px; transition: background 0.3s, transform 0.3s; }
+  & .ol-book:hover { background: #fff3c4; transform: translateY(-1px); }
+
+  /* header */
+  & .ol-hdr { position: fixed; inset: 0 0 auto; z-index: 50; display: flex; justify-content: space-between; align-items: center; padding: 18px var(--g); transition: color 0.4s; }
+  & .ol-hdr__logo { font: 400 24px var(--serif); letter-spacing: 0.02em; opacity: 0; transform: translateY(-8px); transition: opacity 0.5s, transform 0.5s; }
+  & .ol-hdr.is-logo .ol-hdr__logo { opacity: 1; transform: none; }
+  & .ol-hdr nav { display: flex; gap: 4px; align-items: center; }
+  & .ol-hdr nav a:not(.ol-book) { font-size: 12px; padding: 7px 10px; border-radius: 3px; background: rgba(19,21,12,.55); backdrop-filter: blur(8px); transition: background 0.3s; }
+  & .ol-hdr nav a:not(.ol-book):hover { background: rgba(19,21,12,.85); }
+  & .ol-hdr.is-light { color: var(--ink); }
+  & .ol-hdr.is-light nav a:not(.ol-book) { background: rgba(255,255,255,.6); }
+
+  /* hero */
+  & .ol-hero { position: relative; height: 100svh; min-height: 640px; overflow: hidden; }
+  & .ol-hero__img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  & .ol-hero__shade { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(10,10,5,.35), rgba(10,10,5,.1) 40%, rgba(10,10,5,.5)); }
+  & .ol-hero__t { position: absolute; inset: 0; font: 400 clamp(110px, 17vw, 290px)/0.85 var(--serif); letter-spacing: 0.01em; pointer-events: none; }
+  & .ol-hero__casa, & .ol-hero__olea { position: absolute; display: block; overflow: hidden; }
+  & .ol-hero__casa { left: var(--g); top: 70px; }
+  & .ol-hero__olea { right: var(--g); bottom: 26px; }
+  & .ol-hero__w { display: block; }
+  & .ol-hero__side { position: absolute; left: var(--g); bottom: 34px; display: flex; flex-direction: column; gap: 14px; align-items: flex-start; font-size: 17px; line-height: 1.25; }
+
+  /* statement */
+  & .ol-state { padding: 26vh var(--g); }
+  & .ol-state p { font: 500 clamp(44px, 5.6vw, 92px)/1.02 var(--sans); letter-spacing: -0.045em; max-width: 1300px; margin: 0 auto; }
+  & .ol-state p .ol-w:nth-child(3n) { padding-left: 0; }
+  & .ol-w { display: inline; }
+
+  /* rooms */
+  & .ol-rooms { height: 300vh; position: relative; }
+  & .ol-rooms__sticky { position: sticky; top: 0; height: 100vh; overflow: hidden; }
+  & .ol-rooms__sticky img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transform: scale(1.06); transition: opacity 1s, transform 2s cubic-bezier(.2,.7,.1,1); }
+  & .ol-rooms__sticky img.is-on { opacity: 1; transform: none; }
+  & .ol-rooms__tags { position: absolute; right: var(--g); bottom: 26px; display: flex; gap: 4px; animation: ol-up 0.7s cubic-bezier(.2,.7,.1,1) both; }
+  & .ol-rooms__tags span { background: rgba(19,21,12,.75); padding: 6px 10px; font-size: 12px; border-radius: 3px; }
+  & .ol-rooms__dots { position: absolute; left: var(--g); bottom: 30px; display: flex; gap: 6px; }
+  & .ol-rooms__dots i { width: 24px; height: 2px; background: rgba(243,232,201,.35); transition: background 0.4s, width 0.4s; }
+  & .ol-rooms__dots i.is-on { background: var(--cream); width: 48px; }
+
+  /* apartments */
+  & .ol-apts { padding: 160px var(--g) 220px; background: var(--dark); }
+  & .ol-apts__head { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: end; margin-bottom: 100px; }
+  & .ol-apts__head h2 { font: 400 clamp(40px, 4.2vw, 70px)/1 var(--serif); }
+  & .ol-apts__head p { max-width: 380px; justify-self: end; opacity: 0.75; }
+  & .ol-apts__grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; align-items: start; }
+  & .ol-apts__col { display: flex; flex-direction: column; gap: 90px; }
+  & .ol-apts__col--b { padding-top: 220px; }
+  & .ol-apt__img { display: block; width: 100%; overflow: hidden; }
+  & .ol-apt__img img { width: 100%; aspect-ratio: 1.22; object-fit: cover; transition: transform 1.4s cubic-bezier(.2,.7,.1,1); }
+  & .ol-apt:hover .ol-apt__img img { transform: scale(1.05); }
+  & .ol-apt__row { display: flex; justify-content: space-between; align-items: center; margin-top: 10px; font-size: 12px; }
+  & .ol-apt__row h3 { font: 400 15px var(--sans); }
+  & .ol-apt__row span { display: flex; gap: 4px; }
+  & .ol-apt__row i, & .ol-apt__row button { font-style: normal; border: 1px solid rgba(243,232,201,.3); padding: 4px 8px; border-radius: 3px; transition: background 0.3s, color 0.3s; }
+  & .ol-apt__row button:hover { background: var(--butter); color: var(--ink); }
+
+  /* feel at home */
+  & .ol-home { position: relative; min-height: 120vh; display: grid; place-items: center; overflow: hidden; color: #535a3a; }
+  & .ol-arch { position: absolute; left: 50%; top: 50%; width: min(46vw, 620px); transform: translate(-50%, -50%); }
+  & .ol-home h2 { position: relative; z-index: 2; font: 500 clamp(40px, 5.6vw, 92px)/1 var(--sans); letter-spacing: -0.045em; color: var(--cream); text-align: center; }
+  & .ol-obj { position: absolute; z-index: 1; width: 13vw; aspect-ratio: 0.8; object-fit: cover; border-radius: 4px; box-shadow: 0 20px 40px rgba(0,0,0,.4); }
+  & .ol-obj--0 { left: 33%; top: 34%; } & .ol-obj--1 { left: 50%; top: 30%; width: 10vw; } & .ol-obj--2 { right: 30%; top: 46%; width: 9vw; }
+
+  /* host + amenities (light) */
+  & .ol-host { background: var(--cream); color: var(--ink); padding: 26vh var(--g) 18vh; }
+  & .ol-host p[data-fill] { font: 500 clamp(44px, 5.6vw, 92px)/1.02 var(--sans); letter-spacing: -0.045em; max-width: 1300px; margin: 0 auto; }
+  & .ol-host__sig { max-width: 1300px; margin: 40px auto 0; font: 400 28px var(--serif); font-style: italic; text-align: right; }
+  & .ol-amen { background: var(--cream); color: var(--ink); padding: 40px var(--g) 180px; }
+  & .ol-amen h2 { font: 400 clamp(34px, 3.4vw, 54px)/1 var(--serif); max-width: 1300px; margin: 0 auto 60px; }
+  & .ol-amen ul { display: grid; grid-template-columns: repeat(3, 1fr); max-width: 1300px; margin: 0 auto; border-top: 1px solid rgba(42,42,28,.2); }
+  & .ol-amen li { display: flex; flex-direction: column; gap: 8px; padding: 26px 26px 40px 0; border-bottom: 1px solid rgba(42,42,28,.2); }
+  & .ol-amen small { font-size: 11px; opacity: 0.6; }
+  & .ol-amen b { font: 400 26px var(--serif); }
+  & .ol-amen span { font-size: 14px; max-width: 320px; opacity: 0.8; }
+
+  & .ol-foot { display: grid; grid-template-columns: 1fr 1fr auto; gap: 30px; align-items: start; padding: 60px var(--g) 30px; }
+  & .ol-foot__big { grid-column: 1 / -1; font: 400 clamp(90px, 17vw, 290px)/0.85 var(--serif); letter-spacing: 0.01em; margin-bottom: 40px; }
+  & .ol-foot div { display: flex; flex-direction: column; gap: 4px; font-size: 13px; }
+  & .ol-foot b { font-weight: 500; margin-bottom: 4px; }
+  & .ol-foot__fine { grid-column: 1 / -1; font-size: 11px; opacity: 0.6; margin-top: 50px; }
+
+  /* listing sheet */
+  & .ol-scrim { position: fixed; inset: 0; z-index: 70; background: rgba(10,10,5,.55); opacity: 0; pointer-events: none; transition: opacity 0.5s; }
+  & .ol-scrim.is-on { opacity: 1; pointer-events: auto; }
+  & .ol-sheet { position: fixed; left: 50%; bottom: 0; width: min(980px, 100%); max-height: 92vh; z-index: 71; background: var(--cream); color: var(--ink); transform: translate(-50%, 102%); transition: transform 0.8s cubic-bezier(.7,0,.2,1); overflow-y: auto; display: grid; grid-template-columns: 1.2fr 1fr; }
+  & .ol-sheet.is-open { transform: translate(-50%, 0); }
+  & .ol-sheet img { width: 100%; height: 100%; min-height: 420px; object-fit: cover; }
+  & .ol-sheet__body { padding: 40px 34px; display: flex; flex-direction: column; gap: 18px; align-items: flex-start; }
+  & .ol-sheet h3 { font: 400 44px/1 var(--serif); }
+  & .ol-sheet__chips { display: flex; gap: 6px; }
+  & .ol-sheet__chips span { border: 1px solid rgba(42,42,28,.3); padding: 4px 8px; border-radius: 3px; font-size: 12px; }
+  & .ol-sheet__x { position: absolute; top: 10px; right: 16px; font-size: 30px; z-index: 2; color: var(--ink); }
+}
+
+@keyframes ol-up { from { opacity: 0; transform: translateY(10px); } }
+
+@media (max-width: 820px) {
+  .olea {
+    --g: 16px;
+    & .ol-hdr nav a:not(.ol-book) { display: none; }
+    & .ol-hero__t { font-size: 32vw; }
+    & .ol-hero__casa { top: 90px; }
+    & .ol-hero__olea { bottom: 150px; }
+    & .ol-hero__side { font-size: 15px; }
+    & .ol-state { padding: 16vh var(--g); }
+    & .ol-rooms { height: 220vh; }
+    & .ol-apts { padding: 100px var(--g) 120px; }
+    & .ol-apts__head { grid-template-columns: 1fr; gap: 16px; margin-bottom: 50px; }
+    & .ol-apts__head p { justify-self: start; }
+    & .ol-apts__grid { grid-template-columns: 1fr; }
+    & .ol-apts__col { gap: 50px; }
+    & .ol-apts__col--b { padding-top: 50px; transform: none !important; }
+    & .ol-apt__row { flex-direction: column; align-items: flex-start; gap: 8px; }
+    & .ol-home { min-height: 90vh; }
+    & .ol-arch { width: 86vw; }
+    & .ol-obj { width: 26vw !important; }
+    & .ol-obj--0 { left: 6%; } & .ol-obj--2 { right: 6%; }
+    & .ol-host { padding: 14vh var(--g) 10vh; }
+    & .ol-amen ul { grid-template-columns: 1fr; }
+    & .ol-foot { grid-template-columns: 1fr; }
+    & .ol-sheet { grid-template-columns: 1fr; }
+    & .ol-sheet img { min-height: 0; aspect-ratio: 1.3; height: auto; }
+  }
+}

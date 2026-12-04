@@ -55,6 +55,9 @@ Fields: **Feel** = brand moods it suits. **Cost** = runtime weight (light / medi
 | hero-tab-autoplay | Full-bleed hero cycling three photos with timed tabs (thumb, number, line that fills) and a glass card stack on the right | heritage brands, food, retail | light | tabs stay, cards hide | `avelar/Site.tsx` "hero autoplay" | avelar |
 | sticky-thumb-cover | Small clip thumbnail stays pinned under the hero headline while a rounded full-bleed photo slides up over it and grows to full width | local services, salons, barbers, studios | light | same | `kestrel.css` `.ks-thumbtrack` | kestrel |
 | split-tile-hero | Text half plus a panel of coloured photo tiles in three columns drifting at different speeds (photos multiply into their colour) | furniture, products, playful retail | light | tiles stack under the text | `pello/Site.tsx` "hero columns drift" | pello |
+| blob-mask | Photo inside a soft organic blob that slowly breathes and bulges toward the cursor (SVG clipPath path rewritten per frame, never a CSS clip-path string) | restaurants, food, wellness, playful brands | light | same | `lib/patterns/blob-mask.tsx` | bellino |
+| split-title-hero | Two halves of the brand name in opposite corners of a full-bleed photo that drift apart as you scroll, the photo sinking behind | hospitality, rentals, boutiques | light | same | `olea/Site.tsx` "hero" | olea |
+| botanical-frieze | Huge spaced serif wordmark over a row of public-domain prints that rise at different speeds | tattoo, beauty, florists, salons | light | fewer prints | `wren.css` `.wr-bots` | wren |
 
 ## Text
 
@@ -84,6 +87,9 @@ Fields: **Feel** = brand moods it suits. **Cost** = runtime weight (light / medi
 | rise-words | Giant italic serif headings split into words that rise out of their own line boxes on enter | barbers, fashion, editorial | light | same | `kestrel/Site.tsx` "split headings" | kestrel |
 | inline-chips | Statement sentence with tiny inline photo chips that pop in while the words fill from grey | products, sustainability, about pages | light | same | `pello/Site.tsx` "statement chips" | pello |
 | word-fill | Long serif paragraphs whose words fill from faint to full as they scroll through | hospitality, luxury, storytelling | light | same | `mareka/Site.tsx` `data-fill` | mareka |
+| wave-text | Words riding a thick wavy band (SVG textPath on a stroked path) that speeds up with scroll and wraps seamlessly | loud DTC, events, kids brands | light | same | `holdup/Site.tsx` "wavy marquee" | holdup |
+| arc-title | A heading set along the top of a circle over a round photo or plate | restaurants, menus, badges | light | same | `bellino/Site.tsx` `Arc` | bellino |
+| track-tighten | Stacked value words whose letter spacing closes from wide to tight as each scrolls in | studios, values, manifestos | light | same | `wren/Site.tsx` ".wr-value" | wren |
 
 ## Scroll sections
 
@@ -130,6 +136,14 @@ Fields: **Feel** = brand moods it suits. **Cost** = runtime weight (light / medi
 | phone-tilt | CSS phone mockup that tilts and rises through its section, numbered points around it | apps, bookings, services with an app | light | points stack | `kestrel/Site.tsx` `.ks-tilt` | kestrel |
 | counter-strips | Two portrait strips sliding opposite ways with scroll around a centred magazine block | magazines, community, team pages | light | same | `avelar/Site.tsx` "portrait strips" | avelar |
 | draw-lineart | SVG line drawing whose strokes draw themselves as the section scrolls in, photos drifting at the sides | sustainability, craft, origin stories | light | same | `avelar/Site.tsx` "sustainability drawing" | avelar |
+| color-carousel | Pinned row of round cards sliding sideways; the whole section's colour eases to the centred card's colour | menus, specials, product ranges | light | native swipe, still recolours | `lib/patterns/color-carousel.ts` | bellino |
+| circle-stack | Stat or feature circles that roll in with a tilt and overlap like stacked plates | restaurants, history, about pages | light | same | `bellino/Site.tsx` "stat circles" | bellino |
+| scrapbook | Taped photos, sticky notes and kraft cards that slap down with a bounce as they enter; to-do items tick themselves | DTC, kids, crafts, community | light | stacked | `holdup/Site.tsx` "scrapbook" | holdup |
+| sticky-photo-steps | Steps scroll past a sticky photo that crossfades to match the step in view | clinics, services, onboarding | light | sticky top photo | `evermore/Site.tsx` ".ev-how" | evermore |
+| room-swap | Pinned full-bleed photo that swaps room and labels per third of its scroll, progress dashes | rentals, hotels, real estate | light | same | `olea/Site.tsx` "rooms" | olea |
+| stack-panels | Full-height coloured panels that stick and stack over each other (artists, services, team) | studios, agencies, teams | light | same | `wren.css` `.wr-artist` | wren |
+| flip-card | A card that flips on scroll from a monogram back to a photo between two lines of a heading | studios, brands, reveals | light | same | `wren/Site.tsx` ".wr-flip" | wren |
+| mini-dash-cards | Step cards with tiny live UIs (range bar, results list, checklist) that react on hover | health, SaaS, finance | light | same | `evermore/Site.tsx` `MockRange` | evermore |
 
 ## Navigation and chrome
 
@@ -167,6 +181,11 @@ Fields: **Feel** = brand moods it suits. **Cost** = runtime weight (light / medi
 | bento-dash | Explore button turns a one-screen hero into a staggered bento dashboard of tiles over the dimmed slideshow | clubs, venues, small brands with few pages | light | tiles stack and scroll | `paddock/Site.tsx` "dashboard" | paddock |
 | pill-nav-mark | Glass pill navigation split round a centred logo mark, round menu and language buttons either side | heritage brands, food, corporate | light | mark only | `avelar.css` `.av-nav` | avelar |
 | side-drawer | Location or product details in a drawer sliding in from the right over a scrim, Escape to close | local services, retail | light | full width | `kestrel/Site.tsx` `.ks-drawer` | kestrel |
+| physics-pile | Products or buttons drop in, pile up with gravity and collisions, and can be grabbed and thrown; clicks still follow links | DTC footers, playful brands, kids | light | smaller bodies | `lib/patterns/physics-pile.ts` | holdup |
+| row-preview | Big list rows that show a photo card trailing the cursor with lag and tilt | styles, services, menus, portfolios | light | off on touch | `lib/patterns/row-preview.ts` | wren |
+| auto-tabs | Feature tabs that auto-advance with a progress bar until the visitor picks one; photo, glass card and detail column change together | SaaS, clinics, services | light | tabs scroll sideways | `evermore/Site.tsx` "tabs" | evermore |
+| canned-chat | Ask-us-anything pill that opens a small chat answering from prepared replies by keyword (no AI, no backend) | salons, studios, local services | light | collapses to a button | `wren/Site.tsx` "ask" | wren |
+| pull-tab | A paper tab hanging from the top edge that pulls down and drops a sticky note | playful brands, promos | light | same | `holdup.css` `.hu-pull` | holdup |
 
 ## Shared rules (from README "Lessons")
 

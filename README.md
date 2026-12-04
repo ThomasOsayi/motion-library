@@ -62,6 +62,11 @@ public/thumbs/<slug>.jpg     Index thumbnail
 | 29 | Mareka River Collection | tengilemalamala.com | Next.js, GSAP ScrollTrigger, Lenis |
 | 30 | Pello | noho.ink | Next.js, GSAP ScrollTrigger, Lenis |
 | 31 | Paddock 41 | 363sudbury.com | Next.js, GSAP |
+| 32 | Bellino | delice.ca | Next.js, GSAP ScrollTrigger, Lenis, SVG |
+| 33 | Evermore Health | functionhealth.com | Next.js, GSAP ScrollTrigger, Lenis |
+| 34 | Hold Up! Tape Co. | sweet-tape.com | Next.js, GSAP ScrollTrigger, Lenis, SVG |
+| 35 | Casa Olea | casamomo.at | Next.js, GSAP ScrollTrigger, Lenis, SVG |
+| 36 | Wren & Ink | sondertattoolondon.com | Next.js, GSAP ScrollTrigger, Lenis |
 
 ## Testing tools
 
