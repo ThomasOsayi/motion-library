@@ -104,6 +104,7 @@ public/<slug>/thumb.jpg      Index thumbnail (also the book cover)
 | 66 | Vecindad | coloniazacamil.com | Next.js, three.js, GSAP |
 | 67 | Fadeline Barber Co. | premium-barbershop.ca | Next.js, GSAP ScrollTrigger, Lenis |
 | 68 | Chez Lune | blanchettesoho.co.uk | Next.js, GSAP ScrollTrigger |
+| 69 | Linde Rooms | casamomo.at | Next.js, GSAP ScrollTrigger, Lenis, SVG |
 
 ## Testing tools
 

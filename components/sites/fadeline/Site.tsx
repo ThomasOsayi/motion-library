@@ -290,7 +290,7 @@ export default function Site() {
 
       <section className="fl-cta" id="book">
         <img className="fl-cta-bg" src={U(HERO, 1800)} alt="" />
-        <Logo big />
+        <div className="fl-cta-badge"><Logo big /></div>
         <div className="fl-cta-in fl-c">
           <p className="fl-kick">Book online or call us</p>
           <h2 className="fl-h2b">Book your next haircut at Fadeline</h2>

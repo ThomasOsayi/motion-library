@@ -1301,4 +1301,21 @@ export const REPLICAS: Replica[] = [
     thumb: "/chezlune/thumb.jpg",
     added: "2026-12-04",
   },
+  {
+    slug: "linde",
+    name: "Linde Rooms",
+    reference: "https://www.casamomo.at/",
+    category: "Hospitality / Serviced apartments",
+    stack: ["Next.js", "GSAP ScrollTrigger", "Lenis", "SVG"],
+    techniques: [
+      "Split serif wordmark over a full-bleed hero, the second half sinking on scroll",
+      "Right-aligned statements whose words brighten as they pass",
+      "Rounded photos that grow to full screen as they arrive",
+      "Staggered two-column apartment grid with spec chips",
+      "Pinned line where an arched window draws itself while line-drawn objects drift past",
+      "Philosophy cards rising into a stepped row, reviews marquee, counters, terracotta footer with a drifting wordmark",
+    ],
+    thumb: "/linde/thumb.jpg",
+    added: "2026-12-04",
+  },
 ];
