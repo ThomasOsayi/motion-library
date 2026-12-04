@@ -5,7 +5,7 @@ The mascot, badge, wordmark treatment, sunburst and icons are original SVG art d
 
 | File | Photographer | Source |
 |---|---|---|
-| deliver.jpg | Lucian Alexe | https://unsplash.com/photos/afDu-GuxjjM |
+| deliver.jpg | Lucian Alexe | https://unsplash.com/photos/afDu-GuxjjM (third-party brand marks painted out) |
 | takeaway.jpg | Oscar Ramirez | https://images.unsplash.com/photo-1708649542298-2dff7da597ef |
 | eatin.jpg | Eric Nopanen | https://images.unsplash.com/photo-1581542241119-a3094c6702a2 |
 | shop.jpg | ian dooley | https://images.unsplash.com/photo-1503341733017-1901578f9f1e |
