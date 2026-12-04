@@ -1,0 +1,303 @@
+/* Brava Pizza: replica 13 (reference: triplettapizza.com). Everything is scoped under .brava.
+   Sizes use --r: 1vw on desktop (the reference sets html to 1vw), 16px below 992px. */
+html:has(.brava) { background: #fdf6dc; color-scheme: light; }
+html:has(.brava) body { background: #fdf6dc; margin: 0; overflow-x: clip; }
+html:has(.brava).lenis, html:has(.brava).lenis body { height: auto; }
+html:has(.brava.is-locked) { overflow: hidden; }
+
+.brava {
+  --bv-cr: #fdf6dc; --bv-dk0: #0d4b36; --bv-lt0: #c2d4a4;
+  --r: 1vw;
+  --disp: var(--bv-oswald), "Arial Narrow", sans-serif;
+  --serif: var(--bv-merri), Georgia, serif;
+  --pad: calc(5 * var(--r));
+  position: relative; min-height: 100vh; overflow-x: clip;
+  background: var(--bv-cr); color: var(--bv-lt);
+  font-family: var(--disp); font-weight: 700; text-transform: uppercase; font-size: var(--r); line-height: 1.2;
+  -webkit-font-smoothing: antialiased; font-synthesis: none;
+}
+@media (max-width: 991px) { .brava { --r: 16px; --pad: 3vw; } }
+.brava *, .brava *::before, .brava *::after { box-sizing: border-box; margin: 0; padding: 0; }
+.brava img { display: block; max-width: none; }
+.brava a { color: inherit; text-decoration: none; }
+.brava button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; text-transform: inherit; }
+.brava svg { display: block; }
+.brava ul { list-style: none; }
+.brava ::selection { background: var(--bv-dk); color: var(--bv-lt); }
+.brava .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.brava .wrap { max-width: calc(133.33 * var(--r)); margin: 0 auto; padding: calc(3 * var(--r)) var(--pad); position: relative; }
+@media (min-width: 992px) { .brava .is-mob { display: none !important; } }
+@media (max-width: 991px) { .brava .is-desk { display: none !important; } }
+
+/* ---------------- loader ---------------- */
+.brava .ld { position: fixed; inset: 0; z-index: 99; height: 100vh; }
+.brava .ld_i {
+  position: absolute; inset: 0; display: flex; align-items: center; justify-content: center;
+  padding-bottom: calc(4 * var(--r)); font-size: 18vw; line-height: 1;
+}
+.brava.is-static .ld { display: none; }
+
+/* ---------------- small links ---------------- */
+.brava .slink {
+  display: flex; align-items: center; gap: calc(2 * var(--r)); color: var(--bv-dk);
+  font-family: var(--serif); font-weight: 300; text-transform: none; font-size: calc(1.39 * var(--r)); line-height: 1.2;
+  transition: opacity .25s cubic-bezier(.585, .001, .25, 1);
+}
+.brava .slink .chev { width: calc(1.39 * var(--r)); height: calc(1.39 * var(--r)); flex: none; }
+.brava .slink.is-lt { color: var(--bv-lt); position: relative; }
+.brava .socs { display: flex; gap: calc(1 * var(--r)); align-items: center; color: var(--bv-dk); }
+.brava .socs a { transition: opacity .25s; }
+.brava .soc { width: calc(2.5 * var(--r)); height: calc(2.5 * var(--r)); }
+@media (hover: hover) { .brava .slink:hover, .brava .socs a:hover { opacity: .5; } }
+@media (max-width: 991px) {
+  .brava .slink { gap: 1rem; font-size: 1rem; }
+  .brava .soc { width: 2rem; height: 2rem; }
+}
+
+/* ---------------- hero (and its footer clone) ---------------- */
+.brava .hero { position: relative; background: var(--bv-cr); }
+.brava .hero_in {
+  max-width: calc(133.33 * var(--r)); height: 100vh; margin: 0 auto;
+  padding: 0 var(--pad) calc(3 * var(--r));
+  display: flex; flex-direction: column; justify-content: space-between; align-items: center; position: relative;
+}
+.brava .hero_fake { width: 1px; height: 1px; }
+.brava .hero_mark { width: 100%; position: relative; }
+.brava .wordmark { width: 100%; height: auto; overflow: visible; }
+.brava .wordmark text { font-family: var(--disp); font-weight: 700; font-size: 372px; fill: var(--bv-lt); }
+.brava .hero_mascot {
+  position: absolute; left: 50%; top: 50%; width: 50vw; height: 50vw; transform: translate(-50%, -50%);
+  color: var(--bv-dk); z-index: 1; pointer-events: none; display: flex; justify-content: center;
+}
+.brava .mascot { height: 92%; margin-top: 2%; width: auto; overflow: visible; }
+.brava .mascot_fr { opacity: 0; animation: bv-boil .75s steps(1, end) infinite; }
+.brava .mascot_fr-1 { animation-delay: -.25s; }
+.brava .mascot_fr-2 { animation-delay: -.5s; }
+@keyframes bv-boil { 0% { opacity: 1; } 33.333% { opacity: 0; } }
+.brava.is-static .mascot_fr { animation: none; }
+.brava.is-static .mascot_fr-0 { opacity: 1; }
+.brava .hnav { position: relative; z-index: 3; width: 100%; display: flex; justify-content: space-between; align-items: flex-start; }
+@media (max-width: 991px) {
+  .brava .hero_in { height: 100svh; }
+  .brava .hero_mascot { width: 70vw; height: 70vw; }
+  .brava .hnav { flex-direction: column; align-items: center; gap: calc(.75 * var(--r)); }
+  .brava .hnav .socs { margin-top: calc(1.5 * var(--r)); }
+}
+
+/* ---------------- dock + badge ---------------- */
+.brava .dock {
+  position: fixed; inset: 0; z-index: 4; pointer-events: none; height: 100vh;
+  display: flex; justify-content: flex-end; align-items: center; padding: 0 calc(3 * var(--r));
+}
+.brava .bbtn {
+  position: relative; z-index: 1; pointer-events: auto; display: block;
+  width: calc(17.92 * var(--r)); height: calc(10.97 * var(--r));
+  filter: drop-shadow(0 4px 8px rgba(0, 0, 0, .25));
+}
+.brava .badge { width: 100%; height: 100%; overflow: visible; transition: transform .25s, filter .25s; }
+.brava .badge_t { font-family: var(--disp); font-weight: 700; font-size: 58px; letter-spacing: .01em; }
+.brava .badge_sign { font-family: var(--disp); font-weight: 700; font-size: 10px; letter-spacing: .08em; }
+@media (hover: hover) { .brava .bbtn:hover .badge { transform: rotate(6deg) scale(1.02); filter: drop-shadow(0 6px 10px rgba(0, 0, 0, .45)); } }
+.brava .slot { display: flex; justify-content: center; align-items: center; position: relative; }
+@media (max-width: 991px) {
+  .brava .dock { justify-content: center; align-items: flex-start; padding-top: 1rem; }
+  .brava .bbtn { width: 10rem; height: 6rem; }
+}
+
+/* ---------------- services ---------------- */
+.brava .svc { position: relative; z-index: 4; background: var(--bv-cr); }
+.brava .svc_grid {
+  display: grid; grid-template-columns: 20% 32% 28% 20%; align-items: start;
+  border-top: 3px solid var(--bv-dk); border-bottom: 3px solid var(--bv-dk);
+}
+.brava .svc_b { border-right: 3px solid var(--bv-dk); }
+.brava .svc_b-deliver { border-left: 3px solid var(--bv-dk); }
+.brava .svc_link {
+  display: flex; justify-content: space-between; align-items: center; height: calc(7 * var(--r));
+  padding: 0 calc(.5 * var(--r)); background: var(--bv-lt); color: var(--bv-dk);
+  transition: background-color .25s, color .25s;
+}
+.brava .svc_link h2 { font-size: 4.5vw; line-height: 1; margin-top: .2rem; }
+.brava .chev-big { width: 2vw; height: 3vw; margin-top: .25rem; flex: none; }
+.brava .chev-big path { stroke-width: 3; }
+@media (max-width: 991px) { .brava .chev-big path { stroke-width: 2.2; } }
+.brava .svc_img { height: calc(35 * var(--r)); overflow: hidden; position: relative; }
+.brava .svc_img img { width: 100%; height: 100%; object-fit: cover; transition: transform .35s; }
+.brava .svc_img img.is-zoom { transform: scale(1.05); }
+@media (hover: hover) { .brava .svc_link:hover { background: var(--bv-dk); color: var(--bv-lt); } }
+@media (max-width: 991px) {
+  .brava .svc_grid { grid-template-columns: 100%; border-top-width: 0; }
+  .brava .svc_b { border-left: 3px solid var(--bv-dk); }
+  .brava .svc_link { border-top: 3px solid var(--bv-dk); height: calc(4.875 * var(--r)); padding: 0 .5rem; }
+  .brava .svc_link h2 { font-size: 2.25rem; }
+  .brava .chev-big { width: 1.2rem; height: 1.9rem; margin-top: 0; }
+}
+
+/* ---------------- marquees ---------------- */
+.brava .mq { display: flex; justify-content: flex-start; align-items: center; padding-top: calc(2 * var(--r)); overflow: hidden; }
+.brava .mq_l { display: flex; flex: none; align-items: center; animation: bv-mq 60s linear infinite; color: var(--bv-lt); }
+.brava .mq_i { display: flex; flex: none; align-items: center; gap: calc(1 * var(--r)); margin-right: calc(.8 * var(--r)); white-space: nowrap; }
+.brava .mq_t { font-size: calc(12.5 * var(--r)); line-height: 1; }
+.brava .mq_img { width: calc(12.99 * var(--r)); height: calc(11.11 * var(--r)); display: flex; align-items: center; justify-content: center; flex: none; }
+.brava .mq_img img { width: 86%; height: 92%; object-fit: cover; border-radius: 50%; box-shadow: 0 0 0 calc(.35 * var(--r)) #fffdf6, 0 8px 18px rgba(0, 0, 0, .25); }
+@keyframes bv-mq { to { transform: translateX(-100%); } }
+.brava.is-static .mq_l { animation: none; }
+@media (max-width: 991px) {
+  .brava .mq_t { font-size: 6rem; }
+  .brava .mq_img { width: 8rem; height: 6rem; }
+}
+
+/* ---------------- green manifesto ---------------- */
+.brava .green { position: relative; background: var(--bv-dk); }
+.brava .man { margin-top: calc(6 * var(--r)); display: flex; justify-content: space-between; align-items: center; position: relative; }
+.brava .man_p { max-width: calc(60 * var(--r)); font-size: calc(3 * var(--r)); line-height: 1.2; color: var(--bv-lt); }
+.brava .man_star { flex: none; display: flex; flex-direction: column; align-items: center; }
+.brava .slot-1 { width: calc(24 * var(--r)); height: calc(24 * var(--r)); }
+.brava .burst { position: absolute; inset: 0; width: 100%; height: 100%; color: var(--bv-lt); }
+@media (max-width: 991px) {
+  .brava .man { flex-direction: column; text-align: center; margin-top: 6rem; }
+  .brava .man_p { font-size: 1.67rem; }
+  .brava .slot-1 { width: 15rem; height: 15rem; margin-top: 3rem; }
+}
+
+/* ---------------- shop ---------------- */
+.brava .shop { position: relative; background: var(--bv-cr); }
+.brava .shop_in {
+  max-width: calc(133.33 * var(--r)); margin: 0 auto; padding: 0 var(--pad); position: relative;
+  border-top: 1px solid var(--bv-lt); display: flex; align-items: center; gap: calc(3 * var(--r));
+}
+.brava .shop_imgw { border-left: 1px solid var(--bv-lt); border-right: 1px solid var(--bv-lt); flex: none; }
+.brava .shop_img { width: calc(35 * var(--r)); height: calc(35 * var(--r)); object-fit: cover; margin: calc(5 * var(--r)) 0; }
+.brava .shop_txt {
+  display: flex; flex-direction: column; justify-content: space-between; align-items: flex-start;
+  max-width: calc(40 * var(--r)); min-height: calc(35 * var(--r)); gap: calc(2 * var(--r));
+}
+.brava .shop_h { font-size: calc(5 * var(--r)); line-height: 1.1; color: var(--bv-lt); margin-bottom: calc(2 * var(--r)); }
+.brava .shop_p { font-family: var(--serif); font-weight: 300; text-transform: none; font-size: var(--r); line-height: 1.2; color: var(--bv-dk); max-width: calc(30 * var(--r)); }
+.brava .btn {
+  display: inline-block; background: var(--bv-lt); color: var(--bv-dk); text-transform: uppercase;
+  padding: calc(1.39 * var(--r)) calc(3 * var(--r)); font-family: var(--disp); font-weight: 400; font-size: calc(1.67 * var(--r)); line-height: 1.2;
+  transition: color .25s, background-color .25s;
+}
+@media (hover: hover) { .brava .btn:hover { background: var(--bv-dk); color: var(--bv-lt); } }
+.brava .slot-2 { position: absolute; right: calc(3 * var(--r)); bottom: calc(3 * var(--r)); width: calc(17.92 * var(--r)); height: calc(10.97 * var(--r)); transform: rotate(15deg); }
+@media (max-width: 991px) {
+  .brava .shop_in { flex-direction: column; gap: 0; padding: 3rem 3vw; }
+  .brava .shop_imgw { border: 0; width: 100%; text-align: center; margin-bottom: 2rem; }
+  .brava .shop_h { font-size: 2.5rem; text-align: center; margin-bottom: 0; }
+  .brava .shop_img { width: 100%; height: 90vw; margin: 2rem 0 0; }
+  .brava .shop_txt { max-width: none; min-height: 0; width: 100%; align-items: center; }
+  .brava .shop_p { font-size: 1rem; max-width: none; }
+  .brava .btn { font-size: 1.67rem; padding: 1.39rem 3rem; }
+  .brava .slot-2 { display: none; }
+}
+
+/* ---------------- wall ---------------- */
+.brava .wall { position: relative; background: var(--bv-cr); }
+.brava .wall_grid {
+  display: grid; grid-template-columns: .75fr 1fr 1fr 1fr .75fr; min-height: 125vw; position: relative; overflow: hidden;
+}
+.brava .wall_col { border-top: 1px solid var(--bv-lt); border-right: 1px solid var(--bv-lt); height: 100%; }
+.brava .wall_word {
+  position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); z-index: 0;
+  font-size: 30vw; line-height: 1; text-align: center; color: var(--bv-lt); pointer-events: none;
+}
+.brava .wall_cards { position: absolute; inset: 0; z-index: 2; }
+.brava .card {
+  position: absolute; left: calc(var(--l) * var(--r)); top: calc(var(--t) * var(--r));
+  width: calc(20 * var(--r)); height: calc(28 * var(--r)); padding: var(--r);
+  background: var(--bv-cr); border: 1px solid var(--bv-lt);
+}
+.brava .card img { width: 100%; height: 100%; object-fit: cover; }
+@media (max-width: 991px) {
+  .brava .wall_grid { display: block; min-height: 0; border-top: 1px solid var(--bv-lt); padding: 3rem 0; }
+  .brava .wall_col { display: none; }
+  .brava .wall_col-2 { display: block; position: absolute; top: 0; bottom: 0; left: 50%; width: 1px; height: auto; border: 0; background: var(--bv-lt); }
+  .brava .wall_cards { position: relative; inset: auto; display: flex; flex-direction: column; align-items: center; gap: 2rem; padding: 0 3vw; }
+  .brava .card { position: relative; left: auto; top: auto; width: 20rem; height: 28rem; padding: 1rem; overflow: visible; }
+  .brava .card-2, .brava .card-3 { display: none; }
+  .brava .card-1 { margin-bottom: calc(30vw * 3 + 2rem); }
+  .brava .wall_word.is-mob { position: absolute; top: calc(100% + 2rem); left: 50%; transform: translateX(-50%); font-size: 30vw; background: var(--bv-cr); }
+}
+
+/* ---------------- light band ---------------- */
+.brava .band { position: relative; background: var(--bv-lt); }
+.brava .band_in { max-width: calc(133.33 * var(--r)); margin: 0 auto; padding: calc(3 * var(--r)) var(--pad); position: relative; }
+.brava .band_h { font-size: calc(6 * var(--r)); line-height: 1.1; color: var(--bv-dk); text-align: center; }
+.brava .slot-3 { position: absolute; left: calc(3 * var(--r)); top: calc(-4 * var(--r)); width: calc(17.92 * var(--r)); height: calc(10.97 * var(--r)); transform: rotate(-15deg); }
+@media (max-width: 991px) {
+  .brava .band_in { padding: 2rem 3vw; }
+  .brava .band_h { font-size: 1.67rem; }
+}
+
+/* ---------------- footer links + marquee ---------------- */
+.brava .foot { position: relative; z-index: 4; background: var(--bv-dk); }
+.brava .fnav { display: flex; justify-content: space-between; align-items: flex-start; position: relative; z-index: 3; }
+.brava .email {
+  position: absolute; right: calc(-4 * var(--r)); bottom: calc(1.5 * var(--r)); white-space: nowrap;
+  border: 1px solid var(--bv-lt); background: var(--bv-dk); color: var(--bv-lt); border-radius: .4rem;
+  padding: .8rem 1.2rem; font-family: var(--disp); font-weight: 700; text-transform: uppercase; font-size: calc(1.39 * var(--r));
+  transform: rotate(10deg) scale(0); transform-origin: 80% 100%; box-shadow: 4px 8px 10px rgba(0, 0, 0, .35);
+  transition: transform .5s cubic-bezier(.34, 1.56, .64, 1); pointer-events: none;
+}
+@media (hover: hover) { .brava .slink-contact:hover { opacity: 1; } .brava .slink-contact:hover .email { transform: rotate(10deg) scale(1); } }
+.brava .note {
+  font-family: var(--serif); font-weight: 300; text-transform: none; font-size: calc(.85 * var(--r)); color: var(--bv-lt);
+  opacity: .75; padding-top: calc(1.5 * var(--r));
+}
+@media (max-width: 991px) {
+  .brava .fnav { flex-direction: column; gap: .7rem; padding-top: 0; }
+  .brava .fnav .slink { width: 100%; justify-content: space-between; }
+  .brava .email { right: 1rem; bottom: -.1rem; font-size: .8rem; transform: rotate(8deg); }
+  .brava .note { font-size: .75rem; }
+}
+
+/* ---------------- location menu overlay ---------------- */
+.brava .menu { position: fixed; inset: 0; z-index: 98; background: var(--bv-cr); overflow: hidden; cursor: pointer; }
+.brava .menu[hidden] { display: none; }
+.brava .menu_scroll { position: absolute; inset: 0; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: none; }
+.brava .menu_scroll::-webkit-scrollbar { display: none; }
+.brava .menu_close { display: none; }
+.brava .mcity { position: relative; background: var(--bv-cr); height: calc(8.2 * var(--r)); overflow: hidden; color: var(--bv-dk); }
+.brava .mcity_head { display: block; width: 100%; text-align: left; height: calc(8.2 * var(--r)); overflow: hidden; }
+.brava .mcity_name { display: block; padding-left: var(--pad); font-size: calc(7 * var(--r)); line-height: 1.2; color: var(--bv-dk); }
+.brava .line { position: absolute; left: 0; right: 0; top: 0; height: 2px; background: var(--bv-lt); pointer-events: none; z-index: 2; }
+.brava .line.is-light { height: 1px; }
+.brava .mcity_spots { margin-top: calc(.69 * var(--r)); }
+.brava .spot {
+  position: relative; height: calc(6 * var(--r)); overflow: hidden; display: flex; align-items: flex-end;
+  padding: calc(1.2 * var(--r)) 0 calc(1.2 * var(--r)) calc(6 * var(--r));
+}
+.brava .spot_link { position: relative; z-index: 3; display: flex; align-items: center; gap: calc(2 * var(--r)); color: var(--bv-dk); transition: color .4s; pointer-events: none; }
+.brava .turn { width: calc(1.63 * var(--r)); height: calc(1.81 * var(--r)); }
+.brava .spot_name { font-size: calc(2.4 * var(--r)); line-height: 1.2; }
+.brava .spot.is-open .spot_link { color: var(--bv-cr); }
+.brava .spot_banner { position: absolute; left: 0; right: 0; top: 0; height: 0; overflow: hidden; z-index: 1; }
+.brava .spot_banner img { position: absolute; inset: 0; width: 100%; height: 60vh; object-fit: cover; }
+.brava .spot_ov { position: absolute; inset: 0; background: radial-gradient(circle farthest-side at 0 0, transparent, rgba(0, 0, 0, .7)); }
+.brava .spot_info {
+  position: absolute; right: var(--pad); bottom: calc(3 * var(--r)); top: auto; height: max-content; max-height: 60vh;
+  color: var(--bv-cr); width: calc(28 * var(--r));
+}
+.brava .spot_banner .spot_info { top: calc(60vh - 3 * var(--r)); transform: translateY(-100%); bottom: auto; }
+.brava .spot_addr { font-family: var(--serif); font-weight: 300; text-transform: none; font-size: calc(1.1 * var(--r)); margin-bottom: calc(1 * var(--r)); }
+.brava .spot_menu li { display: flex; justify-content: space-between; border-top: 1px solid rgba(253, 246, 220, .4); padding: calc(.5 * var(--r)) 0; font-size: calc(1.8 * var(--r)); }
+.brava .spot_tag { font-family: var(--serif); font-weight: 300; text-transform: none; font-size: calc(.85 * var(--r)); opacity: .7; margin-top: calc(.4 * var(--r)); }
+.brava .mcursor { position: fixed; left: 0; top: 0; width: calc(6 * var(--r)); height: calc(6 * var(--r)); z-index: 5; pointer-events: none; transform: scale(0); opacity: 0; }
+.brava .mcursor_t { font-family: var(--disp); font-weight: 700; font-size: 20px; letter-spacing: .04em; }
+@media (max-width: 991px) {
+  .brava .menu { cursor: auto; }
+  .brava .menu_close {
+    display: flex; position: sticky; top: 0; z-index: 4; width: 100%; min-height: 4rem; justify-content: center; align-items: center;
+    background: var(--bv-cr); color: var(--bv-dk); font-size: 2rem; position: absolute;
+  }
+  .brava .menu_scroll { top: 4rem; }
+  .brava .mcity { height: auto !important; }
+  .brava .mcity_head { height: auto; }
+  .brava .mcity_name { padding-left: 3vw; font-size: 3rem; margin-top: .3rem; }
+  .brava .spot { height: 3.5rem !important; align-items: center; padding: 0 0 0 3vw; }
+  .brava .spot_link { gap: 1rem; }
+  .brava .turn { width: 1.3rem; height: 1.3rem; }
+  .brava .spot_name { font-size: 1.3rem; }
+  .brava .spot_banner, .brava .mcursor { display: none; }
+}
