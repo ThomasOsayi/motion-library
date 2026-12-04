@@ -108,3 +108,5 @@ longer capture timeouts and gate handling.
 | getty.edu/tracingart | Site of the Month, Jul 2025 | 5 | 3 | 5 | 3 | added (halvorsen) | Museum scrolly story with a floating 3D gallery, bust and data view. Public-domain paintings only. |
 | shopify.com/editions/winter2026 | Site of the Month, Feb 2026 | 5 | 4 | 4 | 3 | added (relay) | Product launch: golden-ratio frame, chapter rail, torn edges, product UI mockups, word orbit. Met Open Access CC0 art. |
 | cartier-waw-0225.dev.60fps.fr | Site of the Month, Aug 2025 | 5 | 3 | 5 | 3 | added (orrery) | Luxury watch launch: generated 3D watch and rooms, one-gesture chapters. No Cartier names, designs or shapes used. |
+
+Relay was rebuilt the same day after Thomas's review: cut-out public-domain Renaissance figure collages (finger-touch hero), the sparkle burn transition into the starry first chapter, cursor parallax on every collage, and live animated dashboards.

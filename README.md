@@ -55,7 +55,7 @@ public/thumbs/<slug>.jpg     Index thumbnail
 | 22 | Vellara | santionispirits.com | Next.js, Three.js, GSAP ScrollTrigger, Lenis |
 | 23 | Lindgren Studio | floema.com | Next.js, Three.js, GSAP ScrollTrigger, Lenis |
 | 24 | Halvorsen Museum | getty.edu/tracingart | Next.js, Three.js, GSAP, Lenis |
-| 25 | Relay Editions | shopify.com/editions/winter2026 | Next.js, GSAP ScrollTrigger, Lenis, Canvas 2D |
+| 25 | Relay Editions | shopify.com/editions/winter2026 | Next.js, GSAP ScrollTrigger, Lenis, WebGL |
 | 26 | Maison Orrery | cartier-waw-0225.dev.60fps.fr | Next.js, Three.js, GSAP, Lenis |
 
 ## Testing tools
