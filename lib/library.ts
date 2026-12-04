@@ -1536,4 +1536,21 @@ export const REPLICAS: Replica[] = [
     thumb: "/solaria/thumb.jpg",
     added: "2026-12-04",
   },
+  {
+    slug: "ashcreek",
+    name: "Ash Creek Wagyu",
+    reference: "https://kingriver.com.au/",
+    category: "Food / Wagyu producer",
+    stack: ["Next.js", "GSAP ScrollTrigger", "Lenis", "CSS 3D"],
+    techniques: [
+      "Sticky landscape hero covered by a maroon panel sliding up over it",
+      "Three product ranges with CSS 3D gift boxes that turn and travel as each range scrolls past",
+      "Red brush-stroke panels drifting against the boxes, marble score badges",
+      "Pinned photo that grows from a corner block to full screen, then reveals its caption bar",
+      "Square media splits on gum and dust tones with slow image settle",
+      "Dated insight cards, maroon conversation card and a giant wordmark footer rising letter by letter",
+    ],
+    thumb: "/ashcreek/thumb.jpg",
+    added: "2026-12-04",
+  },
 ];
