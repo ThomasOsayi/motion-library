@@ -57,6 +57,16 @@ public/thumbs/<slug>.jpg     Index thumbnail
 | 24 | Halvorsen Museum | getty.edu/tracingart | Next.js, Three.js, GSAP, Lenis |
 | 25 | Relay Editions | shopify.com/editions/winter2026 | Next.js, GSAP ScrollTrigger, Lenis, WebGL |
 | 26 | Maison Orrery | cartier-waw-0225.dev.60fps.fr | Next.js, Three.js, GSAP, Lenis |
+| 27 | Rio Castell | landonorris.com | Next.js, Three.js, GSAP ScrollTrigger, Lenis |
+| 28 | Ridgeback Motors | scoutmotors.com | Next.js, GSAP ScrollTrigger, Lenis, Canvas 2D |
+| 29 | Moko Mania | ponpon-mania.com | Next.js, Three.js, GSAP, Web Audio |
+| 30 | Thinkwell | mindmarket.com | Next.js, GSAP ScrollTrigger, Lenis, SVG |
+| 31 | Nullpoint Academy | why.zero.university | Next.js, Three.js, Web Audio |
+| 32 | Kinetica | animejs.com | Next.js, Three.js, GSAP ScrollTrigger, Lenis |
+| 33 | Apotheka | phamilypharma.com | Next.js, GSAP ScrollTrigger, Lenis, SVG |
+| 34 | Toolshed | osmo.supply | Next.js, GSAP ScrollTrigger, Lenis, Canvas 2D |
+| 35 | Bonebox | lamalama.com | Next.js, WebGL2, GSAP, Lenis |
+| 36 | Frostline | kelvinzero.com | Next.js, Three.js, GSAP ScrollTrigger, Lenis |
 
 ## Testing tools
 
@@ -85,6 +95,9 @@ public/thumbs/<slug>.jpg     Index thumbnail
   with Lenis running; use a plain scroll listener for header show/hide.
 - Heavy references can take 5 to 50 s per headless screenshot (SwiftShader): run captures in the background with long
   timeouts and blocked video; Wikimedia Commons rate-limits through the proxy, so retry slowly.
+- GLSL `patch` is a reserved word under WebGL2. When an engine renders into linear targets with custom shaders, turn three's
+  ColorManagement off while it runs and restore it on unmount.
+- Some references scroll a custom element, not the window (lamalama); scroll that element or use the wheel when capturing.
 - Verify on real hardware (Windows laptop, Edge, touchpad) at 1910x1035 as well as headless at
   1280x800 and 390px. Log values at fine scroll steps; screenshots alone miss jumps.
 

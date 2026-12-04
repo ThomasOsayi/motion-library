@@ -10,7 +10,9 @@ brand.dropbox.com (kiteframe), era-residence.com (velaro), aventuradentalarts.co
 grabandgo.pt (nook), phive.pt (forma), triplettapizza.com (brava), kuemmerlein.de (halberg), overlake.org (alder),
 jeton.com (kova), flowfest.co.uk (brightside), oflyn.fr (umbra), bertani.net (volpe), icomat.co.uk (tessel),
 siena.film (arden), santionispirits.com (vellara), floema.com (lindgren), getty.edu/tracingart (halvorsen),
-shopify.com/editions/winter2026 (relay), cartier-waw-0225.dev.60fps.fr (orrery).
+shopify.com/editions/winter2026 (relay), cartier-waw-0225.dev.60fps.fr (orrery), landonorris.com (castell), scoutmotors.com (ridgeback), ponpon-mania.com (moko),
+mindmarket.com (thinkwell), why.zero.university (nullpoint), animejs.com (kinetica), phamilypharma.com (apotheka),
+osmo.supply (toolshed), lamalama.com (bonebox), kelvinzero.com (frostline).
 
 ## 2026-12-03
 
@@ -110,3 +112,23 @@ longer capture timeouts and gate handling.
 | cartier-waw-0225.dev.60fps.fr | Site of the Month, Aug 2025 | 5 | 3 | 5 | 3 | added (orrery) | Luxury watch launch: generated 3D watch and rooms, one-gesture chapters. No Cartier names, designs or shapes used. |
 
 Relay was rebuilt the same day after Thomas's review: cut-out public-domain Renaissance figure collages (finger-touch hero), the sparkle burn transition into the starry first chapter, cursor parallax on every collage, and live animated dashboards.
+
+## 2026-12-04 (sixth run, asked for 10 more)
+
+Built in two waves of five (the cloud machine has 2 CPUs). With the Sites of the Month list nearly used up, this run
+took the remaining Site of the Year 2025 winners and Sites of the Month that earlier runs had set aside as heavy or
+bespoke, and pushed them through with long capture timeouts, plus four nominees and Sites of the Day for new moods.
+Every replica was briefed to rebuild each signature interaction live rather than with stills.
+
+| Site | Award | C | R | N | P | Decision | Why |
+|---|---|---|---|---|---|---|---|
+| landonorris.com | Site of the Year 2025 | 5 | 3 | 5 | 3 | added (castell) | Athlete site: generated 3D helmet revealed through a liquid cursor trail, topo field. Previously rejected as too bespoke. |
+| scoutmotors.com | E-commerce of the Year 2025 | 5 | 4 | 4 | 4 | added (ridgeback) | Cinematic EV commerce: canvas film hero, postcard revolver, reservation drawer. |
+| ponpon-mania.com | Site of the Month, Oct 2025 | 5 | 3 | 5 | 3 | added (moko) | Interactive WebGL comic with original characters and story. |
+| mindmarket.com | Site of the Month, Dec 2025 | 5 | 4 | 5 | 4 | added (thinkwell) | Character-led research site; Rive cast rebuilt as rigged SVG puppets. Previously rejected. |
+| why.zero.university | Site of the Month, Sep 2026 | 5 | 3 | 5 | 2 | added (nullpoint) | Education experience: draw-a-zero unlock, procedural hands, shards, burning notes. Previously rejected as heavy. |
+| animejs.com | Site of the Month, May 2025 | 5 | 3 | 5 | 3 | added (kinetica) | Library site: generated lens, editor zoom-out, eight live demos. Previously rejected. |
+| phamilypharma.com | Awwwards nominee | 4 | 4 | 4 | 5 | added (apotheka) | Illustrated B2B with rigged line-art hands. Previously rejected. |
+| osmo.supply | Awwwards nominee | 4 | 5 | 4 | 5 | added (toolshed) | Membership SaaS: radial card wheel, ring-lock portrait, drum and arc sliders. Previously rejected as overlapping. |
+| lamalama.com | Site of the Month, Jul 2026 | 5 | 3 | 5 | 3 | added (bonebox) | Agency: block-dither WebGL backdrop, x-ray skeleton film. Earlier capture was black because it scrolls a custom element. |
+| kelvinzero.com | Awwwards Site of the Day | 4 | 4 | 4 | 4 | added (frostline) | Cybersecurity: iridescent line sculpture, chamfered glass cards, live sign-in UI demos. |
