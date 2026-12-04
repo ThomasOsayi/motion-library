@@ -39,6 +39,7 @@ public/thumbs/<slug>.jpg     Index thumbnail
 | 06 | Dockline | terminal-industries.com | Next.js, GSAP ScrollTrigger, Lenis, Canvas 2D |
 | 07 | Kiteframe | brand.dropbox.com | Next.js, CSS transforms, SVG |
 | 08 | Velaro Residences | era-residence.com | Next.js, GSAP ScrollTrigger, Lenis |
+| 09 | Calder Dental Atelier | aventuradentalarts.com | Next.js, GSAP ScrollTrigger, Lenis |
 
 ## Testing tools
 

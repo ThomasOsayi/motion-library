@@ -5,7 +5,9 @@ Every site reviewed for the library, so later runs never repeat work. Scores are
 Decision is one of: added, queued, rejected.
 
 Already in the library (never re-pick): forgeautomotive.co.uk (atelier), content.software (margin),
-igloo.inc (floe), vandanar.design (osayi), firstchair.app (homeroom).
+igloo.inc (floe), vandanar.design (osayi), firstchair.app (homeroom), terminal-industries.com (dockline),
+brand.dropbox.com (kiteframe), era-residence.com (velaro), aventuradentalarts.com (calder), penelope-care.com (mirabel),
+grabandgo.pt (nook).
 
 ## 2026-12-03
 
@@ -25,3 +27,21 @@ and each one was opened live at 1280x800 and 390x844.
 | landonorris.com | Site of the Year 2025 | 5 | 2 | 4 | 2 | rejected | Athlete site built on custom 3D helmet and Rive assets; heavy and too bespoke for client reuse. |
 | messenger.abeto.co | Site of the Year 2025 | 5 | 1 | 4 | 2 | rejected | A browser game; nothing a client site would reuse. |
 | why.zero.university | Site of the Month, Sep 2026 | 4 | 2 | 3 | 2 | rejected | Heavy Three.js hands and glass; overlaps floe. |
+
+## 2026-12-03 (second run)
+
+Source: awwwards.com refused connections from the cloud browser and fetch tools again, so the Sites of the Year list could not be
+browsed directly. Candidates came from published lists of 2025 and 2026 Awwwards winners and nominees (Sites of the Month, the
+E-commerce of the Year award, category nominees and Sites of the Day), chosen to fill the catalog's empty moods: health, beauty
+e-commerce and food. Each was opened live in headless Chromium at 1280x800 and 390x844.
+
+| Site | Award | C | R | N | P | Decision | Why |
+|---|---|---|---|---|---|---|---|
+| aventuradentalarts.com | Awwwards nominee, Medical | 5 | 5 | 5 | 5 | added (calder) | Premium dental clinic: condensed serif with italic accents, split hero whose photo widens to full bleed, dark sticky services with B&W photos, numbered technology list. No WebGL. First health / clinic replica; fits dentists, med spas, physio, any premium local practice. |
+| penelope-care.com | Awwwards Site of the Day | 5 | 5 | 5 | 5 | added (mirabel) | Skincare e-commerce: pinned zipper statement of pills and icons, fan deck of arched cards recolouring the page per series, ingredients row, product rail, working cart. First beauty and shop replica. |
+| grabandgo.pt | Awwwards Site of the Day | 4 | 4 | 5 | 4 | added (nook) | 24/7 food kiosk franchise: illustrated street hero with layered zoom, tilting display lines, skewed colour section, sticky three-step franchise stage with pack prices. First food / franchise replica; illustration rebuilt as original SVG. |
+| scoutmotors.com | Awwwards E-commerce of the Year 2025 | 5 | 3 | 2 | 3 | rejected | Video-led and automotive again (atelier covers it); cookie wall over every capture. Revisit only for a configurator pattern. |
+| siena.film | Site of the Month, Mar 2025 | 4 | 2 | 3 | 3 | rejected | Gated behind an Enter screen in headless capture; film foundation, narrow reuse. |
+| osmo.supply | Awwwards nominee | 4 | 3 | 2 | 4 | rejected | Dev resource platform; card fans and pill nav overlap margin, kiteframe and dockline. |
+| animejs.com | Site of the Month, May 2025 | 5 | 2 | 3 | 3 | rejected | Library site built around a 3D lens and an editor UI; little that a client site would reuse. |
+| cartier-waw-0225.dev.60fps.fr | Site of the Month, Aug 2025 | 4 | 2 | 3 | 2 | rejected | Headless capture stalled on a beige intro screen; heavy, bespoke luxury film. |

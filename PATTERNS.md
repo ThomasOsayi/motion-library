@@ -48,6 +48,7 @@ Fields: **Feel** = brand moods it suits. **Cost** = runtime weight (light / medi
 | text-char-sweep | Heading splits into characters that fade in left to right behind a lime leading edge; cycle mode fades out for scroll captions, reveal mode keeps the text | B2B, tech, energetic brands | light (one span per char) | same | `lib/patterns/char-sweep.ts` | dockline |
 | text-curve | Words set along a rising semicircle section edge that fan out as you scroll | editorial, hospitality, real estate, wellness | light (text positions only) | larger second curve on phones | `lib/patterns/curve-text.tsx` | velaro |
 | text-agent-type | Blocks typed in by cursors with highlighter marks drawn as the caret passes | SaaS, writing tools, AI | medium | simplified | `margin/agents.ts` | margin |
+| text-split-tone | Heading changes colour exactly where it crosses a photo or panel edge: cloned into the overflow box, clone kept on the original's screen position every frame, so the box can widen or scroll freely | premium clinics, editorial, real estate, any split hero | light (2 rect reads per frame) | off (clone hidden) | `lib/patterns/split-tone.ts` (`makeSplitTone`) | calder hero + tech heading |
 
 ## Scroll sections
 
@@ -66,6 +67,8 @@ Fields: **Feel** = brand moods it suits. **Cost** = runtime weight (light / medi
 | scroll-arch-sections | Semicircle and arch-topped sections that rise over pinned photos; a big title sits inside the arch | real estate, hospitality, spas, interiors | light | same | `components/sites/velaro/Sections.tsx` | velaro |
 | scroll-location-track | Horizontal location strip with a drawn route line and travel times to nearby places | real estate, hotels, venues, local services | light (SVG) | drag to see more | `components/sites/velaro/Sections.tsx` | velaro |
 | scroll-panels | Parallax panels with letter-stagger titles | galleries, collections | light | same | `atelier/Site.tsx` "Panels parallax" | atelier |
+| scroll-photo-stack | Sticky photo frame where each next photo rises from the bottom by resizing its overflow box (no clip-path), settles from a slight zoom and pushes the one below up; `onIndex` swaps titles and lists | clinics, studios, services, process | light | stacked cards | `lib/patterns/photo-stack.ts` (`makePhotoStack`) | calder services |
+| scroll-step-list | Numbered list slider: big rows scroll under a label line, active row solid and the rest dim, matching image crossfades, an 01 / 06 counter rolls; scrub with `set` or step with `go` | technology, features, process, menus | light | arrow carousel | `lib/patterns/step-list.ts` (`makeStepList`) | calder technology |
 
 ## Navigation and chrome
 
