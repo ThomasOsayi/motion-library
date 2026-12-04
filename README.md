@@ -94,6 +94,7 @@ public/<slug>/thumb.jpg      Index thumbnail (also the book cover)
 | 56 | Rally House | breakpoint-club.com | Next.js, GSAP ScrollTrigger, Lenis |
 | 57 | Ninety South | white-desert.com | Next.js, GSAP ScrollTrigger, Lenis, SVG |
 | 58 | Clara | faithibiza.com | Next.js, GSAP ScrollTrigger, Lenis |
+| 59 | Half / Light | stillform.homes | Next.js, GSAP ScrollTrigger, Lenis, three.js |
 
 ## Testing tools
 

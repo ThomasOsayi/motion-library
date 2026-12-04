@@ -95,6 +95,9 @@ export default function Site() {
       gsap.fromTo(".cl-corp-img img", { yPercent: -10, scale: 1.15 }, { yPercent: 10, scale: 1.15, ease: "none", scrollTrigger: { trigger: ".cl-corp", start: "top bottom", end: "bottom top", scrub: true } });
       gsap.fromTo(".cl-strip img", { yPercent: -18 }, { yPercent: 18, ease: "none", scrollTrigger: { trigger: ".cl-strip", start: "top bottom", end: "bottom top", scrub: true } });
       gsap.from(".cl-field", { y: 30, opacity: 0, stagger: 0.08, duration: 0.9, ease: "power3.out", scrollTrigger: { trigger: ".cl-form", start: "top 75%" } });
+      // triggers above were made out of page order; sort so pin spacing is counted
+      ScrollTrigger.sort();
+      ScrollTrigger.refresh();
     }, R);
     return () => { ctx.revert(); cancelAnimationFrame(raf); lenis?.destroy(); };
   }, []);

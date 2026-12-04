@@ -1127,4 +1127,21 @@ export const REPLICAS: Replica[] = [
     thumb: "/clara/thumb.jpg",
     added: "2026-12-04",
   },
+  {
+    slug: "halflight",
+    name: "Half / Light",
+    reference: "https://stillform.homes/",
+    category: "Architecture / Residences",
+    stack: ["Next.js", "GSAP ScrollTrigger", "Lenis", "three.js"],
+    techniques: [
+      "Sticky hero the rest of the page slides over",
+      "Room card that widens from an inset to near full width as it scrolls in, with arrow-switched rooms",
+      "Pinned brand marquee with a photo that grows from the middle to fill the screen",
+      "Pinned three.js walk around a procedural house: seven camera stops, chapter titles, counter and progress ticks",
+      "Clouds that part on a pin while words sharpen out of blur",
+      "Sticky room gallery that swaps photos as each caption passes",
+    ],
+    thumb: "/halflight/thumb.jpg",
+    added: "2026-12-04",
+  },
 ];
