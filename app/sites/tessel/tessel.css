@@ -1,0 +1,443 @@
+/* Tessel (replica 20 of icomat.co.uk). Every rule is scoped under .tessel */
+.tessel {
+  --u: calc(100vw / 1280);
+  --ink: #080808;
+  --paper: #f8f8f8;
+  --mist: #cfd9e0;
+  --body-ink: #282728;
+  --g: calc(19 * var(--u));
+  --col: calc((100vw - 4 * var(--g)) / 3);
+  --fs-xl: calc(56.2 * var(--u));
+  --fs-h2: calc(44.96 * var(--u));
+  --fs-c: calc(71 * var(--u));
+  --fs-b: max(12px, calc(16.86 * var(--u)));
+  --fs-m: max(9px, calc(11.24 * var(--u)));
+  --fs-ms: max(8.5px, calc(10.3 * var(--u)));
+  --r: calc(6.5 * var(--u));
+  --e-out: cubic-bezier(.16, 1, .3, 1);
+  --e-io: cubic-bezier(.65, 0, .35, 1);
+  --sans: var(--font-geist-sans), "Helvetica Neue", Arial, sans-serif;
+  --mono: var(--ts-mono), ui-monospace, monospace;
+  background: var(--ink);
+  color: var(--paper);
+  font-family: var(--sans);
+  font-weight: 500;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: clip;
+}
+@media (max-width: 767px) {
+  .tessel {
+    --u: calc(100vw / 390);
+    --g: calc(20 * var(--u));
+    --col: calc(100vw - 2 * var(--g));
+    --fs-xl: calc(35.28 * var(--u));
+    --fs-h2: calc(35.28 * var(--u));
+    --fs-c: calc(26.5 * var(--u));
+    --fs-b: calc(18.14 * var(--u));
+    --fs-m: calc(12.1 * var(--u));
+    --fs-ms: calc(9.98 * var(--u));
+    --r: calc(8 * var(--u));
+  }
+}
+.tessel.is-locked { overflow: hidden; height: 100vh; }
+.tessel img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.tessel button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; }
+.tessel sup { font-size: 0.4em; vertical-align: 1.35em; letter-spacing: 0; margin-left: 0.04em; }
+
+/* ---------- type ---------- */
+.tessel .ts-mono { font-family: var(--mono); font-size: var(--fs-m); line-height: 0.98; letter-spacing: 0.02em; text-transform: uppercase; font-weight: 400; }
+.tessel .ts-body { font-size: var(--fs-b); line-height: 1.03; letter-spacing: -0.005em; font-weight: 560; }
+.tessel .ts-h2 { font-size: var(--fs-h2); line-height: 0.98; letter-spacing: -0.015em; font-weight: 560; }
+.tessel .ts-dim { opacity: 0.5; }
+.tessel .ts-link { display: inline-flex; align-items: center; gap: 0.3em; text-decoration: underline; text-underline-offset: 0.18em; text-decoration-thickness: 1px; }
+.tessel .ts-link svg, .tessel .ts-link-plain svg { transition: transform .5s var(--e-out); }
+.tessel .ts-link:hover svg, .tessel .ts-feat-dark:hover .ts-link-plain svg { transform: translateX(0.3em); }
+.tessel .ts-link-plain { display: inline-flex; align-items: center; gap: 0.3em; }
+
+/* ---------- loader ---------- */
+.tessel .ts-loader { position: fixed; inset: 0; z-index: 90; background: var(--paper); display: grid; place-items: center; color: #555; }
+.tessel .ts-loader-dark { position: absolute; inset: 0; background: #0e0e0e; opacity: 0; }
+.tessel .ts-loader-mark { position: relative; opacity: 0; }
+
+/* ---------- header ---------- */
+.tessel .ts-header { position: fixed; z-index: 50; left: 0; right: 0; top: 0; display: flex; justify-content: space-between; align-items: flex-start; padding: calc(21 * var(--u)) var(--g) 0 var(--g); pointer-events: none; transition: transform .7s var(--e-out); }
+.tessel .ts-header.is-hidden { transform: translateY(-120%); }
+.tessel .ts-header > * { pointer-events: auto; }
+.tessel .ts-header-logo { color: var(--paper); mix-blend-mode: difference; margin-top: calc(1 * var(--u)); }
+.tessel .ts-logo { display: inline-flex; align-items: center; gap: calc(8 * var(--u)); }
+.tessel .ts-logo-mark { width: calc(26 * var(--u)); height: calc(26 * var(--u)); }
+.tessel .ts-logo-word { font-family: var(--ts-wide), var(--sans); font-size: calc(21 * var(--u)); letter-spacing: 0.02em; line-height: 1; min-width: 5.6em; }
+.tessel .ts-nav-pill { position: relative; display: flex; align-items: center; gap: calc(2 * var(--u)); background: var(--ink); border-radius: var(--r); padding: calc(3.75 * var(--u)); }
+.tessel .ts-nav-a { font-family: var(--mono); font-size: var(--fs-ms); letter-spacing: 0.02em; text-transform: uppercase; color: #fff; padding: calc(4.7 * var(--u)) calc(8.4 * var(--u)); line-height: 1.8; transition: opacity .35s ease; display: inline-flex; align-items: center; gap: 0.5em; }
+.tessel .ts-nav-pill:hover .ts-nav-a { opacity: 0.38; }
+.tessel .ts-nav-pill:hover .ts-nav-a:hover, .tessel .ts-drop.is-open .ts-drop-btn { opacity: 1; }
+.tessel .ts-drop-chev { transition: transform .4s var(--e-out); }
+.tessel .ts-drop.is-open .ts-drop-chev { transform: rotate(180deg); }
+.tessel .ts-cta { font-family: var(--mono); font-size: var(--fs-ms); letter-spacing: 0.02em; text-transform: uppercase; color: #000 !important; background: #fff !important; border-radius: calc(4.7 * var(--u)); padding: calc(4.7 * var(--u)) calc(8.4 * var(--u)); line-height: 1.8; margin-left: calc(4 * var(--u)); transition: background .3s, color .3s; }
+.tessel .ts-cta:hover { background: var(--mist) !important; }
+.tessel .ts-drop-panel { position: absolute; left: 0; right: 0; top: calc(100% + 6 * var(--u)); display: grid; gap: calc(5 * var(--u)); opacity: 0; visibility: hidden; transform: translateY(-8px); transition: opacity .4s var(--e-out), transform .5s var(--e-out), visibility 0s .5s; }
+.tessel .ts-drop.is-open .ts-drop-panel { opacity: 1; visibility: visible; transform: none; transition-delay: 0s; }
+.tessel .ts-drop::after { content: ""; position: absolute; left: -200px; right: -200px; top: 100%; height: 12px; }
+.tessel .ts-drop-item { display: flex; align-items: center; gap: calc(16 * var(--u)); background: var(--ink); border-radius: var(--r); padding: calc(4 * var(--u)); font-family: var(--mono); font-size: var(--fs-ms); text-transform: uppercase; letter-spacing: 0.02em; color: #fff; transition: background .3s; }
+.tessel .ts-drop-item:hover { background: #1a1a1a; }
+.tessel .ts-drop-item img { width: calc(66 * var(--u)); height: calc(66 * var(--u)); border-radius: calc(5 * var(--u)); flex: none; }
+.tessel .ts-drop-item span { flex: 1; }
+.tessel .ts-drop-go { transform: rotate(-90deg); margin-right: calc(28 * var(--u)); transition: transform .4s var(--e-out); }
+.tessel .ts-drop-item:hover .ts-drop-go { transform: rotate(-90deg) translateY(4px); }
+.tessel .ts-drop { position: static; }
+.tessel .ts-mnav { display: none; }
+
+/* mobile menu */
+.tessel .ts-menu { position: fixed; inset: 0; z-index: 60; display: flex; flex-direction: column; padding: calc(20 * var(--u)); background: linear-gradient(180deg, #081225 0%, #2c3346 45%, #6d717d 100%); opacity: 0; visibility: hidden; transition: opacity .45s ease, visibility 0s .45s; }
+.tessel .ts-menu.is-open { opacity: 1; visibility: visible; transition-delay: 0s; }
+.tessel .ts-menu-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: calc(60 * var(--u)); }
+.tessel .ts-menu-top .ts-logo-mark { width: calc(24 * var(--u)); height: calc(24 * var(--u)); }
+.tessel .ts-menu-top .ts-logo-word { font-size: calc(19 * var(--u)); }
+.tessel .ts-menu-list { display: grid; gap: calc(8 * var(--u)); }
+.tessel .ts-menu-item, .tessel .ts-menu-co-btn { display: flex; align-items: center; gap: calc(14 * var(--u)); background: rgba(255,255,255,.09); border-radius: calc(6 * var(--u)); padding: calc(7 * var(--u)); font-family: var(--mono); font-size: var(--fs-ms); text-transform: uppercase; letter-spacing: 0.02em; color: #fff; width: 100%; text-align: left; }
+.tessel .ts-menu-co { display: block; padding: 0; }
+.tessel .ts-menu-co-btn { background: none; }
+.tessel .ts-menu-co-btn span { flex: 1; }
+.tessel .ts-menu-co-chev { margin-right: calc(16 * var(--u)); transition: transform .4s var(--e-out); }
+.tessel .ts-menu-co.is-open .ts-menu-co-chev { transform: rotate(180deg); }
+.tessel .ts-menu-item img, .tessel .ts-menu-co-btn img { width: calc(48 * var(--u)); height: calc(48 * var(--u)); border-radius: calc(4 * var(--u)); flex: none; }
+.tessel .ts-menu-sub { display: grid; gap: calc(12 * var(--u)); max-height: 0; overflow: hidden; padding: 0 calc(69 * var(--u)); transition: max-height .5s var(--e-out), padding .5s var(--e-out); }
+.tessel .ts-menu-co.is-open .ts-menu-sub { max-height: 200px; padding: calc(6 * var(--u)) calc(69 * var(--u)) calc(16 * var(--u)); }
+.tessel .ts-menu-cta { margin-top: auto; margin-bottom: calc(24 * var(--u)); background: #fff; color: #000 !important; border-radius: calc(24 * var(--u)); height: calc(72 * var(--u)); display: flex; align-items: center; justify-content: center; gap: 0.5em; font-family: var(--mono); font-size: var(--fs-ms); text-transform: uppercase; letter-spacing: 0.02em; }
+
+/* contact panel */
+.tessel .ts-contact, .tessel .ts-dialog { position: fixed; inset: 0; z-index: 70; visibility: hidden; transition: visibility 0s .6s; }
+.tessel .ts-contact.is-open, .tessel .ts-dialog.is-open { visibility: visible; transition-delay: 0s; }
+.tessel .ts-contact-shade, .tessel .ts-dialog-shade { position: absolute; inset: 0; background: rgba(80,80,80,.8); opacity: 0; transition: opacity .5s ease; }
+.tessel .is-open > .ts-contact-shade, .tessel .is-open > .ts-dialog-shade { opacity: 1; }
+.tessel .ts-contact-panel { position: absolute; top: calc(21 * var(--u)); right: var(--g); bottom: calc(21 * var(--u)); width: min(560px, calc(100vw - 2 * var(--g))); background: var(--paper); color: var(--ink); border-radius: calc(10 * var(--u)); padding: calc(24 * var(--u)); display: flex; flex-direction: column; gap: calc(28 * var(--u)); transform: translateX(110%); transition: transform .7s var(--e-out); overflow: auto; }
+.tessel .ts-contact.is-open .ts-contact-panel { transform: none; }
+.tessel .ts-contact-head { display: flex; justify-content: space-between; align-items: center; }
+.tessel .ts-contact-head .ts-mnav-btn { display: grid; background: #e6e6e6; color: var(--ink); }
+.tessel .ts-form { display: grid; grid-template-columns: 1fr 1fr; gap: calc(14 * var(--u)); }
+.tessel .ts-form label { display: grid; gap: 8px; }
+.tessel .ts-form-wide { grid-column: 1 / -1; }
+.tessel .ts-form input, .tessel .ts-form select, .tessel .ts-form textarea { font: inherit; font-size: max(14px, var(--fs-b)); color: var(--ink); background: #ececec; border: 1px solid transparent; border-radius: 6px; padding: 10px 12px; outline: none; transition: border-color .3s; resize: vertical; }
+.tessel .ts-form input:focus, .tessel .ts-form select:focus, .tessel .ts-form textarea:focus { border-color: #929292; }
+.tessel .ts-form .ts-btn-dark { grid-column: 1 / -1; }
+.tessel .ts-form-note { grid-column: 1 / -1; color: #798085; }
+.tessel .ts-btn-dark { display: inline-flex; align-items: center; justify-content: center; gap: 0.6em; background: var(--ink); color: var(--paper) !important; border-radius: calc(18 * var(--u)); min-height: calc(58 * var(--u)); padding: 0 calc(28 * var(--u)); font-family: var(--mono); font-size: var(--fs-ms); text-transform: uppercase; letter-spacing: 0.02em; transition: background .35s, transform .5s var(--e-out); }
+.tessel .ts-btn-dark:hover { background: #2a2a2a; }
+.tessel .ts-btn-dark svg { transition: transform .5s var(--e-out); }
+.tessel .ts-btn-dark:hover svg { transform: rotate(-45deg) translate(2px, 0); }
+
+/* dialogs */
+.tessel .ts-dialog { display: grid; place-items: center; }
+.tessel .ts-dialog-card { position: absolute; width: min(620px, calc(100vw - 2 * var(--g))); max-height: calc(100vh - 80px); overflow: auto; background: var(--paper); color: var(--ink); border-radius: calc(10 * var(--u)); padding: calc(16 * var(--u)); display: none; gap: calc(18 * var(--u)); opacity: 0; transform: translateY(24px) scale(.98); transition: opacity .45s ease, transform .6s var(--e-out); }
+.tessel .ts-dialog-card.is-on { display: grid; }
+.tessel .ts-dialog.is-open .ts-dialog-card.is-on { opacity: 1; transform: none; }
+.tessel .ts-dialog-top { display: flex; justify-content: space-between; align-items: center; color: rgba(0,0,0,.5); }
+.tessel .ts-dialog-x { width: 32px; height: 32px; display: grid; place-items: center; border-radius: 6px; background: #e6e6e6 !important; color: var(--ink) !important; }
+.tessel .ts-dialog-art { background: #ececec; border-radius: 6px; height: min(300px, 40vh); display: grid; place-items: center; }
+.tessel .ts-dialog-art svg { height: 90%; width: auto; }
+.tessel .ts-dialog-card .ts-body { color: var(--body-ink); opacity: .75; max-width: 34em; }
+
+/* ---------- hero ---------- */
+.tessel .ts-hero { position: relative; height: 100vh; min-height: 520px; overflow: hidden; background: #0e0e0e; }
+.tessel .ts-hero-canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.tessel.no-gl .ts-hero { background: radial-gradient(120% 80% at 80% 100%, #6a6a6a 0%, #1a1a1a 45%, #0e0e0e 70%); }
+.tessel .ts-hero-shade { position: absolute; inset: 0; background: linear-gradient(0deg, rgba(0,0,0,.5) 0%, rgba(0,0,0,0) 32%); pointer-events: none; }
+.tessel .ts-hero-title { position: absolute; left: var(--g); bottom: calc(26 * var(--u)); font-size: var(--fs-xl); line-height: 0.98; letter-spacing: -0.02em; font-weight: 560; color: var(--paper); }
+.tessel .ts-line { display: block; overflow: hidden; padding-bottom: 0.06em; margin-bottom: -0.06em; }
+.tessel .ts-line > span { display: inline-block; }
+.tessel .ts-hero-lead { position: absolute; left: 65.4%; top: 46.4%; width: calc(420 * var(--u)); font-size: var(--fs-b); line-height: 1.03; color: var(--paper); }
+.tessel .ts-hero-lead p { font-weight: 600; }
+.tessel .ts-hero-lead .ts-dim { display: block; opacity: 0.55; }
+.tessel .ts-hero-down { position: absolute; right: var(--g); bottom: calc(20 * var(--u)); width: calc(50 * var(--u)); height: calc(34 * var(--u)); border-radius: var(--r); display: grid; place-items: center; background: rgba(255,255,255,.16); color: #fff; font-size: calc(14 * var(--u)); transition: background .35s; }
+.tessel .ts-hero-down:hover { background: rgba(255,255,255,.3); }
+.tessel .ts-hero-down svg { transition: transform .5s var(--e-out); }
+.tessel .ts-hero-down:hover svg { transform: rotate(90deg) translateX(3px) !important; }
+
+/* ---------- light sections ---------- */
+.tessel .ts-light { background: var(--paper); color: var(--ink); }
+.tessel .ts-dark { background: var(--ink); color: var(--mist); }
+.tessel .ts-center { position: relative; height: calc(744 * var(--u)); display: grid; place-items: center; padding: calc(47 * var(--u)) 0 calc(110 * var(--u)); }
+.tessel .ts-center-h { position: relative; text-align: center; font-size: var(--fs-c); line-height: 1.02; letter-spacing: -0.025em; font-weight: 560; }
+.tessel .ts-center-h > span { display: block; }
+.tessel .ts-wf { transition: color .25s linear; }
+.tessel .ts-center-dots { position: absolute; left: 0; right: 0; top: 33%; height: calc(237 * var(--u)); }
+.tessel .ts-dotbox { top: 0; height: 100%; width: calc(16 * var(--u)); }
+.tessel .ts-dotbox-0 { left: 9.5%; } .tessel .ts-dotbox-1 { left: 24%; width: calc(140 * var(--u)); } .tessel .ts-dotbox-2 { left: 50%; width: calc(1 * var(--u)); }
+.tessel .ts-dotbox-3 { left: 70%; width: calc(140 * var(--u)); } .tessel .ts-dotbox-4 { left: 90%; width: calc(16 * var(--u)); }
+
+.tessel .ts-dual { position: relative; padding: calc(47 * var(--u)) 0 calc(190 * var(--u)); }
+.tessel .ts-dual-shade { position: absolute; inset: 0; background: linear-gradient(180deg, #c8c8c8 0%, #a9a9a9 100%); opacity: 0; pointer-events: none; }
+.tessel .ts-dual-text { position: relative; display: grid; grid-template-columns: calc(525 * var(--u)) calc(420 * var(--u)); padding-left: calc(124 * var(--u)); color: var(--body-ink); }
+.tessel .ts-dual-body .ts-link { margin-top: 0; }
+.tessel .ts-dual-boxes { position: relative; display: flex; gap: calc(16 * var(--u)); margin: calc(53 * var(--u)) calc(140 * var(--u)) 0 calc(148 * var(--u)); height: calc(484 * var(--u)); }
+.tessel .ts-dual-box { flex: 1 1 0; min-width: 0; padding: calc(20 * var(--u)); display: flex; flex-direction: column; overflow: hidden; }
+.tessel .ts-dual-h { color: rgba(0,0,0,.43); max-width: 15em; line-height: 1.05; }
+.tessel .ts-dual-stat { margin-top: auto; color: var(--body-ink); position: relative; }
+.tessel .ts-fibre { position: absolute; left: 50%; top: 52%; height: 72%; width: auto; transform: translate(-50%, -50%); overflow: visible; }
+.tessel .ts-fibre-lines path { fill: none; stroke: rgba(8,8,8,.42); stroke-width: 1.1; stroke-dasharray: 1; stroke-dashoffset: 0; vector-effect: non-scaling-stroke; }
+.tessel .ts-fibre-lines path.is-cut { stroke: rgba(8,8,8,.14); }
+.tessel .ts-fibre.is-steered .ts-fibre-lines path { stroke: rgba(8,8,8,.62); }
+.tessel .ts-fibre-hole { fill: var(--paper); stroke: rgba(8,8,8,.5); stroke-width: 1; vector-effect: non-scaling-stroke; }
+.tessel .ts-dual .ts-fibre-hole { fill: transparent; }
+.tessel .ts-fibre-stress { stroke: #b23a2a; stroke-width: 1.4; fill: none; }
+
+/* ---------- part ---------- */
+.tessel .ts-part { position: relative; height: calc(837 * var(--u)); }
+.tessel .ts-part-stage { position: absolute; left: var(--g); right: var(--g); top: calc(173 * var(--u)); height: calc(492 * var(--u)); }
+.tessel .ts-part-canvas { position: absolute; left: calc(-1 * var(--g)); right: calc(-1 * var(--g)); top: -30%; height: 160%; width: calc(100% + 2 * var(--g)); display: block; }
+.tessel .ts-part-chip { position: absolute; left: calc(-1 * var(--g)); top: -30%; will-change: transform; }
+.tessel .ts-part-chip .tf-chip { transform: translate(-50%, -50%); font-family: var(--mono) !important; font-size: var(--fs-ms) !important; text-transform: uppercase; letter-spacing: 0.02em; background: rgba(30,30,30,.92) !important; color: #e8e8e8 !important; padding: 0.9em 1em 0.9em 1.3em !important; transition: background .3s; }
+.tessel .ts-part-chip .tf-chip:hover { background: rgba(60,60,60,.95) !important; }
+.tessel .tf-chip:hover .tf-plus { transform: rotate(90deg); }
+
+/* ---------- statement ---------- */
+.tessel .ts-state { padding: calc(30 * var(--u)) var(--g) 0; }
+.tessel .ts-state-p { font-size: var(--fs-h2); line-height: 1.02; letter-spacing: -0.015em; font-weight: 560; max-width: calc(1240 * var(--u)); }
+.tessel .ts-state-imgs { display: grid; grid-template-columns: 1fr 1fr; gap: var(--g); margin-top: calc(25 * var(--u)); }
+.tessel .ts-ph { position: relative; overflow: hidden; border-radius: calc(8 * var(--u)); background: #1c1c1c; }
+.tessel .ts-state .ts-ph { aspect-ratio: 1 / 1; }
+.tessel .ts-ph img { transform: scale(1.14); }
+
+/* ---------- advantage ---------- */
+.tessel .ts-adv { display: grid; grid-template-columns: 1fr calc(297 * var(--u)) ; column-gap: var(--g); padding: calc(187 * var(--u)) calc(123 * var(--u)) calc(94 * var(--u)) var(--g); }
+.tessel .ts-adv-l .ts-body { margin-bottom: calc(14 * var(--u)); }
+.tessel .ts-adv-l .ts-h2 { max-width: 6em; }
+.tessel .ts-adv-body p + p { margin-top: calc(15 * var(--u)); }
+.tessel .ts-adv-list { list-style: none; margin-top: calc(47 * var(--u)); display: grid; gap: calc(30 * var(--u)); }
+
+/* ---------- production strip ---------- */
+.tessel .ts-tl { position: relative; height: 4000px; }
+.tessel .ts-tl-sticky { position: sticky; top: 0; height: 100vh; overflow: hidden; display: flex; flex-direction: column; }
+.tessel .ts-tl-h { text-align: center; font-size: var(--fs-xl); line-height: 1; letter-spacing: -0.02em; font-weight: 560; color: var(--mist); padding-top: calc(24 * var(--u)); }
+.tessel .ts-tl-rail { margin-top: auto; margin-bottom: calc(100 * var(--u)); }
+.tessel .ts-tl-track { display: flex; gap: calc(18.5 * var(--u)); width: max-content; padding: 0 var(--g); will-change: transform; }
+.tessel .ts-tl-item { width: calc(402 * var(--u)); flex: none; }
+.tessel .ts-tl-n { font-family: var(--ts-dot), var(--mono); font-size: calc(28.1 * var(--u)); line-height: 1.2; font-weight: 500; color: rgba(207,217,224,.27); }
+.tessel .ts-tl-rule { position: relative; height: 1px; background: rgba(207,217,224,.2); margin: calc(6 * var(--u)) 0 calc(14 * var(--u)); }
+.tessel .ts-tl-rule i { position: absolute; left: 0; top: -2px; width: 5px; height: 5px; background: rgba(207,217,224,.35); transition: background .4s, box-shadow .4s; }
+.tessel .ts-tl-rule.is-on i { background: var(--mist); box-shadow: 0 0 8px rgba(207,217,224,.6); }
+.tessel .ts-tl-ph { aspect-ratio: 402 / 262; border-radius: calc(6 * var(--u)); overflow: hidden; background: #1c1c1c; }
+.tessel .ts-tl-ph img { transition: transform 1s var(--e-out); }
+.tessel .ts-tl-item:hover .ts-tl-ph img { transform: scale(1.05); }
+.tessel .ts-tl-l { margin-top: calc(14 * var(--u)); color: var(--mist); line-height: 1.05; max-width: 30em; }
+
+/* ---------- customers ---------- */
+.tessel .ts-q { position: relative; height: 4000px; }
+.tessel .ts-q-sticky { position: sticky; top: 0; height: 100vh; overflow: hidden; display: grid; grid-template-columns: 1fr calc(401 * var(--u)); column-gap: var(--g); padding: 0 var(--g); align-items: center; }
+.tessel .ts-q-bg { position: absolute; inset: 0; pointer-events: none; }
+.tessel .ts-q-glow { position: absolute; inset: 0; background: radial-gradient(85% 70% at 45% 100%, #1b6c98 0%, #0d4566 35%, #08223a 60%, rgba(8,8,8,0) 85%); }
+.tessel .ts-q-white { position: absolute; left: 50%; bottom: -60vmax; width: 140vmax; height: 120vmax; margin-left: -70vmax; border-radius: 50%; background: radial-gradient(closest-side, #ffffff 70%, rgba(255,255,255,.7) 85%, rgba(255,255,255,0) 100%); transform: scale(0); transform-origin: 50% 100%; }
+.tessel .ts-q-bar { position: absolute; left: var(--g); right: var(--g); top: calc(37 * var(--u)); height: 1px; background: rgba(207,217,224,.18); }
+.tessel .ts-q-bar i { position: absolute; inset: 0; background: rgba(207,217,224,.6); transform-origin: 0 50%; transform: scaleX(0); }
+.tessel .ts-q-h { position: relative; max-width: 8.2em; color: var(--mist); }
+.tessel .ts-q-r { position: relative; align-self: start; padding-top: calc(60 * var(--u)); }
+.tessel .ts-q-kick { display: flex; align-items: center; gap: 0.3em; margin-bottom: calc(26 * var(--u)); color: var(--mist); }
+.tessel .ts-q-cards { display: grid; gap: calc(8 * var(--u)); }
+.tessel .ts-q-card { position: relative; border-radius: calc(8 * var(--u)); background: rgba(207,217,224,.07); color: var(--mist); overflow: hidden; padding: calc(10 * var(--u)) calc(9 * var(--u)); transition: background .6s ease, color .6s ease; }
+.tessel .ts-q-card::before { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, #c3c8cd 0%, #eef0f2 45%, #fff 100%); opacity: 0; transition: opacity .6s ease; }
+.tessel .ts-q-card.is-on { color: var(--ink); }
+.tessel .ts-q-card.is-on::before { opacity: 1; }
+.tessel .ts-q-logo { position: relative; display: flex; align-items: center; justify-content: space-between; height: calc(22 * var(--u)); }
+.tessel .ts-co { height: calc(20 * var(--u)); width: auto; font-size: var(--fs-ms); display: inline-flex; align-items: center; gap: 0.6em; font-family: var(--sans); }
+.tessel svg.ts-co { width: calc(60 * var(--u)); }
+.tessel .ts-co-pill { border: 1.5px solid currentColor; border-radius: 99px; padding: 0.1em 0.5em; font-weight: 800; font-size: 0.85em; }
+.tessel .ts-q-tag { font-family: var(--mono); font-size: calc(9 * var(--u)); text-transform: uppercase; letter-spacing: 0.04em; opacity: .55; }
+.tessel .ts-q-body { position: relative; display: block; max-height: 0; overflow: hidden; transition: max-height .8s var(--e-out); }
+.tessel .ts-q-card.is-on .ts-q-body { max-height: calc(320 * var(--u)); }
+.tessel .ts-q-body blockquote { padding-top: calc(78 * var(--u)); font-size: calc(13.6 * var(--u)); line-height: 1.14; }
+.tessel .ts-q-who { margin-top: calc(14 * var(--u)); background: rgba(8,8,8,.06); padding: calc(3 * var(--u)) calc(4 * var(--u)); font-size: calc(9.5 * var(--u)); line-height: 1.9; display: inline-block; }
+
+/* ---------- film ---------- */
+.tessel .ts-film { position: relative; height: 220vh; background: var(--ink); }
+.tessel .ts-film-sticky { position: sticky; top: 0; height: 100vh; overflow: hidden; }
+.tessel .ts-film-frame { position: absolute; border-radius: calc(8 * var(--u)); overflow: hidden; background: #fff; }
+.tessel .ts-film-frame img { position: absolute; inset: 0; }
+.tessel .ts-film-thumb { object-position: 50% 40%; }
+.tessel .ts-film-wide { z-index: 1; opacity: 0; }
+.tessel .ts-film-play { position: absolute; z-index: 2; left: 50%; top: 50%; width: calc(48 * var(--u)); height: calc(30 * var(--u)); margin: calc(-15 * var(--u)) 0 0 calc(-24 * var(--u)); display: grid; place-items: center; border-radius: 99px; background: rgba(120,120,120,.55); color: #fff; font-size: calc(14 * var(--u)); }
+.tessel .ts-film-chip { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); display: inline-flex; align-items: center; gap: 0.7em; background: #1c1c1c !important; color: #f8f8f8; padding: 0.85em 1em; border-radius: 6px; font-size: var(--fs-ms); }
+
+/* ---------- business model ---------- */
+.tessel .ts-biz { padding: calc(177 * var(--u)) var(--g) 0; }
+.tessel .ts-biz-top .ts-body { margin-bottom: calc(14 * var(--u)); }
+.tessel .ts-biz-top .ts-h2 { max-width: 9.5em; }
+.tessel .ts-biz-cols { display: grid; grid-template-columns: calc(315 * var(--u)) calc(297 * var(--u)); column-gap: calc(106 * var(--u)); margin: calc(106 * var(--u)) 0 0 calc(420 * var(--u)); }
+.tessel .ts-biz-l p + p { margin-top: calc(16 * var(--u)); }
+.tessel .ts-biz-r > * + * { margin-top: calc(16 * var(--u)); }
+.tessel .ts-biz-cmp { display: grid; grid-template-columns: var(--col) var(--col); column-gap: var(--g); margin: calc(159 * var(--u)) 0 0 calc(var(--col) + var(--g)); padding-bottom: calc(120 * var(--u)); }
+.tessel .ts-biz-tab { border-radius: 4px; padding: calc(7 * var(--u)) calc(9 * var(--u)); background: #1f1f1f; color: rgba(207,217,224,.5); margin-bottom: calc(10 * var(--u)); }
+.tessel .ts-biz-ours .ts-biz-tab { background: #fff; color: var(--ink); }
+.tessel .ts-biz-row { padding: calc(12 * var(--u)) calc(9 * var(--u)); border-bottom: 1px solid rgba(207,217,224,.18); font-size: calc(13 * var(--u)); }
+.tessel .ts-biz-others .ts-biz-row { color: rgba(207,217,224,.5); }
+
+/* ---------- solution ---------- */
+.tessel .ts-sol { padding: calc(178 * var(--u)) var(--g) calc(178 * var(--u)); }
+.tessel .ts-sol-h { color: var(--paper); margin-bottom: calc(47 * var(--u)); }
+.tessel .ts-sol-items { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--g); }
+.tessel .ts-sol-item .ts-ph { aspect-ratio: 402 / 245; margin-bottom: calc(10 * var(--u)); }
+.tessel .ts-sol-item .ts-ph img { transform: none; transition: transform 1s var(--e-out); }
+.tessel .ts-sol-item:hover .ts-ph img { transform: scale(1.05); }
+
+/* ---------- industries ---------- */
+.tessel .ts-ind { position: relative; height: 340vh; background: var(--ink); }
+.tessel .ts-ind-sticky { position: sticky; top: 0; height: 100vh; overflow: hidden; }
+.tessel .ts-ind-card { position: absolute; overflow: hidden; }
+.tessel .ts-ind-inner { position: absolute; background: #9da2a8; }
+.tessel .ts-ind-img { position: absolute; inset: 0; opacity: 0; transform: scale(1.06); transition: opacity 1s ease, transform 1.6s var(--e-out); }
+.tessel .ts-ind-img.is-on { opacity: 1; transform: none; }
+.tessel .ts-ind-shade { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(0,0,0,.35) 0%, rgba(0,0,0,0) 40%, rgba(0,0,0,0) 80%, rgba(0,0,0,.3) 100%); }
+.tessel .ts-ind-text { position: absolute; left: var(--g); top: calc(70 * var(--u)); color: var(--paper); max-width: calc(440 * var(--u)); }
+.tessel .ts-ind-text .ts-link { margin-top: calc(14 * var(--u)); font-size: var(--fs-b); }
+.tessel .ts-ind-tabs { position: absolute; left: var(--g); bottom: calc(22 * var(--u)); display: flex; gap: calc(16 * var(--u)); }
+.tessel .ts-ind-tab { position: relative; color: rgba(248,248,248,.45) !important; padding: 4px 0; transition: color .4s; }
+.tessel .ts-ind-tab::after { content: ""; position: absolute; left: 0; right: 0; bottom: -3px; height: 1px; background: currentColor; transform: scaleX(0); transform-origin: 0 50%; transition: transform .6s var(--e-out); }
+.tessel .ts-ind-tab.is-on, .tessel .ts-ind-tab:hover { color: #f8f8f8 !important; }
+.tessel .ts-ind-tab.is-on::after { transform: scaleX(1); }
+.tessel .ts-ind-count { position: absolute; right: var(--g); top: calc(70 * var(--u)); writing-mode: vertical-rl; color: #f8f8f8; display: flex; gap: 0.3em; }
+.tessel .ts-ind-count i { font-style: normal; opacity: .5; }
+
+/* ---------- future ---------- */
+.tessel .ts-future { display: grid; grid-template-columns: 1fr calc(297 * var(--u)); column-gap: var(--g); padding: calc(187 * var(--u)) calc(123 * var(--u)) 0 var(--g); min-height: calc(558 * var(--u)); }
+.tessel .ts-future .ts-h2 { max-width: 7.2em; }
+.tessel .ts-future-r p + p { margin-top: calc(16 * var(--u)); }
+.tessel .ts-future-r .ts-dim { color: var(--ink); }
+.tessel .ts-future-cta { margin-top: calc(32 * var(--u)); min-height: calc(98 * var(--u)); width: calc(230 * var(--u)); border-radius: calc(26 * var(--u)); }
+.tessel .ts-center-2 { padding-top: 0; }
+
+/* ---------- feature cards ---------- */
+.tessel .ts-feat { display: grid; grid-template-columns: repeat(3, 1fr); gap: calc(18 * var(--u)) var(--g); padding: calc(149 * var(--u)) var(--g) calc(80 * var(--u)); }
+.tessel .ts-feat-card { min-height: calc(213 * var(--u)); background: #f1f1f1; border-radius: var(--r); padding: calc(20 * var(--u)) calc(20 * var(--u)) calc(20 * var(--u)) calc(20 * var(--u)); display: flex; flex-direction: column; justify-content: space-between; color: var(--body-ink); transition: background .4s ease; }
+.tessel .ts-feat-card:hover { background: #e7e7e7; }
+.tessel .ts-feat-card svg { color: #4d4d4d; transition: transform .6s var(--e-out); }
+.tessel .ts-feat-card:hover svg { transform: translateY(-3px); }
+.tessel .ts-feat-card .ts-body { max-width: 22em; }
+.tessel .ts-feat-card .ts-dim { color: rgba(8,8,8,.41); opacity: 1; }
+.tessel .ts-feat-dark { background: var(--ink) !important; color: var(--paper); }
+.tessel .ts-feat-dark .ts-dim { color: rgba(255,255,255,.59); }
+
+/* ---------- hot links ---------- */
+.tessel .ts-hot { display: grid; grid-template-columns: 1fr 1fr; gap: var(--g); padding: calc(42 * var(--u)) var(--g); }
+.tessel .ts-hot-card { position: relative; height: calc(375 * var(--u)); border-radius: calc(8 * var(--u)); overflow: hidden; display: grid; place-items: center; }
+.tessel .ts-hot-card img { position: absolute; inset: 0; transition: transform 1.2s var(--e-out); }
+.tessel .ts-hot-card:hover img { transform: scale(1.05); }
+.tessel .ts-hot-glass { position: relative; color: #fff; background: rgba(255,255,255,.14); border: 1px solid rgba(255,255,255,.25); padding: calc(36 * var(--u)) calc(60 * var(--u)); border-radius: calc(14 * var(--u)); transition: padding .6s var(--e-out), background .4s; }
+.tessel .ts-hot-card:hover .ts-hot-glass { padding: calc(42 * var(--u)) calc(80 * var(--u)); background: rgba(255,255,255,.24); }
+
+/* ---------- footer ---------- */
+.tessel .ts-foot { position: relative; min-height: calc(640 * var(--u)); background: linear-gradient(160deg, #141313 0%, #0b0a0a 55%, #120c0b 100%); color: var(--mist); padding: calc(16 * var(--u)) var(--g) calc(20 * var(--u)); display: flex; flex-direction: column; justify-content: space-between; overflow: hidden; }
+.tessel .ts-foot-lines { position: absolute; inset: 0; width: 100%; height: 100%; }
+.tessel .ts-foot-lines path { fill: none; stroke: rgba(207,217,224,.1); stroke-width: 1; vector-effect: non-scaling-stroke; }
+.tessel .ts-foot-top, .tessel .ts-foot-bot { position: relative; display: flex; justify-content: space-between; align-items: flex-start; }
+.tessel .ts-foot-mark { width: calc(58 * var(--u)); height: calc(58 * var(--u)); margin-top: calc(8 * var(--u)); }
+.tessel .ts-foot-r { display: flex; flex-direction: column; align-items: flex-end; }
+.tessel .ts-foot-word { font-family: var(--ts-wide), var(--sans); font-size: calc(78 * var(--u)); line-height: 1; letter-spacing: 0.01em; color: var(--mist); }
+.tessel .ts-foot-nav { display: flex; gap: calc(10 * var(--u)); margin-top: calc(24 * var(--u)); align-self: flex-start; font-size: var(--fs-ms); }
+.tessel .ts-foot-nav a, .tessel .ts-foot-nav button { color: var(--mist); text-transform: uppercase; transition: opacity .3s; }
+.tessel .ts-foot-nav a:hover, .tessel .ts-foot-nav button:hover { opacity: .5; }
+.tessel .ts-foot-co { display: flex; flex-direction: column; gap: 3px; }
+.tessel .ts-foot-co a { opacity: .5; }
+.tessel .ts-foot-tag { font-size: calc(22.5 * var(--u)); line-height: 1.02; letter-spacing: -0.005em; }
+.tessel .ts-foot-copy { margin-top: calc(28 * var(--u)); font-size: max(9px, calc(10.5 * var(--u))); opacity: .5; }
+.tessel .ts-foot-legal { width: calc(420 * var(--u)); margin-left: auto; margin-right: calc(-120 * var(--u)); display: grid; gap: calc(18 * var(--u)); font-size: var(--fs-ms); }
+.tessel .ts-foot-legal p { display: flex; flex-direction: column; gap: 3px; }
+.tessel .ts-foot-legal a { opacity: .5; transition: opacity .3s; }
+.tessel .ts-foot-legal a:hover { opacity: 1; }
+.tessel .ts-foot-note { text-transform: none; line-height: 1.35; opacity: .6; max-width: 34em; }
+.tessel .ts-foot-credit { align-self: flex-end; font-size: var(--fs-ms); }
+
+/* ---------- phone ---------- */
+@media (max-width: 767px) {
+  .tessel .ts-header { padding-top: calc(23 * var(--u)); align-items: center; }
+  .tessel .ts-logo-mark { width: calc(22 * var(--u)); height: calc(22 * var(--u)); }
+  .tessel .ts-logo-word { font-size: calc(19 * var(--u)); }
+  .tessel .ts-nav { display: none; }
+  .tessel .ts-mnav { display: flex; align-items: center; gap: calc(14 * var(--u)); }
+  .tessel .ts-mnav-label { font-family: var(--mono); font-size: calc(11 * var(--u)); text-transform: uppercase; }
+  .tessel .ts-mnav-btn { width: calc(38 * var(--u)); height: calc(28 * var(--u)); border-radius: calc(5 * var(--u)); background: rgba(255,255,255,.14) !important; display: grid; place-items: center; color: #fff; }
+  .tessel .ts-hero { min-height: 0; }
+  .tessel .ts-hero-title { top: calc(128 * var(--u)); bottom: auto; }
+  .tessel .ts-hero-lead { left: var(--g); top: auto; bottom: calc(20 * var(--u)); width: calc(270 * var(--u)); font-size: calc(12.6 * var(--u)); }
+  .tessel .ts-hero-down { width: calc(38 * var(--u)); height: calc(28 * var(--u)); bottom: calc(24 * var(--u)); }
+  .tessel .ts-center { height: calc(600 * var(--u)); }
+  .tessel .ts-center-dots { top: 0; bottom: 0; height: auto; }
+  .tessel .ts-dotbox-1, .tessel .ts-dotbox-3 { display: none; }
+  .tessel .ts-dotbox-0 { left: 6%; } .tessel .ts-dotbox-4 { left: 92%; } .tessel .ts-dotbox-2 { left: 50%; }
+  .tessel .ts-dual { padding: calc(20 * var(--u)) 0 calc(120 * var(--u)); }
+  .tessel .ts-dual-text { grid-template-columns: 1fr; padding: 0 var(--g); row-gap: calc(40 * var(--u)); }
+  .tessel .ts-dual-boxes { flex-direction: column; height: auto; margin: calc(80 * var(--u)) var(--g) 0; gap: calc(16 * var(--u)); }
+  .tessel .ts-dual-box { flex: none !important; height: calc(222 * var(--u)); padding: calc(18 * var(--u)); }
+  .tessel .ts-part { height: calc(700 * var(--u)); }
+  .tessel .ts-part-stage { top: calc(40 * var(--u)); height: calc(620 * var(--u)); }
+  .tessel .ts-part-canvas { top: 0; height: 100%; }
+  .tessel .ts-part-chip { top: 0; }
+  .tessel .ts-state { padding-top: calc(40 * var(--u)); }
+  .tessel .ts-state-p { font-size: calc(31 * var(--u)); }
+  .tessel .ts-state-imgs { grid-template-columns: 1fr; margin-top: calc(80 * var(--u)); gap: calc(16 * var(--u)); }
+  .tessel .ts-adv { grid-template-columns: 1fr; padding: calc(120 * var(--u)) var(--g) calc(80 * var(--u)); row-gap: calc(90 * var(--u)); }
+  .tessel .ts-adv-l .ts-h2 { max-width: 9em; font-size: calc(30 * var(--u)); }
+  .tessel .ts-adv-r { padding-right: calc(30 * var(--u)); }
+  .tessel .ts-tl { height: 3400px; }
+  .tessel .ts-tl-h { font-size: calc(27 * var(--u)); padding-top: calc(70 * var(--u)); }
+  .tessel .ts-tl-item { width: calc(255 * var(--u)); }
+  .tessel .ts-tl-track { gap: calc(10 * var(--u)); }
+  .tessel .ts-tl-n { font-size: calc(26 * var(--u)); }
+  .tessel .ts-tl-l { font-size: calc(10 * var(--u)); }
+  .tessel .ts-q-sticky { grid-template-columns: 1fr; align-content: start; padding-top: calc(80 * var(--u)); }
+  .tessel .ts-q-h { max-width: none; font-size: calc(27 * var(--u)); }
+  .tessel .ts-q-r { padding-top: calc(40 * var(--u)); }
+  .tessel .ts-q-bar { top: calc(160 * var(--u)); display: none; }
+  .tessel .ts-q-logo { height: calc(26 * var(--u)); }
+  .tessel .ts-q-tag { font-size: calc(9 * var(--u)); }
+  .tessel .ts-q-body blockquote { font-size: calc(11.6 * var(--u)); padding-top: calc(70 * var(--u)); }
+  .tessel .ts-q-card.is-on .ts-q-body { max-height: calc(360 * var(--u)); }
+  .tessel .ts-q-who { font-size: calc(9.5 * var(--u)); }
+  .tessel .ts-film { height: 180vh; }
+  .tessel .ts-biz { padding-top: calc(120 * var(--u)); }
+  .tessel .ts-biz-cols { grid-template-columns: 1fr; margin: calc(90 * var(--u)) 0 0; row-gap: calc(24 * var(--u)); }
+  .tessel .ts-biz-cmp { grid-template-columns: 1fr; margin: calc(80 * var(--u)) 0 0; row-gap: calc(60 * var(--u)); }
+  .tessel .ts-biz-row { font-size: calc(14 * var(--u)); padding: calc(14 * var(--u)) calc(8 * var(--u)); }
+  .tessel .ts-biz-ours { order: -1; }
+  .tessel .ts-sol { padding: calc(120 * var(--u)) var(--g); }
+  .tessel .ts-sol-items { grid-template-columns: 1fr; row-gap: calc(24 * var(--u)); }
+  .tessel .ts-ind { height: 300vh; }
+  .tessel .ts-ind-text { top: calc(80 * var(--u)); max-width: calc(330 * var(--u)); }
+  .tessel .ts-ind-text .ts-h2 { font-size: calc(26 * var(--u)); }
+  .tessel .ts-ind-count { top: calc(80 * var(--u)); }
+  .tessel .ts-ind-tabs { gap: calc(14 * var(--u)); }
+  .tessel .ts-future { grid-template-columns: 1fr; padding: calc(120 * var(--u)) var(--g) calc(40 * var(--u)); row-gap: calc(110 * var(--u)); }
+  .tessel .ts-future-r { padding-right: calc(20 * var(--u)); }
+  .tessel .ts-future-cta { width: 100%; min-height: calc(84 * var(--u)); border-radius: calc(26 * var(--u)); margin-top: calc(50 * var(--u)); }
+  .tessel .ts-center-2 { height: calc(420 * var(--u)); }
+  .tessel .ts-feat { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; padding: calc(20 * var(--u)) var(--g) calc(60 * var(--u)); gap: calc(8 * var(--u)); scrollbar-width: none; }
+  .tessel .ts-feat::-webkit-scrollbar { display: none; }
+  .tessel .ts-feat-card { flex: none; width: calc(177 * var(--u)); min-height: calc(176 * var(--u)); scroll-snap-align: start; padding: calc(16 * var(--u)); }
+  .tessel .ts-feat-card .ts-body { font-size: calc(13.5 * var(--u)); }
+  .tessel .ts-hot { grid-template-columns: 1fr; gap: calc(10 * var(--u)); padding: calc(20 * var(--u)) var(--g) calc(40 * var(--u)); }
+  .tessel .ts-hot-card { height: calc(270 * var(--u)); }
+  .tessel .ts-hot-glass { padding: calc(110 * var(--u)) calc(110 * var(--u)); border-radius: calc(26 * var(--u)); }
+  .tessel .ts-foot { min-height: calc(560 * var(--u)); padding-top: calc(20 * var(--u)); }
+  .tessel .ts-foot-top { flex-direction: row; gap: calc(16 * var(--u)); }
+  .tessel .ts-foot-mark { width: calc(40 * var(--u)); height: calc(40 * var(--u)); flex: none; }
+  .tessel .ts-foot-word { font-size: calc(52 * var(--u)); }
+  .tessel .ts-foot-nav { flex-wrap: wrap; align-self: flex-end; justify-content: flex-end; gap: calc(9 * var(--u)); font-size: calc(9.5 * var(--u)); }
+  .tessel .ts-foot-bot { flex-direction: column; gap: calc(30 * var(--u)); }
+  .tessel .ts-foot-legal { width: auto; margin: 0; }
+  .tessel .ts-foot-credit { align-self: flex-start; }
+}
+
+/* reduced motion: everything visible, no sticky theatre */
+.tessel.is-static .ts-loader { display: none; }
+.tessel.is-static .ts-q-glow { opacity: 1; }
+.tessel.is-static .ts-film-wide { opacity: 1; }
+@media (prefers-reduced-motion: reduce) {
+  .tessel *, .tessel *::before, .tessel *::after { transition-duration: .01ms !important; }
+  .tessel .ts-tl, .tessel .ts-q, .tessel .ts-film, .tessel .ts-ind { height: auto; }
+  .tessel .ts-tl-sticky, .tessel .ts-q-sticky, .tessel .ts-film-sticky, .tessel .ts-ind-sticky { position: relative; height: auto; min-height: 100vh; }
+  .tessel .ts-tl-rail { overflow-x: auto; margin-top: 60px; }
+  .tessel .ts-film-frame { position: relative; margin: 80px var(--g); height: 70vh; }
+  .tessel .ts-ind-card { position: relative; height: 100vh; inset: auto; }
+  .tessel .ts-ind-inner { position: absolute; inset: 0; }
+  .tessel .ts-q-card .ts-q-body { max-height: none; }
+  .tessel .ts-q-card::before { opacity: 1; }
+  .tessel .ts-q-card { color: var(--ink); }
+}
