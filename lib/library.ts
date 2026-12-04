@@ -1604,4 +1604,21 @@ export const REPLICAS: Replica[] = [
     thumb: "/bellbird/thumb.jpg",
     added: "2026-12-04",
   },
+  {
+    slug: "vitalo",
+    name: "Vitalo Health Coach",
+    reference: "https://www.bevel.health/",
+    category: "Health / Coaching app",
+    stack: ["Next.js", "GSAP ScrollTrigger", "Lenis", "CSS UI mockups"],
+    techniques: [
+      "Sky hero card with a drifting aurora band and a phone and watch rising, corners rounding as you scroll",
+      "Floating pill nav, looping strip of member moments with caption chips",
+      "Metric cards with phones sliding up and progress rings filling once in view",
+      "Orbit of record icons circling a phone, nutrition tiles cascading in",
+      "Dark intelligence section with floating character orbs under a spotlight and a sticky phone whose screen follows the card in view",
+      "Scroll-driven feature list feeding a sticky phone, privacy lock card, parallax photo collage and placeholder review marquee",
+    ],
+    thumb: "/vitalo/thumb.jpg",
+    added: "2026-12-04",
+  },
 ];

@@ -121,6 +121,7 @@ public/<slug>/thumb.jpg      Index thumbnail (also the book cover)
 | 83 | Chomp Burgers | cravburgers.shop | Next.js, GSAP ScrollTrigger, MotionPath, Lenis, SVG |
 | 84 | The Atelier by Nora Vale | thestudiobyjuliegranger.com | Next.js, GSAP ScrollTrigger, Lenis, CSS grid |
 | 85 | Club Bellbird | clubcharlestown.com.au | Next.js, GSAP ScrollTrigger, Lenis, CSS scroll snap |
+| 86 | Vitalo Health Coach | bevel.health | Next.js, GSAP ScrollTrigger, Lenis, CSS UI mockups |
 
 ## Testing tools
 

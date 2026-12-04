@@ -65,6 +65,7 @@ const WING_OF: Record<string, WingId> = {
   chomp: "food",
   noravale: "soft",
   bellbird: "local",
+  vitalo: "soft",
 };
 
 export function wingOf(slug: string, category: string): WingId {
@@ -165,6 +166,7 @@ const SPINES: Record<string, Spine> = {
   chomp: { bg: "#f91814", ink: "#f5e3cd", font: "display", band: "#ffd750" },
   noravale: { bg: "#f6f6f0", ink: "#474040", font: "serif", band: "#fdb022" },
   bellbird: { bg: "#415b41", ink: "#ffffff", font: "cond", band: "#91b536" },
+  vitalo: { bg: "#1f2025", ink: "#ffffff", font: "sans", band: "#ff9500" },
 };
 
 export function spineOf(slug: string): Spine {
