@@ -1373,4 +1373,22 @@ export const REPLICAS: Replica[] = [
     thumb: "/solano/thumb.jpg",
     added: "2026-12-04",
   },
+  {
+    slug: "lumea",
+    name: "Lumea Private Island",
+    reference: "https://velaaprivateisland.com/",
+    category: "Hospitality / Private island resort",
+    stack: ["Next.js", "GSAP ScrollTrigger", "Lenis"],
+    techniques: [
+      "Film-style hero with timed captions and a sound toggle, header that hides on the way down and returns on cream",
+      "Handwritten founders' note that writes itself line by line, signature stroke drawing in",
+      "Navy band where two photo columns travel at different speeds past a sticky centred line",
+      "Portrait photo that grows to fill the whole screen before its line rises in",
+      "Thin serif headings split into words that rise, italic second halves",
+      "Offset image pairs with small parallax photos, staggered dining row, event cards with tags",
+      "Framed booking call with a white button and a numbered sitemap footer",
+    ],
+    thumb: "/lumea/thumb.jpg",
+    added: "2026-12-04",
+  },
 ];

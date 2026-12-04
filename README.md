@@ -108,6 +108,7 @@ public/<slug>/thumb.jpg      Index thumbnail (also the book cover)
 | 70 | The Abstainer | therechabite.com.au | Next.js, GSAP ScrollTrigger, Lenis, SVG |
 | 71 | Verity Dentistry | rejuv-health.com | Next.js, GSAP ScrollTrigger, Lenis |
 | 72 | Solano | terrenohotel.com | Next.js, GSAP ScrollTrigger, Lenis, SVG |
+| 73 | Lumea Private Island | velaaprivateisland.com | Next.js, GSAP ScrollTrigger, Lenis |
 
 ## Testing tools
 
