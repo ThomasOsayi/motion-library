@@ -199,3 +199,26 @@ Also looked at and passed on today: matchayama.com (thin page), nitehawk.co (gen
 cooverlaw.com (template-grade), serifhealth.com (plain SaaS), santalarch.com (did not render headless),
 wearebulletproof.com (overlaps osayi), stonegroovespirits.com (age gate over a thin page), feelreformed.com
 (standard store), seeingdouble.beer (one-screen teaser), laliste.com (guide, low reuse), dcspaces.co.uk (did not render).
+
+## 2026-12-04 (ninth run, ten more from the live session)
+
+Picked from Sites of the Day pages 2 and 3 and the restaurant-hotel, travel, real-estate, fashion and food category pages. Claimed up front so parallel runs skip them. Scores: craft, reusability, novelty, practicality.
+
+| Site | Source | Craft | Reuse | Novelty | Practical | Decision | Why |
+|---|---|---|---|---|---|---|---|
+| white-desert.com | Site of the Day | 5 | 4 | 4 | 4 | building | Luxury expeditions: giant place name over the hero, priced trip cards, editorial journal. |
+| faithibiza.com | Honorable Mention | 4 | 5 | 4 | 5 | building | Concierge service: arch-framed hero, script plus condensed type, wave buttons, stamp mark. |
+| stillform.homes | Honorable Mention | 4 | 5 | 4 | 4 | building | Residence developer: serif hero, name marquee wrapped round a growing photo. |
+| milkhoneyla.com | Nominee | 4 | 4 | 4 | 4 | building | Talent management: video hero, giant serif section words, live counters, roster. |
+| moto-card.com | Site of the Day | 5 | 4 | 4 | 4 | building | Members card: card on a lit plinth, world clocks, dark luxury fintech. |
+| coloniazacamil.com | Site of the Day | 4 | 4 | 5 | 4 | building | Neighbourhood story: photo pill set inside a giant headline that opens into the page. |
+| ledeliziedeltartufo.com | Nominee | 4 | 5 | 3 | 5 | building | Truffle producer: hero with product card, dark variety slider, sourcing story. |
+| bar-topas.ch | Honorable Mention | 4 | 5 | 4 | 5 | building | Tapas bar: striped colour loader, dictionary-entry hero, stitched borders. |
+| qissa.co.uk | Nominee | 4 | 5 | 3 | 5 | building | Indian restaurant: midnight and gold, signature dish cards, reserve and order. |
+| starpartysl.com | Nominee | 4 | 3 | 5 | 4 | building | Venue and shop: draggable constellation map with planets and a live sky clock. |
+
+Also looked at and passed on today: vesuvio.it (overlaps ondina), kubehotel-saint-tropez.com (holding page),
+deadlyponies.com and estudioniksen.com (standard stores), hedwigtravel.com (thin), pinea.wine (age gate),
+ellmerers-hof.com and stayveluwe.com (illustration-led, would need commissioned art), atomic.health (agency overlap),
+tailsandfin.com and farmergracy.co.uk (standard stores), lingers.it (overlaps ondina), roczen.com (plain health SaaS),
+clubcharlestown.com.au (template-grade).
