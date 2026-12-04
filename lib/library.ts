@@ -1410,4 +1410,23 @@ export const REPLICAS: Replica[] = [
     thumb: "/vesper/thumb.jpg",
     added: "2026-12-04",
   },
+  {
+    slug: "amani",
+    name: "Amani River Collection",
+    reference: "https://tengilemalamala.com/",
+    category: "Hospitality / Safari lodges",
+    stack: ["Next.js", "GSAP ScrollTrigger", "Lenis"],
+    techniques: [
+      "Film hero with a light soft serif headline split across two indented lines, header that hides going down",
+      "Slide-out menu panel with large serif links and lodge thumbnails over a scrim",
+      "Strict twelve-column editorial grid: small caps labels left, serif paragraphs on the right half",
+      "Images open from a tighter crop and settle their zoom as they enter",
+      "Lodge and camp cards with suite count chips and a coming-soon overlay",
+      "Click-through gallery with left and right cursor halves and a counter",
+      "Cloud of small photos drifting at different speeds around a centred line, sideways run of portraits",
+      "Full-bleed planning call over a slowly settling aerial photo, olive footer",
+    ],
+    thumb: "/amani/thumb.jpg",
+    added: "2026-12-04",
+  },
 ];

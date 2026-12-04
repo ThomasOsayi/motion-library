@@ -54,6 +54,7 @@ const WING_OF: Record<string, WingId> = {
   solano: "stay",
   lumea: "lux",
   vesper: "local",
+  amani: "stay",
 };
 
 export function wingOf(slug: string, category: string): WingId {
@@ -143,6 +144,7 @@ const SPINES: Record<string, Spine> = {
   solano: { bg: "#d93636", ink: "#ecffb3", font: "cond", band: "#570007" },
   lumea: { bg: "#050322", ink: "#e8e6df", font: "serif", band: "#e3d58e" },
   vesper: { bg: "#f7e4e8", ink: "#824953", font: "serif", band: "#355342" },
+  amani: { bg: "#5c6e21", ink: "#f6efea", font: "serif", band: "#373f1d" },
 };
 
 export function spineOf(slug: string): Spine {
