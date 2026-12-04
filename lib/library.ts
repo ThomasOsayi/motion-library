@@ -835,4 +835,22 @@ export const REPLICAS: Replica[] = [
     thumb: "/hazel/thumb.jpg",
     added: "2026-12-04",
   },
+  {
+    slug: "goblin",
+    name: "Goblin Sours",
+    reference: "https://sour.gg/",
+    category: "Commerce / Candy store",
+    stack: ["Next.js", "GSAP ScrollTrigger", "Lenis", "SVG"],
+    techniques: [
+      "Product bags drawn in SVG from two colours, a fruit motif and a sour score",
+      "Cave-wall CSS backdrop, wooden nav with an overlapping slime logo",
+      "Hero carousel with thumbnails, autoplay pause and orbiting gummies",
+      "Ribbon banner titles that spring in, trading-card products with starbursts and conic sour meters",
+      "Parchment boxes with ornate corners, tilted review notes, fanned variety pack",
+      "Sourness filter cards that filter the product grid, bundles, cart counter with toast",
+      "Torn-paper section with a notify state, FAQ accordion",
+    ],
+    thumb: "/goblin/thumb.jpg",
+    added: "2026-12-04",
+  },
 ];
