@@ -72,6 +72,7 @@ public/<slug>/thumb.jpg      Index thumbnail (also the book cover)
 | 34 | Hold Up! Tape Co. | sweet-tape.com | Next.js, GSAP ScrollTrigger, Lenis, SVG |
 | 35 | Casa Olea | casamomo.at | Next.js, GSAP ScrollTrigger, Lenis, SVG |
 | 36 | Wren & Ink | sondertattoolondon.com | Next.js, GSAP ScrollTrigger, Lenis |
+| 37 | Voltbun | thunder-buns.com | Next.js, GSAP ScrollTrigger, Lenis, SVG |
 
 ## Testing tools
 

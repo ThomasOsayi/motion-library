@@ -24,6 +24,7 @@ const WING_OF: Record<string, WingId> = {
   margin: "soft", dockline: "soft", kova: "soft", relay: "soft", floe: "soft",
   atelier: "lux", orrery: "lux", paddock: "lux", tessel: "lux",
   arden: "culture", halvorsen: "culture", alder: "culture", brightside: "culture", halberg: "culture", osayi: "culture",
+  voltbun: "food",
 };
 
 export function wingOf(slug: string, category: string): WingId {
@@ -75,6 +76,7 @@ const SPINES: Record<string, Spine> = {
   holdup: { bg: "#d7f23c", ink: "#183a10", font: "cond" },
   olea: { bg: "#13150c", ink: "#f3e8c9", font: "display" },
   wren: { bg: "#2e4a3b", ink: "#f3e1e2", font: "display", band: "#7a2e3f" },
+  voltbun: { bg: "#12220f", ink: "#cfea3d", font: "display", band: "#f3c6dd" },
 };
 
 export function spineOf(slug: string): Spine {

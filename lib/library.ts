@@ -724,4 +724,23 @@ export const REPLICAS: Replica[] = [
     thumb: "/wren/thumb.jpg",
     added: "2026-12-04",
   },
+  {
+    slug: "voltbun",
+    name: "Voltbun",
+    reference: "https://thunder-buns.com/",
+    category: "Food & drink / Fast casual restaurant",
+    stack: ["Next.js", "GSAP ScrollTrigger", "Lenis", "SVG"],
+    techniques: [
+      "Fixed order marquee and pill header with a circular-wipe menu",
+      "Crossfading hero photos under flickering, self-drawing lightning strokes",
+      "Tilted pink stickers that flip their tilt on hover",
+      "Pin map with a nearest-store card",
+      "Award word with a swinging house badge scrubbed in on scroll",
+      "Fanned rounded video cards that drift at two speeds",
+      "Pinned sideways menu of burger cards",
+      "Parallax photo columns with spinning sparkles, jagged cream and lime edges",
+    ],
+    thumb: "/voltbun/thumb.jpg",
+    added: "2026-12-04",
+  },
 ];
