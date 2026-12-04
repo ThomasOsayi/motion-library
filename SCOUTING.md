@@ -268,16 +268,16 @@ Picked from the restaurant-hotel, health, food-drink, sports and real-estate cat
 
 | Site | Source | Craft | Reuse | Novelty | Practical | Decision | Why |
 |---|---|---|---|---|---|---|---|
-| thebendclub.com | Nominee (restaurant-hotel) | 4 | 4 | 4 | 4 | building | River residences club: serif on dark green, framed photos, membership story. |
-| vesuvio.it | Nominee (restaurant-hotel) | 4 | 4 | 3 | 4 | building | Grand hotel: curtain-blown hero, pastel room sections, classic serif. |
-| kingriver.com.au | Nominee (food-drink) | 4 | 4 | 4 | 4 | building | Wagyu producer: cinematic landscape hero, story chapters, products. |
-| cravburgers.shop | Nominee (restaurant-hotel) | 4 | 5 | 4 | 5 | building | Burger joint: loud red, giant display type, menu cards, locations. |
-| thestudiobyjuliegranger.com | Nominee (sports) | 4 | 5 | 3 | 5 | building | Pilates studio: soft editorial, class types, coaches, booking. |
-| clubcharlestown.com.au | Nominee (restaurant-hotel) | 3 | 5 | 3 | 5 | building | Community club: dining, bowls, events, membership, badge logo. |
-| bevel.health | Nominee (health) | 4 | 4 | 4 | 4 | building | Health app: soft gradients, phone mockups, feature sections. |
-| theobromachocolat.com | Nominee (food-drink) | 4 | 5 | 3 | 5 | building | Chocolate store: bold stacked type, product cards, shop sections. |
-| palmo.co.in | Nominee (food-drink) | 4 | 5 | 4 | 5 | building | Coconut water: cream and yellow, product drop, playful type. |
-| ballenacabo.com | Nominee (restaurant-hotel) | 4 | 4 | 4 | 4 | building | Fine dining: dark moody photo, coral panels, menu and story. |
+| thebendclub.com | Nominee (restaurant-hotel) | 4 | 4 | 4 | 4 | added (juniper) | River residences club: serif on dark green, framed photos, membership story. |
+| vesuvio.it | Nominee (restaurant-hotel) | 4 | 4 | 3 | 4 | added (solaria) | Grand hotel: curtain-blown hero, pastel room sections, classic serif. |
+| kingriver.com.au | Nominee (food-drink) | 4 | 4 | 4 | 4 | added (ashcreek) | Wagyu producer: cinematic landscape hero, story chapters, products. |
+| cravburgers.shop | Nominee (restaurant-hotel) | 4 | 5 | 4 | 5 | added (chomp) | Burger joint: loud red, giant display type, menu cards, locations. |
+| thestudiobyjuliegranger.com | Nominee (sports) | 4 | 5 | 3 | 5 | added (noravale) | Pilates studio: soft editorial, class types, coaches, booking. |
+| clubcharlestown.com.au | Nominee (restaurant-hotel) | 3 | 5 | 3 | 5 | added (bellbird) | Community club: dining, bowls, events, membership, badge logo. |
+| bevel.health | Nominee (health) | 4 | 4 | 4 | 4 | added (vitalo) | Health app: soft gradients, phone mockups, feature sections. |
+| theobromachocolat.com | Nominee (food-drink) | 4 | 5 | 3 | 5 | added (kakaw) | Chocolate store: bold stacked type, product cards, shop sections. |
+| palmo.co.in | Nominee (food-drink) | 4 | 5 | 4 | 5 | added (nalu) | Coconut water: cream and yellow, product drop, playful type. |
+| ballenacabo.com | Nominee (restaurant-hotel) | 4 | 4 | 4 | 4 | added (cardon) | Fine dining: dark moody photo, coral panels, menu and story. |
 
 Also looked at and passed on today: hotel6000.ch and kubehotel-saint-tropez.com (under-construction or teaser), mont-rural and lesaintgeorges.ch (did not load),
 impastofornoantico.com (loader only), crispmtl.com (one-screen, barbershop already covered), cooverlaw.com (plain template),
