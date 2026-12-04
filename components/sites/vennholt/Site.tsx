@@ -202,7 +202,7 @@ export default function Site() {
           {/* chapters 4 to 8: flavours */}
           <div className="vh-panels">
             {FLAVORS.map((x, i) => (
-              <section key={x.key} className={`vh-panel vh-panel-${i}`} style={{ background: x.bg, color: x.ink }}>
+              <section key={x.key} className={`vh-panel vh-panel-${i}`} style={{ background: x.bg, color: x.ink, ["--stroke" as string]: x.ink }}>
                 <span className="vh-giant">{x.key}</span>
                 {i % 2 === 0 && <Birds className="vh-pb" />}
                 <div className="vh-fl-txt">

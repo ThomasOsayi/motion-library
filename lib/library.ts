@@ -888,4 +888,21 @@ export const REPLICAS: Replica[] = [
     thumb: "/tuned/thumb.jpg",
     added: "2026-12-04",
   },
+  {
+    slug: "rally",
+    name: "Rally House",
+    reference: "https://www.breakpoint-club.com/",
+    category: "Sports & fitness / Tennis and padel club",
+    stack: ["Next.js", "GSAP ScrollTrigger", "Lenis"],
+    techniques: [
+      "Framed hero that opens from an inset frame, crossfading photos, condensed title with outlined last words",
+      "Paragraph that darkens word by word on scroll, stats with growing rules",
+      "Pinned coach cloud: scattered photos fly past the camera at their own depth",
+      "Pinned sideways reel of programmes with drifting photos and a counter",
+      "Plans with a monthly and annual switch that reprices, a lifted dark popular plan, court rates",
+      "Sample member texts that pop in like messages, parallax photo wall, aerial closing call",
+    ],
+    thumb: "/rally/thumb.jpg",
+    added: "2026-12-04",
+  },
 ];

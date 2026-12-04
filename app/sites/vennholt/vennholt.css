@@ -86,7 +86,7 @@
   /* flavour panels */
   & .vh-panels { position: absolute; inset: 0; }
   & .vh-panel { position: absolute; inset: 0; overflow: hidden; clip-path: inset(0 0 0 100%); }
-  & .vh-giant { position: absolute; left: 0; top: 50%; transform: translateY(-50%); white-space: nowrap; font: 700 clamp(160px, 26vw, 420px)/1 var(--sans); text-transform: uppercase; color: transparent; -webkit-text-stroke: 2px currentColor; opacity: 0.5; padding-left: 10vw; }
+  & .vh-giant { position: absolute; left: 0; top: 50%; transform: translateY(-50%); white-space: nowrap; font: 700 clamp(160px, 26vw, 420px)/1 var(--sans); text-transform: uppercase; color: transparent; -webkit-text-stroke: 2px var(--stroke); opacity: 0.55; padding-left: 10vw; }
   & .vh-pb { right: 26vw; top: 16vh; width: 80px; }
   & .vh-pb .vh-bird { fill: currentColor; }
   & .vh-fl-txt { position: absolute; left: 6vw; bottom: 14vh; max-width: 440px; }
