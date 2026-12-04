@@ -3,7 +3,7 @@ import { Big_Shoulders, Archivo, Source_Serif_4, Yellowtail } from "next/font/go
 import Site from "@/components/sites/solano/Site";
 import "./solano.css";
 
-const cond = Big_Shoulders({ subsets: ["latin"], weight: ["800"], variable: "--sl-cond" });
+const cond = Big_Shoulders({ subsets: ["latin"], weight: ["800"], variable: "--sl-cond", adjustFontFallback: false });
 const wide = Archivo({ subsets: ["latin"], axes: ["wdth"], variable: "--sl-wide" });
 const serif = Source_Serif_4({ subsets: ["latin"], weight: ["400"], variable: "--sl-serif" });
 const script = Yellowtail({ subsets: ["latin"], weight: ["400"], variable: "--sl-script" });

@@ -230,16 +230,16 @@ studied headless first so only sites that render cleanly made the list. Claimed 
 
 | Site | Source | Craft | Reuse | Novelty | Practical | Decision | Why |
 |---|---|---|---|---|---|---|---|
-| premium-barbershop.ca | Nominee (fashion) | 4 | 5 | 3 | 5 | building | Local barbershop: logo hero, numbered reasons slider, services price tabs, barbers carousel, two locations. |
-| blanchettesoho.co.uk | Nominee (restaurant) | 4 | 5 | 3 | 5 | building | Parisian bistro: illustrated stained-glass hero, menus, private dining, events, map. |
-| casamomo.at | Nominee (restaurant-hotel) | 4 | 5 | 4 | 4 | building | Serviced apartments: split hero, statement scroll text, numbers, locations, giant wordmark. |
-| therechabite.com.au | Nominee (food-drink) | 5 | 4 | 5 | 4 | building | Multi-venue pub: each floor a colour, distorted display type, venue switcher. |
-| rejuv-health.com | Nominee (health) | 4 | 5 | 3 | 5 | building | Dental practice: portrait hero, expert cards, press logos, services, testimonials. |
-| terrenohotel.com | Honorable Mention | 5 | 5 | 4 | 4 | building | Neighbourhood hotel: lime and oxblood, script plus condensed type, room cards, food section. |
-| velaaprivateisland.com | Honorable Mention | 5 | 4 | 4 | 4 | building | Private island resort: handwritten notes, editorial serif, staggered photo story. |
-| sondertattoolondon.com | Nominee (fashion) | 4 | 5 | 4 | 5 | building | Tattoo studio: botanical line art, artist cards, styles list with hover, giant serif. |
-| tengilemalamala.com | Nominee (restaurant-hotel) | 4 | 4 | 3 | 4 | building | Safari lodges: editorial serif on cream, wildlife photo story, scattered photo field. |
-| gravelleduparc.com | Nominee (sports) | 4 | 4 | 4 | 4 | building | Gravel cycling event: lilac and green, sticker cards, route map, giant rotated type. |
+| premium-barbershop.ca | Nominee (fashion) | 4 | 5 | 3 | 5 | added (fadeline) | Local barbershop: logo hero, numbered reasons slider, services price tabs, barbers carousel, two locations. |
+| blanchettesoho.co.uk | Nominee (restaurant) | 4 | 5 | 3 | 5 | added (chezlune) | Parisian bistro: illustrated stained-glass hero, menus, private dining, events, map. |
+| casamomo.at | Nominee (restaurant-hotel) | 4 | 5 | 4 | 4 | added (linde) | Serviced apartments: split hero, statement scroll text, numbers, locations, giant wordmark. |
+| therechabite.com.au | Nominee (food-drink) | 5 | 4 | 5 | 4 | added (abstainer) | Multi-venue pub: each floor a colour, distorted display type, venue switcher. |
+| rejuv-health.com | Nominee (health) | 4 | 5 | 3 | 5 | added (verity) | Dental practice: portrait hero, expert cards, press logos, services, testimonials. |
+| terrenohotel.com | Honorable Mention | 5 | 5 | 4 | 4 | added (solano) | Neighbourhood hotel: lime and oxblood, script plus condensed type, room cards, food section. |
+| velaaprivateisland.com | Honorable Mention | 5 | 4 | 4 | 4 | added (lumea) | Private island resort: handwritten notes, editorial serif, staggered photo story. |
+| sondertattoolondon.com | Nominee (fashion) | 4 | 5 | 4 | 5 | added (vesper) | Tattoo studio: botanical line art, artist cards, styles list with hover, giant serif. |
+| tengilemalamala.com | Nominee (restaurant-hotel) | 4 | 4 | 3 | 4 | added (amani) | Safari lodges: editorial serif on cream, wildlife photo story, scattered photo field. |
+| gravelleduparc.com | Nominee (sports) | 4 | 4 | 4 | 4 | added (gravelwood) | Gravel cycling event: lilac and green, sticker cards, route map, giant rotated type. |
 
 Also looked at and passed on today: almadalabel.com (thin store page), deltacafes.com (cookie wall over every frame),
 millemannwines.fr (one-screen intro), namawell.com (popup locked headless), hoteldutassosorrento.com (server error),

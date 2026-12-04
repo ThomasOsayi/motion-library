@@ -92,7 +92,7 @@ export default function Site() {
     gsap.to(row.current, { x: -n * 345, duration: 0.7, ease: "power3.out" });
   };
 
-  const Title = ({ lines, swap }: { lines: string[][]; swap: Record<string, string> }) => (
+  const Title = ({ lines, swap }: { lines: string[][]; swap: Partial<Record<string, string>> }) => (
     <h2 className="ab-vt">{lines.map((l, li) => <span key={li} className="ab-vline">{l.map((c, ci) => { const k = swap[`${li}-${ci}`]; const I = k ? ICON[k] : null; return I ? <span key={ci} className="ab-letter ab-icon"><I /></span> : <span key={ci} className="ab-letter">{c}</span>; })}</span>)}</h2>
   );
 

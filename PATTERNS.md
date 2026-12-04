@@ -277,6 +277,36 @@ Fields: **Feel** = brand moods it suits. **Cost** = runtime weight (light / medi
 | side-tabs | Vertical tab labels that open sideways into a panel | locations, services | light | accordion | `components/sites/ashgrove/Site.tsx` | ashgrove |
 | retro-windows | Draggable windows with hard shadows over a full-screen canvas | events, playful tools | light | static | `components/sites/lookout/Site.tsx` | lookout |
 | shine-button | Gold gradient button with a passing shine | restaurants, luxury | light | same | `components/sites/neel/neel.css` | neel |
+| reels-slider | Tall reel cards in a slider with a progress bar | barbers, salons, food | light | swipe | `components/sites/fadeline/Site.tsx` | fadeline |
+| tv-flatten | Tilted screen that flattens and zooms to face you, then slides through work | portfolios, barbers | medium | static | `components/sites/fadeline/Site.tsx` | fadeline |
+| price-tabs | Service tabs with sample prices | barbers, salons, clinics | light | same | `components/sites/fadeline/Site.tsx` | fadeline |
+| vine-arches | Arched windows framed by drawn vines | bistros, florists | light | same | `components/sites/chezlune/Site.tsx` | chezlune |
+| drift-rows | Two rows of cards drifting in opposite directions | restaurants, testimonials | light | same | `components/sites/chezlune/Site.tsx` | chezlune |
+| split-wordmark | Wordmark split over the hero with one half sinking on scroll | hotels, apartments | light | same | `components/sites/linde/Site.tsx` | linde |
+| round-grow | Rounded photo grows from half width to full screen | hospitality, real estate | light | full photo | `components/sites/linde/Site.tsx` | linde |
+| word-brighten | Statement words brighten one by one as they pass the middle | any long statement | light | same | `components/sites/linde/Site.tsx` | linde |
+| doodle-letters | Condensed headline with line doodles standing in for letters | pubs, venues, kids | light | same | `components/sites/abstainer/Site.tsx` | abstainer |
+| venue-colours | Pinned run of venues: backdrop colour changes and photos rise in different shapes | multi-venue, floors | medium | stacked | `components/sites/abstainer/Site.tsx` | abstainer |
+| scroll-columns-hero | Three portrait columns rise one after another through a sticky hero while labels stay put | clinics, studios, personal brands | light | static photo | `components/sites/verity/Site.tsx` | verity |
+| year-chips | Year chips with thumbnails that swap a history slide | heritage, about pages | light | wrap | `components/sites/verity/Site.tsx` | verity |
+| floating-team | Circular team portraits drifting at their own speeds, names on hover | practices, agencies | light | single column | `components/sites/verity/Site.tsx` | verity |
+| scheme-switch | Whole page background and header ink change as each section reaches the middle | hotels, festivals, brands with a palette | light | same | `components/sites/solano/Site.tsx` | solano |
+| spin-badge | Circular text badge that rolls in after the hero and spins, faster on hover | hotels, restaurants, shops | light | smaller corner badge | `components/sites/solano/Site.tsx` | solano |
+| text-ring-stack | Ring of text turning with scroll around a shuffling stack of prints | events, hospitality | light | smaller | `components/sites/solano/Site.tsx` | solano |
+| wipe-run | Pinned run where each photo wipes up over the last while copy swaps and a progress line fills | restaurants, venues | medium | stacked | `components/sites/solano/Site.tsx` | solano |
+| handwritten-note | Founders' note in a hand font that writes in line by line with a drawn signature | luxury, family businesses | light | same | `components/sites/lumea/Site.tsx` | lumea |
+| speed-columns | Two photo columns travelling at different speeds past a sticky centred line | resorts, editorial | light | stacked | `components/sites/lumea/Site.tsx` | lumea |
+| portrait-grow | Portrait photo grows to fill the whole screen before its line rises in | resorts, real estate | medium | full-bleed photo | `components/sites/lumea/Site.tsx` | lumea |
+| flash-trail | Cursor leaves a trail of hand-drawn line art that pops and fades | tattoo, illustration, playful brands | light | hidden | `components/sites/vesper/Site.tsx` | vesper |
+| values-roll | Pinned list rolling one word at a time with a changing caption | brand values, services | light | same | `components/sites/vesper/Site.tsx` | vesper |
+| card-stack | Profile cards that stack and shrink back as the next slides over | teams, artists, products | light | stacked | `components/sites/vesper/Site.tsx` | vesper |
+| expand-strips | Gallery strips that widen on hover | portfolios | light | scroll row | `components/sites/vesper/Site.tsx` | vesper |
+| crop-open | Images open from a tighter crop and settle their zoom as they enter | editorial, hospitality | light | same | `components/sites/amani/Site.tsx` | amani |
+| photo-cloud | Small photos drifting at different speeds around a centred line | conservation, about pages | light | scaled | `components/sites/amani/Site.tsx` | amani |
+| film-grow | Tilted card from the hero grows into a large framed player | events, launches | medium | static card | `components/sites/gravelwood/Site.tsx` | gravelwood |
+| course-card | Route map with toggles, checkpoints, elevation profile and countdown | races, tours, trails | light | stacked | `components/sites/gravelwood/Site.tsx` | gravelwood |
+| dashed-trail | Scattered cards joined by a dashed path that draws as you scroll | itineraries, timelines | light | stacked | `components/sites/gravelwood/Site.tsx` | gravelwood |
+| arc-footer | Big line of type set on an arc that straightens as the footer arrives | events, playful brands | light | same | `components/sites/gravelwood/Site.tsx` | gravelwood |
 
 ## Shared rules (from README "Lessons")
 
