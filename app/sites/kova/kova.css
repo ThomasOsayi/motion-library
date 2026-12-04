@@ -1,0 +1,470 @@
+/* Kova: replica 16 (reference: jeton.com). Everything is scoped under .kova.
+   Type is fluid: desktop values are vw of a 1280 canvas, clamped to the reference's phone sizes. */
+html:has(.kova) { background: #fff; color-scheme: light; }
+html:has(.kova) body { background: #fff; color: #f73b20; overflow-x: clip; }
+html:has(.kova).lenis, html:has(.kova).lenis body { height: auto; }
+html:has(.kova.is-locked) { overflow: hidden; }
+
+.kova {
+  --red: #f73b20; --red2: #ff5a3f; --pink: #fff3f1; --dark: #360802; --pale: #fdcbc4;
+  --g: clamp(16px, 3.594vw, 64px);
+  --fs-hero: clamp(48px, 7.574vw, 140px);
+  --fs-uni: clamp(48px, 8.17vw, 150px);
+  --fs-t3: clamp(40px, 5.246vw, 96px);
+  --fs-t5: clamp(23px, 3.222vw, 60px);
+  --fs-s1: clamp(19px, 2.485vw, 44px);
+  --fs-s2: clamp(19px, 1.749vw, 32px);
+  --fs-cr: clamp(40px, 10.96vw, 200px);
+  --e-out: cubic-bezier(.215, .61, .355, 1); --e-q: cubic-bezier(.23, 1, .32, 1); --e-io: cubic-bezier(.77, 0, .175, 1);
+  position: relative; font-family: var(--kv-sans), "Helvetica Neue", Arial, sans-serif; font-weight: 400;
+  color: var(--red); background: #fff; -webkit-font-smoothing: antialiased; overflow-x: clip;
+  font-size: 16px; line-height: 1.5; letter-spacing: .03em;
+}
+.kova *, .kova *::before, .kova *::after { box-sizing: border-box; margin: 0; padding: 0; }
+.kova img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.kova a { color: inherit; text-decoration: none; }
+.kova button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; letter-spacing: inherit; }
+.kova svg { display: block; width: 100%; height: 100%; }
+.kova i, .kova em, .kova u, .kova b { font-style: normal; text-decoration: none; }
+.kova ::selection { background: var(--red); color: #fff; }
+
+/* type helpers */
+.kova .t3 { font-size: var(--fs-t3); line-height: 1; font-weight: 560; letter-spacing: .01em; white-space: pre-line; }
+.kova .t5 { font-size: var(--fs-t5); line-height: 1.2; font-weight: 560; letter-spacing: .01em; white-space: pre-line; }
+.kova .sub1 { font-size: var(--fs-s1); line-height: 1.2; font-weight: 500; letter-spacing: .01em; }
+.kova .sub2 { font-size: var(--fs-s2); line-height: 1.2; font-weight: 500; letter-spacing: .01em; }
+@media (max-width: 767px) { .kova .t4m { font-size: 32px; line-height: 1.1; letter-spacing: 0; } }
+
+/* roll label (hover: chars roll up to a copy) */
+.kova .roll { position: relative; display: inline-flex; overflow: hidden; line-height: 1.25; }
+.kova .roll_a, .kova .roll_b { display: inline-flex; white-space: nowrap; }
+.kova .roll_b { position: absolute; left: 0; top: 0; }
+.kova .roll .c { display: inline-block; transition: transform .5s var(--e-q); transition-delay: calc(var(--i) * 18ms); }
+.kova .roll_b .c { transform: translateY(105%); }
+@media (hover: hover) {
+  .kova a:hover > .roll .roll_a .c, .kova button:hover > .roll .roll_a .c { transform: translateY(-105%); }
+  .kova a:hover > .roll .roll_b .c, .kova button:hover > .roll .roll_b .c { transform: translateY(0); }
+}
+
+/* buttons, tags, store buttons */
+.kova .btn { display: inline-flex; align-items: center; justify-content: center; height: 48px; padding: 0 24px; border-radius: 8px; font-size: 16px; font-weight: 450; transition: transform .4s var(--e-q), background-color .3s; }
+.kova .btn.is-white { background: #fff; color: var(--red); }
+.kova .btn.is-red { background: var(--red); color: #fff; height: 40px; padding: 0 20px; font-size: 14px; }
+@media (hover: hover) { .kova .btn:hover { transform: scale(1.04); } }
+.kova .tag { display: inline-flex; align-items: center; height: 28px; padding: 0 12px; border: 1px solid currentColor; border-radius: 20px; font-size: 14px; letter-spacing: .03em; }
+.kova .stores { display: flex; gap: 24px; flex-wrap: wrap; }
+.kova .store { display: inline-flex; align-items: center; gap: 8px; height: 44px; width: 148px; padding: 0 12px; border-radius: 8px; border: 1px solid currentColor; color: #fff; transition: background-color .35s var(--e-out), color .35s var(--e-out); }
+.kova .store i { width: 26px; height: 26px; flex: none; }
+.kova .store span { display: flex; flex-direction: column; line-height: 1; letter-spacing: 0; }
+.kova .store small { white-space: nowrap; font-size: 9.5px; font-weight: 500; }
+.kova .store b { white-space: nowrap; font-size: 19px; font-weight: 500; letter-spacing: -.01em; margin-top: 1px; }
+.kova .stores.is-red .store { color: var(--red); }
+@media (hover: hover) {
+  .kova .stores.is-line .store:hover { background: #fff; color: var(--red); border-color: #fff; }
+  .kova .stores.is-red .store:hover { background: var(--red); color: #fff; border-color: var(--red); }
+}
+
+/* ---------- header ---------- */
+.kova .hd { position: fixed; z-index: 50; top: 0; left: 0; right: 0; height: 106px; display: flex; align-items: center; justify-content: space-between; padding: 0 var(--g); transition: height .5s var(--e-q), background-color .4s, box-shadow .4s; }
+.kova .hd.is-solid { height: 72px; background: var(--red); box-shadow: 0 10px 30px rgba(54, 8, 2, .12); }
+.kova .hd_logo { color: #fff; height: 30px; width: 89px; display: block; }
+.kova .hd_menu { position: relative; width: 48px; height: 48px; border-radius: 50%; }
+.kova .hd_bg { position: absolute; inset: 0; border-radius: 50%; background: rgba(255, 255, 255, .14); box-shadow: 0 6px 18px rgba(54, 8, 2, .14); transition: transform .5s var(--e-q), background-color .3s; }
+.kova .hd_l { position: absolute; left: 15px; right: 15px; height: 1.5px; background: #fff; border-radius: 2px; transition: transform .45s var(--e-q); }
+.kova .hd_l.l1 { top: 20px; } .kova .hd_l.l2 { top: 26px; }
+@media (hover: hover) { .kova .hd_menu:hover .hd_bg { transform: scale(1.12); background: rgba(255, 255, 255, .22); } }
+.kova.menu-open .hd { background: transparent; box-shadow: none; }
+.kova.menu-open .hd_l.l1 { transform: translateY(3px) rotate(45deg); }
+.kova.menu-open .hd_l.l2 { transform: translateY(-3px) rotate(-45deg); }
+@media (max-width: 767px) { .kova .hd { height: 96px; } .kova .hd_logo { height: 26px; width: 77px; } }
+
+/* ---------- menu ---------- */
+.kova .mn { position: fixed; inset: 0; z-index: 45; background: var(--red); color: #fff; overflow-y: auto; visibility: hidden; opacity: 0; transition: opacity .45s var(--e-out), visibility 0s .45s; overscroll-behavior: contain; }
+.kova.menu-open .mn { visibility: visible; opacity: 1; transition: opacity .45s var(--e-out); }
+.kova .mn_in { padding: 107px var(--g) 80px; }
+.kova .mn_top { display: flex; justify-content: flex-end; gap: 12px; margin-bottom: 28px; }
+.kova .mn_pill { display: inline-flex; align-items: center; gap: 10px; height: 48px; padding: 0 22px; border-radius: 10px; border: 1px solid rgba(255, 255, 255, .14); font-size: 16px; transition: background-color .3s; }
+.kova .mn_pill.is-white { background: #fff; color: var(--red); border-color: #fff; }
+.kova .mn_pill.is-line { border-color: rgba(247, 59, 32, .15); color: var(--red); }
+.kova .mn_flag { width: 20px; height: 20px; }
+.kova .mn_chev { width: 18px; height: 18px; }
+@media (hover: hover) { .kova .mn_pill:not(.is-white):not(.is-line):hover { background: rgba(255, 255, 255, .1); } }
+.kova .mn_g { border-bottom: 1px solid rgba(255, 255, 255, .1); padding: 12px 0; }
+.kova .mn_g:first-of-type { padding-top: 0; }
+.kova .mn_gh { font-size: 16px; opacity: .5; padding: 10px 0 8px; }
+.kova .mn_row { position: relative; display: flex; align-items: center; gap: 12px; height: 75px; padding: 0 8px; margin: 0 -8px; border-radius: 12px; font-size: clamp(19px, 1.749vw, 32px); font-weight: 500; letter-spacing: .01em; transition: background-color .3s; }
+.kova .mn_row span { transition: transform .45s var(--e-q); }
+.kova .mn_row.is-on { background: rgba(255, 255, 255, .1); }
+@media (hover: hover) { .kova .mn_row:hover { background: rgba(255, 255, 255, .1); } .kova .mn_row:hover span { transform: translateX(6px); } }
+.kova .mn_dot { position: absolute; right: 20px; width: 6px; height: 6px; border-radius: 50%; background: #fff; }
+.kova .mart { width: 59px; height: 59px; border-radius: 8px; flex: none; overflow: hidden; position: relative; background: linear-gradient(140deg, #ffb39f, #f8644a 60%, #ffcab9); }
+.kova .mart b { position: absolute; border-radius: 50%; }
+.kova .mart.m-a b { width: 34px; height: 12px; left: 14px; top: 16px; background: #ff9b85; box-shadow: 0 9px 0 #ffc2b2, 0 18px 0 #ff8c74; transform: rotate(-18deg); }
+.kova .mart.m-b { background: linear-gradient(135deg, #ff4d7a, #ffb2c6); } .kova .mart.m-b b { width: 22px; height: 30px; left: 22px; top: 10px; border-radius: 4px; background: #fff; transform: rotate(14deg); box-shadow: -8px 10px 0 rgba(255, 255, 255, .45); }
+.kova .mart.m-c b { width: 30px; height: 30px; left: 16px; top: 14px; background: radial-gradient(circle at 35% 35%, #ffd0c4, #ff6b52); }
+.kova .mart.m-d { background: linear-gradient(#ff8f7a, #f24a33); } .kova .mart.m-d b { width: 22px; height: 12px; left: 6px; top: 8px; background: #ffb5a5; box-shadow: 26px 0 0 #ffb5a5, 13px 16px 0 #ffd2c8, 0 32px 0 #ffb5a5, 26px 32px 0 #ffb5a5; }
+.kova .mart.m-e b { width: 12px; height: 34px; left: 24px; top: 12px; border-radius: 3px; background: #ffd6cc; transform: skewX(-10deg); }
+.kova .mart.m-f b { width: 40px; height: 40px; left: 10px; top: 10px; border: 7px solid #ffd6cc; }
+.kova .mart.m-g b { width: 30px; height: 20px; left: 14px; top: 20px; border-radius: 4px; background: #fff3; box-shadow: inset 0 0 0 2px #fff; }
+.kova .mart.m-h b { width: 36px; height: 6px; left: 12px; top: 18px; border-radius: 3px; background: #fff; box-shadow: 0 10px 0 #ffffffaa, 0 20px 0 #ffffff66; }
+.kova .mart.is-photo { background: center / cover no-repeat; }
+.kova .mart.p1 { background-image: url(/kova/team.jpg); }
+.kova .mart.p2 { background-image: url(/kova/shop.jpg); }
+@media (max-width: 767px) {
+  .kova .mn_in { padding-top: 96px; }
+  .kova .mn_top { gap: 8px; margin-bottom: 16px; }
+  .kova .mn_pill { height: 40px; padding: 0 10px; gap: 6px; font-size: 14px; }
+  .kova .mn_pill .mn_flag { width: 18px; height: 18px; }
+  .kova .mn_row { height: 56px; font-size: 19px; }
+  .kova .mart { width: 40px; height: 40px; transform-origin: 0 50%; }
+  .kova .mart b { scale: .68; transform-origin: 0 0; }
+}
+
+/* ---------- chat button ---------- */
+.kova .chat { position: fixed; z-index: 40; right: 20px; bottom: 20px; width: 60px; height: 60px; border-radius: 50%; background: var(--red); color: #fff; display: grid; place-items: center; box-shadow: 0 10px 30px rgba(54, 8, 2, .25); transition: transform .45s var(--e-q); }
+.kova .chat svg { width: 26px; height: 26px; }
+@media (hover: hover) { .kova .chat:hover { transform: scale(1.08); } }
+.kova.menu-open .chat { z-index: 46; }
+@media (max-width: 767px) { .kova .chat { width: 48px; height: 48px; right: 16px; bottom: 16px; } .kova .chat svg { width: 22px; height: 22px; } }
+
+/* ---------- notice + cookie bar ---------- */
+.kova .ntc { position: fixed; inset: 0; z-index: 80; display: grid; place-items: center; padding: 16px; background: rgba(255, 255, 255, 0); pointer-events: none; transition: background-color .5s; }
+.kova .ntc.is-on { background: rgba(255, 255, 255, .62); pointer-events: auto; }
+.kova .ntc.is-off { background: rgba(255, 255, 255, 0); }
+.kova .ntc_card { position: relative; width: min(290px, 100%); background: #fff; color: #000; border-radius: 12px; padding: 32px 22px 22px; text-align: center; box-shadow: 0 20px 60px rgba(0, 0, 0, .12); opacity: 0; transform: translateY(24px) scale(.97); transition: opacity .5s var(--e-q), transform .6s var(--e-q); }
+.kova .ntc.is-on .ntc_card { opacity: 1; transform: none; }
+.kova .ntc.is-off .ntc_card { opacity: 0; transform: translateY(-12px) scale(.98); }
+.kova .ntc h2 { font-size: 21px; line-height: 1.2; font-weight: 600; letter-spacing: 0; margin-bottom: 14px; }
+.kova .ntc p { font-size: 11.5px; line-height: 1.55; letter-spacing: .01em; margin-bottom: 8px; }
+.kova .ntc_btn { margin-top: 10px; height: 36px; padding: 0 18px; border-radius: 8px; background: #000; color: #fff; font-size: 13px; font-weight: 600; transition: transform .35s var(--e-q); }
+.kova .ntc_btn:hover { transform: scale(1.05); }
+.kova .ntc_x { position: absolute; right: 10px; top: 10px; width: 22px; height: 22px; color: #999; padding: 4px; }
+@media (max-width: 767px) { .kova .ntc_card { width: 100%; padding: 30px 20px 24px; } .kova .ntc h2 { font-size: 26px; } .kova .ntc p { font-size: 15px; } .kova .ntc_btn { height: 44px; font-size: 15px; } }
+.kova .ckb { position: fixed; z-index: 60; left: 0; right: 0; bottom: 0; display: flex; align-items: center; gap: 40px; padding: 15px 50px; background: #fff; color: #555; box-shadow: 0 -6px 30px rgba(0, 0, 0, .06); transform: translateY(110%); transition: transform .6s var(--e-q); }
+.kova .ckb.is-on { transform: none; }
+.kova .ckb p { flex: 1; font-size: 13px; line-height: 1.5; letter-spacing: 0; }
+.kova .ckb a { color: #000; font-weight: 600; text-decoration: underline; }
+.kova .ckb_btn { height: 37px; padding: 0 22px; border-radius: 10px; background: var(--red); color: #fff; font-size: 13px; font-weight: 600; transition: filter .15s; }
+.kova .ckb_btn:hover { filter: brightness(1.08); }
+@media (max-width: 767px) { .kova .ckb { padding: 14px 16px; gap: 16px; } .kova .ckb p { font-size: 12px; } }
+
+/* ---------- hero ---------- */
+.kova .hero { position: relative; height: 100vh; height: 100svh; min-height: 560px; background: var(--red); color: #fff; overflow: hidden; }
+.kova .discs { position: absolute; inset: 0; }
+.kova .disc { position: absolute; width: 62vw; aspect-ratio: 1 / .36; }
+.kova .disc > i { position: absolute; inset: 0; border-radius: 50%;
+  background: radial-gradient(ellipse at 40% 30%, #ff7a62 0%, #f9533a 45%, #e8361d 100%);
+  box-shadow: 0 1.6vw 0 -.2vw #ff9a86, 0 1.9vw 0 -.1vw rgba(255, 210, 200, .7), 0 3.4vw 4vw rgba(160, 20, 0, .28); }
+.kova .disc > i::after { content: ""; position: absolute; inset: 6% 10% 30% 18%; border-radius: 50%; background: radial-gradient(ellipse, rgba(255, 255, 255, .16), transparent 70%); }
+.kova .disc.d0 { left: 26vw; top: -22vh; rotate: 22deg; width: 58vw; }
+.kova .disc.d1 { left: 18vw; top: 12vh; rotate: 28deg; width: 54vw; }
+.kova .disc.d2 { left: 9vw; top: 40vh; rotate: 26deg; width: 52vw; }
+.kova .disc.d3 { left: 60vw; top: -18vh; rotate: -38deg; width: 44vw; opacity: .75; }
+.kova .disc.d4 { left: -14vw; top: 66vh; rotate: 18deg; width: 60vw; }
+.kova .hero::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(247, 59, 32, 0) 50%, rgba(247, 59, 32, .35)); pointer-events: none; }
+.kova .hero_c { position: absolute; z-index: 2; left: var(--g); right: var(--g); bottom: 132px; display: flex; align-items: flex-end; justify-content: space-between; }
+.kova .hero_h { font-size: var(--fs-hero); line-height: 1; font-weight: 560; letter-spacing: 0; }
+.kova .hero_h .ln { display: block; overflow: hidden; padding-bottom: .06em; margin-bottom: -.06em; }
+.kova .hero_h .ch { display: inline-block; will-change: transform; }
+.kova .hero_r { width: 34vw; max-width: 520px; padding-bottom: 14px; }
+.kova .hero_sub { margin-bottom: 32px; }
+.kova .scrollpill { position: absolute; z-index: 2; left: 56px; bottom: 26px; display: flex; align-items: center; gap: 6px; height: 26px; padding: 0 12px 0 10px; border-radius: 13px; background: rgba(255, 255, 255, .2); font-size: 12px; }
+.kova .scrollpill i { width: 4px; height: 8px; border-radius: 2px; background: #fff; animation: kvScroll 1.6s var(--e-io) infinite; }
+@keyframes kvScroll { 0% { transform: translateY(-3px); opacity: 0; } 40% { opacity: 1; } 100% { transform: translateY(4px); opacity: 0; } }
+@media (max-width: 767px) {
+  .kova .hero_c { top: 120px; bottom: 40px; flex-direction: column; align-items: flex-start; }
+  .kova .hero_r { width: 100%; max-width: none; padding: 0; }
+  .kova .hero_sub { margin-bottom: 24px; }
+  .kova .stores { gap: 16px; }
+  .kova .hero .store { width: auto; flex: 1; }
+  .kova .store b { font-size: 16px; } .kova .store i { width: 22px; height: 22px; }
+  .kova .scrollpill { display: none; }
+  .kova .disc { width: 130vw !important; }
+  .kova .disc.d0 { left: -10vw; top: -2vh; } .kova .disc.d1 { left: -40vw; top: 24vh; } .kova .disc.d2 { left: 10vw; top: 48vh; } .kova .disc.d4 { left: -30vw; top: 76vh; }
+}
+
+/* ---------- unify: sticky headline, cards gather ---------- */
+.kova .uni { position: relative; height: 190vh; background: #fff; }
+.kova .uni_st { position: sticky; top: 0; height: 100vh; overflow: hidden; display: grid; place-items: center; }
+.kova .uni_t { font-size: var(--fs-uni); line-height: 1; font-weight: 560; text-align: center; letter-spacing: 0; position: relative; z-index: 1; }
+.kova .uni_i { position: absolute; z-index: 2; width: 15.6vw; min-width: 124px; aspect-ratio: 1; border-radius: 22px; overflow: hidden; box-shadow: 0 10px 30px rgba(54, 8, 2, .06); }
+.kova .ui-photo.p1 { left: 22.3vw; top: calc(50% - 51vh); width: 14.1vw; }
+.kova .ui-send { left: 64.9vw; top: calc(50% - 42vh); height: auto; aspect-ratio: auto; background: #4f9ad8; padding: 12px; color: #2b0b06; }
+.kova .ui-ex { left: 13.3vw; top: calc(50% - 15vh); background: #34c771; color: #fff; padding: 16px; display: flex; flex-direction: column; font-weight: 500; }
+.kova .ui-photo.p2 { left: 70.5vw; top: calc(50% + 1vh); width: 17vw; }
+.kova .ui-pay { left: 30.7vw; top: calc(50% + 18vh); height: auto; aspect-ratio: auto; background: #fbe2fa; padding: 12px; color: #6b1b6a; text-align: center; }
+.kova .ui-send_in { background: #fff; border-radius: 12px; padding: 12px 14px; }
+.kova .ui-send_cur { display: flex; align-items: center; gap: 8px; font-size: 15px; font-weight: 450; }
+.kova .eu, .kova .gb { width: 22px; height: 22px; border-radius: 50%; flex: none; background: radial-gradient(circle, transparent 46%, #ffd100 47% 54%, transparent 55%), #1d3fa8; }
+.kova .gb { background: linear-gradient(90deg, transparent 42%, #fff 42% 58%, transparent 58%), linear-gradient(transparent 42%, #fff 42% 58%, transparent 58%), linear-gradient(90deg, transparent 46%, #c8102e 46% 54%, transparent 54%), linear-gradient(transparent 45%, #c8102e 45% 55%, transparent 55%), #1f3c88; background-blend-mode: normal; }
+.kova .ui-chev { width: 20px; height: 20px; padding: 3px; border-radius: 50%; background: #ffe7e3; color: var(--red); }
+.kova .ui-send_amt { font-size: 26px; font-weight: 500; margin: 10px 0 6px; letter-spacing: 0; display: flex; align-items: center; }
+.kova .ui-send_amt u { background: #ffe1db; padding: 0 1px; }
+.kova .caret { width: 1.5px; height: 26px; background: var(--red); margin-left: 1px; animation: kvBlink 1s steps(1) infinite; }
+@keyframes kvBlink { 50% { opacity: 0; } }
+.kova .ui-send small { font-size: 12px; color: #8a7a76; } .kova .ui-send small b { color: #2b0b06; font-weight: 500; }
+.kova .ui-send_btn, .kova .ui-pay_btn { margin-top: 12px; height: 32px; border-radius: 8px; background: #fff; display: grid; place-items: center; font-size: 14px; }
+.kova .ui-ex_h { display: flex; align-items: center; gap: 6px; font-size: 13px; opacity: .8; margin-bottom: 8px; }
+.kova .ui-ex_h i { width: 16px; height: 16px; border-radius: 50%; background: #fff; color: #34c771; padding: 2px; }
+.kova .ui-ex b { font-size: clamp(16px, 1.95vw, 28px); line-height: 1.2; letter-spacing: 0; }
+.kova .ui-ex b.dim { opacity: .6; }
+.kova .ui-ex_ok { margin-top: auto; align-self: flex-start; font-size: 12px; padding: 3px 10px; border-radius: 12px; background: rgba(255, 255, 255, .2); }
+.kova .ui-chip { position: absolute; left: 7%; right: 7%; top: 7%; display: flex; align-items: center; gap: 8px; padding: 9px 12px; border-radius: 8px; background: #fff; color: #222; font-size: 14px; letter-spacing: 0; }
+.kova .ui-chip i { width: 18px; height: 18px; color: #555; }
+.kova .ui-pay_in { background: rgba(255, 255, 255, .55); border-radius: 12px; padding: 14px 8px 12px; display: flex; flex-direction: column; align-items: center; gap: 8px; font-size: 12px; }
+.kova .ui-pay_in b { font-weight: 450; }
+.kova .ui-av { width: 34px; height: 34px; border-radius: 50%; background: linear-gradient(135deg, #ff7a8a, #b31b52); color: #fff; display: grid; place-items: center; font-size: 12px; }
+.kova .ui-pay small { display: flex; align-items: center; justify-content: center; gap: 5px; font-size: 11px; opacity: .7; margin-top: 10px; }
+.kova .ui-pay small i { width: 12px; height: 12px; }
+@media (max-width: 767px) {
+  .kova .uni_i { min-width: 0; width: 30vw; border-radius: 14px; }
+  .kova .ui-photo.p1 { left: 6vw; top: calc(50% - 40vh); width: 26vw; }
+  .kova .ui-send { left: 60vw; top: calc(50% - 36vh); width: 36vw; padding: 7px; }
+  .kova .ui-ex { left: 4vw; top: calc(50% - 22vh); padding: 10px; }
+  .kova .ui-photo.p2 { left: 62vw; top: calc(50% + 10vh); width: 34vw; }
+  .kova .ui-pay { left: 18vw; top: calc(50% + 18vh); width: 34vw; padding: 7px; }
+  .kova .ui-send_in { padding: 7px 8px; border-radius: 8px; } .kova .ui-send_cur { font-size: 11px; gap: 4px; } .kova .eu, .kova .gb { width: 16px; height: 16px; }
+  .kova .ui-send_amt { font-size: 18px; margin: 4px 0 2px; } .kova .caret { height: 18px; } .kova .ui-send small { font-size: 9px; }
+  .kova .ui-send_btn, .kova .ui-pay_btn { height: 24px; font-size: 11px; margin-top: 6px; }
+  .kova .ui-chip { font-size: 10px; padding: 5px 6px; gap: 4px; } .kova .ui-chip i { width: 12px; height: 12px; }
+  .kova .ui-ex_h { font-size: 10px; margin-bottom: 4px; } .kova .ui-ex_ok { font-size: 10px; }
+  .kova .ui-pay_in { padding: 8px 4px; font-size: 10px; gap: 4px; } .kova .ui-av { width: 24px; height: 24px; font-size: 9px; } .kova .ui-pay small { font-size: 9px; margin-top: 4px; }
+}
+
+/* ---------- verbs ---------- */
+.kova .vb { position: relative; height: 140vh; background: #fff; }
+.kova .vb_st { position: sticky; top: 0; height: 100vh; overflow: hidden; display: grid; place-items: center; }
+.kova .vb_list { display: flex; flex-direction: column; align-items: center; }
+.kova .vb_w { display: flex; align-items: center; gap: .14em; font-size: var(--fs-hero); line-height: 1; padding: .02em 0; font-weight: 560; letter-spacing: 0; }
+.kova .vb_ic { width: .62em; height: .62em; border-radius: .14em; color: #fff; padding: .13em; flex: none; }
+
+/* ---------- app (red, sticky) ---------- */
+.kova .ap { position: relative; height: 250vh; background: var(--red); color: #fff; }
+.kova .ap_st { position: sticky; top: 0; height: 100vh; overflow: hidden; }
+.kova .ap_title { position: absolute; left: 0; right: 0; top: calc(50% - 17vh); text-align: center; font-size: var(--fs-t3); line-height: 1; font-weight: 560; letter-spacing: .01em; transform: translateY(-50%); }
+.kova .ap_title p { position: absolute; left: 0; right: 0; top: 0; }
+.kova .ap_mid { position: absolute; left: 50%; top: 50%; width: 296px; transform: translate(-50%, -26%); }
+.kova .ap_stack { position: relative; height: 118px; }
+.kova .ap_acc { position: absolute; left: 0; right: 0; top: 0; z-index: calc(10 - var(--k)); transform-origin: 50% 100%; }
+.kova .acc { height: 118px; border-radius: 14px; background: rgba(255, 233, 228, .45); color: var(--dark); padding: 14px 20px; display: flex; flex-direction: column; box-shadow: 0 8px 24px rgba(140, 20, 0, .12); }
+.kova .acc.is-total { background: #f6d8d2; }
+.kova .acc_row { display: flex; align-items: center; gap: 10px; font-size: 12px; font-weight: 500; margin-bottom: 12px; letter-spacing: 0; }
+.kova .kdot { width: 20px; height: 20px; border-radius: 50%; background: var(--red); color: #fff; display: grid; place-items: center; font-size: 11px; font-weight: 600; flex: none; }
+.kova .acc_eye { width: 16px; height: 16px; margin-left: auto; }
+.kova .acc small { font-size: 10px; letter-spacing: 0; }
+.kova .acc b { font-size: 21px; font-weight: 500; letter-spacing: 0; line-height: 1.2; }
+.kova .acc b em, .kova .hs_bal b em { opacity: .4; }
+.kova .ap_screen { position: absolute; left: 34px; right: 34px; top: -150px; height: 380px; border-radius: 22px; overflow: hidden; background: #fff; box-shadow: 0 0 0 8px rgba(255, 255, 255, .25), 0 30px 60px rgba(120, 10, 0, .25); opacity: 0; }
+.kova .ap_scroll { position: absolute; left: 0; right: 0; top: 0; }
+.kova .ap_scroll .hs_tab { display: none; }
+.kova .ap_feat { position: absolute; top: calc(50% - 80px); width: 368px; }
+.kova .ap_feat.is-l { left: var(--g); } .kova .ap_feat.is-r { right: var(--g); }
+.kova .ap_rule { display: block; height: 1px; background: rgba(255, 255, 255, .9); margin-bottom: 22px; transform-origin: 0 50%; }
+.kova .ap_feat .sub1 { max-width: 284px; margin-bottom: 8px; }
+.kova .ap_p { max-width: 284px; color: var(--pale); }
+.kova .ap_steps { position: absolute; left: 32px; bottom: 30px; display: flex; gap: 16px; font-size: 14px; opacity: 0; transition: opacity .5s; }
+.kova .ap_steps.is-in { opacity: 1; }
+.kova .ap_step { display: flex; align-items: center; gap: 8px; }
+.kova .ap_step i { display: grid; place-items: center; width: 24px; height: 24px; border-radius: 50%; border: 1px solid rgba(255, 255, 255, .35); font-size: 13px; opacity: .6; transition: opacity .3s, border-color .3s; }
+.kova .ap_step em { font-weight: 500; max-width: 0; overflow: hidden; white-space: nowrap; opacity: 0; transition: max-width .5s var(--e-out), opacity .4s; }
+.kova .ap_step.is-on i { opacity: 1; border-color: #fff; }
+.kova .ap_step.is-on em { max-width: 90px; opacity: 1; }
+@media (max-width: 767px) {
+  .kova .ap { height: 260vh; }
+  .kova .ap_title { top: 21vh; font-size: 27px; line-height: 1.2; }
+  .kova .ap_mid { width: 82vw; top: 54%; }
+  .kova .ap_screen { left: 14vw; right: 14vw; top: -120px; height: 52vh; }
+  .kova .ap_feat { left: 16px !important; right: 16px !important; width: auto; top: 12vh; }
+  .kova .ap_feat .sub1, .kova .ap_p { max-width: none; } .kova .ap_rule { display: none; }
+  .kova .ap_steps { left: 16px; bottom: 20px; gap: 10px; }
+}
+
+/* ---------- phone mock + screens ---------- */
+.kova .phone { position: relative; width: 100%; aspect-ratio: 9 / 19.2; border-radius: 15% / 7%; background: #111; padding: 3.2%; box-shadow: inset 0 0 0 2px #444, 0 40px 80px rgba(0, 0, 0, .35); }
+.kova .phone_scr { position: relative; width: 100%; height: 100%; border-radius: 12.5% / 5.8%; overflow: hidden; background: #fff; container-type: inline-size; }
+.kova .phone_bar { position: absolute; z-index: 5; top: 0; left: 0; right: 0; height: 15cqw; display: flex; align-items: center; justify-content: space-between; padding: 0 9cqw 0 12cqw; font-size: 4.6cqw; color: #111; letter-spacing: 0; }
+.kova .phone_isl { position: absolute; left: 50%; top: 3.6cqw; width: 31cqw; height: 9cqw; margin-left: -15.5cqw; border-radius: 6cqw; background: #000; }
+.kova .phone_sig { display: flex; align-items: flex-end; gap: .8cqw; } .kova .phone_sig i { width: 1.2cqw; background: #111; border-radius: .4cqw; height: 2.4cqw; } .kova .phone_sig i:nth-child(2) { height: 3cqw; } .kova .phone_sig i:nth-child(3) { height: 3.6cqw; }
+.kova .phone_sig em { width: 7cqw; height: 3.4cqw; border-radius: 1cqw; background: #111; margin-left: 1.5cqw; }
+.kova .phone_home { position: absolute; bottom: 2.2cqw; left: 35%; right: 35%; height: 1.3cqw; border-radius: 1cqw; background: #111; }
+.kova .onb { position: absolute; inset: 0; padding-top: 15cqw; display: flex; flex-direction: column; background: #fff; }
+.kova .onb_tabs { display: flex; gap: 3cqw; padding: 0 5cqw 4cqw; font-size: 3.6cqw; }
+.kova .onb_tabs span { flex: 1; height: 10cqw; border-radius: 2.4cqw; display: grid; place-items: center; border: 1px solid #eee; color: #333; }
+.kova .onb_tabs .is-on { background: var(--red); border-color: var(--red); color: #fff; }
+.kova .onb_art { position: relative; flex: 1; margin: 0 0 4cqw; background: linear-gradient(115deg, var(--red) 0 22%, #f4f1ef 22.1%, #e7e3e0 60%, #fafafa); overflow: hidden; }
+.kova .onb_wave { position: absolute; inset: -20% -30%; background: repeating-linear-gradient(115deg, rgba(255, 255, 255, .0) 0 9cqw, rgba(255, 255, 255, .7) 11cqw, rgba(200, 192, 188, .25) 16cqw); }
+.kova .coin3d svg { height: auto; }
+.kova .coin3d { position: absolute; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #ffd9b8, #e79a62 45%, #b8622f 80%); box-shadow: .8cqw 1.4cqw 0 #9a4a1f, 2cqw 4cqw 4cqw rgba(80, 30, 0, .3); color: rgba(120, 50, 10, .5); padding: 26%; }
+.kova .onb_t { position: absolute; left: 6cqw; bottom: 6cqw; font-size: 8.6cqw; line-height: 1.08; color: #222; letter-spacing: 0; font-weight: 400; }
+.kova .onb_dots { display: flex; gap: 1.4cqw; padding: 0 6cqw 4cqw; } .kova .onb_dots i { width: 1.6cqw; height: 1.6cqw; border-radius: 1cqw; background: #ddd; } .kova .onb_dots .is-on { width: 9cqw; background: var(--red); }
+.kova .onb_btn { margin: 0 5cqw 3cqw; height: 13cqw; border-radius: 2.6cqw; display: grid; place-items: center; font-size: 4cqw; font-weight: 600; color: var(--red); border: 1.5px solid var(--red); }
+.kova .onb_btn.is-fill { background: var(--red); color: #fff; }
+.kova .onb_btn:last-of-type { margin-bottom: 9cqw; }
+.kova .hs { position: relative; background: #fff; color: #111; padding-bottom: 8px; letter-spacing: 0; container-type: inline-size; }
+.kova .hs_top { position: relative; padding: 17cqw 5cqw 7cqw; background: repeating-linear-gradient(135deg, #f8553b 0 7cqw, #ff6c52 7cqw 14cqw); border-radius: 0 0 0 0; }
+.kova .hs_bal { border-radius: 4cqw; padding: 4cqw 5cqw; background: rgba(255, 255, 255, .72); color: #111; }
+.kova .hs_row { display: flex; align-items: center; gap: 2cqw; font-size: 3.6cqw; font-weight: 500; margin-bottom: 6cqw; } .kova .hs_row .kdot { width: 5cqw; height: 5cqw; font-size: 3cqw; }
+.kova .hs_eye { width: 5cqw; height: 5cqw; margin-left: auto; }
+.kova .hs_bal small { font-size: 3cqw; color: #666; }
+.kova .hs_bal b { display: block; font-size: 6.6cqw; font-weight: 500; }
+.kova .hs_grab { display: block; width: 10cqw; height: 1.2cqw; margin: 4cqw auto 0; border-radius: 1cqw; background: rgba(255, 255, 255, .7); }
+.kova .hs_acts { display: flex; gap: 3cqw; padding: 0 5cqw; margin-top: -5cqw; position: relative; }
+.kova .hs_acts span { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 2cqw; font-size: 3cqw; }
+.kova .hs_acts i { width: 100%; height: 10cqw; border-radius: 2.4cqw; background: #fff; box-shadow: 0 1cqw 3cqw rgba(0, 0, 0, .1); padding: 2.6cqw; display: grid; place-items: center; }
+.kova .hs_acts i svg { width: 4.6cqw; height: 4.6cqw; }
+.kova .hs_list { padding: 5cqw 5cqw 0; }
+.kova .hs_h { display: flex; justify-content: space-between; font-size: 3.8cqw; } .kova .hs_h b { font-weight: 500; } .kova .hs_h u { color: var(--red); font-size: 3.2cqw; text-decoration: underline; }
+.kova .hs_d { display: block; color: #999; font-size: 3cqw; margin: 4cqw 0 2cqw; }
+.kova .hs_tx { display: flex; align-items: center; gap: 3cqw; padding: 2.6cqw 0; font-size: 3.4cqw; }
+.kova .hs_tx span { display: flex; flex-direction: column; } .kova .hs_tx b { font-weight: 500; } .kova .hs_tx small { color: #999; font-size: 2.8cqw; }
+.kova .hs_f { width: 8cqw; height: 8cqw; border-radius: 50%; flex: none; }
+.kova .hs_v { margin-left: auto; text-align: right; align-items: flex-end; } .kova .hs_v b.up { color: #1fb35b; }
+.kova .hs_tab { position: sticky; bottom: 4cqw; margin: 4cqw auto 0; width: max-content; display: flex; gap: 2cqw; padding: 1.6cqw; border-radius: 8cqw; background: rgba(245, 245, 245, .95); box-shadow: 0 2cqw 6cqw rgba(0, 0, 0, .12); font-size: 3.2cqw; }
+.kova .hs_tab span { display: flex; align-items: center; gap: 1.6cqw; height: 9cqw; padding: 0 2.6cqw; border-radius: 6cqw; background: #fff; }
+.kova .hs_tab i { width: 4.4cqw; height: 4.4cqw; } .kova .hs_tab .is-on i { color: var(--red); }
+
+/* ---------- one app (3D-style scene) ---------- */
+.kova .oa { position: relative; height: 120vh; min-height: 760px; overflow: hidden; color: #fff; background: #1d7d80; }
+.kova .oa_bg { position: absolute; inset: 0; background: radial-gradient(120% 90% at 50% 20%, #2aa6a1 0%, #146e73 45%, #0d4f56 100%); }
+.kova .oa_floor { position: absolute; left: -10%; right: -10%; bottom: -30%; height: 70%; border-radius: 50% 50% 0 0; background: radial-gradient(ellipse at 50% 20%, #f7b7a3, #e9927b 55%, #d6735e); }
+.kova .oa_ring { position: absolute; left: 50%; top: 46%; width: 128vw; aspect-ratio: 1; margin: -64vw 0 0 -64vw; border-radius: 50%;
+  background: repeating-conic-gradient(from 0deg, #7d3346 0deg 3.2deg, #b86476 3.6deg 5.4deg, #8e3e52 6deg 7.2deg);
+  -webkit-mask: radial-gradient(circle, transparent 0 33%, #000 33.2% 50%, transparent 50.2%); mask: radial-gradient(circle, transparent 0 33%, #000 33.2% 50%, transparent 50.2%); }
+.kova .oa_ring i { position: absolute; inset: 0; border-radius: 50%; background: radial-gradient(circle, transparent 0 33%, rgba(40, 0, 10, .45) 33.5%, transparent 38%, transparent 44%, rgba(255, 210, 220, .25) 49%, transparent 50%); }
+.kova .oa_c { position: absolute; z-index: 2; left: var(--g); top: 21vh; max-width: 620px; }
+.kova .oa_c .sub2 { margin: 30px 0 30px; }
+.kova .oa_st { position: absolute; z-index: 2; left: var(--g); top: calc(21vh + 425px); }
+.kova .oa_ph { position: absolute; z-index: 1; left: 40.5vw; top: 0; width: 28vw; max-width: 430px; }
+.kova .oa_scr { position: absolute; inset: 0; }
+.kova .oa_home { position: absolute; inset: 0; z-index: 3; overflow: hidden; background: #fff; }
+@media (max-width: 767px) {
+  .kova .oa { height: auto; min-height: 0; padding: 120px 16px 40px; }
+  .kova .oa_ring { width: 220vw; margin: -110vw 0 0 -110vw; top: 60%; }
+  .kova .oa_c { position: relative; left: 0; top: 0; }
+  .kova .oa_c .sub2 { margin: 20px 0 20px; }
+  .kova .oa_c .btn { height: 40px; font-size: 14px; padding: 0 16px; }
+  .kova .oa_ph { position: relative; left: auto; width: 64vw; margin: 48px auto 0; }
+  .kova .oa_st { position: relative; left: 0; top: 0; margin-top: 32px; }
+  .kova .oa_st .store { flex: 1; width: auto; }
+}
+
+/* ---------- card ---------- */
+.kova .cd { position: relative; background: #fff; text-align: center; padding: 150px var(--g) 160px; display: flex; flex-direction: column; align-items: center; }
+.kova .cd_h { margin-top: 16px; }
+.kova .cd_media { width: 69.2vw; max-width: 1180px; aspect-ratio: 885 / 560; margin: 80px 0 90px; border-radius: 16px; overflow: hidden; transform-origin: 50% 0; }
+.kova .cd_in { width: 100%; height: 100%; }
+.kova .cd_h2 { margin-bottom: 40px; }
+.kova .cart { position: relative; width: 100%; height: 100%; background: linear-gradient(180deg, #ff5c43, #f7462c 60%, #ef3a20); overflow: hidden; container-type: inline-size; }
+.kova .cyl { position: absolute; display: block; }
+.kova .cyl::before { content: ""; position: absolute; left: 0; right: 0; top: 7cqw; bottom: 0; background: linear-gradient(90deg, #ff6d55, #f8573e 30%, #e9411f 70%, #f95c43); }
+.kova .cyl b { position: absolute; left: 0; right: 0; top: 0; height: 14cqw; border-radius: 50%; background: radial-gradient(ellipse at 50% 40%, #ff7b64, #fb6247 70%, #ff8f7b); box-shadow: inset 0 -.4cqw 0 rgba(255, 210, 200, .7); }
+.kova .cyl.c1 { left: -4cqw; top: -2cqw; width: 37cqw; height: 120%; }
+.kova .cyl.c2 { left: 30cqw; top: 4cqw; width: 62cqw; height: 120%; }
+.kova .cyl.c2 b { height: 18cqw; } .kova .cyl.c2::before { top: 9cqw; }
+.kova .cyl.c3 { left: 88cqw; top: -4cqw; width: 30cqw; height: 120%; }
+.kova .cyl.c4 { left: 70cqw; top: 33cqw; width: 40cqw; height: 120%; }
+.kova .cyl.c5 { left: 4cqw; top: 46cqw; width: 85cqw; height: 120%; }
+.kova .cyl.c5 b { height: 20cqw; } .kova .cyl.c5::before { top: 10cqw; }
+.kova .cart_card { position: absolute; left: 32cqw; top: 6cqw; width: 22cqw; height: 50cqw; border-radius: 3cqw; background: linear-gradient(160deg, #ff8a74, #fb6a50 60%, #f75a40); box-shadow: inset 0 0 0 .3cqw rgba(255, 220, 210, .55), 3cqw 4cqw 6cqw rgba(140, 20, 0, .25); transform-origin: 50% 100%; color: rgba(255, 255, 255, .6); }
+.kova .cart_card i { position: absolute; left: 16%; top: 12%; width: 18%; height: 9%; border-radius: 1cqw; background: linear-gradient(135deg, #ffd5c8, #ff9e88); }
+.kova .cart_card svg { position: absolute; left: 14%; bottom: 8%; width: 40%; height: auto; }
+@media (max-width: 767px) {
+  .kova .cd { padding: 120px 16px 120px; }
+  .kova .cd_media { width: 100%; margin: 48px 0 60px; aspect-ratio: 1 / 1; }
+  .kova .cd_h2 { font-size: 40px; white-space: normal; }
+}
+
+/* ---------- swap ---------- */
+.kova .sw { position: relative; background: #fff; min-height: 880px; padding: 130px var(--g) 0; overflow: hidden; }
+.kova .sw_pile { position: absolute; inset: 0; z-index: 2; pointer-events: none; }
+.kova .sw_tok { width: 80px; height: 80px; display: block; will-change: transform; }
+.kova .tok { width: 100%; height: 100%; border-radius: 50%; filter: drop-shadow(0 2px 3px rgba(0, 0, 0, .12)); }
+.kova .sw_c { position: relative; z-index: 1; display: flex; flex-direction: column; align-items: center; text-align: center; }
+.kova .sw_h { margin-top: 16px; }
+.kova .sw_note { max-width: 435px; font-size: 12px; line-height: 1.5; opacity: .5; margin-top: 24px; letter-spacing: .03em; }
+.kova .sw_box { position: relative; z-index: 3; width: min(434px, 100%); margin-top: 90px; display: flex; flex-direction: column; align-items: center; gap: 16px; text-align: left; }
+.kova .sw_f { display: block; width: 100%; padding: 14px 12px 18px; border-radius: 12px; background: var(--pink); color: var(--dark); }
+.kova .sw_cur { display: flex; align-items: center; gap: 8px; color: #000; font-size: 16px; font-weight: 450; margin-bottom: 26px; }
+.kova .sw_chev { width: 22px; height: 22px; margin-left: auto; padding: 4px; border-radius: 50%; background: #ffe0da; color: var(--red); }
+.kova .sw_val { display: flex; align-items: baseline; gap: 4px; font-size: var(--fs-s2); font-weight: 500; letter-spacing: .01em; }
+.kova .sw_val input { font: inherit; color: inherit; background: none; border: 0; outline: 0; width: 100%; letter-spacing: inherit; }
+.kova .sw_val b { font-weight: 500; }
+.kova .sw_arrow { width: 26px; height: 26px; color: var(--red); transform: rotate(90deg); }
+@media (max-width: 767px) { .kova .sw { min-height: 900px; padding-top: 90px; } .kova .sw_tok { width: 46px; height: 46px; } .kova .sw_box { margin-top: 48px; } }
+
+/* ---------- reviews ---------- */
+.kova .rv { position: relative; height: 120vh; min-height: 860px; overflow: hidden; color: #fff; background: #2b2826; }
+.kova .rv_bg { position: absolute; inset: -8% 0; }
+.kova .rv_h { position: relative; text-align: center; color: #fff6f5; padding: 80px 16px 0; }
+.kova .rv_win { position: absolute; left: 50%; top: 200px; bottom: 0; width: 435px; margin-left: -217px;
+  -webkit-mask: linear-gradient(transparent, #000 10%, #000 80%, transparent); mask: linear-gradient(transparent, #000 10%, #000 80%, transparent); }
+.kova .rv_col { display: flex; flex-direction: column; gap: 8px; animation: kvCol 36s linear infinite; }
+.kova .rv_win:hover .rv_col { animation-play-state: paused; }
+@keyframes kvCol { to { transform: translateY(calc(-50% - 4px)); } }
+.kova .rv_card { padding: 18px 16px 16px; border-radius: 16px; background: rgba(70, 64, 60, .55); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); }
+.kova .rv_lab { display: inline-block; font-size: 11px; letter-spacing: .06em; text-transform: uppercase; padding: 2px 8px; border-radius: 10px; background: rgba(255, 255, 255, .14); margin-bottom: 10px; }
+.kova .rv_t { font-weight: 450; }
+.kova .rv_p { opacity: .7; }
+.kova .rv_who { display: flex; align-items: center; gap: 8px; margin-top: 16px; }
+.kova .rv_who i { width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; color: var(--dark); }
+@media (max-width: 767px) { .kova .rv { height: 110vh; min-height: 760px; } .kova .rv_h { padding-top: 60px; font-size: 29px; } .kova .rv_win { width: auto; left: 28px; right: 28px; margin: 0; top: 140px; } }
+
+/* ---------- crowd (wedge reveal) ---------- */
+.kova .cr { position: relative; height: 150vh; }
+.kova .cr_st { position: sticky; top: 0; height: 100vh; overflow: hidden; }
+.kova .cr_base, .kova .cr_top { position: absolute; inset: 0; display: grid; place-items: center; }
+.kova .cr_base { background: var(--red); color: #fff; }
+.kova .cr_top { background: #fff; color: var(--red); }
+.kova .cr_in { display: flex; flex-direction: column; align-items: center; text-align: center; padding: 0 16px; transform: translateY(4vh); }
+.kova .cr_h { font-size: var(--fs-cr); line-height: .9; font-weight: 560; letter-spacing: 0; }
+.kova .cr_h span { display: block; }
+.kova .cr_sub { margin: 48px 0 56px; }
+.kova .cr .store { color: inherit; }
+.kova .stores.is-ghost { visibility: hidden; }
+@media (max-width: 767px) { .kova .cr_sub { margin: 24px 0 32px; } .kova .cr .store { width: auto; } }
+
+/* ---------- footer ---------- */
+.kova .ft { position: relative; background: #fff; padding: 160px var(--g) 64px; }
+.kova .ft_cols { display: grid; grid-template-columns: repeat(5, 1fr); gap: 0 20px; }
+.kova .ft_col { display: flex; flex-direction: column; align-items: flex-start; }
+.kova .ft_h { opacity: .5; margin-bottom: 4px; }
+.kova .ft_l { line-height: 32px; transition: opacity .3s cubic-bezier(.2, 0, 0, 1); }
+@media (hover: hover) { .kova .ft_l:hover { opacity: .6; } }
+.kova .ft_mid { display: flex; justify-content: space-between; align-items: center; margin-top: 90px; padding-bottom: 36px; border-bottom: 1px solid rgba(247, 59, 32, .1); }
+.kova .ft_soc { display: flex; gap: 20px; }
+.kova .ft_soc a { width: 32px; height: 32px; border-radius: 50%; background: var(--red); color: #fff; padding: 6px; transition: transform .4s var(--e-q); }
+@media (hover: hover) { .kova .ft_soc a:hover { transform: scale(1.12); } }
+.kova .ft_row { display: flex; justify-content: space-between; align-items: center; margin-top: 22px; }
+.kova .ft_mark { margin-top: 50px; color: var(--red); overflow: hidden; }
+.kova .ft_mark svg { width: 100%; height: auto; }
+.kova .ft_note { font-size: 12px; line-height: 1.5; opacity: .5; margin-top: 90px; letter-spacing: .03em; max-width: 1180px; }
+.kova .ft_promos { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-top: 40px; }
+.kova .ft_promo { position: relative; aspect-ratio: 590 / 255; border-radius: 16px; overflow: hidden; color: #fff; }
+.kova .ft_promo img { transition: transform 1s var(--e-q); }
+.kova .ft_promo::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(247, 59, 32, .05), rgba(247, 59, 32, .75)); }
+@media (hover: hover) { .kova .ft_promo:hover img { transform: scale(1.05); } }
+.kova .ft_tag { position: absolute; z-index: 1; left: 18px; top: 18px; height: 32px; padding: 0 12px; display: grid; place-items: center; border-radius: 32px; background: #fff; color: var(--dark); font-size: 14px; }
+.kova .ft_pt { position: absolute; z-index: 1; left: 0; right: 0; bottom: 20px; text-align: center; font-size: 15px; font-weight: 500; display: flex; flex-direction: column; }
+.kova .ft_pt small { font-size: 10px; opacity: .85; }
+@media (max-width: 767px) {
+  .kova .ft { padding: 100px 16px 90px; }
+  .kova .ft_cols { grid-template-columns: 1fr 1fr; gap: 28px 16px; }
+  .kova .ft_mid { flex-direction: column; align-items: flex-start; gap: 28px; margin-top: 56px; }
+  .kova .ft_mid .store { width: auto; }
+  .kova .ft_note { margin-top: 32px; }
+  .kova .ft_promos { grid-template-columns: 1fr; }
+}
+
+/* ---------- reduced motion: static ---------- */
+.kova.is-static .uni, .kova.is-static .vb, .kova.is-static .cr { height: auto; }
+.kova.is-static .uni_st, .kova.is-static .vb_st, .kova.is-static .cr_st { position: relative; height: auto; min-height: 100vh; padding: 140px 0; }
+.kova.is-static .cr_st { padding: 0; }
+.kova.is-static .cr_top { display: none; } .kova.is-static .cr_base { position: relative; min-height: 100vh; }
+.kova.is-static .ap { height: auto; } .kova.is-static .ap_st { position: relative; height: 900px; }
+.kova.is-static .ap_title p + p, .kova.is-static .ap_stack { display: none; }
+.kova.is-static .ap_screen { opacity: 1; }
+.kova.is-static .ap_feat:nth-child(5), .kova.is-static .ap_feat:nth-child(6) { display: none; }
+.kova.is-static .ap_steps { opacity: 1; }
+.kova.is-static .rv_col { animation: none; }
+.kova.is-static .scrollpill i { animation: none; }
+.kova.is-static .mn, .kova.is-static .ntc, .kova.is-static .ntc_card, .kova.is-static .ckb { transition: none; }
