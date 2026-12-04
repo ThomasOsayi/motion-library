@@ -1265,4 +1265,22 @@ export const REPLICAS: Replica[] = [
     thumb: "/vecindad/thumb.jpg",
     added: "2026-12-04",
   },
+  {
+    slug: "fadeline",
+    name: "Fadeline Barber Co.",
+    reference: "https://premium-barbershop.ca/",
+    category: "Local services / Barbershop",
+    stack: ["Next.js", "GSAP ScrollTrigger", "Lenis"],
+    techniques: [
+      "Badge intro over black before the hero",
+      "Condensed headline filled with a silver gradient, outlined second lines",
+      "Reels slider with counter and progress bar",
+      "Pinned three-room walkthrough: each photo wipes up over the last with its copy",
+      "Priced service tabs",
+      "Photo wall on a screen that the page zooms into, then slides sideways",
+      "Location cards with open-now dot, barber carousel with centre focus, review cards, accordion FAQ, card footer",
+    ],
+    thumb: "/fadeline/thumb.jpg",
+    added: "2026-12-04",
+  },
 ];
