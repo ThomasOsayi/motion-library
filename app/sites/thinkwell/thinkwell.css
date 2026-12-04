@@ -1,0 +1,408 @@
+/* Thinkwell (replica 30 of mindmarket.com). Everything scoped under .thinkwell */
+.thinkwell {
+  --green: #8ed462; --yellow: #f5e211; --red: #ff705d; --blue: #2ba0ff; --pink: #ebc1ff;
+  --beige: #f5f1e4; --beige5: #e0dbce; --ink: #2c2e2a; --white: #fff;
+  --ease: cubic-bezier(.5, 0, 0, 1); --bounce: cubic-bezier(.17, .67, .3, 1.33); --inout: cubic-bezier(.455, .03, .515, .955); --smooth: cubic-bezier(.38, .005, .215, 1);
+  --vw: 1vw;
+  --md: clamp(1rem, .9783rem + .1087vw, 1.0625rem);
+  --u: calc(var(--md) / 4);
+  --gut: 20px;
+  --col: calc((var(--vw) * 100 - 340px) / 16);
+  --cm: calc(var(--col) + 40px);
+  --bar: 68px;
+  --rlg: 50px; --rsm: 10px; --rmd: 20px;
+  --h2xl: 9.7vw; --hmd: clamp(34px, 4.1vw, 60px); --hsm: clamp(26px, 3.116vw, 46px); --hxs: clamp(22px, 2.311vw, 34px);
+  --tlg: clamp(16px, 1.5755vw, 22px); --tbtn: clamp(16px, 1.408vw, 20px);
+  --fl-xs: clamp(.5rem, .4565rem + .2174vw, .625rem); --fl-md: clamp(1.5rem, 1.3261rem + .8696vw, 2rem); --fl-lg: clamp(2rem, 1.8261rem + .8696vw, 2.5rem);
+  --fl-xl: clamp(2.5rem, 2.1522rem + 1.7391vw, 3.5rem); --fl-2xl: clamp(3.5rem, 2.9783rem + 2.6087vw, 5rem); --fl-3xl: clamp(5rem, 3.9565rem + 5.2174vw, 8rem); --fl-4xl: clamp(8rem, 7.3043rem + 3.4783vw, 10rem);
+  font-family: var(--tw-sans), Inter, system-ui, sans-serif;
+  font-weight: 500; font-size: var(--md); line-height: 1.5; color: var(--ink); background: var(--white);
+  -webkit-font-smoothing: antialiased; overflow-x: clip; position: relative;
+}
+@media (max-width: 999px) { .thinkwell { --rlg: 35px; --rmd: 15px; --bar: 60px; --h2xl: 13.5vw; --hmd: 34px; --hsm: 26px; --hxs: 21px; --tlg: 16px; --tbtn: 16px; } }
+.thinkwell *, .thinkwell *::before, .thinkwell *::after { box-sizing: border-box; }
+.thinkwell :where(h1, h2, h3, p, ul, li) { margin: 0; padding: 0; list-style: none; font-weight: inherit; }
+.thinkwell a { color: inherit; text-decoration: none; }
+.thinkwell button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; }
+.thinkwell img { display: block; max-width: 100%; }
+.thinkwell ::selection { background: var(--green); color: var(--white); }
+.thinkwell .hero ::selection, .thinkwell .co ::selection { background: var(--white); color: var(--green); }
+
+/* ---------- logo ---------- */
+.thinkwell .tw-logo { display: inline-flex; align-items: center; gap: calc(var(--u) * 3); font-size: 26px; letter-spacing: -.05em; line-height: 1; }
+.thinkwell .tw-mark { width: 36px; height: 35px; flex: none; }
+.thinkwell .tw-logo_word span { color: inherit; }
+@media (max-width: 999px) { .thinkwell .tw-logo { font-size: 19px; gap: 8px; } .thinkwell .tw-mark { width: 27px; height: 26px; } }
+
+/* ---------- buttons ---------- */
+.thinkwell .btn {
+  --c: var(--green); --bg: var(--white); --iw: 40px; --pad: calc(var(--u) * 2.5); --gap: calc(var(--u) * 2);
+  position: relative; z-index: 1; display: inline-flex; align-items: center; gap: var(--gap); padding: var(--pad); border-radius: var(--rsm); font-size: var(--tbtn); line-height: 1.5; color: #000; cursor: pointer;
+}
+.thinkwell .btn::before { content: ""; position: absolute; inset: 0; border-radius: var(--rsm); background: var(--bg); transition: transform .4s var(--bounce); }
+.thinkwell .btn:hover::before { transform: scale(1.05); }
+.thinkwell .btn_label { position: relative; z-index: 3; padding: 0 var(--pad); transition: transform .4s var(--bounce); }
+.thinkwell .btn:hover .btn_label { transform: translate3d(calc(var(--iw) + var(--gap)), 0, 0); }
+.thinkwell .btn_icon { position: relative; z-index: 2; display: inline-flex; align-items: center; justify-content: center; width: var(--iw); height: var(--iw); border-radius: 50%; background: var(--c); transition: transform .4s var(--bounce); pointer-events: none; }
+.thinkwell .btn_icon svg { width: 16px; height: 16px; }
+.thinkwell .btn_icon.-hover { position: absolute; top: 50%; left: var(--pad); margin-top: calc(var(--iw) / -2); transform: scale(0); }
+.thinkwell .btn:hover .btn_icon.-hover { transform: scale(1); }
+.thinkwell .btn:hover .btn_icon.-default { transform: scale(0); }
+.thinkwell .btn-red { --c: var(--red); } .thinkwell .btn-yellow { --c: var(--yellow); } .thinkwell .btn-blue { --c: var(--blue); } .thinkwell .btn-pink { --c: var(--pink); }
+.thinkwell .btn.-primary { --bg: var(--c); }
+.thinkwell .btn.-primary .btn_icon { background: var(--white); }
+@media (max-width: 999px) { .thinkwell .btn { --iw: 32px; } }
+
+/* ---------- preloader ---------- */
+.thinkwell .pre { position: fixed; z-index: 300; inset: 0 0 auto; height: calc(100% + var(--rlg)); background: var(--beige); border-radius: 0 0 var(--rlg) var(--rlg); display: flex; align-items: center; justify-content: center; transition: transform 1s var(--ease); }
+.thinkwell.is-loaded .pre { transform: translateY(calc(-100% - 2px)); }
+.thinkwell .pre_wrap { opacity: 0; }
+.thinkwell .pre-svg { width: calc(var(--u) * 60); height: auto; overflow: visible; }
+.thinkwell.is-static .pre, .thinkwell.no-pre .pre { display: none; }
+
+/* first hit: hero lines rise once the loader leaves */
+.thinkwell .first-hit { transform: translateY(80px); transition: transform .8s var(--ease); }
+.thinkwell .first-hit[data-hit="1"] { transition-delay: .1s; } .thinkwell .first-hit[data-hit="2"] { transition-delay: .2s; }
+.thinkwell.is-loaded .first-hit { transform: none; }
+
+/* ---------- desktop nav ---------- */
+.thinkwell .nav { position: fixed; z-index: 100; top: calc(var(--u) * 4); left: var(--cm); right: var(--cm); display: flex; gap: var(--gut); transition: transform .4s var(--ease) .2s; }
+.thinkwell .nav_bar { position: relative; flex: 1; height: var(--bar); display: flex; align-items: center; justify-content: space-between; padding: 0 calc(var(--u) * 2.5) 0 calc(var(--u) * 4); background: var(--white); border-radius: var(--rsm); }
+.thinkwell .nav_list { display: flex; align-items: center; height: 100%; gap: calc(var(--u) * 1); }
+.thinkwell .nav_item { height: 100%; display: flex; align-items: center; }
+.thinkwell .nav_link { position: relative; display: inline-flex; align-items: center; gap: calc(var(--u) * 1); min-height: calc(var(--u) * 11); padding: 0 calc(var(--u) * 3); border-radius: 50px; font-size: var(--md); letter-spacing: -.04em; line-height: 1.25; }
+.thinkwell .nav_link::before { content: ""; position: absolute; inset: 0; border-radius: 50px; background: var(--beige); opacity: 0; transform: scale(.8); transition: transform .4s var(--bounce), opacity .1s var(--ease); }
+.thinkwell .nav_link:hover::before, .thinkwell .nav_item.is-open .nav_link::before { opacity: 1; transform: scale(1); }
+.thinkwell .nav_link:active::before { transform: scale(.9); transition-duration: .2s, .1s; }
+.thinkwell .nav_link_label, .thinkwell .nav_chev { position: relative; z-index: 1; }
+.thinkwell .nav_chev { display: inline-flex; width: 12px; height: 12px; transition: transform .4s var(--bounce); }
+.thinkwell .nav_chev svg { width: 100%; height: 100%; }
+.thinkwell .nav_item.is-open .nav_chev { transform: rotate(180deg); }
+.thinkwell .nav_burger { position: relative; width: calc(var(--u) * 10); height: calc(var(--u) * 10); margin-left: calc(var(--u) * 2); display: flex; align-items: center; justify-content: center; }
+.thinkwell .nav_burger::before, .thinkwell .nav_burger::after { content: ""; position: absolute; inset: 0; border-radius: 50%; transition: transform .4s var(--bounce), opacity .4s var(--ease); }
+.thinkwell .nav_burger::before { background: var(--beige); transform: scale(0); }
+.thinkwell .nav_burger::after { background: var(--green); }
+.thinkwell .nav_item.-burger:hover .nav_burger::before, .thinkwell .nav_item.-burger.is-open .nav_burger::before { transform: scale(1.05); }
+.thinkwell .nav_item.-burger:hover .nav_burger::after, .thinkwell .nav_item.-burger.is-open .nav_burger::after { opacity: 0; transform: scale(0); }
+.thinkwell .nb_i { position: relative; z-index: 1; width: 22px; height: 22px; display: flex; transition: transform .2s var(--bounce); }
+.thinkwell .nb_i svg { width: 100%; height: 100%; }
+.thinkwell .nb_i.-close { position: absolute; top: 50%; left: 50%; margin: -11px 0 0 -11px; transform: scale(0) rotate(0); }
+.thinkwell .nav_item.-burger:hover .nb_i.-close, .thinkwell .nav_item.-burger.is-open .nb_i.-close { transform: scale(1) rotate(-180deg); }
+.thinkwell .nav_item.-burger:hover .nb_i.-open, .thinkwell .nav_item.-burger.is-open .nb_i.-open { transform: scale(0) rotate(90deg); }
+
+.thinkwell .dd { position: absolute; top: var(--bar); left: 0; right: 0; padding-top: calc(var(--u) * 2); visibility: hidden; transition: visibility 0s .2s; }
+.thinkwell .nav_item.is-open .dd { visibility: visible; transition-delay: 0s; }
+.thinkwell .dd_inner { position: relative; display: grid; grid-template-columns: repeat(3, 1fr); gap: calc(var(--u) * 4); padding: calc(var(--u) * 4); opacity: 0; transform: translate3d(0, calc(var(--u) * 4), 0); transition: transform .2s var(--ease), opacity .1s var(--ease); }
+.thinkwell .dd_inner::before { content: ""; position: absolute; inset: 0; background: var(--white); border-radius: var(--rsm); transform: scale(.97); transition: transform .4s var(--bounce); }
+.thinkwell .nav_item.is-open .dd_inner { opacity: 1; transform: none; }
+.thinkwell .nav_item.is-open .dd_inner::before { transform: scale(1); }
+.thinkwell .dd-cta { position: relative; z-index: 1; display: block; border-radius: var(--rsm); overflow: hidden; background: var(--ink); }
+.thinkwell .dd-cta_visual { position: relative; display: block; aspect-ratio: 284 / 330; transform: scale(1.05); transition: transform .6s var(--inout); }
+.thinkwell .nav_item.is-open .dd-cta_visual { transform: scale(1); }
+.thinkwell .dd-cta_visual img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform .6s var(--smooth); }
+.thinkwell .dd-cta:hover .dd-cta_visual img { transform: scale(1.05) rotate(2deg); }
+.thinkwell .dd-cta_content { position: absolute; z-index: 1; left: 0; right: 0; bottom: 0; display: flex; align-items: center; justify-content: space-between; padding: calc(var(--u) * 4); color: var(--white); background: linear-gradient(to top, rgba(0,0,0,.35), transparent); }
+.thinkwell .dd-cta_label { font-size: var(--tlg); letter-spacing: -.04em; }
+.thinkwell .dd-cta_icon { position: relative; width: calc(var(--u) * 8); height: calc(var(--u) * 8); display: flex; align-items: center; justify-content: center; color: #000; }
+.thinkwell .dd-cta_icon::before { content: ""; position: absolute; inset: 0; border-radius: 50%; background: var(--white); transition: transform .4s var(--bounce); }
+.thinkwell .dd-cta:hover .dd-cta_icon::before { transform: scale(1.1); }
+.thinkwell .dd-cta_icon svg { position: relative; width: 14px; height: 14px; }
+.thinkwell .dd_list { position: relative; z-index: 1; grid-column: 2 / 4; display: grid; grid-template-columns: 1fr 1fr; column-gap: calc(var(--u) * 7.5); align-content: start; padding: calc(var(--u) * 4); }
+.thinkwell .dd_list.-stacked { grid-template-columns: 1fr; }
+.thinkwell .dd_item { opacity: 0; transform: translateY(8px); transition: transform .4s var(--ease), opacity .4s var(--ease); }
+.thinkwell .nav_item.is-open .dd_item { opacity: 1; transform: none; transition-delay: calc(var(--i) * .02s + .05s); }
+.thinkwell .dd_item a { display: inline-block; padding: 4px 0; font-size: 15px; letter-spacing: -.02em; line-height: 1.35; transition: opacity .2s; }
+.thinkwell .dd_item a:hover { text-decoration: underline; }
+.thinkwell .dd_inner.-three { grid-template-columns: repeat(3, 1fr); }
+.thinkwell .dd_inner.-three .dd-cta_visual { aspect-ratio: 284 / 330; }
+
+/* quote button with a face that watches the pointer */
+.thinkwell .quote { position: relative; display: inline-flex; align-items: center; gap: calc(var(--u) * 2); height: var(--bar); padding: calc(var(--u) * 2.5); border-radius: var(--rsm); font-size: var(--tbtn); color: #000; }
+.thinkwell .quote::before { content: ""; position: absolute; inset: 0; border-radius: var(--rsm); background: var(--white); transition: transform .4s var(--bounce), background-color .25s var(--ease); }
+.thinkwell .quote:hover::before { background: var(--yellow); transform: scale(1.04); }
+.thinkwell .quote_label { position: relative; padding: 0 calc(var(--u) * 2.5); }
+.thinkwell .quote_icon { position: relative; width: 40px; height: 40px; display: flex; }
+.thinkwell .tw-qface { width: 100%; height: 100%; }
+@media (max-width: 999px) { .thinkwell .nav { display: none; } }
+
+/* ---------- mobile nav ---------- */
+.thinkwell .mnav { display: none; }
+@media (max-width: 999px) {
+  .thinkwell .mnav { display: block; position: fixed; z-index: 100; inset: 0; padding: calc(var(--u) * 4); pointer-events: none; overflow: hidden; }
+  .thinkwell.menu-open .mnav { pointer-events: auto; overflow-y: auto; }
+  .thinkwell .mnav_bar { position: relative; z-index: 2; min-height: var(--bar); display: flex; align-items: center; justify-content: space-between; padding: 8px 8px 8px 12px; background: var(--white); border-radius: var(--rsm); pointer-events: auto; }
+  .thinkwell .mnav_cta { display: flex; align-items: center; gap: 12px; }
+  .thinkwell .mnav_contact { padding: 8px 6px; background: var(--beige); border-radius: 5px; font-size: var(--md); letter-spacing: -.04em; line-height: 1.25; }
+  .thinkwell .mnav_burger { position: relative; width: 40px; height: 40px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; }
+  .thinkwell .mnav_burger::before { content: ""; position: absolute; inset: 0; border-radius: 50%; background: var(--green); }
+  .thinkwell .mb_l { position: absolute; left: 11.5px; width: 17px; height: 2px; border-radius: 1px; background: #000; transition: transform .4s var(--bounce); }
+  .thinkwell .mb_l:first-child { top: 16.5px; } .thinkwell .mb_l:last-child { top: 21.5px; }
+  .thinkwell.menu-open .mb_l:first-child { transform: translateY(2.5px) rotate(45deg) scaleX(.94); }
+  .thinkwell.menu-open .mb_l:last-child { transform: translateY(-2.5px) rotate(-45deg) scaleX(.94); }
+  .thinkwell .mnav_panel { margin-top: 8px; visibility: hidden; }
+  .thinkwell.menu-open .mnav_panel { visibility: visible; }
+  .thinkwell .mnav_list { background: var(--white); border-radius: var(--rsm); padding: 4px 16px; opacity: 0; transform: translateY(-12px) scale(.98); transform-origin: top; transition: transform .4s var(--bounce), opacity .2s var(--ease); }
+  .thinkwell.menu-open .mnav_list { opacity: 1; transform: none; }
+  .thinkwell .mnav_li { border-bottom: 1px solid var(--beige5); opacity: 0; transform: translateY(10px); transition: transform .4s var(--ease), opacity .3s var(--ease); }
+  .thinkwell.menu-open .mnav_li { opacity: 1; transform: none; transition-delay: calc(var(--i) * .04s + .08s); }
+  .thinkwell .mnav_li:last-child { border-bottom: 0; }
+  .thinkwell .mnav_acc, .thinkwell .mnav_link { width: 100%; display: flex; align-items: center; justify-content: space-between; padding: 14px 0; font-size: 22px; letter-spacing: -.05em; line-height: 1.2; text-align: left; }
+  .thinkwell .mnav_acc .nav_chev { width: 16px; height: 16px; }
+  .thinkwell .mnav_li.is-open .nav_chev { transform: rotate(180deg); }
+  .thinkwell .mnav_accbody { height: 0; overflow: hidden; transition: height .4s var(--ease); }
+  .thinkwell .mnav_accbody ul { padding: 4px 0 18px; }
+  .thinkwell .mnav_accbody a { display: block; padding: 8px 0; font-size: 17px; letter-spacing: -.03em; }
+  .thinkwell .mnav_accbody a.-all { text-decoration: underline; color: #6b6d68; }
+  .thinkwell .mnav_contactrow { margin-top: 8px; display: flex; align-items: center; justify-content: space-between; padding: 8px 8px 8px 16px; background: var(--white); border-radius: var(--rsm); font-size: 22px; letter-spacing: -.05em; opacity: 0; transform: translateY(-10px); transition: transform .4s var(--bounce) .3s, opacity .2s .3s; }
+  .thinkwell.menu-open .mnav_contactrow { opacity: 1; transform: none; }
+  .thinkwell .mnav_face { width: 46px; height: 46px; border-radius: 50%; border: 3px solid var(--yellow); display: flex; }
+}
+
+/* ---------- hero ---------- */
+.thinkwell .hero { position: relative; z-index: 1; min-height: calc(100svh + var(--rlg)); margin-bottom: calc(var(--rlg) * -1); background: var(--green); overflow: hidden; }
+.thinkwell .hero_pin { position: absolute; inset: 0 0 auto; height: 100svh; will-change: transform; }
+.thinkwell .hero_content { min-height: 100svh; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: calc(var(--u) * 12); text-align: center; padding: calc(var(--bar) + var(--u) * 8 + var(--fl-xs)) 0 17.5vw; transform-origin: 50% 40%; }
+.thinkwell .hero_title { font-size: var(--h2xl); letter-spacing: -.06em; line-height: .95; padding-top: var(--fl-md); }
+.thinkwell .hero_tag { font-size: clamp(1.5rem, 1.2826rem + 1.087vw, 2.125rem); font-size: var(--hxs); letter-spacing: -.06em; line-height: 1.2; }
+.thinkwell .hero_shade { position: absolute; inset: 0; background: var(--ink); opacity: 0; pointer-events: none; }
+@media (max-width: 999px) { .thinkwell .hero_content { padding-bottom: 50vw; gap: 32px; } .thinkwell .hero_tag { font-size: 18px; } }
+
+/* ---------- timeline ---------- */
+.thinkwell .tl { position: relative; z-index: 2; background: var(--beige); border-radius: var(--rlg) var(--rlg) 0 0; }
+.thinkwell .tl_intro { position: relative; z-index: 5; padding-top: calc(var(--col) + 40px); margin-bottom: -4.75vw; }
+.thinkwell .tl_intro_text { position: relative; z-index: 3; margin-left: var(--cm); width: calc(var(--col) * 7 + 120px); display: flex; flex-direction: column; align-items: flex-start; gap: calc(var(--u) * 9); }
+.thinkwell .tl_lead { font-size: var(--hxs); letter-spacing: -.06em; line-height: 1.2; text-wrap: balance; }
+.thinkwell .tl_ghost { width: calc(var(--col) * 9 + 200px); aspect-ratio: 1430 / 600; margin: 0 auto; }
+.thinkwell .tl_illu_wrap { position: absolute; z-index: 2; top: -100svh; bottom: 0; left: 0; width: 100%; pointer-events: none; }
+.thinkwell .tl_illu_sticky { position: sticky; top: 0; height: 100svh; display: flex; justify-content: center; align-items: flex-end; }
+.thinkwell .tl_illu { position: relative; padding-top: 1vw; margin-bottom: -14.5vw; }
+.thinkwell .tl_illu_canvas { position: relative; z-index: 2; width: calc(var(--col) * 9 + 200px); aspect-ratio: 840 / 520; }
+.thinkwell .tl_illu_canvas .ch_in { width: 100%; height: 100%; }
+.thinkwell .tl_illu_canvas svg { width: 100%; height: 100%; pointer-events: auto; cursor: pointer; }
+.thinkwell .tl_illu .cloud { position: absolute; z-index: 1; height: auto; }
+.thinkwell .hc1 { left: -4%; top: 58%; } .thinkwell .hc2 { right: 2%; top: 4%; } .thinkwell .hc3 { left: 16%; top: 30%; transform: scaleX(-1); }
+.thinkwell .tw-fig { display: block; width: 100%; height: auto; overflow: visible; }
+.thinkwell .tw-fig [data-mouth] { transition: opacity .08s; }
+@media (max-width: 999px) {
+  .thinkwell .tl_intro { padding-top: 64px; margin-bottom: -24.4vw; }
+  .thinkwell .tl_intro_text { margin: 0 var(--gut); width: auto; gap: 24px; }
+  .thinkwell .tl_lead { font-size: 22px; }
+  .thinkwell .tl_ghost { width: 100%; aspect-ratio: 1430 / 1000; }
+  .thinkwell .tl_illu { width: 100%; padding: 5vw 0 0; margin-bottom: -16vw; overflow: hidden; }
+  .thinkwell .tl_illu_canvas { width: 118%; margin-left: -9%; }
+}
+
+/* path box */
+.thinkwell .tl_path { position: relative; margin: 0 -2vw -10vw; aspect-ratio: 1000 / 3200; }
+.thinkwell .snake { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.thinkwell .snake-m { display: none; }
+@media (max-width: 999px) { .thinkwell .tl_path { aspect-ratio: 1000 / 11600; margin: 0 0 -20vw; } .thinkwell .snake-d { display: none; } .thinkwell .snake-m { display: block; } }
+
+/* characters */
+.thinkwell .ch { position: absolute; z-index: 2; }
+.thinkwell .ch svg { pointer-events: auto; cursor: pointer; }
+.thinkwell .ch svg * { pointer-events: visiblePainted; }
+.thinkwell .ch_in { transform-origin: 50% 100%; }
+.thinkwell .ch-juggler { left: 9%; top: 5.6%; width: 33%; }
+.thinkwell .ch-pilot { left: 56%; top: 16.4%; width: 36%; }
+.thinkwell .ch-drummer { left: 2%; top: 33.4%; width: 37%; }
+.thinkwell .ch-mega { left: 64%; top: 27.2%; width: 32%; }
+.thinkwell .skate-lane { position: absolute; z-index: 2; left: 0; right: 0; top: 52.6%; height: 9%; pointer-events: none; }
+.thinkwell .ch-skater { left: 4%; top: -1%; width: 34%; }
+.thinkwell .ch-gardener { left: 62%; top: 49.6%; width: 36%; }
+.thinkwell .ch-taster { left: 8%; top: 61.6%; width: 34%; }
+.thinkwell .ch-kite { left: 60%; top: 74.2%; width: 31%; }
+@media (max-width: 999px) {
+  .thinkwell .ch-juggler { left: 0%; top: 1.6%; width: 74%; }
+  .thinkwell .ch-pilot { left: 24%; top: 13%; width: 78%; }
+  .thinkwell .ch-drummer { left: -2%; top: 24.2%; width: 82%; }
+  .thinkwell .ch-mega { left: 30%; top: 35.8%; width: 70%; }
+  .thinkwell .skate-lane { top: 49.4%; height: 3%; }
+  .thinkwell .ch-skater { left: 0%; width: 76%; }
+  .thinkwell .ch-gardener { left: 18%; top: 60.4%; width: 82%; }
+  .thinkwell .ch-taster { left: -2%; top: 71.4%; width: 76%; }
+  .thinkwell .ch-kite { left: 30%; top: 83%; width: 70%; }
+}
+
+/* doodles */
+.thinkwell .dd-o { position: absolute; z-index: 1; pointer-events: none; }
+.thinkwell .dd-o svg { display: block; width: 100%; height: auto; }
+.thinkwell .d1 { left: 42%; top: 4%; width: 7%; } .thinkwell .d2 { left: 30%; top: 12.6%; width: 7%; } .thinkwell .d3 { left: 47%; top: 21%; width: 4%; }
+.thinkwell .d4 { left: 40%; top: 30.5%; width: 5%; } .thinkwell .d5 { left: 88%; top: 40%; width: 3%; } .thinkwell .d6 { left: 4%; top: 46%; width: 8%; }
+.thinkwell .d7 { left: 26%; top: 9.5%; width: 14%; } .thinkwell .d8 { left: 50%; top: 47%; width: 4%; } .thinkwell .d9 { left: 46%; top: 58%; width: 5%; }
+.thinkwell .d10 { left: 40%; top: 69%; width: 7%; } .thinkwell .d11 { left: 8%; top: 79%; width: 3%; } .thinkwell .d12 { left: 54%; top: 84%; width: 3.5%; }
+.thinkwell .d13 { left: 30%; top: 87%; width: 16%; } .thinkwell .d14 { left: 90%; top: 66%; width: 4.5%; }
+.thinkwell .d15 { left: 10%; top: 82%; width: 8%; } .thinkwell .d16 { left: 84%; top: 92%; width: 6%; } .thinkwell .d17 { left: 22%; top: 25%; width: 3%; } .thinkwell .d18 { left: 92%; top: 14%; width: 3.5%; }
+@media (max-width: 999px) {
+  .thinkwell .d1 { left: 70%; top: 1.4%; width: 16%; } .thinkwell .d2 { left: 8%; top: 12%; width: 18%; } .thinkwell .d3 { left: 80%; top: 22%; width: 9%; }
+  .thinkwell .d4 { left: 6%; top: 34%; width: 12%; } .thinkwell .d5 { left: 86%; top: 46%; width: 7%; } .thinkwell .d6 { left: 72%; top: 52%; width: 18%; }
+  .thinkwell .d7 { left: 40%; top: 10%; width: 30%; } .thinkwell .d8 { left: 10%; top: 60%; width: 9%; } .thinkwell .d9 { left: 82%; top: 70%; width: 11%; }
+  .thinkwell .d10 { left: 8%; top: 82%; width: 16%; } .thinkwell .d11 { left: 88%; top: 91%; width: 7%; } .thinkwell .d12 { left: 14%; top: 94%; width: 8%; }
+  .thinkwell .d13 { display: none; } .thinkwell .d14 { left: 6%; top: 47%; width: 10%; }
+  .thinkwell .d15 { left: 70%; top: 79%; width: 16%; } .thinkwell .d16 { left: 78%; top: 97%; width: 12%; } .thinkwell .d17 { left: 6%; top: 20%; width: 7%; } .thinkwell .d18 { left: 88%; top: 58%; width: 8%; }
+}
+
+/* tiles */
+.thinkwell .tile { position: absolute; z-index: 3; width: 39.9%; }
+.thinkwell .tile-1 { left: 56.7%; top: 8.6%; } .thinkwell .tile-2 { left: 3.4%; top: 24.1%; } .thinkwell .tile-3 { left: 33%; top: 42.6%; } .thinkwell .tile-4 { left: 56.7%; top: 67.8%; }
+.thinkwell .tile_bg { position: absolute; inset: 0; border-radius: var(--rsm); background: var(--white); transform: scale(0); transition: transform .6s var(--bounce) .2s; }
+.thinkwell .tile.is-inview .tile_bg { transform: scale(1); }
+.thinkwell .tile_inner { position: relative; z-index: 1; display: flex; flex-direction: column; gap: calc(var(--u) * 6.25); padding: calc(var(--u) * 12.5) calc(var(--u) * 5) calc(var(--u) * 6.25); padding: calc(var(--u) * 5); }
+@media (min-width: 1000px) { .thinkwell .tile_inner { padding: calc(var(--u) * 5) calc(var(--u) * 5) calc(var(--u) * 7); } }
+.thinkwell .tile_title { font-size: var(--hsm); letter-spacing: -.06em; line-height: 1.2; }
+.thinkwell .tile_text { font-size: var(--tlg); letter-spacing: -.04em; line-height: 1.25; text-wrap: balance; }
+.thinkwell .tile_title, .thinkwell .tile_text, .thinkwell .tile_cta { opacity: 0; transition: transform .4s var(--inout), opacity .4s var(--inout); }
+.thinkwell .tile_title { transition-delay: .3s; } .thinkwell .tile_text { transition-delay: .35s; transform: translateY(-10px); } .thinkwell .tile_cta { transition-delay: .45s; transform: translateY(-10px); }
+.thinkwell .tile.is-inview :is(.tile_title, .tile_text, .tile_cta) { opacity: 1; transform: none; }
+@media (max-width: 999px) {
+  .thinkwell .tile { left: var(--gut) !important; right: var(--gut); width: auto; }
+  .thinkwell .tile-1 { top: 8.6%; } .thinkwell .tile-2 { top: 30.6%; } .thinkwell .tile-3 { top: 54.4%; } .thinkwell .tile-4 { top: 77.6%; }
+  .thinkwell .tile_inner { gap: 20px; padding: 20px 20px 24px; }
+  .thinkwell .tile_text { font-size: 15px; }
+}
+
+/* end of the timeline: hills, clouds, three more characters */
+.thinkwell .tl_end { position: relative; z-index: 3; height: 60vw; margin-top: -16vw; overflow: hidden; }
+.thinkwell .hl { position: absolute; left: 0; width: 100%; }
+.thinkwell .hl svg { display: block; width: 100%; height: auto; }
+.thinkwell .hl-back { bottom: -4%; z-index: 0; } .thinkwell .hl-mid { bottom: 9%; z-index: 2; } .thinkwell .hl-front { bottom: -1px; z-index: 4; }
+.thinkwell .hill-back { aspect-ratio: 1500 / 420; } .thinkwell .hill-mid { aspect-ratio: 1500 / 220; } .thinkwell .hill-front { aspect-ratio: 1500 / 280; }
+.thinkwell .ec { position: absolute; z-index: 1; height: auto; transform: translateX(calc(var(--s) + (var(--e) - var(--s)) * var(--p, 0))); }
+.thinkwell .ec1 { --s: 200px; --e: -200px; width: 33%; top: 0; right: 20%; } .thinkwell .ec2 { --s: 300px; --e: -300px; width: 10%; top: 20%; left: 18%; }
+.thinkwell .ec3 { --s: 300px; --e: -100px; width: 18%; top: 30%; left: -6%; } .thinkwell .ec4 { --s: 100px; --e: -300px; width: 8%; top: 46%; right: -2%; } .thinkwell .ec5 { --s: 200px; --e: -200px; width: 5%; top: 49%; left: 23%; }
+.thinkwell .ch-scout { left: 2%; bottom: 24%; width: 34%; z-index: 1; }
+.thinkwell .ch-pogo { left: 36%; bottom: 18%; width: 28%; z-index: 3; }
+.thinkwell .ch-skipper { left: 64%; bottom: 19%; width: 32%; z-index: 3; }
+@media (max-width: 999px) {
+  .thinkwell .tl_end { height: 110vw; margin-top: -34vw; }
+  .thinkwell .hl svg { width: 180%; margin-left: -40%; }
+  .thinkwell .ch-scout { left: -4%; bottom: 30%; width: 42%; } .thinkwell .ch-pogo { left: 32%; bottom: 22%; width: 36%; } .thinkwell .ch-skipper { left: 62%; bottom: 23%; width: 40%; }
+  .thinkwell .ec1 { width: 60%; } .thinkwell .ec3 { width: 34%; }
+}
+
+/* ---------- call-out ---------- */
+.thinkwell .co { position: relative; z-index: 3; background: var(--green); border-radius: 0 0 var(--rlg) var(--rlg); padding: var(--fl-4xl) 0; }
+.thinkwell .co_inner { position: relative; z-index: 2; margin: 0 var(--cm); display: flex; flex-direction: column; align-items: center; }
+.thinkwell .co_title { font-size: var(--h2xl); letter-spacing: -.06em; line-height: .95; text-align: center; }
+.thinkwell .co_body { margin-top: var(--fl-2xl); display: flex; flex-direction: column; align-items: center; gap: 24px; }
+.thinkwell .co_text { max-width: 560px; font-size: var(--hxs); letter-spacing: -.06em; line-height: 1.2; text-align: center; text-wrap: balance; }
+.thinkwell .co_perks { margin-top: 240px; width: 100%; display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--gut); text-align: center; font-size: var(--tbtn); letter-spacing: -.04em; line-height: 1.25; }
+.thinkwell .co_pop_wrap { position: absolute; z-index: 1; top: -100vh; bottom: 0; left: 0; width: 56%; pointer-events: none; }
+.thinkwell .co_pop_sticky { position: sticky; top: 0; height: 100vh; display: flex; align-items: flex-end; overflow: hidden; }
+.thinkwell .co_pop { width: 46vw; margin-left: 4vw; transform: translateY(100%); transition: transform .3s var(--smooth); }
+.thinkwell .co.is-active .co_pop { transform: translateY(14%); }
+@media (max-width: 999px) { .thinkwell .co_perks, .thinkwell .co_pop_wrap { display: none; } .thinkwell .co { padding: 96px 0 120px; } .thinkwell .co_inner { margin: 0 var(--gut); } .thinkwell .co_text { font-size: 18px; } }
+
+/* ---------- audience photo ---------- */
+.thinkwell .aud { position: relative; z-index: 1; margin-top: calc(var(--rlg) * -1); height: max(100svh, 64vw); overflow: hidden; background: #cfc4b0; }
+.thinkwell .aud_img { position: absolute; inset: -6% 0; }
+.thinkwell .aud_img img { width: 100%; height: 100%; object-fit: cover; }
+.thinkwell .aud_ribbon { position: absolute; inset: 0; width: 100%; height: 100%; }
+.thinkwell .aud_txt { font-size: 50px; letter-spacing: -.04em; fill: var(--red); font-weight: 500; }
+@media (max-width: 999px) { .thinkwell .aud { height: 78vw; margin: calc(var(--rlg) * -1) 0 0; } .thinkwell .aud_txt { font-size: 60px; } }
+
+/* ---------- numbers ---------- */
+.thinkwell .nums { position: relative; z-index: 4; margin-top: calc(var(--rlg) * -1); background: var(--beige); border-radius: var(--rlg); padding: var(--fl-3xl) var(--cm) var(--fl-4xl); --gap: 10vh; }
+.thinkwell .nums_grid { display: grid; grid-template-columns: repeat(14, 1fr); gap: var(--gut); }
+.thinkwell .nums_content { grid-column: 1 / 9; }
+.thinkwell .nums_sticky { position: sticky; top: calc(var(--bar) + var(--gap)); min-height: 50vh; display: flex; flex-direction: column; justify-content: space-between; gap: var(--fl-lg); }
+.thinkwell .nums_title { max-width: 520px; font-size: var(--hmd); letter-spacing: -.06em; line-height: 1.15; }
+.thinkwell .nums_text { max-width: 320px; font-size: var(--tbtn); letter-spacing: -.04em; line-height: 1.25; }
+.thinkwell .nums_list { grid-column: 9 / 15; padding: calc(var(--fl-4xl) * 2) 0 0 calc(var(--col) + var(--gut)); margin-bottom: var(--fl-4xl); display: flex; flex-direction: column; }
+.thinkwell .nums_li { position: sticky; top: calc(var(--bar) + var(--gap) - var(--fl-lg)); transform: translateY(calc(var(--i) * var(--fl-xl))); margin-bottom: 30vh; }
+.thinkwell .nums_li:last-child { margin-bottom: 0; }
+.thinkwell .ncard { --bgc: var(--white); --fg: var(--blue); aspect-ratio: 450 / 550; display: flex; flex-direction: column; justify-content: space-between; padding: var(--fl-md); border-radius: var(--rlg); background: var(--bgc); color: var(--fg); transform-origin: 50% 50%; }
+.thinkwell .ncard.-green { --bgc: var(--green); --fg: var(--white); } .thinkwell .ncard.-red { --bgc: var(--red); --fg: var(--white); }
+.thinkwell .ncard_icon_wrap { display: flex; justify-content: flex-end; }
+.thinkwell .ncard_icon { width: 60px; height: 60px; border-radius: 50%; background: var(--fg); color: var(--bgc); display: flex; align-items: center; justify-content: center; }
+.thinkwell .ncard_icon svg { width: 28px; height: 28px; }
+.thinkwell .ncard_stat { font-size: clamp(3.4375rem, 2.0245rem + 7.0652vw, 7.5rem); font-size: 9.75vw; font-weight: 400; letter-spacing: -.06em; line-height: .95; }
+.thinkwell .ncard_text { flex-grow: 1; display: flex; align-items: flex-end; font-size: var(--tlg); letter-spacing: -.04em; line-height: 1.25; text-wrap: balance; }
+@media (max-width: 999px) {
+  .thinkwell .nums { padding: 80px var(--gut) 100px; }
+  .thinkwell .nums_grid { grid-template-columns: 1fr; }
+  .thinkwell .nums_content { grid-column: 1; } .thinkwell .nums_sticky { position: static; min-height: 0; gap: 32px; }
+  .thinkwell .nums_list { grid-column: 1; padding: 48px 0 0; }
+  .thinkwell .nums_li { top: 90px; margin-bottom: 24vh; }
+  .thinkwell .ncard_stat { font-size: 27vw; }
+}
+
+/* wavy underline */
+.thinkwell .wave { --wave-h: 20px; --wave-w: -64px; --wave-b: -16px; --accent: var(--pink); --wave-svg: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 20'><path d='M0,6c16,0,16,8,32,8s16-8,32-8' fill='none' stroke='black' stroke-width='10'/></svg>"); }
+.thinkwell .wave.-large { --wave-h: 35px; --wave-w: -108px; --wave-b: -32px; --accent: var(--green); --wave-svg: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 108 34.4'><path d='M0,10c27,0,27,14,54,14s27-14,54-14' fill='none' stroke='black' stroke-width='18'/></svg>"); }
+.thinkwell .wave strong { position: relative; display: inline-block; font-weight: inherit; }
+.thinkwell .wave strong::after { content: ""; position: absolute; left: .08em; right: -.05em; bottom: var(--wave-b); height: var(--wave-h); background: var(--accent); -webkit-mask-image: var(--wave-svg); mask-image: var(--wave-svg); -webkit-mask-repeat: repeat-x; mask-repeat: repeat-x; -webkit-mask-size: calc(var(--wave-w) * -1) var(--wave-h); mask-size: calc(var(--wave-w) * -1) var(--wave-h); animation: tw-wave 3s linear infinite paused; }
+.thinkwell .wave.is-inview strong::after { animation-play-state: running; }
+@keyframes tw-wave { from { -webkit-mask-position: 0 100%; mask-position: 0 100%; } to { -webkit-mask-position: var(--wave-w) 100%; mask-position: var(--wave-w) 100%; } }
+@media (max-width: 999px) { .thinkwell .wave { --wave-h: 9.5px; --wave-w: -30px; --wave-b: -8px; } .thinkwell .wave.-large { --wave-h: 20px; --wave-w: -64px; --wave-b: -16px; } }
+
+/* ---------- articles + brands ---------- */
+.thinkwell .lower { position: relative; z-index: 3; margin-top: calc(var(--rlg) * -1); padding-top: var(--rlg); background: var(--beige5); }
+.thinkwell .arts { padding: var(--fl-4xl) var(--gut) var(--fl-2xl); display: grid; grid-template-columns: repeat(16, 1fr); gap: var(--gut); }
+.thinkwell .arts_list { grid-column: 2 / 16; display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--gut); }
+.thinkwell .art { position: relative; display: flex; flex-direction: column; justify-content: flex-end; padding-bottom: calc(var(--u) * 20); }
+.thinkwell .art:first-child { grid-area: span 3 / span 2; }
+.thinkwell .art:nth-child(2) { grid-area: span 2 / span 2; justify-content: flex-start; }
+.thinkwell .art_img { position: relative; aspect-ratio: 7 / 6; border-radius: var(--rmd); overflow: hidden; }
+.thinkwell .art:first-child .art_img { aspect-ratio: 638 / 916; }
+.thinkwell .art_img img { width: 100%; height: 100%; object-fit: cover; transition: transform .6s var(--smooth); }
+.thinkwell .art:hover .art_img img { transform: scale(1.05) rotate(2deg); }
+.thinkwell .art_tags { position: absolute; z-index: 1; top: 0; left: calc(var(--u) * 3); padding-top: calc(var(--u) * 3); display: flex; flex-wrap: wrap; gap: calc(var(--u) * 1.5); transform: translateY(-100%); transition: transform .4s var(--ease) .3s; }
+.thinkwell .art.is-inview .art_tags { transform: none; }
+.thinkwell .art_tags span { padding: 4px 10px; border-radius: 30px; background: var(--white); font-size: 12px; letter-spacing: -.02em; }
+.thinkwell .art_content { position: absolute; top: 100%; left: 0; width: 100%; height: calc(var(--u) * 20); margin-top: calc(var(--u) * -20); padding-top: var(--fl-xs); }
+.thinkwell .art_title { font-size: var(--tlg); letter-spacing: -.04em; line-height: 1.25; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+.thinkwell .art:first-child .art_title { font-size: var(--hxs); letter-spacing: -.06em; line-height: 1.2; text-wrap: balance; }
+.thinkwell .art_link { position: absolute; inset: 0; z-index: 2; }
+@media (max-width: 999px) {
+  .thinkwell .arts { display: block; padding: 80px 0 40px; }
+  .thinkwell .arts_list { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; gap: 0; padding-right: var(--gut); scrollbar-width: none; }
+  .thinkwell .arts_list::-webkit-scrollbar { display: none; }
+  .thinkwell .art { flex: none; width: calc(var(--vw) * 100 * 14 / 16); padding-left: var(--gut); scroll-snap-align: start; justify-content: flex-start !important; }
+  .thinkwell .art .art_img, .thinkwell .art:first-child .art_img { aspect-ratio: 7 / 6; }
+  .thinkwell .art_content { left: var(--gut); width: calc(100% - var(--gut)); }
+  .thinkwell .art:first-child .art_title { font-size: var(--tlg); }
+}
+.thinkwell .brands { padding: var(--fl-4xl) 0; }
+.thinkwell .brands_title { max-width: 600px; margin: 0 auto var(--fl-2xl); font-size: var(--hmd); letter-spacing: -.06em; line-height: 1.15; text-align: center; }
+.thinkwell .brands_rails { display: flex; flex-direction: column; gap: calc(var(--u) * 4); }
+.thinkwell .rail { overflow: hidden; }
+.thinkwell .rail_track { display: flex; white-space: nowrap; will-change: transform; }
+.thinkwell .rail_pattern { display: flex; align-items: center; gap: calc(var(--u) * 4); padding-right: calc(var(--u) * 4); }
+.thinkwell .brand { display: flex; align-items: center; gap: calc(var(--u) * 5); padding: calc(var(--u) * 5) calc(var(--u) * 10) calc(var(--u) * 5) calc(var(--u) * 5); border-radius: calc(var(--u) * 15); background: var(--beige); }
+.thinkwell .brand_vis { width: calc(var(--u) * 15); height: calc(var(--u) * 15); padding: calc(var(--u) * 2); border-radius: 50%; background: var(--white); display: flex; align-items: center; justify-content: center; flex: none; }
+.thinkwell .brand_vis svg { width: 100%; height: 100%; }
+.thinkwell .brand_name { font-size: var(--tlg); letter-spacing: -.04em; line-height: 1.25; }
+.thinkwell .brands_note { margin-top: 24px; text-align: center; font-size: 12px; color: #7b7a72; }
+@media (max-width: 999px) { .thinkwell .brands { padding: 60px 0 80px; } .thinkwell .brands_title { padding: 0 var(--gut); } .thinkwell .brand { padding: 12px 24px 12px 12px; gap: 12px; } .thinkwell .brand_vis { width: 48px; height: 48px; } }
+
+/* ---------- footer ---------- */
+.thinkwell .ft { position: relative; z-index: 5; margin-top: calc(var(--rlg) * -1); min-height: 100svh; display: flex; flex-direction: column; justify-content: space-between; row-gap: var(--fl-2xl); padding: var(--fl-3xl) var(--cm) calc(var(--u) * 9); background: var(--yellow); border-radius: var(--rlg); overflow: hidden; }
+.thinkwell .ft_top { display: grid; grid-template-columns: repeat(14, 1fr); gap: var(--gut); }
+.thinkwell .ft_intro { grid-column: 1 / 7; display: flex; flex-direction: column; align-items: flex-start; gap: var(--fl-sm, 20px); }
+.thinkwell .ft_intro p { max-width: 450px; font-size: 18px; line-height: 1.4; letter-spacing: -.02em; margin-bottom: 20px; }
+.thinkwell .ft_nav { grid-column: 8 / 12; display: grid; grid-template-columns: 1fr 1fr; gap: 0 var(--gut); }
+.thinkwell .ft_nav div { display: flex; flex-direction: column; gap: 10px; }
+.thinkwell .ft_nav a { font-size: 15px; line-height: 1.3; }
+.thinkwell .ft_nav a:hover { text-decoration: underline; }
+.thinkwell .ft_bottom { display: grid; grid-template-columns: repeat(14, 1fr); gap: var(--gut); align-items: end; }
+.thinkwell .ft_big { grid-column: 1 / 9; font-size: var(--h2xl); letter-spacing: -.06em; line-height: .95; margin-left: -.07em; padding-bottom: 30px; }
+.thinkwell .ft_contact { grid-column: 11 / 15; font-size: 15px; line-height: 1.3; color: rgba(44, 46, 42, .6); }
+.thinkwell .ft_contact p + p { margin-top: 1em; }
+.thinkwell .ft_contact b { font-weight: 500; color: var(--ink); line-height: 2; }
+.thinkwell .ft_contact a b { text-decoration: underline; }
+.thinkwell .ft_legal { display: flex; justify-content: space-between; gap: 24px; font-size: 13px; }
+.thinkwell .ft_note { max-width: 520px; text-align: center; opacity: .75; }
+@media (max-width: 999px) {
+  .thinkwell .ft { padding: 64px var(--gut) 28px; }
+  .thinkwell .ft_top, .thinkwell .ft_bottom { grid-template-columns: 1fr; }
+  .thinkwell .ft_intro, .thinkwell .ft_nav, .thinkwell .ft_big, .thinkwell .ft_contact { grid-column: 1; }
+  .thinkwell .ft_intro p { font-size: 21px; letter-spacing: -.05em; line-height: 1.25; }
+  .thinkwell .ft_nav { margin-top: 40px; }
+  .thinkwell .ft_bottom { display: flex; flex-direction: column-reverse; align-items: stretch; gap: 40px; }
+  .thinkwell .ft_legal { flex-direction: column; gap: 10px; }
+  .thinkwell .ft_note { text-align: left; }
+}
+
+/* reduced motion: everything visible, nothing moves */
+.thinkwell.is-static .first-hit, .thinkwell.is-static .tile_bg, .thinkwell.is-static .tile_title, .thinkwell.is-static .tile_text, .thinkwell.is-static .tile_cta, .thinkwell.is-static .art_tags { transform: none !important; opacity: 1 !important; transition: none !important; }
