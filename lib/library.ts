@@ -817,4 +817,22 @@ export const REPLICAS: Replica[] = [
     thumb: "/northstead/thumb.jpg",
     added: "2026-12-04",
   },
+  {
+    slug: "hazel",
+    name: "Hazel's Hives",
+    reference: "https://www.nettiesbees.com/",
+    category: "Food & drink / Local producer shop",
+    stack: ["Next.js", "GSAP ScrollTrigger", "Lenis", "SVG"],
+    techniques: [
+      "Hidden-cell game: six honeycomb cells tucked across the page with a found counter",
+      "Hive mode toggle that turns the whole page dark",
+      "Pinned hive-to-home story: outline numerals, crossfading photos, progress bars",
+      "Raw honey pour with words lit one by one on scroll",
+      "Colour scale slider that refills an SVG jar and swaps tasting notes",
+      "Honey year chart with bars that grow, a live today line and stretching drips",
+      "Stylised local map with a forage ring, events with date tiles, newsletter modal, a bee cursor",
+    ],
+    thumb: "/hazel/thumb.jpg",
+    added: "2026-12-04",
+  },
 ];

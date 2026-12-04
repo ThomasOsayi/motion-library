@@ -29,6 +29,7 @@ const WING_OF: Record<string, WingId> = {
   anvl: "local",
   baseline: "local",
   northstead: "stay",
+  hazel: "food",
 };
 
 export function wingOf(slug: string, category: string): WingId {
@@ -85,6 +86,7 @@ const SPINES: Record<string, Spine> = {
   anvl: { bg: "#121211", ink: "#ff5b1f", font: "cond", band: "#ff5b1f" },
   baseline: { bg: "#f3efe7", ink: "#12120f", font: "sans", band: "#17322a" },
   northstead: { bg: "#1a1a1b", ink: "#e3c5a0", font: "sans", band: "#b88a5a" },
+  hazel: { bg: "#e4a62f", ink: "#2b1a0e", font: "serif", band: "#8e1f2f" },
 };
 
 export function spineOf(slug: string): Spine {
