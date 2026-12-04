@@ -15,7 +15,10 @@ export const metadata: Metadata = {
 
 export default function Page() {
   return (
-    <div className={`${heavy.variable} ${sans.variable} ${hand.variable}`}>
+    <div
+      className={`${heavy.variable} ${sans.variable} ${hand.variable}`}
+      style={{ ["--gw-heavy" as string]: heavy.style.fontFamily, ["--gw-sans" as string]: sans.style.fontFamily, ["--gw-hand" as string]: hand.style.fontFamily }}
+    >
       <Site />
     </div>
   );
