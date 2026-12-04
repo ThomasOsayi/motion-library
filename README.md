@@ -123,6 +123,7 @@ public/<slug>/thumb.jpg      Index thumbnail (also the book cover)
 | 85 | Club Bellbird | clubcharlestown.com.au | Next.js, GSAP ScrollTrigger, Lenis, CSS scroll snap |
 | 86 | Vitalo Health Coach | bevel.health | Next.js, GSAP ScrollTrigger, Lenis, CSS UI mockups |
 | 87 | Kakaw Chocolat | theobromachocolat.com | Next.js, GSAP ScrollTrigger, Lenis, SVG |
+| 88 | Nalu Coconut Co. | palmo.co.in | Next.js, GSAP ScrollTrigger, Lenis, SVG |
 
 ## Testing tools
 

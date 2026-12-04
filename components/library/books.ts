@@ -67,6 +67,7 @@ const WING_OF: Record<string, WingId> = {
   bellbird: "local",
   vitalo: "soft",
   kakaw: "food",
+  nalu: "food",
 };
 
 export function wingOf(slug: string, category: string): WingId {
@@ -169,6 +170,7 @@ const SPINES: Record<string, Spine> = {
   bellbird: { bg: "#415b41", ink: "#ffffff", font: "cond", band: "#91b536" },
   vitalo: { bg: "#1f2025", ink: "#ffffff", font: "sans", band: "#ff9500" },
   kakaw: { bg: "#2f1b12", ink: "#fff4e3", font: "display", band: "#c2db6f" },
+  nalu: { bg: "#463721", ink: "#ffe386", font: "cond", band: "#ece2b1" },
 };
 
 export function spineOf(slug: string): Spine {

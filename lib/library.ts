@@ -1638,4 +1638,21 @@ export const REPLICAS: Replica[] = [
     thumb: "/kakaw/thumb.jpg",
     added: "2026-12-04",
   },
+  {
+    slug: "nalu",
+    name: "Nalu Coconut Co.",
+    reference: "https://palmo.co.in/",
+    category: "Food / Coconut water brand",
+    stack: ["Next.js", "GSAP ScrollTrigger", "Lenis", "SVG"],
+    techniques: [
+      "Drawn coconut that tilts with the cursor under a swaying palm, hand-drawn arrow and oval links",
+      "Pinned scene where the coconut cracks open, nutrition badges pop around its water, it closes and turns into a can",
+      "Running whole-coconut to canned counter with a progress bar",
+      "Can parade sliding sideways on scroll, scalloped brown band with a rotating highlighted word",
+      "Flavour cards with an added-to-basket toast, tilted photo prints flying in, placeholder review band",
+      "Box carousel with a bobbing can, circular-reveal menu and a palm-framed wordmark footer",
+    ],
+    thumb: "/nalu/thumb.jpg",
+    added: "2026-12-04",
+  },
 ];
