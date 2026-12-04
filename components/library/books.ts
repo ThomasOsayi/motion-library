@@ -17,6 +17,8 @@ export const WINGS = [
 export type WingId = (typeof WINGS)[number]["id"];
 
 const WING_OF: Record<string, WingId> = {
+  castell: "culture", ridgeback: "shop", moko: "culture", thinkwell: "soft", nullpoint: "soft",
+  kinetica: "soft", apotheka: "local", toolshed: "soft", bonebox: "culture", frostline: "soft",
   nook: "food", brava: "food", volpe: "food", vellara: "food", avelar: "food", bellino: "food",
   calder: "local", forma: "local", kestrel: "local", evermore: "local", wren: "local", mirabel: "local",
   velaro: "stay", mareka: "stay", olea: "stay",
@@ -59,6 +61,16 @@ export function wingOf(slug: string, category: string): WingId {
 }
 
 const SPINES: Record<string, Spine> = {
+  castell: { bg: "#f7f8f3", ink: "#3d3530", font: "cond", band: "#7a6f66" },
+  ridgeback: { bg: "#271c13", ink: "#d0ad92", font: "display", band: "#7b553b" },
+  moko: { bg: "#fbb035", ink: "#3a1e1e", font: "display", band: "#935050" },
+  thinkwell: { bg: "#8bd661", ink: "#132a0c", font: "sans" },
+  nullpoint: { bg: "#e3fbf6", ink: "#1f3a33", font: "type", band: "#a8c1b3" },
+  kinetica: { bg: "#1a1a18", ink: "#e8e6df", font: "type", band: "#535750" },
+  apotheka: { bg: "#09543d", ink: "#e7efe9", font: "serif", band: "#b1c0bd" },
+  toolshed: { bg: "#f4f4f4", ink: "#1e1e1e", font: "sans", band: "#ccf9ae" },
+  bonebox: { bg: "#222230", ink: "#d8d6e4", font: "cond", band: "#7d7b8c" },
+  frostline: { bg: "#000000", ink: "#f0e4ee", font: "sans", band: "#2c1c29" },
   atelier: { bg: "#1c1c1e", ink: "#d8c08a", font: "display", band: "#d8c08a" },
   margin: { bg: "#e9e5dc", ink: "#1d1d1d", font: "sans" },
   floe: { bg: "#bcd3e3", ink: "#14324a", font: "serif" },

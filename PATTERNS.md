@@ -86,6 +86,13 @@ Fields: **Feel** = brand moods it suits. **Cost** = runtime weight (light / medi
 | framed-hero | Hero photo opens from an inset rounded frame, crossfades, then shrinks slightly on scroll; condensed title with outlined last words | sport clubs, gyms, venues | light | same | `components/sites/rally/Site.tsx` | rally |
 | dot-world-map | Land dots from Natural Earth (world-atlas) baked into a string grid, country pins on an equirectangular projection, compass and live local time | real estate, travel, logistics, global firms | light | labels on the active pin only | `components/sites/northstead/content.ts` + `Site.tsx` | northstead |
 | code-bags | Product packaging drawn in SVG from two colours, a motif and a score, so a whole catalogue needs no photos | candy, snacks, CPG, mock shops | light | same | `components/sites/goblin/Site.tsx` `Bag` | goblin |
+| arch-grow-hero | Arch-shaped window grows to fill the screen on a pinned scroll while the photo swaps (width/height tween, not clip-path) | hotels, travel, concierge | medium | static arch | `components/sites/clara/Site.tsx` | clara |
+| petals-canvas | Blossom petals drifting over a hero on a 2D canvas that pauses off screen | restaurants, spring launches, weddings | light | off | `components/sites/neel/Site.tsx` | neel |
+| metal-card-3d | Brushed-metal three.js card with canvas-drawn faces; scroll lifts it off a plinth, turns it over and stands it up | fintech, members cards, premium products | heavy | still card | `components/sites/quarry/card.ts` | quarry |
+| depth-tiles | Photo tiles fly toward the viewer in CSS 3D (translateZ) behind a hero object | luxury, launches | medium | hidden | `components/sites/quarry/Site.tsx` | quarry |
+| dot-globe | Dotted globe on canvas from Natural Earth land points, spun by scroll, with chips | fintech, travel, logistics | light | static frame | `components/sites/quarry/Site.tsx` | quarry |
+| photo-in-title | Photo set inside the title line; on click the words part and the photo grows to full screen | documentaries, launches, places | light | instant | `components/sites/vecindad/Site.tsx` | vecindad |
+| stripe-intro | Colour stripes part in alternating directions around a stamped logo | food, bars, playful brands | light | skipped | `components/sites/picaro/Site.tsx` | picaro |
 
 ## Text
 
@@ -120,6 +127,9 @@ Fields: **Feel** = brand moods it suits. **Cost** = runtime weight (light / medi
 | track-tighten | Stacked value words whose letter spacing closes from wide to tight as each scrolls in | studios, values, manifestos | light | same | `wren/Site.tsx` ".wr-value" | wren |
 | outline-tail | Condensed headline whose last words are outlined with an explicit stroke colour (not currentColor, which vanishes when the fill is transparent) | sport, streetwear, events | light | same | `app/sites/rally/rally.css` `em` | rally |
 | word-light | Long paragraph or quote whose words go from pale to ink (or 15% to 100% opacity) one by one on scroll | any editorial or local brand | light | same | `components/sites/rally/Site.tsx`, `baseline`, `hazel` | rally |
+| giant-word-tighten | Huge serif word rises out of its line and tightens letter spacing as it lands; size fitted to letter count with `--n` | agencies, editorial, culture | light | static word | `components/sites/ashgrove/Site.tsx` | ashgrove |
+| script-write-on | Script line revealed left to right with a clip-path inset, paired with condensed capitals that rise | hospitality, concierge, lifestyle | light | static | `components/sites/clara/Site.tsx` | clara |
+| blur-title | Title sharpens out of blur and wide tracking on load | restaurants, luxury, night venues | light | static | `components/sites/neel/Site.tsx` | neel |
 
 ## Scroll sections
 
@@ -193,6 +203,19 @@ Fields: **Feel** = brand moods it suits. **Cost** = runtime weight (light / medi
 | grade-scale | A colour scale slider (buttons plus a hidden range input) that refills an SVG jar and swaps tasting notes | food, drink, cosmetics, paint | light | same | `components/sites/hazel/Site.tsx` | hazel |
 | sideways-menu | Pinned section whose track of product cards scrolls sideways, cards counter-tilting as they pass | restaurants, menus, collections | light | vertical stack | `components/sites/voltbun/Site.tsx` | voltbun |
 | tilt-carousel | Drag carousel whose cards tilt in 3D by distance from the centre, with a progress line | hotels, experiences, galleries | light | swipe | `components/sites/ondina/Site.tsx` | ondina |
+| house-walk-3d | Pinned three.js walk around a procedural house: camera stops, chapter titles, counter and ticks, loads when near | architecture, real estate | heavy | same, scroll-driven | `components/sites/halflight/house.ts` | halflight |
+| estate-3d | Procedural three.js neighbourhood with instanced trees and cars; orbit, day/night, before/after, guided routes | culture, places, urban projects | heavy | same | `components/sites/vecindad/city.ts` | vecindad |
+| pincho-build | Pinned SVG dish that builds layer by layer with a bouncing drop, list and progress bar in step, then a second dish slides in | food, product assembly, how it's made | light | finished dish | `components/sites/picaro/Site.tsx` | picaro |
+| flight-map | Pinned map from Natural Earth: route draws, a plane rides it via getPointAtLength, stats count | travel, logistics, expeditions | light | drawn route | `components/sites/ninety/Site.tsx` | ninety |
+| slat-wipe | Image cut into vertical slats that wipe in from alternating sides, into a pinned sideways run of cards | hospitality, galleries | medium | static | `components/sites/ninety/Site.tsx` | ninety |
+| polaroid-stack | Sticky stack of polaroids that flip away as each value block passes | hospitality, about pages, teams | light | inline polaroids | `components/sites/clara/Site.tsx` | clara |
+| marquee-grow | Pinned brand marquee with a photo that grows from the middle to fill the screen | architecture, brands | medium | static | `components/sites/halflight/Site.tsx` | halflight |
+| cloud-part | Clouds scale away on a pin while words sharpen out of blur | architecture, travel | medium | static | `components/sites/halflight/Site.tsx` | halflight |
+| plate-roll | Round plates roll across the screen turning with scroll | restaurants, food | light | static | `components/sites/neel/Site.tsx` | neel |
+| amount-columns | Two columns of amounts run opposite ways behind a headline | fintech, pricing | light | static | `components/sites/quarry/Site.tsx` | quarry |
+| tilted-run | Pinned sideways run of tilted cards over a slow giant word, spring hover | food, merch, menus | light | wrapped grid | `components/sites/picaro/Site.tsx` | picaro |
+| roll-carousel | Product carousel where the item rolls in and out in the direction picked | e-commerce, fine food | light | instant swap | `components/sites/bosco/Site.tsx` | bosco |
+| live-sky | One-screen live star chart from star coordinates and sidereal time, drag to turn, speed up time, day/night | events, science, education | light | static frame | `components/sites/lookout/sky.ts` | lookout |
 
 ## Navigation and chrome
 
@@ -249,6 +272,11 @@ Fields: **Feel** = brand moods it suits. **Cost** = runtime weight (light / medi
 | sticker-buttons | Tilted flat sticker buttons that flip their tilt and recolour on hover, plus self-drawing flickering lightning strokes | fast casual food, streetwear, youth brands | light | same | `components/sites/voltbun/Site.tsx` | voltbun |
 | cart-toast | Cart counter that bumps in the header plus a toast that counts down to free shipping | e-commerce | light | full-width toast | `components/sites/goblin/Site.tsx` | goblin |
 | sourness-filter | Three meter cards that filter the product grid and scroll to it | e-commerce with a scale (spice, strength, roast) | light | stacked | `components/sites/goblin/Site.tsx` | goblin |
+| roman-rail | Roman-numeral rail lighting the current chapter, filled by page progress | agencies, long pages | light | hidden | `components/sites/ashgrove/Site.tsx` | ashgrove |
+| cursor-trail-list | Name list dims the rest and shows a photo trailing the cursor | rosters, portfolios, menus | light | plain list | `components/sites/ashgrove/Site.tsx` | ashgrove |
+| side-tabs | Vertical tab labels that open sideways into a panel | locations, services | light | accordion | `components/sites/ashgrove/Site.tsx` | ashgrove |
+| retro-windows | Draggable windows with hard shadows over a full-screen canvas | events, playful tools | light | static | `components/sites/lookout/Site.tsx` | lookout |
+| shine-button | Gold gradient button with a passing shine | restaurants, luxury | light | same | `components/sites/neel/neel.css` | neel |
 
 ## Shared rules (from README "Lessons")
 

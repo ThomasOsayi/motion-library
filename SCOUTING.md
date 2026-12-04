@@ -206,16 +206,16 @@ Picked from Sites of the Day pages 2 and 3 and the restaurant-hotel, travel, rea
 
 | Site | Source | Craft | Reuse | Novelty | Practical | Decision | Why |
 |---|---|---|---|---|---|---|---|
-| white-desert.com | Site of the Day | 5 | 4 | 4 | 4 | building | Luxury expeditions: giant place name over the hero, priced trip cards, editorial journal. |
-| faithibiza.com | Honorable Mention | 4 | 5 | 4 | 5 | building | Concierge service: arch-framed hero, script plus condensed type, wave buttons, stamp mark. |
-| stillform.homes | Honorable Mention | 4 | 5 | 4 | 4 | building | Residence developer: serif hero, name marquee wrapped round a growing photo. |
-| milkhoneyla.com | Nominee | 4 | 4 | 4 | 4 | building | Talent management: video hero, giant serif section words, live counters, roster. |
-| moto-card.com | Site of the Day | 5 | 4 | 4 | 4 | building | Members card: card on a lit plinth, world clocks, dark luxury fintech. |
-| coloniazacamil.com | Site of the Day | 4 | 4 | 5 | 4 | building | Neighbourhood story: photo pill set inside a giant headline that opens into the page. |
-| ledeliziedeltartufo.com | Nominee | 4 | 5 | 3 | 5 | building | Truffle producer: hero with product card, dark variety slider, sourcing story. |
-| bar-topas.ch | Honorable Mention | 4 | 5 | 4 | 5 | building | Tapas bar: striped colour loader, dictionary-entry hero, stitched borders. |
-| qissa.co.uk | Nominee | 4 | 5 | 3 | 5 | building | Indian restaurant: midnight and gold, signature dish cards, reserve and order. |
-| starpartysl.com | Nominee | 4 | 3 | 5 | 4 | building | Venue and shop: draggable constellation map with planets and a live sky clock. |
+| white-desert.com | Site of the Day | 5 | 4 | 4 | 4 | added (ninety) | Luxury expeditions: giant place name over the hero, priced trip cards, editorial journal. |
+| faithibiza.com | Honorable Mention | 4 | 5 | 4 | 5 | added (clara) | Concierge service: arch-framed hero, script plus condensed type, wave buttons, stamp mark. |
+| stillform.homes | Honorable Mention | 4 | 5 | 4 | 4 | added (halflight) | Residence developer: serif hero, name marquee wrapped round a growing photo. |
+| milkhoneyla.com | Nominee | 4 | 4 | 4 | 4 | added (ashgrove) | Talent management: video hero, giant serif section words, live counters, roster. |
+| moto-card.com | Site of the Day | 5 | 4 | 4 | 4 | added (quarry) | Members card: card on a lit plinth, world clocks, dark luxury fintech. |
+| coloniazacamil.com | Site of the Day | 4 | 4 | 5 | 4 | added (vecindad) | Neighbourhood story: photo pill set inside a giant headline that opens into the page. |
+| ledeliziedeltartufo.com | Nominee | 4 | 5 | 3 | 5 | added (bosco) | Truffle producer: hero with product card, dark variety slider, sourcing story. |
+| bar-topas.ch | Honorable Mention | 4 | 5 | 4 | 5 | added (picaro) | Tapas bar: striped colour loader, dictionary-entry hero, stitched borders. |
+| qissa.co.uk | Nominee | 4 | 5 | 3 | 5 | added (neel) | Indian restaurant: midnight and gold, signature dish cards, reserve and order. |
+| starpartysl.com | Nominee | 4 | 3 | 5 | 4 | added (lookout) | Venue and shop: draggable constellation map with planets and a live sky clock. |
 
 Also looked at and passed on today: vesuvio.it (overlaps ondina), kubehotel-saint-tropez.com (holding page),
 deadlyponies.com and estudioniksen.com (standard stores), hedwigtravel.com (thin), pinea.wine (age gate),
