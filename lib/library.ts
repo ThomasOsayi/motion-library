@@ -1655,4 +1655,21 @@ export const REPLICAS: Replica[] = [
     thumb: "/nalu/thumb.jpg",
     added: "2026-12-04",
   },
+  {
+    slug: "cardon",
+    name: "Card\u00f3n",
+    reference: "https://ballenacabo.com/",
+    category: "Hospitality / Restaurant",
+    stack: ["Next.js", "GSAP ScrollTrigger", "Lenis"],
+    techniques: [
+      "Floating translucent pill header with a drop menu, turning light over cream sections",
+      "Slow hero with wide tracked capitals rising line by line and drifting away on scroll",
+      "Full-bleed photos drifting slower than the page while shedding their scale",
+      "Terracotta menu panel wiping in beside a settling plate photo",
+      "Card slider with progress line, black and white portrait opening from an inset",
+      "Sage contact card rising and growing over the landscape, thin condensed wordmark footer",
+    ],
+    thumb: "/cardon/thumb.jpg",
+    added: "2026-12-04",
+  },
 ];
