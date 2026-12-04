@@ -63,6 +63,7 @@ const WING_OF: Record<string, WingId> = {
   solaria: "stay",
   ashcreek: "food",
   chomp: "food",
+  noravale: "soft",
 };
 
 export function wingOf(slug: string, category: string): WingId {
@@ -161,6 +162,7 @@ const SPINES: Record<string, Spine> = {
   solaria: { bg: "#a2b8c6", ink: "#ffffff", font: "serif", band: "#54452f" },
   ashcreek: { bg: "#3b1013", ink: "#e5240a", font: "cond", band: "#e5240a" },
   chomp: { bg: "#f91814", ink: "#f5e3cd", font: "display", band: "#ffd750" },
+  noravale: { bg: "#f6f6f0", ink: "#474040", font: "serif", band: "#fdb022" },
 };
 
 export function spineOf(slug: string): Spine {

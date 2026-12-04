@@ -1570,4 +1570,21 @@ export const REPLICAS: Replica[] = [
     thumb: "/chomp/thumb.jpg",
     added: "2026-12-04",
   },
+  {
+    slug: "noravale",
+    name: "The Atelier by Nora Vale",
+    reference: "https://thestudiobyjuliegranger.com/",
+    category: "Fitness / Online barre and pilates studio",
+    stack: ["Next.js", "GSAP ScrollTrigger", "Lenis", "CSS grid"],
+    techniques: [
+      "Soft hero with a serif line and a faded italic line rising, header turning solid after the hero",
+      "Staircase discipline cards settling as they scroll in, a giant outlined letter turning behind them",
+      "Recognise-yourself carousel where the focused card widens",
+      "Pinned rounded story card where photos and big phrases swap on scroll",
+      "Glass panel over a parallax group photo, method cards, placeholder review marquee",
+      "Accordion FAQ on grid rows, instagram slider with progress bar, footer with a faint giant wordmark and a settling photo",
+    ],
+    thumb: "/noravale/thumb.jpg",
+    added: "2026-12-04",
+  },
 ];
