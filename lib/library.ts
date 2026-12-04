@@ -1196,4 +1196,21 @@ export const REPLICAS: Replica[] = [
     thumb: "/picaro/thumb.jpg",
     added: "2026-12-04",
   },
+  {
+    slug: "neel",
+    name: "Neel",
+    reference: "https://qissa.co.uk/",
+    category: "Food & drink / Restaurant",
+    stack: ["Next.js", "GSAP ScrollTrigger", "Lenis", "Canvas 2D"],
+    techniques: [
+      "Blossom petals drifting over the hero on a canvas that pauses off screen",
+      "Title that sharpens out of blur and wide letter spacing",
+      "Plates that roll across the screen and turn with scroll",
+      "Scroll-driven gold band of italic words",
+      "Feast photo that opens from a rounded inset on a pin",
+      "Counters, a drifting two-column room gallery, rotating good-to-know panel, gold buttons with a passing shine",
+    ],
+    thumb: "/neel/thumb.jpg",
+    added: "2026-12-04",
+  },
 ];
