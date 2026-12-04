@@ -1,0 +1,194 @@
+.ns9 {
+  --navy: #1f2a44;
+  --ink: #1f2a44;
+  --paper: #fff;
+  --grey: #eceae6;
+  --orange: #ff7a1a;
+  --cond: var(--n9-cond), Impact, sans-serif;
+  --serif: var(--n9-serif), Georgia, serif;
+  --sans: var(--n9-sans), system-ui, sans-serif;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--sans);
+  overflow-x: clip;
+
+  & * { box-sizing: border-box; }
+  & img { display: block; max-width: 100%; }
+  & a { color: inherit; text-decoration: none; }
+  & button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; }
+  & h1, & h2, & h3, & h4, & p { margin: 0; }
+
+  & .ns9-mark { width: 30px; fill: currentColor; }
+  & .ns9-scrib { width: 180px; overflow: visible; }
+  & .ns9-scrib path { fill: none; stroke: #9aa3b5; stroke-width: 1.2; stroke-dasharray: 1; }
+
+  /* header */
+  & .ns9-head { position: fixed; inset: 0 0 auto; z-index: 40; display: grid; grid-template-columns: 1fr auto 1fr; align-items: start; padding: 14px 16px; color: #fff; mix-blend-mode: normal; }
+  & .ns9-head nav, & .ns9-head-r { display: flex; gap: 4px; }
+  & .ns9-head-r { justify-content: flex-end; }
+  & .ns9-head nav a, & .ns9-head-r a { padding: 7px 12px; background: rgba(31, 42, 68, 0.55); backdrop-filter: blur(8px); font: 500 11px var(--sans); border-radius: 3px; transition: background 0.3s; }
+  & .ns9-head nav a:hover, & .ns9-head-r a:hover { background: var(--navy); }
+  & .ns9-logo { display: grid; justify-items: center; gap: 2px; font: 400 13px var(--cond); letter-spacing: 0.1em; text-transform: uppercase; text-shadow: 0 1px 8px rgba(0, 0, 0, 0.3); }
+  & .ns9-burger { display: none; }
+
+  & .ns9-tab { position: fixed; right: 0; top: 40%; z-index: 41; display: flex; flex-direction: column; align-items: center; gap: 10px; width: 30px; padding: 14px 0; background: var(--orange); color: #fff; font: 500 10px var(--sans); }
+  & .ns9-tab span { writing-mode: vertical-rl; transform: rotate(180deg); }
+  & .ns9-panel { position: fixed; right: 30px; top: 40%; z-index: 41; width: 300px; padding: 24px; background: #fff; box-shadow: 0 20px 50px rgba(31, 42, 68, 0.2); transform: translateX(120%); transition: transform 0.6s cubic-bezier(0.7, 0, 0.2, 1); }
+  & .ns9-panel.is-on { transform: none; }
+  & .ns9-panel h3 { font: 400 22px var(--serif); margin-bottom: 12px; }
+  & .ns9-panel ol { list-style: none; padding: 0; margin: 0 0 12px; display: grid; gap: 10px; font: 400 13px/1.4 var(--sans); }
+  & .ns9-panel b { color: var(--orange); margin-right: 8px; font-weight: 500; }
+  & .ns9-panel small { font: 400 10px var(--sans); opacity: 0.6; }
+
+  /* hero */
+  & .ns9-hero { position: relative; height: 100vh; min-height: 640px; overflow: hidden; color: #fff; background: #9fb4c8; }
+  & .ns9-hero > img { position: absolute; inset: -8% 0; width: 100%; height: 116%; object-fit: cover; }
+  & .ns9-hero-shade { position: absolute; inset: 0; background: linear-gradient(rgba(0, 0, 0, 0.25), transparent 30%, rgba(0, 0, 0, 0.25)); }
+  & .ns9-tagline { position: absolute; left: 4vw; top: 47%; max-width: 230px; font: italic 400 17px/1.25 var(--serif); text-shadow: 0 1px 12px rgba(0, 0, 0, 0.45); }
+  & .ns9-film { position: absolute; right: 7vw; top: 48%; display: flex; gap: 10px; align-items: center; font: 500 11px var(--sans); } .ns9-film { position: absolute; right: 7vw; top: 48%; display: flex; gap: 10px; align-items: center; font: 500 11px var(--sans); text-shadow: 0 1px 10px rgba(0, 0, 0, 0.45); }
+  & .ns9-film i { font-style: normal; }
+  & .ns9-hero h1 { position: absolute; left: 0; right: 0; bottom: -0.06em; display: flex; justify-content: center; overflow: hidden; font: 400 clamp(90px, 19vw, 300px)/1 var(--cond); letter-spacing: 0.01em; }
+  & .ns9-hero h1 span { display: inline-block; }
+
+  /* intro */
+  & .ns9-intro { position: relative; padding: 18vh 8vw 16vh; }
+  & .ns9-lines { position: absolute; inset: 0; display: flex; justify-content: space-evenly; pointer-events: none; }
+  & .ns9-lines i { width: 1px; background: rgba(31, 42, 68, 0.06); }
+  & .ns9-intro-k { position: relative; margin-left: 12vw; display: grid; }
+  & .ns9-intro-k em { font: italic 500 14px var(--serif); margin: -26px 0 0 50px; }
+  & .ns9-intro-big { position: relative; margin: 30px 0 0 24vw; max-width: 900px; font: 400 clamp(26px, 2.8vw, 42px)/1.05 var(--serif); text-transform: uppercase; text-indent: 6em; }
+  & .ns9-season { position: relative; margin: 14vh 0 0 46vw; max-width: 380px; }
+  & .ns9-season h3 { font: 500 11px var(--sans); letter-spacing: 0.12em; text-transform: uppercase; margin-bottom: 14px; }
+  & .ns9-season p { font: 400 14px/1.7 var(--sans); color: #4b5470; }
+
+  /* trips */
+  & .ns9-trips { padding: 6vh 0 14vh; }
+  & .ns9-trips-h { display: grid; justify-items: center; margin-bottom: 50px; }
+  & .ns9-trips-h h2 { font: 400 clamp(36px, 3.6vw, 52px) var(--serif); text-transform: uppercase; }
+  & .ns9-scrib-under { margin-top: -14px; width: 240px; }
+  & .ns9-trips-row { display: flex; gap: 6px; height: 74vh; min-height: 520px; padding: 0 6px; }
+  & .ns9-trip { position: relative; flex: 1; overflow: hidden; color: #fff; cursor: pointer; transition: flex 0.8s cubic-bezier(0.7, 0, 0.2, 1); }
+  & .ns9-trip.is-on { flex: 4; }
+  & .ns9-trip img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform 1.2s; }
+  & .ns9-trip:hover img { transform: scale(1.04); }
+  & .ns9-trip::after { content: ""; position: absolute; inset: 0; background: linear-gradient(transparent 40%, rgba(15, 22, 40, 0.7)); }
+  & .ns9-trip-txt { position: absolute; z-index: 2; left: 22px; right: 22px; bottom: 22px; display: grid; gap: 10px; max-width: 420px; }
+  & .ns9-trip h3 { font: 400 26px/1.1 var(--serif); white-space: nowrap; }
+  & .ns9-trip:not(.is-on) h3 { writing-mode: vertical-rl; transform: rotate(180deg); position: absolute; bottom: 0; font-size: 20px; }
+  & .ns9-trip-meta { display: flex; gap: 16px; font: 500 11px var(--sans); }
+  & .ns9-trip-meta span { opacity: 0.8; }
+  & .ns9-trip p, & .ns9-trip a, & .ns9-trip-meta { opacity: 0; transform: translateY(10px); transition: opacity 0.5s 0.3s, transform 0.5s 0.3s; }
+  & .ns9-trip.is-on p, & .ns9-trip.is-on a, & .ns9-trip.is-on .ns9-trip-meta { opacity: 1; transform: none; }
+  & .ns9-trip:not(.is-on) p, & .ns9-trip:not(.is-on) a, & .ns9-trip:not(.is-on) .ns9-trip-meta { display: none; }
+  & .ns9-trip p { font: 400 13px/1.6 var(--sans); }
+  & .ns9-trip a { font: 500 11px var(--sans); border-bottom: 1px solid currentColor; width: fit-content; }
+
+  /* founder */
+  & .ns9-founder { padding: 14vh 30vw 18vh 16vw; display: grid; gap: 20px; }
+  & .ns9-founder blockquote { margin: 0; font: italic 400 clamp(18px, 1.6vw, 24px)/1.4 var(--serif); text-indent: 3em; }
+  & .ns9-sign { width: 240px; overflow: visible; }
+  & .ns9-sign path { fill: none; stroke: var(--navy); stroke-width: 1.6; stroke-dasharray: 1; }
+  & .ns9-founder small { font: 500 11px var(--sans); }
+
+  /* camps */
+  & .ns9-slats { position: relative; height: 100vh; overflow: hidden; display: grid; place-items: center; background: #dfe9ef; }
+  & .ns9-slat { position: absolute; top: 0; bottom: 0; width: calc(100% / 6 + 1px); overflow: hidden; }
+  & .ns9-slat img { position: absolute; top: 0; width: 600%; height: 100%; object-fit: cover; max-width: none; }
+  & .ns9-slats h2 { position: relative; color: #fff; font: 400 clamp(40px, 5vw, 76px) var(--serif); text-transform: uppercase; text-shadow: 0 4px 30px rgba(0, 0, 0, 0.3); }
+  & .ns9-camps { position: relative; height: 100vh; overflow: hidden; }
+  & .ns9-camps-bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  & .ns9-camp-track { position: relative; display: flex; align-items: center; gap: 8vw; height: 100%; padding: 0 22vw; width: max-content; }
+  & .ns9-camp { width: min(56vw, 760px); display: grid; justify-items: center; text-align: center; gap: 14px; padding: 34px 34px 24px; background: rgba(240, 244, 247, 0.92); box-shadow: 0 30px 80px rgba(10, 40, 70, 0.3); }
+  & .ns9-camp h3 { font: 400 clamp(30px, 2.6vw, 40px) var(--serif); text-transform: uppercase; letter-spacing: 0.04em; color: var(--navy); }
+  & .ns9-camp p { max-width: 420px; font: 400 12px/1.6 var(--sans); color: #4b5470; }
+  & .ns9-camp img { width: 100%; aspect-ratio: 16 / 8; object-fit: cover; }
+  & .ns9-camp small { font: 500 10px var(--sans); letter-spacing: 0.1em; }
+
+  /* press */
+  & .ns9-press { position: relative; height: 110vh; overflow: hidden; display: grid; place-items: center; color: #fff; text-align: center; }
+  & .ns9-press img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  & .ns9-press-in { position: relative; max-width: 420px; display: grid; gap: 16px; text-shadow: 0 2px 20px rgba(0, 0, 0, 0.3); }
+  & .ns9-press small { font: 500 10px var(--sans); letter-spacing: 0.14em; text-transform: uppercase; }
+  & .ns9-press blockquote { margin: 0; font: italic 400 22px/1.35 var(--serif); }
+  & .ns9-press cite { font: 600 10px var(--sans); letter-spacing: 0.14em; text-transform: uppercase; font-style: normal; }
+
+  /* route */
+  & .ns9-route { position: relative; height: 110vh; overflow: hidden; display: grid; align-content: end; background: #f2f4f7; }
+  & .ns9-route > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0.55; filter: saturate(0.4); }
+  & .ns9-route::after { content: ""; position: absolute; inset: 0; background: linear-gradient(rgba(242, 244, 247, 0.2), rgba(242, 244, 247, 0.95) 75%); }
+  & .ns9-route-big { position: absolute; z-index: 1; left: 0; right: 0; top: 18vh; display: flex; justify-content: center; gap: 4vw; font: 400 clamp(100px, 18vw, 280px)/1 var(--cond); color: rgba(255, 255, 255, 0.75); mix-blend-mode: overlay; }
+  & .ns9-coords { position: relative; z-index: 2; display: flex; justify-content: space-between; padding: 0 2vw 10px; border-bottom: 1px solid rgba(31, 42, 68, 0.2); font: 400 10px var(--sans); }
+  & .ns9-coords small { display: block; opacity: 0.7; }
+  & .ns9-route-txt { position: relative; z-index: 2; text-align: center; padding: 24px 6vw 12vh; display: grid; justify-items: center; gap: 12px; }
+  & .ns9-route-txt h2 { font: 400 clamp(28px, 2.6vw, 40px) var(--serif); text-transform: uppercase; }
+  & .ns9-route-txt p { max-width: 360px; font: 400 12px/1.6 var(--sans); color: #4b5470; }
+
+  /* flight */
+  & .ns9-flight { position: relative; height: 100vh; overflow: hidden; background: #0b1220; color: #fff; }
+  & .ns9-map { position: absolute; inset: 0; width: 100%; height: 100%; }
+  & .ns9-land { fill: #c9d3dd; opacity: 0.9; }
+  & .ns9-arc { fill: none; stroke: #7dd3fc; stroke-width: 1.6; }
+  & .ns9-dot { fill: #7dd3fc; }
+  & .ns9-lbl { font: italic 400 15px Georgia, serif; fill: #e7eef5; }
+  & .ns9-ocean { font: 500 9px sans-serif; letter-spacing: 0.2em; fill: rgba(255, 255, 255, 0.35); text-transform: uppercase; }
+  & .ns9-plane path { fill: none; stroke: #fff; stroke-width: 2; }
+  & .ns9-stats { position: absolute; left: 3vw; top: 12vh; width: 300px; display: grid; background: rgba(11, 18, 32, 0.8); border: 1px solid rgba(255, 255, 255, 0.1); }
+  & .ns9-stats div { padding: 18px 20px; border-bottom: 1px solid rgba(255, 255, 255, 0.1); }
+  & .ns9-stats b { display: block; font: 400 32px var(--sans); letter-spacing: -0.02em; }
+  & .ns9-stats small { font: italic 400 12px var(--serif); opacity: 0.75; }
+
+  /* footer */
+  & .ns9-foot { background: var(--grey); padding: 60px 2vw 20px; overflow: hidden; }
+  & .ns9-foot-top { display: grid; grid-template-columns: 0.5fr 1fr 1fr 1fr 1fr 1.4fr; gap: 20px; }
+  & .ns9-foot-top .ns9-mark { fill: var(--navy); width: 40px; }
+  & .ns9-foot h4 { font: italic 400 14px var(--serif); margin-bottom: 10px; }
+  & .ns9-foot-top a { display: block; font: 400 11px/1.9 var(--sans); }
+  & .ns9-foot-btns { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; align-content: start; }
+  & .ns9-foot-btns a { display: grid; place-items: center; height: 70px; background: #f7f6f3; font-size: 12px; transition: background 0.3s, color 0.3s; }
+  & .ns9-foot-btns a:hover { background: var(--navy); color: #fff; }
+  & .ns9-wide { grid-column: 1 / -1; }
+  & .ns9-foot-word { margin-top: 80px; font: 400 clamp(70px, 13.6vw, 230px)/0.9 var(--cond); color: var(--navy); text-transform: uppercase; white-space: nowrap; text-align: center; letter-spacing: 0.02em; }
+  & .ns9-foot-bar { display: flex; justify-content: space-between; gap: 20px; margin-top: 14px; font: 400 10px var(--sans); }
+  & .ns9-foot-bar em { font: italic 400 13px var(--serif); }
+
+  & .ns9-modal { position: fixed; inset: 0; z-index: 60; background: rgba(11, 18, 32, 0.85); display: grid; place-items: center; padding: 20px; animation: n9-in 0.4s both; }
+  @keyframes n9-in { from { opacity: 0; } }
+  & .ns9-modal-in { position: relative; width: min(1000px, 100%); color: #fff; }
+  & .ns9-modal-in img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; }
+  & .ns9-modal-in span { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); font: italic 400 18px var(--serif); }
+  & .ns9-modal-in button { position: absolute; right: 12px; top: 12px; font: 500 11px var(--sans); padding: 6px 12px; background: rgba(0, 0, 0, 0.4); }
+
+  @media (max-width: 860px) {
+    & .ns9-head { grid-template-columns: auto 1fr; padding: 10px 12px; }
+    & .ns9-head nav { display: none; }
+    & .ns9-head nav.is-on { display: grid; position: fixed; top: 56px; left: 12px; gap: 4px; }
+    & .ns9-logo { order: -1; justify-items: start; }
+    & .ns9-burger { display: grid; gap: 4px; width: 30px; height: 28px; place-content: center; background: rgba(31, 42, 68, 0.55); }
+    & .ns9-burger i { width: 14px; height: 1.5px; background: #fff; }
+    & .ns9-tagline { top: 30%; }
+    & .ns9-film { top: 30%; right: 6vw; }
+    & .ns9-hero h1 { font-size: 17vw; }
+    & .ns9-intro { padding: 12vh 6vw; }
+    & .ns9-intro-k, & .ns9-intro-big, & .ns9-season { margin-left: 0; }
+    & .ns9-intro-big { text-indent: 2em; font-size: 22px; }
+    & .ns9-trips-row { flex-direction: column; height: auto; }
+    & .ns9-trip { flex: none; height: 90px; transition: height 0.7s; }
+    & .ns9-trip.is-on { flex: none; height: 460px; }
+    & .ns9-trip:not(.is-on) h3 { writing-mode: horizontal-tb; transform: none; position: static; }
+    & .ns9-founder { padding: 10vh 6vw; }
+    & .ns9-camp-track { flex-direction: column; width: auto; height: auto; padding: 80px 6vw; gap: 40px; }
+    & .ns9-camps { height: auto; }
+    & .ns9-camp { width: 100%; padding: 22px; }
+    & .ns9-route-big { font-size: 22vw; }
+    & .ns9-foot-word { font-size: 12.4vw; }
+    & .ns9-stats { left: 4vw; right: 4vw; top: auto; bottom: 4vh; width: auto; grid-template-columns: 1fr 1fr 1fr; }
+    & .ns9-stats div { padding: 12px; border-right: 1px solid rgba(255, 255, 255, 0.1); }
+    & .ns9-stats b { font-size: 20px; }
+    & .ns9-stats small { font-size: 10px; }
+    & .ns9-foot-top { grid-template-columns: 1fr 1fr; }
+    & .ns9-foot-btns { grid-column: 1 / -1; }
+    & .ns9-foot-bar { flex-direction: column; }
+    & .ns9-tab { top: auto; bottom: 20vh; }
+    & .ns9-panel { top: auto; bottom: 10vh; width: 80vw; }
+  }
+}

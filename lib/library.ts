@@ -1091,4 +1091,22 @@ export const REPLICAS: Replica[] = [
     thumb: "/rally/thumb.jpg",
     added: "2026-12-04",
   },
+  {
+    slug: "ninety",
+    name: "Ninety South",
+    reference: "https://white-desert.com/",
+    category: "Hospitality / Luxury expeditions",
+    stack: ["Next.js", "GSAP ScrollTrigger", "Lenis", "SVG"],
+    techniques: [
+      "Giant place name that rises letter by letter over the hero and sinks on scroll",
+      "Scribbles and a founder signature that draw themselves, words that light up across a serif paragraph",
+      "Hover accordion of priced trips that expands one panel",
+      "Ice slats that wipe in from alternating sides, then a pinned sideways run of camp cards",
+      "Route letters that drift apart over a fog photo, with coordinates",
+      "Pinned flight map from Natural Earth: the route draws, a plane rides it, stats count up",
+      "Side tab that slides out a how-it-works panel",
+    ],
+    thumb: "/ninety/thumb.jpg",
+    added: "2026-12-04",
+  },
 ];

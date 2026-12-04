@@ -92,6 +92,7 @@ public/<slug>/thumb.jpg      Index thumbnail (also the book cover)
 | 54 | Vennholt Kola | letzkola.lu/en | Next.js, GSAP ScrollTrigger, Lenis, SVG |
 | 55 | Tuned | dialedcoffee.com | Next.js, Three.js, GSAP ScrollTrigger, Lenis |
 | 56 | Rally House | breakpoint-club.com | Next.js, GSAP ScrollTrigger, Lenis |
+| 57 | Ninety South | white-desert.com | Next.js, GSAP ScrollTrigger, Lenis, SVG |
 
 ## Testing tools
 

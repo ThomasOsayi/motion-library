@@ -34,6 +34,7 @@ const WING_OF: Record<string, WingId> = {
   vennholt: "food",
   tuned: "food",
   rally: "local",
+  ninety: "stay",
 };
 
 export function wingOf(slug: string, category: string): WingId {
@@ -95,6 +96,7 @@ const SPINES: Record<string, Spine> = {
   vennholt: { bg: "#da291c", ink: "#fffaf2", font: "cond", band: "#161515" },
   tuned: { bg: "#c8102e", ink: "#f7f0e2", font: "serif", band: "#f2c230" },
   rally: { bg: "#0e0e0d", ink: "#f4f3ef", font: "cond", band: "#b54a24" },
+  ninety: { bg: "#1f2a44", ink: "#eceae6", font: "cond", band: "#ff7a1a" },
 };
 
 export function spineOf(slug: string): Spine {
