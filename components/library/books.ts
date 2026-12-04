@@ -35,6 +35,7 @@ const WING_OF: Record<string, WingId> = {
   tuned: "food",
   rally: "local",
   ninety: "stay",
+  clara: "stay",
 };
 
 export function wingOf(slug: string, category: string): WingId {
@@ -97,6 +98,7 @@ const SPINES: Record<string, Spine> = {
   tuned: { bg: "#c8102e", ink: "#f7f0e2", font: "serif", band: "#f2c230" },
   rally: { bg: "#0e0e0d", ink: "#f4f3ef", font: "cond", band: "#b54a24" },
   ninety: { bg: "#1f2a44", ink: "#eceae6", font: "cond", band: "#ff7a1a" },
+  clara: { bg: "#3a8197", ink: "#eeebe4", font: "cond", band: "#a0efe9" },
 };
 
 export function spineOf(slug: string): Spine {

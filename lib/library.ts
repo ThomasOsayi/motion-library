@@ -1109,4 +1109,22 @@ export const REPLICAS: Replica[] = [
     thumb: "/ninety/thumb.jpg",
     added: "2026-12-04",
   },
+  {
+    slug: "clara",
+    name: "Clara",
+    reference: "https://faithibiza.com/",
+    category: "Hospitality / Concierge",
+    stack: ["Next.js", "GSAP ScrollTrigger", "Lenis"],
+    techniques: [
+      "Arch window that grows into a full-screen hero on a pinned scroll, then a script line writes on",
+      "Rotating scroll-to-discover ring",
+      "Polaroids that drift and turn with scroll",
+      "Collage of service tiles that reveal from the bottom and move at different speeds",
+      "Sticky polaroid stack that flips away as each value scrolls past",
+      "Scroll-driven marquee of services",
+      "Party-date cards in a snap row, circle-wipe menu",
+    ],
+    thumb: "/clara/thumb.jpg",
+    added: "2026-12-04",
+  },
 ];
