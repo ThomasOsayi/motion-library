@@ -106,6 +106,7 @@ public/<slug>/thumb.jpg      Index thumbnail (also the book cover)
 | 68 | Chez Lune | blanchettesoho.co.uk | Next.js, GSAP ScrollTrigger |
 | 69 | Linde Rooms | casamomo.at | Next.js, GSAP ScrollTrigger, Lenis, SVG |
 | 70 | The Abstainer | therechabite.com.au | Next.js, GSAP ScrollTrigger, Lenis, SVG |
+| 71 | Verity Dentistry | rejuv-health.com | Next.js, GSAP ScrollTrigger, Lenis |
 
 ## Testing tools
 

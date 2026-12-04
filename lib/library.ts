@@ -1335,4 +1335,23 @@ export const REPLICAS: Replica[] = [
     thumb: "/abstainer/thumb.jpg",
     added: "2026-12-04",
   },
+  {
+    slug: "verity",
+    name: "Verity Dentistry",
+    reference: "https://rejuv-health.com/",
+    category: "Health / Dental practice",
+    stack: ["Next.js", "GSAP ScrollTrigger", "Lenis"],
+    techniques: [
+      "Two-row header: white bar with social circles and dark pills over a brown uppercase nav",
+      "Black-and-white hero on a sticky stage; three portrait columns rise one after another and fill it while the labels stay put",
+      "Year chips that swap a history slide, with a drawn brush ring turning on scroll",
+      "Floating circular expert portraits drifting at different speeds, names revealed on hover",
+      "Pinned founder section: portrait rises on the left while a second column of credentials arrives",
+      "News card slider with dots and arrows, pinned press wall with a rising image panel",
+      "Vertical review slider with faded neighbours, sticky services title beside stacked image cards",
+      "Mission tiles that lift their title to reveal copy, link cards, split quote and a dark footer",
+    ],
+    thumb: "/verity/thumb.jpg",
+    added: "2026-12-04",
+  },
 ];
