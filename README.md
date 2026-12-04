@@ -73,6 +73,7 @@ public/<slug>/thumb.jpg      Index thumbnail (also the book cover)
 | 35 | Casa Olea | casamomo.at | Next.js, GSAP ScrollTrigger, Lenis, SVG |
 | 36 | Wren & Ink | sondertattoolondon.com | Next.js, GSAP ScrollTrigger, Lenis |
 | 37 | Voltbun | thunder-buns.com | Next.js, GSAP ScrollTrigger, Lenis, SVG |
+| 38 | Villa Ondina | hotelaurelia.online | Next.js, GSAP ScrollTrigger, Lenis |
 
 ## Testing tools
 

@@ -743,4 +743,23 @@ export const REPLICAS: Replica[] = [
     thumb: "/voltbun/thumb.jpg",
     added: "2026-12-04",
   },
+  {
+    slug: "ondina",
+    name: "Villa Ondina",
+    reference: "https://hotelaurelia.online/",
+    category: "Hospitality / Boutique hotel",
+    stack: ["Next.js", "GSAP ScrollTrigger", "Lenis"],
+    techniques: [
+      "Carved doors that swing open in 3D onto the hero, then a script title wipes in",
+      "Summer and winter season switch that crossfades the hero",
+      "Split navigation around a crest that turns solid after the hero",
+      "Room viewer with pill tabs, crossfading photos and a glass spec card",
+      "Drag carousel of experiences tilted in 3D by distance from centre",
+      "Side photos that glide in from the edges and drift apart",
+      "Crossfading dining slider on a split panel, window-shaped photo reveal",
+      "Booking form, floating parallax photos, word marquee and live local clock",
+    ],
+    thumb: "/ondina/thumb.jpg",
+    added: "2026-12-04",
+  },
 ];
