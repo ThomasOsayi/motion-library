@@ -1519,4 +1519,21 @@ export const REPLICAS: Replica[] = [
     thumb: "/juniper/thumb.jpg",
     added: "2026-12-04",
   },
+  {
+    slug: "solaria",
+    name: "Grand Hotel Solaria",
+    reference: "https://www.vesuvio.it/",
+    category: "Hospitality / Grand hotel",
+    stack: ["Next.js", "GSAP ScrollTrigger", "Lenis", "SVG"],
+    techniques: [
+      "Translucent header with a centred monogram, a booking tab and a members tab hanging below it",
+      "Slow hero with a drawn wave line, vertical monogram lockup and dripping scroll cue",
+      "Pale blue bands with Didone capitals rising word by word",
+      "Script headings that write themselves in from left to right",
+      "Scattered editorial grid of framed photos opening from an inset and drifting at different speeds",
+      "Centred paragraphs rising line by line, closable offer card, misty grayscale sea footer",
+    ],
+    thumb: "/solaria/thumb.jpg",
+    added: "2026-12-04",
+  },
 ];

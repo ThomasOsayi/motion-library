@@ -60,6 +60,7 @@ const WING_OF: Record<string, WingId> = {
   fanfare: "culture",
   stillhour: "local",
   juniper: "stay",
+  solaria: "stay",
 };
 
 export function wingOf(slug: string, category: string): WingId {
@@ -155,6 +156,7 @@ const SPINES: Record<string, Spine> = {
   fanfare: { bg: "#eae3dc", ink: "#1e1e1e", font: "sans", band: "#e0ff98" },
   stillhour: { bg: "#f0ece6", ink: "#111111", font: "serif", band: "#ccbb99" },
   juniper: { bg: "#17231f", ink: "#f4f1ea", font: "serif", band: "#52615c" },
+  solaria: { bg: "#a2b8c6", ink: "#ffffff", font: "serif", band: "#54452f" },
 };
 
 export function spineOf(slug: string): Spine {

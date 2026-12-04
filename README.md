@@ -116,6 +116,7 @@ public/<slug>/thumb.jpg      Index thumbnail (also the book cover)
 | 78 | Fanfare | iventions.com | Next.js, GSAP ScrollTrigger, Lenis, SVG, Canvas 2D |
 | 79 | Still Hour | yogabynina.com | Next.js, GSAP ScrollTrigger, Lenis, SVG |
 | 80 | The Juniper Club | thebendclub.com | Next.js, GSAP ScrollTrigger, Lenis |
+| 81 | Grand Hotel Solaria | vesuvio.it | Next.js, GSAP ScrollTrigger, Lenis, SVG |
 
 ## Testing tools
 
