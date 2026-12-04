@@ -11,12 +11,13 @@ Reusable pieces of every replica, with brand fit, cost and mobile behaviour, are
 ## Structure
 
 ```
-app/page.tsx                 Library index (reads lib/library.ts)
+app/page.tsx                 Library index: the 3D reading room (reads lib/library.ts and PATTERNS.md)
+components/library/          Shelf.tsx (bookshelf, reader, card catalog) and books.ts (wing + spine per slug)
 app/sites/<slug>/page.tsx    One route per replica
 app/sites/<slug>/<slug>.css  Replica styles, all nested under .<slug>
 components/sites/<slug>/     Replica components and content
 lib/library.ts               Registry: add one entry per replica
-public/thumbs/<slug>.jpg     Index thumbnail
+public/<slug>/thumb.jpg      Index thumbnail (also the book cover)
 ```
 
 ## Rules for new replicas

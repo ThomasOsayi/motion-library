@@ -1,0 +1,90 @@
+// Shelf data for the library index: which wing each replica sits in and how its spine looks.
+// New replicas fall back to a wing guessed from their category and a colour hashed from the slug,
+// so adding to lib/library.ts is all it takes to shelve a new book.
+
+export type SpineStyle = "serif" | "cond" | "display" | "sans" | "type";
+export type Spine = { bg: string; ink: string; font: SpineStyle; band?: string };
+
+export const WINGS = [
+  { id: "food", name: "Food & Drink" },
+  { id: "local", name: "Local Services & Health" },
+  { id: "stay", name: "Hospitality & Property" },
+  { id: "shop", name: "Commerce & Product" },
+  { id: "soft", name: "Software & Finance" },
+  { id: "lux", name: "Luxury & Machines" },
+  { id: "culture", name: "Culture & Institutions" },
+] as const;
+export type WingId = (typeof WINGS)[number]["id"];
+
+const WING_OF: Record<string, WingId> = {
+  nook: "food", brava: "food", volpe: "food", vellara: "food", avelar: "food", bellino: "food",
+  calder: "local", forma: "local", kestrel: "local", evermore: "local", wren: "local", mirabel: "local",
+  velaro: "stay", mareka: "stay", olea: "stay",
+  homeroom: "shop", umbra: "shop", lindgren: "shop", pello: "shop", holdup: "shop", kiteframe: "shop",
+  margin: "soft", dockline: "soft", kova: "soft", relay: "soft", floe: "soft",
+  atelier: "lux", orrery: "lux", paddock: "lux", tessel: "lux",
+  arden: "culture", halvorsen: "culture", alder: "culture", brightside: "culture", halberg: "culture", osayi: "culture",
+};
+
+export function wingOf(slug: string, category: string): WingId {
+  if (WING_OF[slug]) return WING_OF[slug];
+  const c = category.toLowerCase();
+  if (/food|drink|restaurant|caf|coffee|wine|bar/.test(c)) return "food";
+  if (/health|dental|clinic|salon|barber|beauty|fitness|local/.test(c)) return "local";
+  if (/hotel|hospitality|estate|apartment|lodge|stay/.test(c)) return "stay";
+  if (/commerce|store|shop|product|fashion|furniture/.test(c)) return "shop";
+  if (/saas|software|app|fintech|ai/.test(c)) return "soft";
+  if (/luxury|automotive|watch|industrial/.test(c)) return "lux";
+  return "culture";
+}
+
+const SPINES: Record<string, Spine> = {
+  atelier: { bg: "#1c1c1e", ink: "#d8c08a", font: "display", band: "#d8c08a" },
+  margin: { bg: "#e9e5dc", ink: "#1d1d1d", font: "sans" },
+  floe: { bg: "#bcd3e3", ink: "#14324a", font: "serif" },
+  osayi: { bg: "#111", ink: "#f1efe9", font: "cond", band: "#e9e778" },
+  homeroom: { bg: "#d9c3a5", ink: "#3a2a1c", font: "serif" },
+  dockline: { bg: "#1e3a5f", ink: "#f2f2ee", font: "cond", band: "#f6b73c" },
+  kiteframe: { bg: "#ff4f2e", ink: "#111", font: "cond" },
+  velaro: { bg: "#efe6d6", ink: "#6b4f2e", font: "display", band: "#b89a6a" },
+  calder: { bg: "#dfe9e6", ink: "#20453f", font: "serif" },
+  mirabel: { bg: "#f2d7d3", ink: "#7a3d3a", font: "display" },
+  nook: { bg: "#f4c430", ink: "#2a1a0a", font: "cond" },
+  forma: { bg: "#151515", ink: "#c8ff3c", font: "cond", band: "#c8ff3c" },
+  brava: { bg: "#d4342a", ink: "#fff3e0", font: "display" },
+  halberg: { bg: "#23312b", ink: "#e7dcc5", font: "serif", band: "#b8995a" },
+  alder: { bg: "#3e5c3a", ink: "#f4efe0", font: "serif", band: "#e2c56b" },
+  kova: { bg: "#6f4cff", ink: "#fff", font: "sans" },
+  brightside: { bg: "#ff8fc7", ink: "#24124a", font: "cond", band: "#ffe14d" },
+  umbra: { bg: "#0d0d0d", ink: "#f2f2f2", font: "cond" },
+  volpe: { bg: "#5a1f2a", ink: "#ead9b8", font: "display", band: "#c9a45a" },
+  tessel: { bg: "#8b9097", ink: "#111", font: "type" },
+  arden: { bg: "#2a2633", ink: "#f0e6d0", font: "serif", band: "#c94b3a" },
+  vellara: { bg: "#0f2d2a", ink: "#e9d7a8", font: "display", band: "#e9d7a8" },
+  lindgren: { bg: "#e7e2d7", ink: "#2b2b2b", font: "sans" },
+  halvorsen: { bg: "#3a2e24", ink: "#efe2c9", font: "serif", band: "#a8834f" },
+  relay: { bg: "#0b0b14", ink: "#a6ff4d", font: "sans" },
+  orrery: { bg: "#7a1e2b", ink: "#f2dfb2", font: "display", band: "#e0c27a" },
+  kestrel: { bg: "#ff6128", ink: "#0b0b0b", font: "serif" },
+  avelar: { bg: "#2b1912", ink: "#f6e2c9", font: "cond", band: "#d81f2a" },
+  mareka: { bg: "#f5eee6", ink: "#55692a", font: "serif", band: "#2a5b9b" },
+  pello: { bg: "#b5a3e8", ink: "#2f2f2d", font: "sans" },
+  paddock: { bg: "#141414", ink: "#e4f53c", font: "sans", band: "#e4f53c" },
+  bellino: { bg: "#d8312f", ink: "#f6ead6", font: "display" },
+  evermore: { bg: "#f6f0e7", ink: "#dd5b33", font: "serif" },
+  holdup: { bg: "#d7f23c", ink: "#183a10", font: "cond" },
+  olea: { bg: "#13150c", ink: "#f3e8c9", font: "display" },
+  wren: { bg: "#2e4a3b", ink: "#f3e1e2", font: "display", band: "#7a2e3f" },
+};
+
+export function spineOf(slug: string): Spine {
+  if (SPINES[slug]) return SPINES[slug];
+  let h = 0; for (const c of slug) h = (h * 31 + c.charCodeAt(0)) >>> 0;
+  return { bg: `hsl(${h % 360} 38% 34%)`, ink: "#f3ead6", font: (["serif", "cond", "display", "sans"] as SpineStyle[])[h % 4] };
+}
+
+// stable pseudo-random per slug, 0..1
+export function rand(slug: string, n = 1) {
+  let h = 2166136261 ^ n; for (const c of slug) { h ^= c.charCodeAt(0); h = Math.imul(h, 16777619); }
+  return ((h >>> 0) % 1000) / 1000;
+}

@@ -186,6 +186,9 @@ Fields: **Feel** = brand moods it suits. **Cost** = runtime weight (light / medi
 | auto-tabs | Feature tabs that auto-advance with a progress bar until the visitor picks one; photo, glass card and detail column change together | SaaS, clinics, services | light | tabs scroll sideways | `evermore/Site.tsx` "tabs" | evermore |
 | canned-chat | Ask-us-anything pill that opens a small chat answering from prepared replies by keyword (no AI, no backend) | salons, studios, local services | light | collapses to a button | `wren/Site.tsx` "ask" | wren |
 | pull-tab | A paper tab hanging from the top edge that pulls down and drops a sticky note | playful brands, promos | light | same | `holdup.css` `.hu-pull` | holdup |
+| bookshelf-3d | Items as CSS 3D books (spine, top, cover and page faces) on lit wooden shelves; hover pulls a book out and turns it to show its cover, a lamp and the camera follow the cursor, search darkens non-matches | indexes, portfolios, menus, libraries of anything | medium | flat swipeable shelves | `components/library/Shelf.tsx` + `app/library.css` | index |
+| book-reader | Clicked item rises from where it sat and opens like a book: cover swings on its hinge to become the left page, details on the right, arrows turn to the next item | case studies, product details, portfolios | light | stacked card | `components/library/Shelf.tsx` "reader" | index |
+| card-catalog | Wooden drawers per category; opening one deals typed index cards into a tray, with a photo preview on hover | pattern indexes, menus, archives, FAQs | light | 2-column drawers | `components/library/Shelf.tsx` "catalog" | index |
 
 ## Shared rules (from README "Lessons")
 
