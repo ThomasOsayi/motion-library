@@ -1144,4 +1144,22 @@ export const REPLICAS: Replica[] = [
     thumb: "/halflight/thumb.jpg",
     added: "2026-12-04",
   },
+  {
+    slug: "ashgrove",
+    name: "Ashgrove",
+    reference: "https://www.milkhoneyla.com/",
+    category: "Agency / Talent management",
+    stack: ["Next.js", "GSAP ScrollTrigger", "Lenis"],
+    techniques: [
+      "Roman-numeral rail that lights the current chapter and fills with page progress",
+      "Giant serif words that rise out of their line and tighten letter spacing as they land",
+      "Black and white roster that turns to colour and zooms on hover",
+      "Artist list that dims the others and shows a photo trailing the cursor",
+      "Paragraphs that light up word by word on scroll",
+      "Counters over a ring that turns with scroll, sideways athlete strip",
+      "City tabs set as vertical labels that open sideways",
+    ],
+    thumb: "/ashgrove/thumb.jpg",
+    added: "2026-12-04",
+  },
 ];
