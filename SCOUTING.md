@@ -255,9 +255,9 @@ Claimed up front so parallel runs skip them.
 
 | Site | Source | C | R | N | P | Decision | Why |
 |---|---|---|---|---|---|---|---|
-| kindredpetcare.com | Awwwards-listed (service page) | 4 | 5 | 4 | 5 | building | Local vet clinic: giant wordmark over a video hero, glass service cards, appointment pill. First vet / pet replica. |
-| iventions.com | Site of the Day + Developer Award; CSSDA Website of the Year finalist 2025 | 5 | 4 | 5 | 4 | building | Events and venues agency: angled colour planes that swing with scroll, giant split wordmark, menu tab. Fits venues, event planners, B2B. |
-| yogabynina.com | Honorable Mention | 4 | 5 | 4 | 5 | building | Yoga teacher: stepped serif title over soft blurred glows, flower seal, pill buttons. First yoga / wellness studio replica. |
+| kindredpetcare.com | Awwwards-listed (service page) | 4 | 5 | 4 | 5 | added (wagtail) | Local vet clinic: giant wordmark over a video hero, glass service cards, appointment pill. First vet / pet replica. |
+| iventions.com | Site of the Day + Developer Award; CSSDA Website of the Year finalist 2025 | 5 | 4 | 5 | 4 | added (fanfare) | Events and venues agency: angled colour planes that swing with scroll, giant split wordmark, menu tab. Fits venues, event planners, B2B. |
+| yogabynina.com | Honorable Mention | 4 | 5 | 4 | 5 | added (stillhour) | Yoga teacher: stepped serif title over soft blurred glows, flower seal, pill buttons. First yoga / wellness studio replica. |
 | diggs.pet | Awwwards-listed | 3 | 3 | 2 | 4 | rejected | Standard pet store behind a sale popup and cookie wall. |
 | cooperpetcare.com | Awwwards-listed | 3 | 3 | 2 | 4 | rejected | Now redirects to an unrelated Dutch pet food shop. |
 | flowerdose.com, oh-les-fleurs.fr | Awwwards-listed (florists) | ? | ? | ? | 1 | rejected | Did not load from here (502, tunnel failure). |

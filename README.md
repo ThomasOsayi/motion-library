@@ -112,6 +112,9 @@ public/<slug>/thumb.jpg      Index thumbnail (also the book cover)
 | 74 | Vesper Tattoo | sondertattoolondon.com | Next.js, GSAP ScrollTrigger, Lenis, SVG |
 | 75 | Amani River Collection | tengilemalamala.com | Next.js, GSAP ScrollTrigger, Lenis |
 | 76 | Gravelwood Weekend | gravelleduparc.com | Next.js, GSAP ScrollTrigger, Lenis, SVG |
+| 77 | Wagtail Animal Clinic | kindredpetcare.com | Next.js, GSAP ScrollTrigger, Lenis |
+| 78 | Fanfare | iventions.com | Next.js, GSAP ScrollTrigger, Lenis, SVG, Canvas 2D |
+| 79 | Still Hour | yogabynina.com | Next.js, GSAP ScrollTrigger, Lenis, SVG |
 
 ## Testing tools
 

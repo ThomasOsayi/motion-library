@@ -93,6 +93,9 @@ Fields: **Feel** = brand moods it suits. **Cost** = runtime weight (light / medi
 | dot-globe | Dotted globe on canvas from Natural Earth land points, spun by scroll, with chips | fintech, travel, logistics | light | static frame | `components/sites/quarry/Site.tsx` | quarry |
 | photo-in-title | Photo set inside the title line; on click the words part and the photo grows to full screen | documentaries, launches, places | light | instant | `components/sites/vecindad/Site.tsx` | vecindad |
 | stripe-intro | Colour stripes part in alternating directions around a stamped logo | food, bars, playful brands | light | skipped | `components/sites/picaro/Site.tsx` | picaro |
+| hero-defocus-backdrop | Full-screen photo backdrop held by CSS sticky behind a tall hero while copy and glass cards scroll over it; it goes out of focus as the hero is read by crossfading sharp, soft and heavy pre-blurred copies (Unsplash `&blur=`), so no CSS filter on the full-viewport layer; slides crossfade with a slow Ken Burns push in place of a hero video | local services, clinics, vets, hospitality, lifestyle | light (opacity only, 3 imgs per slide) | same, 100lvh | `lib/patterns/defocus-backdrop.ts` (`defocusBackdrop`) | wagtail |
+| hero-spotlight-beams | Two flat colour planes crossing near the centre like stage spotlights; on intro they scale up, the fan opens and the rig swings from -145deg to 40deg, then sways with the pointer. SVG polygons rebuilt from numbers each frame, corners rounded with a round stroke join (no goo filter). Pair with a mix-blend overlay wordmark for the two-tone effect | events, festivals, venues, entertainment, bold agencies | light (one SVG) | same, no pointer sway | `lib/patterns/spotlight-beams.ts` (`makeSpotlightBeams`) | fanfare |
+| bg-glow-field | Soft colour glows from many-stop radial gradients (no filter blur) that breathe (scale 1.5 to 0.75, sine, looped, staggered) and drift against the pointer with heavy smoothing; `still` for reduced motion, pauses off screen | wellness, yoga, beauty, spa, calm editorial | light (2 to 4 nodes, transforms only) | breathing only | `lib/patterns/glow-field.ts` (`makeGlowField`, `softGlow`) | stillhour |
 
 ## Text
 
@@ -130,6 +133,8 @@ Fields: **Feel** = brand moods it suits. **Cost** = runtime weight (light / medi
 | giant-word-tighten | Huge serif word rises out of its line and tightens letter spacing as it lands; size fitted to letter count with `--n` | agencies, editorial, culture | light | static word | `components/sites/ashgrove/Site.tsx` | ashgrove |
 | script-write-on | Script line revealed left to right with a clip-path inset, paired with condensed capitals that rise | hospitality, concierge, lifestyle | light | static | `components/sites/clara/Site.tsx` | clara |
 | blur-title | Title sharpens out of blur and wide tracking on load | restaurants, luxury, night venues | light | static | `components/sites/neel/Site.tsx` | neel |
+| text-line-rise | Headings and paragraphs split into their real visual lines (inline tags kept); each line rises from 100% in an overflow mask with a fade, staggered, once the block passes 95% of the viewport; rebuilt on resize until played; Lenis-safe plain scroll listener | editorial, clinics, quiet premium, any serif-led site | light | off on phones (`disabled`) | `lib/patterns/line-rise.ts` (`lineRise`) | wagtail |
+| text-stepped-title | Big serif words on offset rows rise out of overflow masks while each row un-skews from (-5, -12) degrees, staggered 0.2 s; `steppedTitleOut` tips them forward and drops them | wellness, fashion, editorial, boutique hospitality | light | same, rows re-offset | `lib/patterns/stepped-title.ts` (`steppedTitleSet`, `steppedTitleIn`, `steppedTitleOut`) | stillhour |
 
 ## Scroll sections
 
@@ -216,6 +221,7 @@ Fields: **Feel** = brand moods it suits. **Cost** = runtime weight (light / medi
 | tilted-run | Pinned sideways run of tilted cards over a slow giant word, spring hover | food, merch, menus | light | wrapped grid | `components/sites/picaro/Site.tsx` | picaro |
 | roll-carousel | Product carousel where the item rolls in and out in the direction picked | e-commerce, fine food | light | instant swap | `components/sites/bosco/Site.tsx` | bosco |
 | live-sky | One-screen live star chart from star coordinates and sidereal time, drag to turn, speed up time, day/night | events, science, education | light | static frame | `components/sites/lookout/sky.ts` | lookout |
+| scroll-tilt-stack | Full-height colour cards pin (pinSpacing false) while the next scrolls over; the covered card shrinks to 60%, rounds its corners and swings +-10deg, alternating sides, like dealt cards | services, agencies, product lines, chapters | light (transforms only) | off below 768px, cards stack | `lib/patterns/tilt-stack.ts` (`tiltStack`) | fanfare |
 
 ## Navigation and chrome
 
@@ -307,6 +313,9 @@ Fields: **Feel** = brand moods it suits. **Cost** = runtime weight (light / medi
 | course-card | Route map with toggles, checkpoints, elevation profile and countdown | races, tours, trails | light | stacked | `components/sites/gravelwood/Site.tsx` | gravelwood |
 | dashed-trail | Scattered cards joined by a dashed path that draws as you scroll | itineraries, timelines | light | stacked | `components/sites/gravelwood/Site.tsx` | gravelwood |
 | arc-footer | Big line of type set on an arc that straightens as the footer arrives | events, playful brands | light | same | `components/sites/gravelwood/Site.tsx` | gravelwood |
+| card-glass-service | Row of frosted service cards (2px light border, near-clear tint, 40px backdrop blur); hover swells 2.5% and fills with colour, the round arrow opens into a labelled pill; on touch the card crossing mid-screen takes the active state | clinics, vets, local services, wellness, SaaS feature rows | light | cards stack, active follows scroll | `lib/patterns/glass-cards.ts` (`glassCards`) | wagtail |
+| nav-slab-menu | Full-screen menu as an angled colour slab: a circle wipes in from a corner and the diagonal edge leans with the pointer, both clip-paths rebuilt from numbers each frame; small lime corner tabs with rolling labels | agencies, events, playful premium | light | full rectangle slab | `lib/patterns/slab-menu.ts` (`makeSlabMenu`) | fanfare |
+| nav-curtain-menu | Two-line burger (short line slides, ring grows on hover); click drops a dark full-screen panel (1 s quart in-out), lines become a rotating X, titles rise with skew, CTA and links fade in; close plays in reverse | wellness, luxury, editorial, studios | light | centred column, CTA at bottom | `lib/patterns/curtain-menu.ts` (`makeCurtainMenu`) | stillhour |
 
 ## Shared rules (from README "Lessons")
 
