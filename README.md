@@ -97,6 +97,7 @@ public/<slug>/thumb.jpg      Index thumbnail (also the book cover)
 | 59 | Half / Light | stillform.homes | Next.js, GSAP ScrollTrigger, Lenis, three.js |
 | 60 | Ashgrove | milkhoneyla.com | Next.js, GSAP ScrollTrigger, Lenis |
 | 61 | Quarry | moto-card.com | Next.js, GSAP ScrollTrigger, Lenis, three.js, Canvas 2D |
+| 62 | Pícaro | bar-topas.ch | Next.js, GSAP ScrollTrigger, Lenis, SVG |
 
 ## Testing tools
 

@@ -1179,4 +1179,21 @@ export const REPLICAS: Replica[] = [
     thumb: "/quarry/thumb.jpg",
     added: "2026-12-04",
   },
+  {
+    slug: "picaro",
+    name: "P\u00edcaro",
+    reference: "https://bar-topas.ch/",
+    category: "Food & drink / Tapas bar",
+    stack: ["Next.js", "GSAP ScrollTrigger", "Lenis", "SVG"],
+    techniques: [
+      "Intro of colour stripes that part in alternating directions around a stamped logo",
+      "Tilted marquee ribbons that run opposite ways with scroll",
+      "Dictionary-entry card with a dashed stamp border and a hand-drawn line",
+      "Pinned pincho drawn in SVG that builds layer by layer with a bouncing drop, list and progress bar in step",
+      "Second dish that slides in with its own stamp",
+      "Pinned sideways run of tilted plate cards over a slow giant word, round call to action",
+    ],
+    thumb: "/picaro/thumb.jpg",
+    added: "2026-12-04",
+  },
 ];
