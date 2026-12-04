@@ -76,6 +76,7 @@ public/<slug>/thumb.jpg      Index thumbnail (also the book cover)
 | 38 | Villa Ondina | hotelaurelia.online | Next.js, GSAP ScrollTrigger, Lenis |
 | 39 | Anvl | ironflow.pro | Next.js, Three.js, GSAP ScrollTrigger, Lenis |
 | 40 | Baseline Method | reconnectmethod.fr | Next.js, GSAP ScrollTrigger, Lenis, SVG |
+| 41 | Northstead Realty | internestrealty.com | Next.js, GSAP ScrollTrigger, Lenis |
 
 ## Testing tools
 

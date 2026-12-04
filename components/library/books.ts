@@ -28,6 +28,7 @@ const WING_OF: Record<string, WingId> = {
   ondina: "stay",
   anvl: "local",
   baseline: "local",
+  northstead: "stay",
 };
 
 export function wingOf(slug: string, category: string): WingId {
@@ -83,6 +84,7 @@ const SPINES: Record<string, Spine> = {
   ondina: { bg: "#5a3a28", ink: "#e9d7b4", font: "display", band: "#c9a96e" },
   anvl: { bg: "#121211", ink: "#ff5b1f", font: "cond", band: "#ff5b1f" },
   baseline: { bg: "#f3efe7", ink: "#12120f", font: "sans", band: "#17322a" },
+  northstead: { bg: "#1a1a1b", ink: "#e3c5a0", font: "sans", band: "#b88a5a" },
 };
 
 export function spineOf(slug: string): Spine {

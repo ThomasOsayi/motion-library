@@ -798,4 +798,23 @@ export const REPLICAS: Replica[] = [
     thumb: "/baseline/thumb.jpg",
     added: "2026-12-04",
   },
+  {
+    slug: "northstead",
+    name: "Northstead Realty",
+    reference: "https://internestrealty.com/",
+    category: "Real estate / Agency",
+    stack: ["Next.js", "GSAP ScrollTrigger", "Lenis"],
+    techniques: [
+      "Aerial hero with a white pill search bar and a waterfront switch",
+      "Header that slides up from under a top bar and turns solid",
+      "Dotted world map from Natural Earth data with country pins, a swinging compass and live local time",
+      "Country cards switched from the map or tabs",
+      "Saveable listing rail with a counter in the header",
+      "Service photo with pop-in markers and a floating valuation card",
+      "Pinned pair of doors with a gold monogram that part onto a penthouse view",
+      "Delayed chat bubble",
+    ],
+    thumb: "/northstead/thumb.jpg",
+    added: "2026-12-04",
+  },
 ];
