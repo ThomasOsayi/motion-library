@@ -115,6 +115,7 @@ public/<slug>/thumb.jpg      Index thumbnail (also the book cover)
 | 77 | Wagtail Animal Clinic | kindredpetcare.com | Next.js, GSAP ScrollTrigger, Lenis |
 | 78 | Fanfare | iventions.com | Next.js, GSAP ScrollTrigger, Lenis, SVG, Canvas 2D |
 | 79 | Still Hour | yogabynina.com | Next.js, GSAP ScrollTrigger, Lenis, SVG |
+| 80 | The Juniper Club | thebendclub.com | Next.js, GSAP ScrollTrigger, Lenis |
 
 ## Testing tools
 

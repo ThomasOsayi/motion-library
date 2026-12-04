@@ -1,0 +1,139 @@
+.jp {
+  --deep: #101f1a;
+  --night: #17231f;
+  --cream: #f4f1ea;
+  --mute: #52615c;
+  --serif: var(--jp-serif), Georgia, serif;
+  --sans: var(--jp-sans), system-ui, sans-serif;
+  background: var(--cream);
+  color: var(--deep);
+  font-family: var(--serif);
+  overflow-x: clip;
+
+  & * { box-sizing: border-box; }
+  & img { display: block; max-width: none; }
+  & a { color: inherit; text-decoration: none; }
+  & h1, & h2, & h3, & p { margin: 0; font-weight: 500; }
+  & button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; padding: 0; }
+  & .jp-grain { position: fixed; inset: 0; z-index: 80; pointer-events: none; opacity: 0.06; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); }
+  & .jp-k { font: 400 12px/16px var(--serif); letter-spacing: 2.64px; text-transform: uppercase; color: var(--mute); }
+  & .jp-h2 { font: 500 51.84px/53.91px var(--serif); letter-spacing: -0.62px; }
+  & .jp-paren { font: 400 14px/20px var(--serif); color: var(--mute); }
+
+  /* header */
+  & .jp-head { position: fixed; inset: 0 0 auto; z-index: 50; height: 96px; display: flex; align-items: center; justify-content: space-between; padding: 0 80px; color: #fff; transition: transform 0.6s cubic-bezier(0.6, 0, 0.2, 1); }
+  & .jp-head.is-hid { transform: translateY(-100%); }
+  & .jp-logo { display: flex; flex-direction: column; font: 500 26px/22px var(--serif); letter-spacing: -0.5px; }
+  & .jp-logo i { font: italic 400 13px/12px var(--serif); margin-left: -2px; }
+  & .jp-head nav { position: absolute; left: 50%; translate: -50% 0; display: flex; gap: 22px; align-items: center; }
+  & .jp-head nav a, & .jp-contact { font: 400 14px/20px var(--serif); letter-spacing: 3.08px; text-transform: uppercase; transition: opacity 0.3s; }
+  & .jp-head nav a:hover, & .jp-contact:hover { opacity: 0.6; }
+  & .jp-head nav span { opacity: 0.6; }
+  & .jp-burger { display: none; }
+
+  /* hero */
+  & .jp-hero { position: relative; height: 900px; max-height: 100vh; min-height: 640px; overflow: hidden; background: var(--deep); color: #fff; }
+  & .jp-hero > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transform: scale(1.08); transition: opacity 1.4s, transform 7s linear; }
+  & .jp-hero > img.is-on { opacity: 1; transform: scale(1); }
+  & .jp-shade { position: absolute; inset: 0; background: linear-gradient(rgba(16, 31, 26, 0.35), transparent 25%, transparent 45%, rgba(16, 31, 26, 0.85)); }
+  & .jp-hero-c { position: absolute; left: 80px; right: 80px; bottom: 60px; }
+  & .jp-kick { font: 400 14px/20px var(--serif); letter-spacing: 3.08px; text-transform: uppercase; color: rgba(255, 255, 255, 0.7); margin-bottom: 24px; }
+  & .jp-hero h1 { font: 500 100.8px/96.77px var(--serif); letter-spacing: -1.21px; }
+  & .jp-ln { display: block; overflow: hidden; padding-bottom: 4px; }
+  & .jp-l { display: inline-block; }
+  & .jp-hero-foot { display: flex; justify-content: space-between; align-items: center; margin-top: 18px; padding-top: 16px; border-top: 1px solid rgba(255, 255, 255, 0.3); font: 400 12px var(--serif); letter-spacing: 2px; color: rgba(255, 255, 255, 0.7); }
+  & .jp-arrows { display: flex; gap: 22px; font-size: 24px; color: #fff; }
+
+  /* statement */
+  & .jp-state { padding: 210px 208px 160px; }
+  & .jp-star { width: 22px; height: 22px; fill: var(--deep); margin-bottom: 26px; }
+  & .jp-state p { width: 960px; font: 500 48px/56.64px var(--serif); letter-spacing: -0.38px; }
+
+  /* pinned day */
+  & .jp-day { position: relative; height: 2700px; background: var(--night); color: #fff; }
+  & .jp-day-stage { position: sticky; top: 0; height: 100vh; overflow: hidden; }
+  & .jp-dimgs { position: absolute; left: 80px; top: 47px; width: 620px; height: min(806px, calc(100vh - 90px)); }
+  & .jp-dimg { position: absolute; inset: 0; overflow: hidden; border-radius: 2px; }
+  & .jp-dimg + .jp-dimg { clip-path: inset(100% 0 0 0); }
+  & .jp-dimg img { width: 100%; height: 100%; object-fit: cover; }
+  & .jp-bar { position: absolute; left: 0; right: 0; bottom: -14px; height: 2px; background: rgba(255, 255, 255, 0.2); }
+  & .jp-bar i { position: absolute; inset: 0; background: #fff; transform-origin: left; }
+  & .jp-dtxts { position: absolute; left: 920px; top: 0; width: 440px; height: 100%; }
+  & .jp-dtxt { position: absolute; left: 0; right: 0; top: 50%; translate: 0 -50%; }
+  & .jp-dtxt + .jp-dtxt { opacity: 0; }
+  & .jp-dtxt .jp-k { color: rgba(255, 255, 255, 0.7); font-size: 14px; letter-spacing: 3.08px; }
+  & .jp-dtxt h3 { margin-top: 20px; font: 500 60px/61.2px var(--serif); letter-spacing: -0.72px; }
+
+  /* club */
+  & .jp-club { padding: 96px 80px 120px; }
+  & .jp-cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px; margin-top: 120px; align-items: start; }
+  & .jp-card > div { height: 488px; overflow: hidden; }
+  & .jp-card img { width: 100%; height: 100%; object-fit: cover; transition: transform 1s cubic-bezier(0.2, 0.7, 0.1, 1); }
+  & .jp-card:hover img { transform: scale(1.05); }
+  & .jp-card .jp-k { margin-top: 20px; }
+  & .jp-card h3 { margin-top: 8px; font: 500 30.4px/33.44px var(--serif); letter-spacing: -0.36px; }
+
+  /* faq */
+  & .jp-faq { padding: 44px 80px 140px; }
+  & .jp-faq .jp-h2 { width: 768px; margin-top: 16px; }
+  & .jp-rows { margin-top: 70px; }
+  & .jp-row { display: grid; grid-template-columns: 511px 1fr; gap: 40px; padding: 32px 0 40px; border-top: 1px solid rgba(16, 31, 26, 0.15); }
+  & .jp-row:last-child { border-bottom: 1px solid rgba(16, 31, 26, 0.15); }
+  & .jp-row h3 { font: 500 23.2px/26.45px var(--serif); letter-spacing: -0.19px; }
+  & .jp-row p { max-width: 672px; font: 400 15.2px/25.84px var(--sans); color: var(--mute); }
+
+  /* footer form */
+  & .jp-foot { position: relative; height: 735px; overflow: hidden; display: grid; place-items: center; color: #fff; }
+  & .jp-foot-bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; filter: saturate(0.6) brightness(0.8); }
+  & .jp-form { position: relative; width: 1072px; display: grid; grid-template-columns: 496px 496px; justify-content: space-between; row-gap: 50px; padding: 40px 0; background: rgba(55, 68, 62, 0.92); box-shadow: 0 30px 60px rgba(0, 0, 0, 0.3); padding: 44px 40px 36px; }
+  & .jp-form .jp-paren { color: rgba(255, 255, 255, 0.55); }
+  & .jp-form .jp-h2 { margin-top: 16px; }
+  & .jp-small { margin-top: 20px; font: 400 14.72px/23.55px var(--sans); color: rgba(255, 255, 255, 0.7); }
+  & .jp-where { margin-top: 50px; padding-top: 22px; border-top: 1px solid rgba(255, 255, 255, 0.15); font: 400 14px var(--sans); display: flex; gap: 14px; align-items: baseline; }
+  & .jp-where small { font: 400 10px var(--sans); letter-spacing: 3px; text-transform: uppercase; color: rgba(255, 255, 255, 0.55); }
+  & .jp-form form { display: grid; grid-template-columns: 1fr 1fr; gap: 26px 24px; align-content: start; }
+  & .jp-form label { display: flex; flex-direction: column; gap: 10px; font: 400 12px/16px var(--sans); letter-spacing: 2.88px; text-transform: uppercase; color: rgba(255, 255, 255, 0.55); }
+  & .jp-form label.w { grid-column: 1 / -1; }
+  & .jp-form input, & .jp-form textarea { background: none; border: 0; border-bottom: 1px solid rgba(255, 255, 255, 0.3); color: #fff; font: 400 15px var(--sans); padding: 6px 0; outline: none; resize: none; width: 100%; min-width: 0; transition: border-color 0.3s; }
+  & .jp-form input:focus, & .jp-form textarea:focus { border-color: #fff; }
+  & .jp-send { grid-column: 1 / -1; display: flex; justify-content: space-between; align-items: center; margin-top: 8px; }
+  & .jp-send button { font: 400 14px var(--sans); letter-spacing: 3.36px; text-transform: uppercase; }
+  & .jp-send small { font: 400 12px var(--sans); color: rgba(255, 255, 255, 0.55); }
+  & .jp-form-bot { grid-column: 1 / -1; display: flex; justify-content: space-between; padding-top: 22px; border-top: 1px solid rgba(255, 255, 255, 0.15); font: 400 12px var(--sans); letter-spacing: 2.88px; text-transform: uppercase; color: rgba(255, 255, 255, 0.55); }
+}
+
+@media (max-width: 899px) {
+  .jp {
+    & .jp-head { height: 70px; padding: 0 14px; }
+    & .jp-head nav, & .jp-contact { display: none; }
+    & .jp-burger { display: grid; gap: 6px; }
+    & .jp-burger i { display: block; width: 18px; height: 1px; background: #fff; }
+    & .jp-hero { height: 100svh; }
+    & .jp-hero-c { left: 14px; right: 14px; bottom: 40px; }
+    & .jp-kick { font-size: 11px; letter-spacing: 2.4px; line-height: 16px; }
+    & .jp-hero h1 { font-size: 40px; line-height: 40px; }
+    & .jp-state { padding: 110px 20px 90px; }
+    & .jp-state p { width: auto; font-size: 30px; line-height: 36px; }
+    & .jp-day { height: 2000px; }
+    & .jp-day-stage { height: 100svh; }
+    & .jp-dimgs { left: 18px; top: calc(50% - 100px); width: 150px; height: 200px; }
+    & .jp-bar { bottom: -10px; }
+    & .jp-dtxts { left: 186px; right: 18px; width: auto; }
+    & .jp-dtxt .jp-k { font-size: 11px; letter-spacing: 2.4px; }
+    & .jp-dtxt h3 { font-size: 26px; line-height: 28px; margin-top: 12px; }
+    & .jp-h2 { font-size: 32px; line-height: 34px; }
+    & .jp-club { padding: 70px 18px; }
+    & .jp-cards { grid-template-columns: 1fr; gap: 50px; margin-top: 50px; }
+    & .jp-card { margin-top: 0 !important; transform: none !important; }
+    & .jp-card > div { height: 360px; }
+    & .jp-card h3 { font-size: 22px; line-height: 26px; }
+    & .jp-faq { padding: 30px 18px 80px; }
+    & .jp-faq .jp-h2 { width: auto; }
+    & .jp-row { grid-template-columns: 1fr; gap: 18px; }
+    & .jp-foot { height: auto; padding: 60px 0 0; }
+    & .jp-form { width: 100%; grid-template-columns: 1fr; padding: 30px 18px; }
+    & .jp-form-bot { flex-direction: column; gap: 8px; }
+    & .jp-form form { grid-template-columns: 1fr; }
+    & .jp-send { flex-direction: column; align-items: flex-start; gap: 10px; }
+  }
+}

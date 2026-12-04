@@ -1502,4 +1502,21 @@ export const REPLICAS: Replica[] = [
     thumb: "/stillhour/thumb.jpg",
     added: "2026-12-04",
   },
+  {
+    slug: "juniper",
+    name: "The Juniper Club",
+    reference: "https://www.thebendclub.com/",
+    category: "Real estate / Residence club",
+    stack: ["Next.js", "GSAP ScrollTrigger", "Lenis"],
+    techniques: [
+      "Cross-fading photo hero with a slow settle, large serif line rising and a counter with arrows",
+      "Statement that brightens word by word after a spinning star",
+      "Room darkens from cream to forest as the day section arrives",
+      "Pinned day: photos wipe up over each other while the line changes and a bar fills",
+      "Three cards rising at different speeds that settle level",
+      "Answers list in two columns and a floating inquiry card over a lake photo, light grain over everything",
+    ],
+    thumb: "/juniper/thumb.jpg",
+    added: "2026-12-04",
+  },
 ];
