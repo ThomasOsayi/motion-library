@@ -871,4 +871,21 @@ export const REPLICAS: Replica[] = [
     thumb: "/vennholt/thumb.jpg",
     added: "2026-12-04",
   },
+  {
+    slug: "tuned",
+    name: "Tuned",
+    reference: "https://www.dialedcoffee.com/",
+    category: "Food & drink / Canned coffee",
+    stack: ["Next.js", "Three.js", "GSAP ScrollTrigger", "Lenis"],
+    techniques: [
+      "Three.js can with a label painted on a canvas texture, driven by one scrubbed proxy across the story",
+      "Giant sticky headline that a red room scrolls over, with blown receipts and falling beans",
+      "Pinned flavour room where the can spins and its label, background and name swap per flavour",
+      "CSS-drawn cans with container query type for cards, thumbs and the product rail",
+      "Floating buy cards, horizontal product rail with prev and next",
+      "Ingredients split on maroon with a scaling pour photo, sample voices switcher, FAQ, subscribe",
+    ],
+    thumb: "/tuned/thumb.jpg",
+    added: "2026-12-04",
+  },
 ];

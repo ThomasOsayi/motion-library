@@ -32,6 +32,7 @@ const WING_OF: Record<string, WingId> = {
   hazel: "food",
   goblin: "shop",
   vennholt: "food",
+  tuned: "food",
 };
 
 export function wingOf(slug: string, category: string): WingId {
@@ -91,6 +92,7 @@ const SPINES: Record<string, Spine> = {
   hazel: { bg: "#e4a62f", ink: "#2b1a0e", font: "serif", band: "#8e1f2f" },
   goblin: { bg: "#6b3a1f", ink: "#7ee03a", font: "display", band: "#f6e3b4" },
   vennholt: { bg: "#da291c", ink: "#fffaf2", font: "cond", band: "#161515" },
+  tuned: { bg: "#c8102e", ink: "#f7f0e2", font: "serif", band: "#f2c230" },
 };
 
 export function spineOf(slug: string): Spine {
