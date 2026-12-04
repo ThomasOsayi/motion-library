@@ -1,6 +1,6 @@
 # Castell replica: image credits
 
-All photos from Unsplash (Unsplash License). The hero portrait was cut out from its studio background for this replica.
+All photos from Unsplash (Unsplash License). Third-party logos on suits, helmets and karts are blurred out. The hero portrait was cut out from its studio background for this replica.
 The helmet, liveries, signature, laurels, logos and product art are generated in code (three.js / SVG / canvas).
 
 | File | Photographer | Source |
