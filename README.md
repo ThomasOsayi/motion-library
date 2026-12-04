@@ -42,6 +42,11 @@ public/thumbs/<slug>.jpg     Index thumbnail
 | 09 | Calder Dental Atelier | aventuradentalarts.com | Next.js, GSAP ScrollTrigger, Lenis |
 | 10 | Mirabel | penelope-care.com | Next.js, GSAP ScrollTrigger, Lenis |
 | 11 | Nook 24 | grabandgo.pt | Next.js, GSAP ScrollTrigger, Lenis, SVG, Web Audio |
+| 12 | Forma Club | phive.pt | Next.js, GSAP ScrollTrigger, Lenis, SVG, Web Audio |
+| 13 | Brava Pizza | triplettapizza.com | Next.js, GSAP ScrollTrigger + Flip, Lenis, SVG |
+| 14 | Halberg Lowe | kuemmerlein.de | Next.js, GSAP ScrollTrigger, Lenis |
+| 15 | Alder Ridge School | overlake.org | Next.js, GSAP, Lenis, SVG, Web Audio |
+| 16 | Kova | jeton.com | Next.js, GSAP ScrollTrigger, Lenis, CSS/SVG |
 
 ## Testing tools
 
@@ -64,6 +69,8 @@ public/thumbs/<slug>.jpg     Index thumbnail
   bottom-left box). During heavy pinned sequences, nudge a full-screen layer each frame.
 - Create non-pinning ScrollTriggers after the pins above them (or trigger off the pin-spacer), otherwise
   their start and end positions ignore the pin spacing and colour or state changes fire in the wrong place.
+- Measure decorative shapes with offsetLeft/offsetTop, not getBoundingClientRect, when a reveal transform may be active at
+  measuring time. In StrictMode dev, guard async intro work with an `alive` flag and remove every listener.
 - Verify on real hardware (Windows laptop, Edge, touchpad) at 1910x1035 as well as headless at
   1280x800 and 390px. Log values at fine scroll steps; screenshots alone miss jumps.
 

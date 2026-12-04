@@ -7,7 +7,8 @@ Decision is one of: added, queued, rejected.
 Already in the library (never re-pick): forgeautomotive.co.uk (atelier), content.software (margin),
 igloo.inc (floe), vandanar.design (osayi), firstchair.app (homeroom), terminal-industries.com (dockline),
 brand.dropbox.com (kiteframe), era-residence.com (velaro), aventuradentalarts.com (calder), penelope-care.com (mirabel),
-grabandgo.pt (nook).
+grabandgo.pt (nook), phive.pt (forma), triplettapizza.com (brava), kuemmerlein.de (halberg), overlake.org (alder),
+jeton.com (kova).
 
 ## 2026-12-03
 
@@ -45,3 +46,24 @@ e-commerce and food. Each was opened live in headless Chromium at 1280x800 and 3
 | osmo.supply | Awwwards nominee | 4 | 3 | 2 | 4 | rejected | Dev resource platform; card fans and pill nav overlap margin, kiteframe and dockline. |
 | animejs.com | Site of the Month, May 2025 | 5 | 2 | 3 | 3 | rejected | Library site built around a 3D lens and an editor UI; little that a client site would reuse. |
 | cartier-waw-0225.dev.60fps.fr | Site of the Month, Aug 2025 | 4 | 2 | 3 | 2 | rejected | Headless capture stalled on a beige intro screen; heavy, bespoke luxury film. |
+
+## 2026-12-03 (third run, asked for 5 more)
+
+Same sourcing as the second run (awwwards.com still unreachable from here): published lists of Awwwards winners and
+nominees plus Awwwards and Webby search results, aimed at the moods still empty in the catalog: fitness, restaurants,
+professional services, education, fintech. Each opened live in headless Chromium at 1280x800 and 390x844.
+
+| Site | Award | C | R | N | P | Decision | Why |
+|---|---|---|---|---|---|---|---|
+| phive.pt | Awwwards Site of the Day; Webby 2026 Health & Wellness | 5 | 4 | 5 | 4 | added (forma) | Gym chain: rolling marquee type, sticker plaques, scattered photo stack, oval reveal, bottom pill nav. First fitness replica. |
+| triplettapizza.com | Awwwards Site of the Day; Webflow Awards | 5 | 5 | 5 | 4 | added (brava) | Neighbourhood pizzeria: mascot in a giant wordmark, location marquees, order-mode tabs, docking badge, endless page. First restaurant replica; mascot redrawn as original SVG. |
+| kuemmerlein.de | Awwwards nominee, Legal | 4 | 5 | 4 | 5 | added (halberg) | Law firm: notched cards with circles, sticky circle index, drifting team badges. Fits lawyers, accountants, consultants. |
+| overlake.org | Awwwards nominee, Education | 4 | 5 | 4 | 5 | added (alder) | Independent school: illustrated collage, count-up stats with mascot, arch carousel, drag strip, mega menu. First education replica. |
+| jeton.com | Awwwards nominee, Finance | 4 | 4 | 4 | 4 | added (kova) | Money app: scatter-gather cards round a sticky headline, coin-drop physics, wedge reveal. First fintech / app replica. |
+| paulfredrick.com | Awwwards nominee, eCommerce | 3 | 3 | 1 | 5 | rejected | Standard menswear store layout; nothing the catalog lacks beyond mirabel's cart. |
+| phamilypharma.com | Awwwards nominee | 4 | 3 | 3 | 4 | rejected | Playful illustrated B2B (hand drawings); narrow reuse, French-only. Possible single pattern later. |
+| abtc.com | Awwwards nominee, Finance | 3 | 2 | 2 | 5 | rejected | Corporate investor site, little motion. |
+| studionamma.com | Site of the Day 2026 | 4 | 2 | 2 | 4 | rejected | Agency portfolio with giant type; overlaps osayi. |
+| carlesfaus.com | Awwwards nominee, Architecture | 3 | 2 | 3 | 3 | rejected | Single-screen gated page in headless capture; could not be studied. |
+| victorfuruya.com | Site of the Day 2026 | 3 | 2 | 3 | 3 | rejected | Single-screen portfolio in headless capture. |
+| indigo-laboratory.it | Site of the Day 2026 | ? | ? | ? | 1 | rejected | Capture timed out twice; too heavy to run headless. |
