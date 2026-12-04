@@ -1231,4 +1231,21 @@ export const REPLICAS: Replica[] = [
     thumb: "/bosco/thumb.jpg",
     added: "2026-12-04",
   },
+  {
+    slug: "lookout",
+    name: "Lookout",
+    reference: "https://starpartysl.com/",
+    category: "Events / Community",
+    stack: ["Next.js", "Canvas 2D", "GSAP"],
+    techniques: [
+      "Live star chart on canvas from real star coordinates, sidereal time and a stereographic projection from the zenith",
+      "Constellation lines, magnitude-sized stars, the sun from a low-precision solar formula",
+      "Drag to turn the sky, slow drift, speed-up-time button",
+      "Day and night switch that inverts the whole page",
+      "Draggable retro windows with hard shadows",
+      "Ticking local clock and a what-am-I-looking-at panel listing the brightest stars up now",
+    ],
+    thumb: "/lookout/thumb.jpg",
+    added: "2026-12-04",
+  },
 ];
