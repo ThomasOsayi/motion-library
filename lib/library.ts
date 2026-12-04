@@ -762,4 +762,22 @@ export const REPLICAS: Replica[] = [
     thumb: "/ondina/thumb.jpg",
     added: "2026-12-04",
   },
+  {
+    slug: "anvl",
+    name: "Anvl",
+    reference: "https://ironflow.pro/",
+    category: "Sports & fitness / Coach templates",
+    stack: ["Next.js", "Three.js", "GSAP ScrollTrigger", "Lenis"],
+    techniques: [
+      "WebGL ingot with noise cracks that glow hotter as you scroll to forge it, with rising embers",
+      "Pinned hero that spins and lifts the bar away, then lands the headline",
+      "Sticky template cards that stack, darken and sink as the next one slides over",
+      "Browser and phone mockups with a ghost outline code number",
+      "3D field guide book that swings round on scroll",
+      "Pricing tiers with a glowing middle plan, mono labels throughout",
+      "Giant footer wordmark that heats from the bottom",
+    ],
+    thumb: "/anvl/thumb.jpg",
+    added: "2026-12-04",
+  },
 ];
