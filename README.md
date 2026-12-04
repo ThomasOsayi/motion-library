@@ -40,6 +40,8 @@ public/thumbs/<slug>.jpg     Index thumbnail
 | 07 | Kiteframe | brand.dropbox.com | Next.js, CSS transforms, SVG |
 | 08 | Velaro Residences | era-residence.com | Next.js, GSAP ScrollTrigger, Lenis |
 | 09 | Calder Dental Atelier | aventuradentalarts.com | Next.js, GSAP ScrollTrigger, Lenis |
+| 10 | Mirabel | penelope-care.com | Next.js, GSAP ScrollTrigger, Lenis |
+| 11 | Nook 24 | grabandgo.pt | Next.js, GSAP ScrollTrigger, Lenis, SVG, Web Audio |
 
 ## Testing tools
 
@@ -60,6 +62,8 @@ public/thumbs/<slug>.jpg     Index thumbnail
   `scale()` on filtered images, no `will-change` on many elements, bake brightness into images.
 - Some Windows GPU drivers mis-place Chromium's partial repaint region (stale pixels outside a
   bottom-left box). During heavy pinned sequences, nudge a full-screen layer each frame.
+- Create non-pinning ScrollTriggers after the pins above them (or trigger off the pin-spacer), otherwise
+  their start and end positions ignore the pin spacing and colour or state changes fire in the wrong place.
 - Verify on real hardware (Windows laptop, Edge, touchpad) at 1910x1035 as well as headless at
   1280x800 and 390px. Log values at fine scroll steps; screenshots alone miss jumps.
 

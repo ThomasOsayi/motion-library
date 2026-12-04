@@ -32,6 +32,7 @@ Fields: **Feel** = brand moods it suits. **Cost** = runtime weight (light / medi
 | hero-scroll-film | Pinned hero: a canvas film scrubbed by scroll (frame sequence or photos that push in and crossfade), hook for drawn overlays, next section covers it at half speed | B2B, logistics, industrial, automotive, any product story | light (one 2D canvas, redraws on change, DPR cap 1.5) | same, cover-fitted | `lib/patterns/scroll-film.ts` | dockline |
 | hero-arch-reveal | Deep-colour curtain with an arch-shaped window that rises and grows until the hero photo fills the screen (resized box, never clip-path tweens) | real estate, hotels, villas, spas, weddings, quiet luxury | light (one box resized per frame) | same, starts 40 to 50vw wide | `lib/patterns/arch-reveal.ts` | velaro |
 | hero-gate | Intro gate: tagline words blur in as the visitor scrolls, then Accept / Decline | luxury, exclusive, membership | light | same | `components/sites/atelier/Site.tsx` "Intro gate" | atelier |
+| hero-layer-zoom | Flat illustration split into registered depth layers (sky, houses, subject, foreground rail) that drift apart and push in on scroll, with an intro that settles from zoomed | illustrated brands, food, local shops, kids, tourism | light (transforms only) | same, scene re-cropped for portrait | `lib/patterns/layer-zoom.ts` + `components/sites/nook/art.tsx` | nook |
 
 ## Text
 
@@ -49,6 +50,8 @@ Fields: **Feel** = brand moods it suits. **Cost** = runtime weight (light / medi
 | text-curve | Words set along a rising semicircle section edge that fan out as you scroll | editorial, hospitality, real estate, wellness | light (text positions only) | larger second curve on phones | `lib/patterns/curve-text.tsx` | velaro |
 | text-agent-type | Blocks typed in by cursors with highlighter marks drawn as the caret passes | SaaS, writing tools, AI | medium | simplified | `margin/agents.ts` | margin |
 | text-split-tone | Heading changes colour exactly where it crosses a photo or panel edge: cloned into the overflow box, clone kept on the original's screen position every frame, so the box can widen or scroll freely | premium clinics, editorial, real estate, any split hero | light (2 rect reads per frame) | off (clone hidden) | `lib/patterns/split-tone.ts` (`makeSplitTone`) | calder hero + tech heading |
+| text-line-fill | Heading and paragraph split into visual lines; each line inks in from dim to full colour in turn with a text-clipped gradient, scrubbed by scroll, rebuilt on resize | editorial, beauty, statements, section intros | light | same | `lib/patterns/line-fill.ts` | mirabel |
+| text-tilt-lines | Big display lines swing through 3D as they cross the viewport: rise, fade in, turn around Y/Z/X from one side to the other; per-line mirror with data-tilt, onProgress hook for linked badges | playful, food, retail, bold brands | light (transforms only) | one-shot rise and flip | `lib/patterns/tilt-lines.ts` | nook |
 
 ## Scroll sections
 
@@ -69,6 +72,10 @@ Fields: **Feel** = brand moods it suits. **Cost** = runtime weight (light / medi
 | scroll-panels | Parallax panels with letter-stagger titles | galleries, collections | light | same | `atelier/Site.tsx` "Panels parallax" | atelier |
 | scroll-photo-stack | Sticky photo frame where each next photo rises from the bottom by resizing its overflow box (no clip-path), settles from a slight zoom and pushes the one below up; `onIndex` swaps titles and lists | clinics, studios, services, process | light | stacked cards | `lib/patterns/photo-stack.ts` (`makePhotoStack`) | calder services |
 | scroll-step-list | Numbered list slider: big rows scroll under a label line, active row solid and the rest dim, matching image crossfades, an 01 / 06 counter rolls; scrub with `set` or step with `go` | technology, features, process, menus | light | arrow carousel | `lib/patterns/step-list.ts` (`makeStepList`) | calder technology |
+| scroll-zipper-statement | Pinned sentence of words, pill chips and small SVG illustrations scrolls sideways; each part zips into place (even parts drop in tilted, odd parts rise in tilted, slight overshoot) | playful premium, beauty, food, family brands | light (transforms only) | parts stack in centred groups and fade in | `lib/patterns/zipper-statement.ts` + `components/sites/mirabel/Sections.tsx` "Statement" | mirabel |
+| scroll-fan-deck | Arched cards on one bottom pivot fan out like playing cards; pinned and scrubbed one card per 60vh with snapping; page background recolours per card | product lines, collections, series, menus | light | not pinned: swipe + dots | `lib/patterns/fan-deck.ts` (`makeFanDeck`, `pinFanDeck`, `bindFanDrag`) | mirabel |
+| scroll-skew-edges | Colour section whose top edge leans in as it arrives and bottom edge leans out as it leaves (two skewY bands, no clip-path), overlapping its neighbours | food, retail, franchises, playful brands | light | steeper angles | `lib/patterns/skew-edges.ts` | nook |
+| scroll-sticky-stage-steps | Sticky illustrated stage scrolls through panels (map, store with format and pack tabs and prices, day countdown while the store builds) beside a numbered step list | franchises, onboarding, how-it-works, pricing packs | light (SVG) | stage on top, active step below | `components/sites/nook/Sections.tsx` Steps | nook |
 
 ## Navigation and chrome
 
@@ -93,6 +100,7 @@ Fields: **Feel** = brand moods it suits. **Cost** = runtime weight (light / medi
 | ui-tile-hover-outline | Tile illustrations flip from solid shapes to white outlines on hover with small moves (quotes slide in, swatches swap, curve handles slide) | bright brands, indexes, category grids | light (SVG) | tap shows default | `components/sites/kiteframe/Tiles.tsx` | kiteframe |
 | ui-rotating-badge | Circular text badge logo that spins idly and speeds up with scroll velocity | hospitality, boutique brands, real estate, cafes | light | reads native scroll speed | `lib/patterns/rotating-badge.tsx` | velaro |
 | ui-cookie-card | Elegant cookie card with a script heading and Accept / Decline text links | any premium site | light | full width | `components/sites/velaro/Site.tsx` "cookie" + frame in `ui.tsx` | velaro |
+| ui-cart-store | In-memory cart store (add, setQty, remove, totals, free-shipping gap, onAdd event) with a React hook; wired to a header badge, a popover with qty steppers and a toast | any e-commerce or product landing page | light | popover full width | `lib/patterns/cart-store.ts` + `CartPanel` in `components/sites/mirabel/Sections.tsx` | mirabel |
 | ui-app-mock | Scaled interactive app mock with a demo cursor | SaaS landing pages | light | scaled | `components/sites/margin/Studio.tsx` | margin |
 
 ## Shared rules (from README "Lessons")
