@@ -1429,4 +1429,23 @@ export const REPLICAS: Replica[] = [
     thumb: "/amani/thumb.jpg",
     added: "2026-12-04",
   },
+  {
+    slug: "gravelwood",
+    name: "Gravelwood Weekend",
+    reference: "https://gravelleduparc.com/",
+    category: "Events / Gravel race festival",
+    stack: ["Next.js", "GSAP ScrollTrigger", "Lenis", "SVG"],
+    techniques: [
+      "Floating pill header with a separate menu square, rounded hero card with heavy rounded type and handwritten labels",
+      "Tilted film card from the hero that grows into a large framed player with year tabs",
+      "Statement that brightens word by word, stat cards tossed in with a springy tilt",
+      "Event cards that stack on scroll, chips and sold-out buttons",
+      "Rider polaroids drifting sideways, interactive course card with ride or run toggle, distance tabs, a drawn route, checkpoints, elevation profile and a countdown",
+      "Experience cards scattered on a contour-lined green field, joined by a dashed trail that draws as you scroll, with doodles",
+      "Weekend schedule inside a giant swelling circle with day tabs, sponsor tiers, volunteers, press slider, shop",
+      "Placeholder rider quotes over drifting photos and an arched PARTY IN THE BACK footer line",
+    ],
+    thumb: "/gravelwood/thumb.jpg",
+    added: "2026-12-04",
+  },
 ];

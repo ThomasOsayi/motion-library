@@ -111,6 +111,7 @@ public/<slug>/thumb.jpg      Index thumbnail (also the book cover)
 | 73 | Lumea Private Island | velaaprivateisland.com | Next.js, GSAP ScrollTrigger, Lenis |
 | 74 | Vesper Tattoo | sondertattoolondon.com | Next.js, GSAP ScrollTrigger, Lenis, SVG |
 | 75 | Amani River Collection | tengilemalamala.com | Next.js, GSAP ScrollTrigger, Lenis |
+| 76 | Gravelwood Weekend | gravelleduparc.com | Next.js, GSAP ScrollTrigger, Lenis, SVG |
 
 ## Testing tools
 
