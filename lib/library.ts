@@ -853,4 +853,22 @@ export const REPLICAS: Replica[] = [
     thumb: "/goblin/thumb.jpg",
     added: "2026-12-04",
   },
+  {
+    slug: "vennholt",
+    name: "Vennholt Kola",
+    reference: "https://www.letzkola.lu/en/",
+    category: "Food & drink / Local soda brand",
+    stack: ["Next.js", "GSAP ScrollTrigger", "Lenis", "SVG"],
+    techniques: [
+      "One scrubbed story timeline across a tall track on a sticky stage, with chapter counter, dot nav and progress line",
+      "Bottle drawn in SVG whose liquid, cap and label change per flavour",
+      "Red town and brewery silhouettes that rise and sink, with flying birds and drifting smoke",
+      "Recipe room with a self-drawing outline bottle and cycling ingredient chip",
+      "Five full-colour flavour panels that wipe in with giant outline words sliding past",
+      "Returnable bottle loop: a ring that draws and a mini bottle orbiting it",
+      "Polaroid finale, then a normal scroll about section and skyline footer",
+    ],
+    thumb: "/vennholt/thumb.jpg",
+    added: "2026-12-04",
+  },
 ];

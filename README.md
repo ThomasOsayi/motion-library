@@ -79,6 +79,7 @@ public/<slug>/thumb.jpg      Index thumbnail (also the book cover)
 | 41 | Northstead Realty | internestrealty.com | Next.js, GSAP ScrollTrigger, Lenis |
 | 42 | Hazel's Hives | nettiesbees.com | Next.js, GSAP ScrollTrigger, Lenis, SVG |
 | 43 | Goblin Sours | sour.gg | Next.js, GSAP ScrollTrigger, Lenis, SVG |
+| 44 | Vennholt Kola | letzkola.lu/en | Next.js, GSAP ScrollTrigger, Lenis, SVG |
 
 ## Testing tools
 
