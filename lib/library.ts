@@ -1621,4 +1621,21 @@ export const REPLICAS: Replica[] = [
     thumb: "/vitalo/thumb.jpg",
     added: "2026-12-04",
   },
+  {
+    slug: "kakaw",
+    name: "Kakaw Chocolat",
+    reference: "https://theobromachocolat.com/",
+    category: "Food / Chocolate shop",
+    stack: ["Next.js", "GSAP ScrollTrigger", "Lenis", "SVG"],
+    techniques: [
+      "Inset hero with a spinning try-this burst and chocolate drips that stretch down elastically from every edge",
+      "Two-tone statement brightening word by word with spinning colour blobs",
+      "Product section whose background colour follows the active tab, centred carousel slot with drawn packs",
+      "Pinned values card where the active word swaps the photo and the dripping tag",
+      "Best-seller cards with quantity buttons, lime phrase band and placeholder review marquee",
+      "Story photo opening out of a blurred bean field, bouncing offer words and a giant wordmark footer",
+    ],
+    thumb: "/kakaw/thumb.jpg",
+    added: "2026-12-04",
+  },
 ];

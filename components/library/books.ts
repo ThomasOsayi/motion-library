@@ -66,6 +66,7 @@ const WING_OF: Record<string, WingId> = {
   noravale: "soft",
   bellbird: "local",
   vitalo: "soft",
+  kakaw: "food",
 };
 
 export function wingOf(slug: string, category: string): WingId {
@@ -167,6 +168,7 @@ const SPINES: Record<string, Spine> = {
   noravale: { bg: "#f6f6f0", ink: "#474040", font: "serif", band: "#fdb022" },
   bellbird: { bg: "#415b41", ink: "#ffffff", font: "cond", band: "#91b536" },
   vitalo: { bg: "#1f2025", ink: "#ffffff", font: "sans", band: "#ff9500" },
+  kakaw: { bg: "#2f1b12", ink: "#fff4e3", font: "display", band: "#c2db6f" },
 };
 
 export function spineOf(slug: string): Spine {
