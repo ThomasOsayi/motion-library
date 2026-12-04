@@ -86,11 +86,15 @@ export const Bag = ({ style, className = "" }: { style?: CSSProperties; classNam
 
 export const Mask = ({ style, className = "" }: { style?: CSSProperties; className?: string }) => (
   <svg className={className} style={style} viewBox="0 0 220 90" aria-hidden="true">
-    <defs><linearGradient id="mask-g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#9a5cff" /><stop offset="1" stopColor="#5b1fbf" /></linearGradient></defs>
-    <path d="M8 30C30 10 70 6 110 22 150 6 190 10 212 30c-2 26-18 46-46 50-24 3-36-14-56-14S78 83 54 80C26 76 10 56 8 30Z" fill="url(#mask-g)" />
-    <ellipse cx="62" cy="42" rx="24" ry="13" fill="#000" opacity=".0" />
-    <path d="M38 42c6-10 18-14 30-12s20 8 20 14c-8 8-20 12-32 10S36 48 38 42Zm96 0c2-6 10-12 22-14s24 2 30 12c2 6-6 10-18 12s-26-2-34-10Z" fill="#1b0f2c" opacity=".55" />
-    <path d="M24 26c22-12 52-14 80-4" fill="none" stroke="#fff" strokeOpacity=".35" strokeWidth="4" strokeLinecap="round" />
+    <defs>
+      <linearGradient id="mask-g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#a874ff" /><stop offset=".55" stopColor="#7a3ef0" /><stop offset="1" stopColor="#4c16b0" /></linearGradient>
+      <radialGradient id="mask-h" cx=".5" cy=".2" r=".7"><stop offset="0" stopColor="#fff" stopOpacity=".55" /><stop offset="1" stopColor="#fff" stopOpacity="0" /></radialGradient>
+    </defs>
+    {/* evenodd: the eye holes are real holes, so the painted eyes show through */}
+    <path fillRule="evenodd" fill="url(#mask-g)" d="M6 34C26 12 70 8 110 24 150 8 194 12 214 34c-2 26-20 46-48 50-22 3-36-12-56-12S76 87 54 84C26 80 8 60 6 34Z M34 44c4-13 18-19 30-17 12 2 24 9 26 17-6 11-19 16-31 14S32 53 34 44Z M130 44c2-8 14-15 26-17 12-2 26 4 30 17 2 9-12 14-25 14s-27-3-31-14Z" />
+    <path fillRule="evenodd" fill="url(#mask-h)" d="M6 34C26 12 70 8 110 24 150 8 194 12 214 34c-6 6-40-10-104-2C46 22 12 40 6 34Z" />
+    <path d="M36 44c4-12 16-17 28-16M184 44c-4-12-16-17-28-16" fill="none" stroke="#2a0a66" strokeOpacity=".55" strokeWidth="3" strokeLinecap="round" />
+    <path d="M60 80c20 2 30-10 50-10s30 12 52 10" fill="none" stroke="#2a0a66" strokeOpacity=".35" strokeWidth="3" />
   </svg>
 );
 

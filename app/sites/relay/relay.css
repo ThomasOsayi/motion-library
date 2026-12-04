@@ -212,7 +212,7 @@ html.relay-locked, html.relay-locked body { overflow: hidden; }
 .relay .op__bg { inset: -3%; width: 106%; height: 106%; object-fit: cover; }
 .relay .op__sk { inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: 0; pointer-events: none; opacity: var(--sk, 0); }
 .relay .op__fig { z-index: 1; }
-.relay .op .pr-wrap, .relay .op .coins, .relay .pr-mask, .relay .pr-beanie, .relay .pr-cap, .relay .pr-sparcel { opacity: calc(1 - var(--sk, 0)); }
+.relay .op .pr-wrap, .relay .op .coins, .relay .pr-beanie, .relay .pr-cap, .relay .pr-sparcel { opacity: calc(1 - var(--sk, 0)); }
 .relay .op__fig .op__figsk { position: absolute; left: 0; top: 0; width: 100%; height: auto; opacity: var(--sk, 0); pointer-events: none; }
 .relay .op__bg { z-index: 0; }
 .relay .pr-wrap, .relay .op .coins, .relay .op .geo, .relay .op .devcode { z-index: 2; }
@@ -224,7 +224,7 @@ html.relay-locked, html.relay-locked body { overflow: hidden; }
 /* I squire */
 .relay .op--squire .op__bg { object-position: 30% 50%; }
 .relay .f-squire { right: -6vw; top: -1vh; width: min(104vh, 72vw); }
-.relay .pr-mask { left: 35.5%; top: 17%; width: 24%; transform: rotate(-4deg); filter: drop-shadow(0 6px 6px rgba(0,0,0,.35)); }
+.relay .pr-mask { left: 38.4%; top: 11.6%; width: 21.4%; transform: none; filter: drop-shadow(0 5px 4px rgba(20,0,50,.45)); }
 .relay .w-arm { left: -3vw; bottom: -6vh; width: min(36vh, 24vw); }
 .relay .w-arm svg { animation: rl-spin 40s linear infinite; transform-origin: 50% 40%; }
 .relay .w-lap { left: 10vw; bottom: -24vh; width: min(70vh, 44vw); transform-origin: 50% 100%; }
@@ -300,12 +300,12 @@ html.relay-locked, html.relay-locked body { overflow: hidden; }
 .relay .hs__static, .relay .hs__cv { position: absolute; inset: 0; width: 100%; height: 100%; }
 .relay .hs__static > * { position: absolute; }
 .relay .hs__sky, .relay .hs__land { inset: -4%; width: 108%; height: 108%; object-fit: cover; }
-.relay .hs__l { left: calc(50% - 32px - 0.997 * min(64vh, 42vw) * 641 / 634); top: calc(50.5% - .524 * min(64vh, 42vw)); width: calc(min(64vh, 42vw) * 641 / 634); }
-.relay .hs__r { left: calc(50% + 32px); top: calc(50.5% - .46 * min(50vw, 85vh) * 908 / 1300); width: min(50vw, 85vh); }
+.relay .hs__l { left: calc(47% - 32px - 0.997 * min(56vh, 37vw) * 641 / 634); top: calc(40% - .524 * min(56vh, 37vw)); width: calc(min(56vh, 37vw) * 641 / 634); }
+.relay .hs__r { left: calc(47% + 32px); top: calc(40% - .633 * min(52vw, 90vh) * 460 / 1200); width: min(52vw, 90vh); }
 .relay .hs__l img, .relay .hs__r img { width: 100%; height: auto; }
 .relay .hs__cup { left: 8%; top: 36%; width: 10%; transform: rotate(-10deg); position: absolute; }
 .relay .hs__deck { left: 0; top: 90%; width: 62%; transform: rotate(-24deg); position: absolute; }
-.relay .hs__bag { left: 50%; top: 24%; width: 15%; transform: rotate(7deg); position: absolute; }
+.relay .hs__bag { left: 58%; top: 56%; width: 12%; transform: rotate(7deg); position: absolute; }
 .relay .hs.gl-ready .hs__static { visibility: hidden; }
 .relay .hs:not(.gl-ready):not(.no-gl) .hs__static { opacity: 1; }
 .relay .hs__cv { pointer-events: none; }
@@ -765,8 +765,8 @@ html.relay-locked, html.relay-locked body { overflow: hidden; }
   .relay .f-finance { right: -14vw; width: 110vw; bottom: 0; } .relay .coins { right: 0; left: 0; width: 100vw; } .relay .w-fphone { right: auto; left: 8vw; }
   .relay .f-shipping { left: 30vw; width: 24vh; bottom: 16vh; }
   .relay .geo { left: -20vw; width: 140vw; } .relay .devcode { left: 20px; top: 14vh; font-size: 11px; }
-  .relay .hs__l { left: calc(50% - 1px - 0.997 * min(30vh, 66vw) * 641 / 634); top: calc(47% - .524 * min(30vh, 66vw)); width: calc(min(30vh, 66vw) * 641 / 634); }
-  .relay .hs__r { left: calc(50% + 1px); top: calc(47% - .46 * 82vw * 908 / 1300); width: 82vw; }
+  .relay .hs__l { left: calc(50% - 1px - 0.997 * min(30vh, 62vw) * 641 / 634); top: calc(47% - .524 * min(30vh, 62vw)); width: calc(min(30vh, 62vw) * 641 / 634); }
+  .relay .hs__r { left: calc(50% + 1px); top: calc(47% - .633 * 92vw * 460 / 1200); width: 92vw; }
 
   /* dashboards on a phone */
   .relay .d-brief .adm { height: 520px; } .relay .adm__side { display: none; }

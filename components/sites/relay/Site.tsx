@@ -155,19 +155,20 @@ export default function Site() {
     /* ---------- hero: WebGL collage that burns open into the first chapter ---------- */
     const hs = $("[data-hs]"), cv = $<HTMLCanvasElement>("[data-hs-cv]"), stat = $("[data-hs-static]");
     const firstOp = $(".ch--first [data-op]");
-    const HW = { l: [641, 634], r: [1300, 908] };
+    const HW = { l: [641, 634], r: [1200, 460] };
     const layout = (W: number, H: number, p: number, t: number) => {
       const d = W >= 1024;
       const close = smooth(0, 0.72, p);
       const gap = d ? lerp(64, 3, close) : lerp(40, 2, close);
-      const tipY = d ? H * 0.505 : H * 0.47;
-      const lh = d ? Math.min(H * 0.64, W * 0.42) : Math.min(H * 0.3, W * 0.66);
+      const tipY = d ? H * 0.4 : H * 0.47;
+      const tipX = d ? W * 0.47 : W * 0.5;
+      const lh = d ? Math.min(H * 0.56, W * 0.37) : Math.min(H * 0.3, W * 0.62);
       const lw = lh * HW.l[0] / HW.l[1];
-      const rw = d ? Math.min(W * 0.5, H * 0.85) : W * 0.82, rh = rw * HW.r[1] / HW.r[0];
-      const bob = Math.sin(t * 0.8) * 4;
-      const L = { x: W / 2 - gap / 2 - 0.997 * lw, y: tipY - 0.524 * lh + bob, w: lw, h: lh };
-      const Rr = { x: W / 2 + gap / 2, y: tipY - 0.46 * rh - bob * 0.6, w: rw, h: rh };
-      return { L, R: Rr, tip: { x: W / 2, y: tipY } };
+      const rw = d ? Math.min(W * 0.52, H * 0.9) : W * 0.92, rh = rw * HW.r[1] / HW.r[0];
+      const bob = Math.sin(t * 0.8) * 4 * (1 - smooth(0.45, 0.68, p));
+      const L = { x: tipX - gap / 2 - 0.997 * lw, y: tipY - 0.524 * lh + bob, w: lw, h: lh };
+      const Rr = { x: tipX + gap / 2 - 0.0025 * rw, y: tipY - 0.633 * rh - bob * 0.6, w: rw, h: rh };
+      return { L, R: Rr, tip: { x: tipX, y: tipY } };
     };
     const cover = (W: number, H: number, k: number, ar = 1.6) => { const w = Math.max(W * k, H * k * ar); const h = w / ar; return { x: (W - w) / 2, y: (H - h) / 2, w, h }; };
     let P = 0; // hero progress in viewport heights
@@ -187,7 +188,7 @@ export default function Site() {
           return { x: L.x + L.w * 0.0 + f * L.w * 0.06, y: L.y + L.h * 0.9 - pop * L.h * 0.12, w, h, rot: lerp(-0.42, -0.08, f) + pop * 0.5, sy: Math.cos(f * Math.PI * 2) * (1 - pop * 0.1) || 0.02 };
         } },
         { src: "/relay/hero-fig-r.webp", depth: 32, get: (W, H, t) => layout(W, H, P, t).R },
-        { src: bagC, depth: 38, get: (W, H, t) => { const Rr = layout(W, H, P, t).R; const s = Rr.w * 0.15; return { x: Rr.x + Rr.w * 0.5, y: Rr.y + Rr.h * 0.24, w: s, h: s * 170 / 150, rot: 0.12 + Math.sin(t * 1.3) * 0.06 }; } },
+        { src: bagC, depth: 38, get: (W, H, t) => { const Rr = layout(W, H, P, t).R; const s = Rr.w * 0.12; return { x: Rr.x + Rr.w * 0.58, y: Rr.y + Rr.h * 0.56, w: s, h: s * 170 / 150, rot: 0.12 + Math.sin(t * 1.3) * 0.06 }; } },
       ];
       let ready = 0;
       const tryStart = () => { if (++ready < 3) return; fx = layerDissolve(cv, layers, { dpr: 1.5, onReady: () => { hs.classList.add("gl-ready"); } }); if (!fx) hs.classList.add("no-gl"); else fx.start(); };

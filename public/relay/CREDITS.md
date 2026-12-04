@@ -8,8 +8,8 @@ files are edge-detected sketches generated from the same images.
 | File(s) | Source work | Licence | Link |
 |---|---|---|---|
 | hero-sky.jpg, hero-land.webp (graded, split into sky and land layers); online-bg.jpg, app-bg.jpg, finance-bg.jpg, shipping-bg.jpg, card-leaves.jpg (crops) | Hendrik Voogd, Italian Landscape with Umbrella Pines, 1807. Rijksmuseum SK-A-4688 | CC0 / public domain | https://commons.wikimedia.org/wiki/File:Italiaans_landschap_met_parasoldennen,_SK-A-4688.jpg |
-| hero-fig-l.webp | Guido Reni, Aurora (detail), 1612 to 1614. Casino dell'Aurora, Palazzo Pallavicini-Rospigliosi, Rome | Public domain | https://commons.wikimedia.org/wiki/File:Guido_Reni_-_L%27Aurora_di_Guido_Reni_nelle_arti_decorative.jpg |
-| hero-fig-r.webp, hand.webp | Michelangelo, The Creation of Adam (details), about 1511. Sistine Chapel | Public domain | https://commons.wikimedia.org/wiki/File:Michelangelo_-_Creation_of_Adam_(cropped).jpg |
+| hero-fig-l.webp (robes graded to cream white) | Guido Reni, Aurora (detail), 1612 to 1614. Casino dell'Aurora, Palazzo Pallavicini-Rospigliosi, Rome | Public domain | https://commons.wikimedia.org/wiki/File:Guido_Reni_-_L%27Aurora_di_Guido_Reni_nelle_arti_decorative.jpg |
+| hero-fig-r.webp (God alone, putti and mantle masked out, graded cooler), hand.webp | Michelangelo, The Creation of Adam (details), about 1511. Sistine Chapel | Public domain | https://commons.wikimedia.org/wiki/File:Michelangelo_-_Creation_of_Adam_(cropped).jpg |
 | squire-fig.webp (doublet recoloured purple) | Bronzino, Portrait of a Young Man, 1530s. The Met 29.100.16 | CC0 | https://www.metmuseum.org/art/collection/search/435802 |
 | agentic-fig.webp | Hans Holbein the Younger, Portrait of a Young Woman, about 1540 to 1545. The Met | CC0 | https://www.metmuseum.org/art/collection/search/436667 |
 | agentic-bg.jpg (window view), checkout-bg.jpg | Claude Lorrain, View of La Crescenza, 1648 to 1650. The Met | CC0 | https://www.metmuseum.org/art/collection/search/435909 |
