@@ -28,10 +28,33 @@ function Decor({ kind }: { kind: number }) {
   return <span className="dc dc-end" aria-hidden="true" />;
 }
 
+// spine width is fixed per book, so shelves can be packed before render
+const spineW = (b: { slug: string; name: string }) => Math.round(Math.min(78, Math.max(44, 34 + b.name.length * 2.4)) + rand(b.slug, 2) * 8);
+const GAP = 3;
+const DECOR = 110; // room kept on each shelf for a plant, globe or bookend
+
+type ShelfRow = { wing: WingId; part: number; parts: number; books: Book[] };
+
+// split one section into as few shelves as fit, then even them out
+function packWing(wing: WingId, list: Book[], cap: number): ShelfRow[] {
+  const total = list.reduce((t, b) => t + spineW(b) + GAP, 0);
+  const n = Math.max(1, Math.ceil(total / Math.max(200, cap - DECOR)));
+  const rows: ShelfRow[] = [];
+  const per = total / n;
+  let cur: Book[] = [], acc = 0;
+  list.forEach((b, i) => {
+    const w = spineW(b) + GAP;
+    if (cur.length && rows.length < n - 1 && acc + w / 2 > per * (rows.length + 1)) { rows.push({ wing, part: rows.length, parts: n, books: cur }); cur = []; }
+    cur.push(b); acc += w;
+    if (i === list.length - 1) rows.push({ wing, part: rows.length, parts: n, books: cur });
+  });
+  if (!rows.length) rows.push({ wing, part: 0, parts: 1, books: [] });
+  return rows.map((r) => ({ ...r, parts: rows.length }));
+}
+
 function BookSpine({ b, newest, onOpen, dim, idx }: { b: Book; newest: boolean; onOpen: (b: Book, el: HTMLElement) => void; dim: boolean; idx: number }) {
   const s = spineOf(b.slug);
-  const words = b.name.length;
-  const w = Math.round(Math.min(78, Math.max(44, 34 + words * 2.4)) + rand(b.slug, 2) * 8);
+  const w = spineW(b);
   const h = Math.round(80 + rand(b.slug, 3) * 18); // % of shelf height
   const lean = !dim && rand(b.slug, 4) > 0.88 ? -4 : 0;
   return (
@@ -58,28 +81,32 @@ function BookSpine({ b, newest, onOpen, dim, idx }: { b: Book; newest: boolean; 
   );
 }
 
-function Bay({ ids, side, books, dimmed, newest, onOpen }: { ids: WingId[]; side: "l" | "r"; books: Book[]; dimmed: Set<string>; newest: string; onOpen: (b: Book, el: HTMLElement) => void }) {
+function Bay({ rows, side, counts, dimmed, newest, onOpen, frame, cap }: { rows: ShelfRow[]; side: "l" | "r"; cap: number; counts: Record<string, number>; dimmed: Set<string>; newest: string; onOpen: (b: Book, el: HTMLElement) => void; frame?: string }) {
   return (
     <div className={`ml-bay ml-bay--${side}`}>
       <div className="ml-crown"><span>{side === "l" ? "Section I" : "Section II"}</span></div>
-      {ids.map((wid, si) => {
-        const list = books.filter((b) => b.wing === wid);
-        const wname = WINGS.find((w) => w.id === wid)!.name;
+      {rows.map((r, si) => {
+        const wname = WINGS.find((w) => w.id === r.wing)!.name;
+        const k = si + (side === "l" ? 0 : 2);
+        const used = r.books.reduce((t, b) => t + spineW(b) + GAP, 0) + DECOR;
+        const free = cap - used;
         return (
-          <div key={wid} className="ml-shelf">
+          <div key={`${r.wing}-${r.part}`} className="ml-shelf">
             <div className="ml-shelf__row">
-              {si % 2 === 0 && <Decor kind={(si + (side === "l" ? 0 : 2)) % 4} />}
-              {list.map((b, i) => <BookSpine key={b.slug} b={b} idx={i} newest={b.added === newest} onOpen={onOpen} dim={dimmed.has(b.slug)} />)}
+              {k % 2 === 0 && <Decor kind={k % 4} />}
+              {r.books.map((b, i) => <BookSpine key={b.slug} b={b} idx={i} newest={b.added === newest} onOpen={onOpen} dim={dimmed.has(b.slug)} />)}
               <Decor kind={4} />
-              {si % 2 === 1 && <Decor kind={(si + 1) % 4} />}
+              {k % 2 === 1 && <Decor kind={(k + 1) % 4} />}
+              {free > 170 && <Decor kind={k % 2 === 0 ? 1 : 3} />}
+              {free > 300 && <Decor kind={k % 2 === 0 ? 3 : 2} />}
             </div>
-            <div className="ml-plank"><span className="ml-plate">{wname} <small>{list.length}</small></span></div>
+            <div className="ml-plank"><span className="ml-plate">{wname} {r.part === 0 ? <small>{counts[r.wing]}</small> : <small>cont.</small>}</span></div>
           </div>
         );
       })}
-      {side === "r" && (
+      {frame !== undefined && (
         <div className="ml-shelf ml-shelf--decor">
-          <div className="ml-shelf__row"><Decor kind={2} /><Decor kind={1} /><span className="ml-frame"><img src={books[books.length - 1]?.thumb} alt="" /></span><Decor kind={0} /><Decor kind={3} /></div>
+          <div className="ml-shelf__row"><Decor kind={2} /><Decor kind={1} /><span className="ml-frame"><img src={frame} alt="" /></span><Decor kind={0} /><Decor kind={3} /></div>
           <div className="ml-plank"><span className="ml-plate">Reading corner</span></div>
         </div>
       )}
@@ -116,11 +143,40 @@ export default function Shelf({ replicas, patterns }: { replicas: Replica[]; pat
   const hits = books.filter(match).length;
   const dimmed = new Set(books.filter((b) => !match(b)).map((b) => b.slug));
 
-  // bays: wings split across two bookcases
-  const leftW: WingId[] = ["food", "local", "stay", "shop"], rightW: WingId[] = ["soft", "lux", "culture"];
+  // shelves: each section packs into as many shelves as the bay width needs,
+  // then sections split across the two bookcases so their heights match
+  const [cap, setCap] = useState(620);
+  const [cols, setCols] = useState(2);
+  const [packedReady, setPackedReady] = useState(false);
+  const counts = useMemo(() => Object.fromEntries(WINGS.map((w) => [w.id, books.filter((b) => b.wing === w.id).length])), [books]);
+  const packed = useMemo(() => WINGS.map((w) => packWing(w.id, books.filter((b) => b.wing === w.id), cap)), [books, cap]);
+  const [leftRows, rightRows] = useMemo(() => {
+    if (cols === 1) return [packed.flat(), [] as ShelfRow[]];
+    // fill the left case shelf by shelf, carry on in the right one (which also holds the reading corner)
+    const all = packed.flat();
+    const half = Math.ceil((all.length + 1) / 2);
+    return [all.slice(0, half), all.slice(half)];
+  }, [packed, cols]);
 
   useEffect(() => {
     try { if (localStorage.getItem("ml-motion") === "off") setMotion(false); } catch { /* storage blocked */ }
+  }, []);
+
+  // measure how much shelf a bay really has; phones keep one long swipeable shelf per section
+  useEffect(() => {
+    const room = root.current!.querySelector<HTMLElement>(".ml-room")!;
+    const measure = () => {
+      const w = room.clientWidth;
+      if (innerWidth <= 820) { setCols(1); setCap(100000); return; }
+      const two = innerWidth > 1100;
+      setCols(two ? 2 : 1);
+      const caseW = Math.min(two ? 1400 : 760, w);
+      const bayW = two ? (caseW - 26) / 2 : caseW;
+      setCap(Math.floor(bayW - 44 - 20 - 8));
+    };
+    measure(); setPackedReady(true);
+    const ro = new ResizeObserver(measure); ro.observe(room);
+    return () => ro.disconnect();
   }, []);
 
   useEffect(() => {
@@ -155,10 +211,6 @@ export default function Shelf({ replicas, patterns }: { replicas: Replica[]; pat
     const ctx = gsap.context(() => {
       if (RM) return;
       gsap.from(".ml-hero__k, .ml-hero h1 .ml-ln > span, .ml-hero__p, .ml-stats > *, .ml-desk", { yPercent: 40, autoAlpha: 0, duration: 1.2, stagger: 0.06, ease: "expo.out", delay: 0.1 });
-      // books slide onto their shelves the first time each shelf comes into view
-      gsap.utils.toArray<HTMLElement>(".ml-shelf").forEach((sh) => {
-        gsap.from(sh.querySelectorAll(".bk, .dc"), { z: 160, y: -30, autoAlpha: 0, duration: 1, stagger: 0.04, ease: "power3.out", scrollTrigger: { trigger: sh, start: "top 85%" } });
-      });
       gsap.from(".ml-drawer", { y: 30, autoAlpha: 0, duration: 0.9, stagger: 0.07, ease: "power3.out", scrollTrigger: { trigger: ".ml-cabinet", start: "top 80%" } });
       gsap.from(".ml-card-lib", { rotate: -8, y: 80, autoAlpha: 0, duration: 1.2, ease: "expo.out", scrollTrigger: { trigger: ".ml-foot", start: "top 85%" } });
     }, R);
@@ -179,6 +231,22 @@ export default function Shelf({ replicas, patterns }: { replicas: Replica[]; pat
     document.fonts?.ready.then(() => ScrollTrigger.refresh());
     return () => kills.forEach((k) => k());
   }, [motion]);
+
+  // books slide onto their shelves the first time each shelf comes into view;
+  // rebuilt whenever the shelves are repacked for a new width
+  useEffect(() => {
+    if (!packedReady) return;
+    const R = root.current!;
+    const RM = !motion || matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (RM) return;
+    const ctx = gsap.context(() => {
+      gsap.utils.toArray<HTMLElement>(".ml-shelf").forEach((sh) => {
+        gsap.from(sh.querySelectorAll(".bk, .dc"), { z: 160, y: -30, autoAlpha: 0, duration: 1, stagger: 0.04, ease: "power3.out", scrollTrigger: { trigger: sh, start: "top 85%", once: true } });
+      });
+    }, R);
+    ScrollTrigger.refresh();
+    return () => ctx.revert();
+  }, [packedReady, cap, cols, motion]);
 
   // catalog: photo preview of the demo replica follows the cursor over the index cards
   useEffect(() => {
@@ -282,8 +350,8 @@ export default function Shelf({ replicas, patterns }: { replicas: Replica[]; pat
         <section className="ml-stacks" id="stacks" aria-label="Bookshelves">
           <div className="ml-room">
             <div className="ml-case">
-              <Bay ids={leftW} side="l" books={books} dimmed={dimmed} newest={newest} onOpen={openBook} />
-              <Bay ids={rightW} side="r" books={books} dimmed={dimmed} newest={newest} onOpen={openBook} />
+              <Bay rows={leftRows} cap={cap} side="l" counts={counts} dimmed={dimmed} newest={newest} onOpen={openBook} frame={cols === 1 ? books[books.length - 1]?.thumb ?? "" : undefined} />
+              {cols === 2 && <Bay rows={rightRows} cap={cap} side="r" counts={counts} dimmed={dimmed} newest={newest} onOpen={openBook} frame={books[books.length - 1]?.thumb ?? ""} />}
             </div>
           </div>
           <div className="ml-lamp" aria-hidden="true" />
