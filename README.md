@@ -101,6 +101,7 @@ public/<slug>/thumb.jpg      Index thumbnail (also the book cover)
 | 63 | Neel | qissa.co.uk | Next.js, GSAP ScrollTrigger, Lenis, Canvas 2D |
 | 64 | Bosco Nero | ledeliziedeltartufo.com | Next.js, GSAP ScrollTrigger, Lenis |
 | 65 | Lookout | starpartysl.com | Next.js, Canvas 2D, GSAP |
+| 66 | Vecindad | coloniazacamil.com | Next.js, three.js, GSAP |
 
 ## Testing tools
 

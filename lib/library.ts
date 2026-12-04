@@ -1248,4 +1248,21 @@ export const REPLICAS: Replica[] = [
     thumb: "/lookout/thumb.jpg",
     added: "2026-12-04",
   },
+  {
+    slug: "vecindad",
+    name: "Vecindad",
+    reference: "https://coloniazacamil.com/",
+    category: "Culture / Documentary",
+    stack: ["Next.js", "three.js", "GSAP"],
+    techniques: [
+      "Title with a photo set into the line; on Discover the words part and the photo grows to fill the screen",
+      "Camera flight into a procedural three.js housing estate: slab blocks, painted end walls, instanced trees, people and cars on a ring road",
+      "Drag to orbit, wheel to zoom within limits",
+      "Day and night switch that relights the scene and lights the windows",
+      "Before-and-after toggle that fades the murals",
+      "Guided routes that fly the camera between stops with captions",
+    ],
+    thumb: "/vecindad/thumb.jpg",
+    added: "2026-12-04",
+  },
 ];
