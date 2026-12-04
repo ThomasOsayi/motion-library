@@ -8,7 +8,8 @@ Already in the library (never re-pick): forgeautomotive.co.uk (atelier), content
 igloo.inc (floe), vandanar.design (osayi), firstchair.app (homeroom), terminal-industries.com (dockline),
 brand.dropbox.com (kiteframe), era-residence.com (velaro), aventuradentalarts.com (calder), penelope-care.com (mirabel),
 grabandgo.pt (nook), phive.pt (forma), triplettapizza.com (brava), kuemmerlein.de (halberg), overlake.org (alder),
-jeton.com (kova).
+jeton.com (kova), flowfest.co.uk (brightside), oflyn.fr (umbra), bertani.net (volpe), icomat.co.uk (tessel),
+siena.film (arden).
 
 ## 2026-12-03
 
@@ -67,3 +68,27 @@ professional services, education, fintech. Each opened live in headless Chromium
 | carlesfaus.com | Awwwards nominee, Architecture | 3 | 2 | 3 | 3 | rejected | Single-screen gated page in headless capture; could not be studied. |
 | victorfuruya.com | Site of the Day 2026 | 3 | 2 | 3 | 3 | rejected | Single-screen portfolio in headless capture. |
 | indigo-laboratory.it | Site of the Day 2026 | ? | ? | ? | 1 | rejected | Capture timed out twice; too heavy to run headless. |
+
+## 2026-12-03 (fourth run, asked for 5 more)
+
+awwwards.com still refused connections from this cloud session (and the session has no browser that can reach Thomas's
+computer), so candidates again came from published winner lists and Awwwards search results, aimed at the remaining gaps:
+events, fashion, wine, engineering, arts and culture, coffee, barbers, spas.
+
+| Site | Award | C | R | N | P | Decision | Why |
+|---|---|---|---|---|---|---|---|
+| flowfest.co.uk | Awwwards Site of the Day, Jul 2025 | 5 | 5 | 5 | 5 | added (brightside) | Retro festival: rainbow stripes, sticker type, swipe photo stack, speaker cards, FAQ. First events replica. |
+| oflyn.fr | Awwwards Site of the Day | 5 | 4 | 5 | 4 | added (umbra) | Streetwear boutique: 3D gallery room hero, hover-story product cards, shrink-page bag drawer. First fashion store replica. |
+| bertani.net | Awwwards-listed winery | 4 | 4 | 5 | 4 | added (volpe) | Winery: horizontal scroll page, year countdown loader, ring cursor. First wine and first horizontal-scroll replica. |
+| icomat.co.uk | Awwwards nominee, Engineering | 5 | 4 | 4 | 4 | added (tessel) | Advanced manufacturing: metal-sheet hero, technical grid chrome, part with callouts. Deep tech mood the catalog lacked. |
+| siena.film | Site of the Month, Mar 2025 | 5 | 3 | 5 | 3 | added (arden) | Film foundation: WebGL film reel with lens and speed blur, sliced titles, ticket nav. First arts and culture replica (rejected in the second run only because its Enter gate blocked capture; this time the gate was clicked through). |
+| ceremonycoffee.com | Awwwards-listed | 3 | 3 | 2 | 5 | rejected | Standard Shopify coffee store behind a discount popup. |
+| escapecoffee.com | Awwwards-listed | ? | ? | ? | 1 | rejected | Returned Access Denied to headless Chromium. |
+| blindbarber.com | Awwwards-listed (10 year site) | 3 | 3 | 2 | 5 | rejected | Mostly a plain store now; little motion to take. |
+| aura-retreat.com | (guessed domain for "Aura the Urban Retreat") | - | - | - | - | rejected | Domain is now an unrelated casino listing; real site not found. |
+| permian.com | (guessed domain) | - | - | - | - | rejected | Unrelated corporate site, not the Awwwards entry. |
+| shopify.com/editions/winter2026 | Site of the Month, Feb 2026 | ? | 3 | 3 | 2 | queued | Capture timed out (very heavy); worth a retry with a longer timeout or from a real browser. |
+| gufram.it | Awwwards nominee | 4 | 2 | 3 | 3 | rejected | Furniture objects floating on white behind a cookie wall; homeroom covers furniture. |
+| monemvasiawinery.gr | Awwwards-listed | 3 | 3 | 2 | 3 | rejected | Age gate plus a layout close to volpe; one winery is enough. |
+| eclettica.bulgari.com | Site of the Day 2026 | ? | ? | ? | 1 | rejected | Access Denied to headless Chromium. |
+| hubtown.co.in | Site of the Day 2026 | ? | ? | ? | 1 | rejected | Capture timed out; real estate is covered by velaro. |

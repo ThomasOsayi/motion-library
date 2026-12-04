@@ -47,6 +47,11 @@ public/thumbs/<slug>.jpg     Index thumbnail
 | 14 | Halberg Lowe | kuemmerlein.de | Next.js, GSAP ScrollTrigger, Lenis |
 | 15 | Alder Ridge School | overlake.org | Next.js, GSAP, Lenis, SVG, Web Audio |
 | 16 | Kova | jeton.com | Next.js, GSAP ScrollTrigger, Lenis, CSS/SVG |
+| 17 | Brightside Fest | flowfest.co.uk | Next.js, GSAP ScrollTrigger, Lenis, SVG |
+| 18 | Umbra | oflyn.fr | Next.js, Three.js, GSAP ScrollTrigger, Lenis |
+| 19 | Casa Volpe | bertani.net | Next.js, GSAP ScrollTrigger, Lenis, SVG |
+| 20 | Tessel | icomat.co.uk | Next.js, Three.js, GSAP ScrollTrigger, Lenis |
+| 21 | Arden Film Foundation | siena.film | Next.js, Three.js, GSAP, Lenis, Web Audio |
 
 ## Testing tools
 
@@ -71,6 +76,8 @@ public/thumbs/<slug>.jpg     Index thumbnail
   their start and end positions ignore the pin spacing and colour or state changes fire in the wrong place.
 - Measure decorative shapes with offsetLeft/offsetTop, not getBoundingClientRect, when a reveal transform may be active at
   measuring time. In StrictMode dev, guard async intro work with an `alive` flag and remove every listener.
+- A `ScrollTrigger.create({ start: 0, end: "max", onUpdate })` used for a hide-on-scroll header can stop firing on phones
+  with Lenis running; use a plain scroll listener for header show/hide.
 - Verify on real hardware (Windows laptop, Edge, touchpad) at 1910x1035 as well as headless at
   1280x800 and 390px. Log values at fine scroll steps; screenshots alone miss jumps.
 
