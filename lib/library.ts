@@ -780,4 +780,22 @@ export const REPLICAS: Replica[] = [
     thumb: "/anvl/thumb.jpg",
     added: "2026-12-04",
   },
+  {
+    slug: "baseline",
+    name: "Baseline Method",
+    reference: "https://reconnectmethod.fr/",
+    category: "Local service / Personal trainer",
+    stack: ["Next.js", "GSAP ScrollTrigger", "Lenis", "SVG"],
+    techniques: [
+      "Monogram drawn as running-track lanes: one path stroked many times inside an SVG mask, drawn in on load",
+      "Black and white hero with right-aligned headline and a floating book pill that widens after the hero",
+      "Black bars that grow from the edge on scroll, credential columns with thick rules",
+      "Program index with giant ghost and colour names, photos that slide in as alternating bands",
+      "Three-step program quiz with a recommendation",
+      "Sticky four-stage process whose progress bars follow the steps",
+      "Word-by-word quote, sample review slider, prices, journal, booking widget with day picker, FAQ accordion",
+    ],
+    thumb: "/baseline/thumb.jpg",
+    added: "2026-12-04",
+  },
 ];

@@ -75,6 +75,7 @@ public/<slug>/thumb.jpg      Index thumbnail (also the book cover)
 | 37 | Voltbun | thunder-buns.com | Next.js, GSAP ScrollTrigger, Lenis, SVG |
 | 38 | Villa Ondina | hotelaurelia.online | Next.js, GSAP ScrollTrigger, Lenis |
 | 39 | Anvl | ironflow.pro | Next.js, Three.js, GSAP ScrollTrigger, Lenis |
+| 40 | Baseline Method | reconnectmethod.fr | Next.js, GSAP ScrollTrigger, Lenis, SVG |
 
 ## Testing tools
 

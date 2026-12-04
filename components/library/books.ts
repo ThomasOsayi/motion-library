@@ -27,6 +27,7 @@ const WING_OF: Record<string, WingId> = {
   voltbun: "food",
   ondina: "stay",
   anvl: "local",
+  baseline: "local",
 };
 
 export function wingOf(slug: string, category: string): WingId {
@@ -81,6 +82,7 @@ const SPINES: Record<string, Spine> = {
   voltbun: { bg: "#12220f", ink: "#cfea3d", font: "display", band: "#f3c6dd" },
   ondina: { bg: "#5a3a28", ink: "#e9d7b4", font: "display", band: "#c9a96e" },
   anvl: { bg: "#121211", ink: "#ff5b1f", font: "cond", band: "#ff5b1f" },
+  baseline: { bg: "#f3efe7", ink: "#12120f", font: "sans", band: "#17322a" },
 };
 
 export function spineOf(slug: string): Spine {
