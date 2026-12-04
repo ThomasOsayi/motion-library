@@ -9,7 +9,8 @@ igloo.inc (floe), vandanar.design (osayi), firstchair.app (homeroom), terminal-i
 brand.dropbox.com (kiteframe), era-residence.com (velaro), aventuradentalarts.com (calder), penelope-care.com (mirabel),
 grabandgo.pt (nook), phive.pt (forma), triplettapizza.com (brava), kuemmerlein.de (halberg), overlake.org (alder),
 jeton.com (kova), flowfest.co.uk (brightside), oflyn.fr (umbra), bertani.net (volpe), icomat.co.uk (tessel),
-siena.film (arden).
+siena.film (arden), santionispirits.com (vellara), floema.com (lindgren), getty.edu/tracingart (halvorsen),
+shopify.com/editions/winter2026 (relay), cartier-waw-0225.dev.60fps.fr (orrery).
 
 ## 2026-12-03
 
@@ -92,3 +93,18 @@ events, fashion, wine, engineering, arts and culture, coffee, barbers, spas.
 | monemvasiawinery.gr | Awwwards-listed | 3 | 3 | 2 | 3 | rejected | Age gate plus a layout close to volpe; one winery is enough. |
 | eclettica.bulgari.com | Site of the Day 2026 | ? | ? | ? | 1 | rejected | Access Denied to headless Chromium. |
 | hubtown.co.in | Site of the Day 2026 | ? | ? | ? | 1 | rejected | Capture timed out; real estate is covered by velaro. |
+
+## 2026-12-03 (fifth run, asked for 5 more)
+
+Still no browser on Thomas's computer from this cloud session (it was started by the scheduled task) and awwwards.com
+is blocked here. New searches turned up no further verifiable winners, so this run took the Awwwards Sites of the Month
+(true Site of the Year nominees) that were not built yet, including ones earlier runs set aside, now pushed through with
+longer capture timeouts and gate handling.
+
+| Site | Award | C | R | N | P | Decision | Why |
+|---|---|---|---|---|---|---|---|
+| santionispirits.com | Site of the Month, Oct 2026 | 5 | 3 | 5 | 3 | added (vellara) | Spirits: age gate, comic-panel story, generated 3D bottle and coupe with hold & pour. First drinks replica (was queued in the first run). |
+| floema.com | Site of the Month, May 2026 | 5 | 4 | 5 | 4 | added (lindgren) | Furniture: products drifting down a 3D line, gooey pill nav, reveal stack. Earlier rejected as overlapping homeroom; the drift tunnel is distinct enough. |
+| getty.edu/tracingart | Site of the Month, Jul 2025 | 5 | 3 | 5 | 3 | added (halvorsen) | Museum scrolly story with a floating 3D gallery, bust and data view. Public-domain paintings only. |
+| shopify.com/editions/winter2026 | Site of the Month, Feb 2026 | 5 | 4 | 4 | 3 | added (relay) | Product launch: golden-ratio frame, chapter rail, torn edges, product UI mockups, word orbit. Met Open Access CC0 art. |
+| cartier-waw-0225.dev.60fps.fr | Site of the Month, Aug 2025 | 5 | 3 | 5 | 3 | added (orrery) | Luxury watch launch: generated 3D watch and rooms, one-gesture chapters. No Cartier names, designs or shapes used. |

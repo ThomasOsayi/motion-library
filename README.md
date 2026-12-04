@@ -52,6 +52,11 @@ public/thumbs/<slug>.jpg     Index thumbnail
 | 19 | Casa Volpe | bertani.net | Next.js, GSAP ScrollTrigger, Lenis, SVG |
 | 20 | Tessel | icomat.co.uk | Next.js, Three.js, GSAP ScrollTrigger, Lenis |
 | 21 | Arden Film Foundation | siena.film | Next.js, Three.js, GSAP, Lenis, Web Audio |
+| 22 | Vellara | santionispirits.com | Next.js, Three.js, GSAP ScrollTrigger, Lenis |
+| 23 | Lindgren Studio | floema.com | Next.js, Three.js, GSAP ScrollTrigger, Lenis |
+| 24 | Halvorsen Museum | getty.edu/tracingart | Next.js, Three.js, GSAP, Lenis |
+| 25 | Relay Editions | shopify.com/editions/winter2026 | Next.js, GSAP ScrollTrigger, Lenis, Canvas 2D |
+| 26 | Maison Orrery | cartier-waw-0225.dev.60fps.fr | Next.js, Three.js, GSAP, Lenis |
 
 ## Testing tools
 
@@ -78,6 +83,8 @@ public/thumbs/<slug>.jpg     Index thumbnail
   measuring time. In StrictMode dev, guard async intro work with an `alive` flag and remove every listener.
 - A `ScrollTrigger.create({ start: 0, end: "max", onUpdate })` used for a hide-on-scroll header can stop firing on phones
   with Lenis running; use a plain scroll listener for header show/hide.
+- Heavy references can take 5 to 50 s per headless screenshot (SwiftShader): run captures in the background with long
+  timeouts and blocked video; Wikimedia Commons rate-limits through the proxy, so retry slowly.
 - Verify on real hardware (Windows laptop, Edge, touchpad) at 1910x1035 as well as headless at
   1280x800 and 390px. Log values at fine scroll steps; screenshots alone miss jumps.
 
