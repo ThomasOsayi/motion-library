@@ -152,3 +152,28 @@ clinic, a loud DTC product brand, short-stay rentals and a tattoo or beauty stud
 | blanchettesoho.co.uk | Awwwards-listed | 4 | 3 | 3 | 4 | rejected | Illustration-led restaurant; Délice covers the client type better. |
 | agrumeafarm.it, grail-app.com, huxleysaga.com | Site of the Day | 5 | 2 | 4 | 2 | rejected | Heavy Three.js storytelling. |
 | garcy.studio, auge-xp.com, two26-studio | Site of the Day | 4 | 2 | 3 | 4 | rejected | Agency portfolios, little client reuse. |
+
+## 2026-12-04 (eighth run, Thomas asked for 10 more alongside the scheduled task's 10)
+
+Picked from recent Sites of the Day and nominees on the category pages (restaurant-hotel, health, sports,
+food-drink, real-estate, e-commerce), so it does not overlap the scheduled run working through Sites of the
+Year and Sites of the Month. Claimed up front so parallel runs skip them. Scores: craft, reusability, novelty, practicality.
+
+| Site | Source | Craft | Reuse | Novelty | Practical | Decision | Why |
+|---|---|---|---|---|---|---|---|
+| thunder-buns.com | Nominee, Nov 2026 (restaurant) | 4 | 5 | 4 | 5 | building | Loud burger joint: zigzag lightning, sticker buttons, order marquee. First fast-casual restaurant. |
+| hotelaurelia.online | Honorable Mention, Sep 2026 | 4 | 4 | 4 | 4 | building | Boutique hotel: video hero with script title, season switch, sound toggle. |
+| ironflow.pro | Nominee, Nov 2026 (sports) | 4 | 4 | 5 | 3 | building | Coach website templates: 3D forged ingot hero, stacked template cards with prices. |
+| reconnectmethod.fr | Nominee, Nov 2026 (sports) | 4 | 5 | 4 | 5 | building | Local personal trainer: striped monogram, booking CTA, offer cards. |
+| internestrealty.com | Nominee, Nov 2026 (real estate) | 4 | 5 | 3 | 4 | building | Real estate agency. Fills the property gap. |
+| nettiesbees.com | Nominee, Nov 2026 (food-drink) | 4 | 5 | 4 | 5 | building | Local honey farm shop: editorial serif, hidden-cell game, honey pour. |
+| sour.gg | Nominee, Nov 2026 (e-commerce) | 4 | 4 | 5 | 4 | building | Maximalist candy store: flavor carousel, trading-card products, build a box. |
+| letzkola.lu | Nominee, Nov 2026 (food-drink) | 4 | 4 | 4 | 4 | building | Local soda brand: dot-nav chapter story with illustrated scenes around one bottle. |
+| dialedcoffee.com | Nominee, Nov 2026 (food-drink) | 4 | 4 | 4 | 4 | building | Canned coffee: flying can and receipts across scroll, giant type. |
+| breakpoint-club.com | Nominee, Nov 2026 (sports) | 5 | 5 | 4 | 4 | building | Tennis club: video hero with condensed type, scattered coach photo field, booking. |
+
+Also looked at and passed on today: matchayama.com (thin page), nitehawk.co (generic SaaS), hotel6000.ch
+(under construction), vineyard.co.za (overlaps aurelia), ccopadel.com (standard store), citadelgroup.org and
+cooverlaw.com (template-grade), serifhealth.com (plain SaaS), santalarch.com (did not render headless),
+wearebulletproof.com (overlaps osayi), stonegroovespirits.com (age gate over a thin page), feelreformed.com
+(standard store), seeingdouble.beer (one-screen teaser), laliste.com (guide, low reuse), dcspaces.co.uk (did not render).
