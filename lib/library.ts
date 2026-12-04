@@ -1354,4 +1354,23 @@ export const REPLICAS: Replica[] = [
     thumb: "/verity/thumb.jpg",
     added: "2026-12-04",
   },
+  {
+    slug: "solano",
+    name: "Solano",
+    reference: "https://terrenohotel.com/",
+    category: "Hospitality / Neighbourhood hotel",
+    stack: ["Next.js", "GSAP ScrollTrigger", "Lenis", "SVG"],
+    techniques: [
+      "Whole page changes colour (lime, red, wine) as each section reaches the middle of the screen, header ink follows",
+      "Script wordmark header with a Book Now badge that rolls in and spins its text after the hero",
+      "Framed hero with a condensed headline rising word by word over a booking bar",
+      "Floating photo, cup and napkin drifting at different speeds around a centred intro",
+      "Room grid where alternate columns lag as they rise",
+      "Ring of text turning with scroll around a shuffling stack of photo prints",
+      "Pinned run: each photo wipes up over the last while the copy swaps and a progress line fills",
+      "Barrio collage drifting sideways under a tilted script title, giant script footer wordmark",
+    ],
+    thumb: "/solano/thumb.jpg",
+    added: "2026-12-04",
+  },
 ];
