@@ -1,0 +1,418 @@
+/* Arden Film Foundation (replica 21, reference siena.film). Every rule is scoped under .arden. */
+
+.arden {
+  --cream: #faf7ef;
+  --ink: #000;
+  --fill: #d6d3cc;
+  --out: cubic-bezier(0.19, 1, 0.22, 1);
+  --quint: cubic-bezier(0.23, 1, 0.32, 1);
+  --fw: 1158px;
+  --fh: 584px;
+  --fr: 30px;
+  --u: calc(var(--fw) / 1158);
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  background: var(--ink);
+  color: var(--cream);
+  font-family: var(--ar-sans), Arial, sans-serif;
+  font-size: 16px;
+  line-height: 1.3;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-font-smoothing: antialiased;
+}
+.arden *, .arden *::before, .arden *::after { box-sizing: border-box; }
+.arden button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; text-align: inherit; }
+.arden a { color: inherit; text-decoration: none; }
+.arden p, .arden h2, .arden h3, .arden ul, .arden dl, .arden dd { margin: 0; padding: 0; }
+.arden ul { list-style: none; }
+.arden .ar-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+.arden button:focus-visible, .arden a:focus-visible { outline: 1px dashed currentColor; outline-offset: 3px; }
+
+/* display face: an extended grotesk standing in for the reference's Neue Brucke */
+.arden .ar-title, .arden .ar-award_y, .arden .ar-award_h, .arden .ar-notes_t, .arden .ar-info, .arden .ar-btn_t,
+.arden .tk-title, .arden .tk-info, .arden .tk-row_t, .arden .tk-link, .arden .tk-legal, .arden .tk-copy,
+.arden .cs-title, .arden .cs-card h3, .arden .ar-logo_s {
+  font-family: var(--ar-sans), Arial, sans-serif;
+  font-stretch: 80%;
+  font-weight: 500;
+  text-transform: uppercase;
+}
+.arden .ar-logo_s { font-stretch: 112%; }
+
+/* ---------- WebGL layer + reel overlays ---------- */
+.arden .ar-gl { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.arden .ar-roll { position: absolute; inset: 0; pointer-events: none; z-index: 2; }
+.arden .ar-item {
+  position: absolute; left: 50%; top: 50%;
+  width: var(--fw); height: var(--fh);
+  margin: calc(var(--fh) / -2) 0 0 calc(var(--fw) / -2);
+  visibility: hidden;
+}
+.arden .ar-frame { position: absolute; inset: 0; overflow: hidden; border-radius: var(--fr); }
+.arden .ar-still { display: none; }
+.arden .ar-content {
+  position: absolute; inset: 0;
+  display: flex; justify-content: space-between;
+  padding: calc(82 * var(--u)) calc(44 * var(--u)) calc(30 * var(--u)) calc(61 * var(--u));
+}
+.arden .ar-content button, .arden .ar-content a { pointer-events: auto; }
+.arden .ar-col--l { width: calc(363 * var(--u)); display: flex; flex-direction: column; justify-content: space-between; }
+.arden .ar-col--r { width: calc(186 * var(--u)); display: flex; flex-direction: column; justify-content: space-between; align-items: center; text-align: center; }
+
+.arden .ar-award { align-self: flex-start; width: calc(112 * var(--u)); text-align: center; }
+.arden .ar-award_y { font-size: calc(32 * var(--u)); line-height: 0.9; }
+.arden .ar-award_h { font-size: calc(16.8 * var(--u)); line-height: 0.945; margin-top: calc(9 * var(--u)); }
+.arden .ar-wreath { display: block; width: calc(99 * var(--u)); margin: calc(14 * var(--u)) auto 0; color: var(--cream); }
+
+.arden .ar-head { text-align: center; }
+.arden .ar-eyeb {
+  font-family: var(--ar-serif), serif; font-size: calc(9.6 * var(--u)); letter-spacing: 0.3em; text-transform: uppercase;
+  line-height: 1.33; margin-bottom: calc(24 * var(--u));
+}
+.arden .ar-title {
+  font-size: calc(89.6 * var(--u)); line-height: 0.77; letter-spacing: -0.03em;
+  font-weight: 500; margin: 0;
+}
+.arden .ar-title_l { display: block; }
+.arden .ar-info { margin-top: calc(26 * var(--u)); font-size: calc(16.8 * var(--u)); line-height: 0.8; }
+.arden .ar-info > div {
+  display: grid; grid-template-columns: 1fr 1fr; height: calc(14 * var(--u));
+  border-top: 1px solid var(--cream); align-items: center;
+}
+.arden .ar-info > div:last-child { border-bottom: 1px solid var(--cream); }
+.arden .ar-info dt, .arden .ar-info dd { white-space: nowrap; transform: translateY(8%); }
+
+.arden .ar-notes { display: flex; flex-direction: column; gap: calc(34 * var(--u)); }
+.arden .ar-perf { display: flex; gap: calc(8 * var(--u)); justify-content: center; }
+.arden .ar-perf i { width: calc(12 * var(--u)); height: calc(9 * var(--u)); border-radius: 2px; background: var(--cream); }
+.arden .ar-notes_l {
+  font-family: var(--ar-serif), serif; font-size: calc(9.6 * var(--u)); letter-spacing: 0.35em; text-transform: uppercase;
+  line-height: 1; margin: calc(20 * var(--u)) 0 calc(14 * var(--u));
+}
+.arden .ar-notes_t { font-size: calc(19.2 * var(--u)); line-height: 0.9; font-weight: 500; }
+
+/* ---------- split button (Explore / Enter / Close) ---------- */
+.arden .ar-btn { display: inline-flex; height: 44px; position: relative; color: var(--cream); }
+.arden .ar-btn_l, .arden .ar-btn_r { border: 1px solid currentColor; border-radius: 4px; position: relative; overflow: hidden; display: grid; place-items: center; }
+.arden .ar-btn_l { padding: 0 22px; min-width: 93px; }
+.arden .ar-btn_l::before {
+  content: ""; position: absolute; inset: 0; background: currentColor; opacity: 0.14;
+  transform: scaleY(0); transform-origin: bottom; transition: transform 1.1s var(--quint);
+}
+.arden .ar-btn_t { font-size: 12px; line-height: 0.9; letter-spacing: 1.8px; position: relative; }
+.arden .ar-btn_r { width: 42px; margin-left: -1px; border-left-style: dashed; }
+.arden .ar-btn_a { position: absolute; inset: 0; display: grid; place-items: center; transition: transform 0.8s var(--out); }
+.arden .ar-btn_a--2 { transform: translateX(-130%); }
+@media (hover: hover) {
+  .arden .ar-btn:hover .ar-btn_l::before { transform: scaleY(1); }
+  .arden .ar-btn:hover .ar-btn_a { transform: translateX(130%); }
+  .arden .ar-btn:hover .ar-btn_a--2 { transform: translateX(0); }
+}
+.arden .ar-btn--sm { height: 35px; }
+.arden .ar-btn--sm .ar-btn_l { min-width: 74px; padding: 0 14px; }
+.arden .ar-btn--sm .ar-btn_r { width: 34px; }
+.arden .ar-btn--dark { color: var(--ink); }
+
+/* ---------- logo ---------- */
+.arden .ar-logo { display: inline-flex; flex-direction: column; align-items: center; line-height: 1; }
+.arden .ar-logo_w {
+  font-family: var(--ar-mark), Impact, sans-serif; font-weight: 800; font-variation-settings: "opsz" 72;
+  font-size: 47px; line-height: 0.8; letter-spacing: -0.005em; text-transform: uppercase; display: block;
+}
+.arden .ar-logo_s { font-size: 5.6px; letter-spacing: 0.62em; margin-top: 5px; padding-left: 0.62em; font-weight: 400; white-space: nowrap; }
+.arden .ar-logo--xl .ar-logo_w { font-size: 168px; }
+.arden .ar-logo--xl .ar-logo_s { font-size: 11.5px; margin-top: 16px; letter-spacing: 0.9em; padding-left: 0.9em; }
+
+/* ---------- nav ---------- */
+.arden .ar-nav { position: absolute; inset: 0 0 auto 0; z-index: 45; pointer-events: none; }
+.arden .ar-nav_logo { position: absolute; left: 34px; top: 32px; pointer-events: auto; }
+.arden .is-case .ar-nav_logo, .arden.is-case .ar-nav_logo { color: var(--cream); }
+
+/* the ticket */
+.arden .tk { position: absolute; right: 34px; top: 32px; width: 341px; color: var(--ink); pointer-events: auto; }
+.arden .tk-top { position: relative; display: flex; height: 103px; }
+.arden .tk-main { width: 237px; background: var(--cream); display: flex; flex-direction: column; }
+.arden .tk-film { flex: 1; display: flex; align-items: center; gap: 11px; padding: 0 16px 0 12px; }
+.arden .tk-thumb { width: 38px; height: 38px; border-radius: 3px; overflow: hidden; flex: none; }
+.arden .tk-thumb > span, .arden .tk-thumb [data-tk-thumb] { display: block; width: 100%; height: 100%; }
+.arden .tk-thumb [data-tk-thumb] { background: center / cover no-repeat; }
+.arden .tk-title { flex: 1; overflow: hidden; font-size: 20px; line-height: 0.9; height: 36px; display: flex; align-items: center; }
+.arden .tk-title > span, .arden .tk-title_in { display: block; }
+.arden .tk-chev { flex: none; overflow: hidden; display: grid; }
+.arden .tk-chev svg { transition: transform 0.8s var(--out); }
+.arden .tk-info {
+  height: 24px; display: grid; grid-template-columns: 100px 58px 1fr; position: relative;
+  font-size: 7.2px; letter-spacing: 2px; line-height: 1;
+}
+.arden .tk-info::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 1px; background: var(--ink); transform-origin: left; transition: transform 1.1s var(--out); }
+.arden .tk-cell { display: grid; place-items: center; overflow: hidden; border-right: 1px solid var(--ink); }
+.arden .tk-cell:last-child { border-right: 0; }
+.arden .tk-cell > span, .arden .tk-cell > span > span { display: block; }
+.arden .tk-burger { width: 104px; background: var(--cream); position: relative; }
+.arden .tk-burger i {
+  position: absolute; left: 50%; top: 50%; width: 42px; height: 1.5px; margin: -0.75px 0 0 -21px; background: var(--ink);
+  transition: transform 1.1s var(--out);
+}
+.arden .tk-burger i:nth-child(1) { transform: translateY(-5px); }
+.arden .tk-burger i:nth-child(3) { transform: translateY(5px); }
+.arden .tk-perf { position: absolute; left: 237px; top: 6px; bottom: 6px; border-left: 1px dashed var(--ink); pointer-events: none; }
+.arden .tk-top::after {
+  content: ""; position: absolute; left: 0; right: 0; bottom: 0; border-bottom: 1px dashed var(--ink);
+  transform: scaleX(0); transform-origin: left; transition: transform 1.1s var(--out); pointer-events: none;
+}
+.arden .tk-dot { position: absolute; width: 12px; height: 12px; margin: -6px 0 0 -6px; border-radius: 50%; background: var(--ink); pointer-events: none; z-index: 2; }
+.arden .tk-dot--tl { left: 0; top: 0; } .arden .tk-dot--tm { left: 237px; top: 0; } .arden .tk-dot--tr { left: 100%; top: 0; }
+.arden .tk-dot--bl { left: 0; top: 100%; } .arden .tk-dot--bm { left: 237px; top: 100%; } .arden .tk-dot--br { left: 100%; top: 100%; }
+
+.arden .tk-panel { display: grid; grid-template-rows: 0fr; transition: grid-template-rows 0.9s var(--out); }
+.arden .tk-panel_in { overflow: hidden; min-height: 0; }
+.arden .tk-panel--films { width: 237px; }
+.arden .tk-panel--menu { width: 341px; margin-top: 0; }
+.arden.is-small .tk-panel--films, .arden.is-main .tk-panel--menu { grid-template-rows: 1fr; }
+.arden.is-small .tk-chev svg { transform: rotate(180deg); }
+
+.arden .tk-films { background: var(--cream); }
+.arden .tk-row {
+  display: flex; align-items: center; gap: 12px; width: 100%; height: 43px; padding: 0 12px 0 14px; position: relative;
+  border-top: 1px dashed rgba(0, 0, 0, 0.4);
+}
+.arden .tk-row::before {
+  content: ""; position: absolute; inset: 0; background: var(--fill); transform: scaleY(0); transform-origin: bottom;
+  transition: transform 1.1s var(--quint);
+}
+.arden .tk-row > * { position: relative; }
+.arden .tk-row_th { width: 16px; height: 16px; border-radius: 2px; background: center / cover no-repeat; flex: none; }
+.arden .tk-row_t { font-size: 12.8px; line-height: 0.9; }
+.arden .tk-row_dot { margin-left: auto; width: 5px; height: 5px; border-radius: 50%; background: var(--ink); opacity: 0; }
+.arden .tk-row.is-current .tk-row_dot { opacity: 1; }
+.arden .tk-row_a {
+  position: absolute !important; right: 12px; top: 50%; width: 24px; height: 24px; margin-top: -12px;
+  border: 1px dashed var(--ink); border-radius: 3px; display: grid; place-items: center; opacity: 0; transition: opacity 0.4s;
+}
+.arden .tk-row_a svg { width: 10px; }
+@media (hover: hover) {
+  .arden .tk-row:hover::before { transform: scaleY(1); }
+  .arden .tk-row:hover .tk-row_a { opacity: 1; }
+  .arden .tk-row:hover .tk-row_dot { opacity: 0; }
+}
+
+.arden .tk-menu { background: var(--cream); }
+.arden .tk-links { display: flex; flex-direction: column; gap: 6px; padding: 24px 22px 26px; }
+.arden .tk-link { display: flex; align-items: baseline; gap: 9px; font-size: 32px; line-height: 0.9; }
+.arden .tk-link_n { font-size: 10px; opacity: 0.5; font-stretch: 100%; }
+.arden .tk-legal { display: flex; justify-content: space-between; padding: 18px 26px; border-top: 1px dashed rgba(0, 0, 0, 0.45); font-size: 11px; letter-spacing: 1.12px; opacity: 0.65; font-weight: 400; }
+.arden .tk-social { display: flex; align-items: center; gap: 18px; padding: 16px 22px; border-top: 1px dashed rgba(0, 0, 0, 0.45); }
+.arden .tk-sound { margin-left: auto; font-size: 9px; letter-spacing: 0.18em; text-transform: uppercase; opacity: 0.6; }
+.arden .tk-copy { padding: 14px 22px 4px; border-top: 1px dashed rgba(0, 0, 0, 0.45); font-size: 9.6px; letter-spacing: 1.2px; opacity: 0.55; font-weight: 400; }
+.arden .tk-note { padding: 4px 22px 18px; font-size: 8.5px; line-height: 1.35; opacity: 0.55; }
+
+/* main menu open: the ticket's film face drops away, the menu rises in */
+.arden .tk [data-y] { overflow: hidden; }
+.arden .tk [data-y] > * { transition: translate 1.1s var(--out); }
+.arden.is-main .tk [data-y] > * { translate: 0 130%; }
+.arden.is-main .tk .tk-cell[data-y] > span { translate: 0 28px; }
+.arden .tk-cell { transition: border-color 0.6s; }
+.arden.is-main .tk-cell { border-color: transparent; }
+.arden.is-main .tk-info::before { transform: scaleX(0); }
+.arden.is-main .tk-top::after { transform: scaleX(1); }
+.arden.is-main .tk-burger i:nth-child(1) { transform: rotate(-45deg) scaleX(0.6); transition-delay: 0.05s; }
+.arden.is-main .tk-burger i:nth-child(2) { transform: scaleX(0); }
+.arden.is-main .tk-burger i:nth-child(3) { transform: rotate(45deg) scaleX(0.6); transition-delay: 0.05s; }
+.arden .tk-menu [data-a] { transform: translateY(40px); opacity: 0; transition: transform 0.25s var(--out), opacity 0.2s; }
+.arden .tk-links [data-a] { transform: translateY(150%); }
+.arden.is-main .tk-menu [data-a] { transform: none; opacity: 1; transition: transform 0.9s var(--out), opacity 0.6s; }
+.arden.is-main .tk-links [data-a]:nth-child(1) { transition-delay: 0.1s; }
+.arden.is-main .tk-links [data-a]:nth-child(2) { transition-delay: 0.16s; }
+.arden.is-main .tk-links [data-a]:nth-child(3) { transition-delay: 0.22s; }
+.arden.is-main .tk-legal { transition-delay: 0.28s; }
+.arden.is-main .tk-social { transition-delay: 0.32s; }
+.arden.is-main .tk-copy, .arden.is-main .tk-note { transition-delay: 0.36s; }
+.arden .tk-sound { opacity: 0.6; }
+
+/* ---------- cursor ---------- */
+.arden .ar-cursor { position: absolute; left: 0; top: 0; z-index: 80; pointer-events: none; width: 0; height: 0; }
+.arden .ar-cursor_in {
+  position: absolute; left: -52px; top: -52px; width: 104px; height: 104px; display: grid; place-items: center;
+  transition: transform 0.6s var(--out), opacity 0.4s;
+}
+.arden .ar-cursor_in.is-hidden { transform: scale(0.2); opacity: 0; }
+.arden .ar-cursor_ring { position: absolute; inset: 0; border: 1px solid rgba(250, 247, 239, 0.55); border-radius: 50%; transition: transform 0.6s var(--out); }
+.arden .ar-cursor_t { font-size: 10px; letter-spacing: 0.04em; text-transform: uppercase; transition: opacity 0.3s; }
+.arden .ar-cursor_c { position: absolute; left: 50%; margin-left: -7px; opacity: 0; transition: opacity 0.3s, transform 0.6s var(--out); }
+.arden .ar-cursor_c--u { top: -14px; transform: rotate(180deg) translateY(-6px); }
+.arden .ar-cursor_c--d { bottom: -14px; transform: translateY(-6px); }
+.arden .ar-cursor.is-drag .ar-cursor_ring { transform: scale(0.42); }
+.arden .ar-cursor.is-drag .ar-cursor_t { opacity: 0; }
+.arden .ar-cursor.is-drag .ar-cursor_c { opacity: 1; }
+.arden .ar-cursor.is-drag .ar-cursor_c--u { transform: rotate(180deg) translateY(-30px); }
+.arden .ar-cursor.is-drag .ar-cursor_c--d { transform: translateY(-30px); }
+.arden .ar-cursor.is-up .ar-cursor_c--d, .arden .ar-cursor.is-down .ar-cursor_c--u { opacity: 0.35; }
+@media (hover: hover) and (pointer: fine) { .arden.is-live { cursor: none; } .arden.is-live .tk, .arden.is-live .ar-case, .arden.is-live .ar-tut, .arden.is-live button { cursor: pointer; } }
+
+/* ---------- tutorial card ---------- */
+.arden .ar-tut {
+  position: absolute; left: 50%; bottom: 8px; width: 340px; margin-left: -170px; z-index: 30;
+  background: #121110; border-radius: 9px; padding: 5px 5px 8px; color: var(--cream);
+  transform: translateY(calc(100% + 30px)); transition: transform 1.1s var(--out);
+}
+.arden.is-tut .ar-tut { transform: none; }
+.arden .ar-tut_screen { position: relative; height: 196px; border-radius: 5px; overflow: hidden; background: #000; }
+.arden .ar-tut_reel { position: absolute; left: 14px; right: 14px; top: 0; animation: ar-tut 10s var(--out) infinite; }
+.arden .ar-tut_f {
+  display: grid; place-items: end start; height: 150px; margin-top: 23px; border-radius: 10px; background: center / cover no-repeat;
+  padding: 12px; filter: none;
+}
+.arden .ar-tut_f b { font-family: var(--ar-sans), sans-serif; font-stretch: 80%; font-weight: 600; font-size: 17px; line-height: 0.85; text-transform: uppercase; width: 60%; text-shadow: 0 1px 8px rgba(0, 0, 0, 0.5); }
+.arden .ar-tut_hand {
+  position: absolute; left: 50%; top: 50%; width: 30px; height: 30px; margin: -15px 0 0 -15px; border-radius: 50%;
+  border: 1px solid rgba(250, 247, 239, 0.8); animation: ar-hand 2.5s ease-in-out infinite;
+}
+@keyframes ar-tut {
+  0%, 16% { transform: translateY(0); }
+  22%, 38% { transform: translateY(-173px); }
+  44%, 60% { transform: translateY(-346px); }
+  66%, 82% { transform: translateY(-519px); }
+  88%, 100% { transform: translateY(-692px); }
+}
+@keyframes ar-hand { 0%, 100% { transform: translateY(26px) scale(1); } 45% { transform: translateY(-26px) scale(0.8); } 55% { transform: translateY(-26px) scale(0.8); } }
+.arden .ar-tut_bar { display: flex; align-items: center; gap: 14px; padding: 9px 2px 0 6px; }
+.arden .ar-tut_tips { position: relative; flex: 1; height: 22px; overflow: hidden; }
+.arden .ar-tut_tip { position: absolute; inset: 0; font-size: 10px; line-height: 1.05; letter-spacing: 0.08em; text-transform: uppercase; }
+
+/* ---------- preloader ---------- */
+.arden .ar-pre { position: absolute; inset: 0; z-index: 70; background: var(--ink); display: grid; place-items: center; }
+.arden .ar-pre_mark { color: var(--cream); transform: translateY(18px); }
+.arden .ar-pre_bars {
+  position: absolute; inset: 0; display: grid; grid-template-columns: repeat(24, 1fr); column-gap: 2.083vw;
+  mix-blend-mode: difference; pointer-events: none;
+}
+.arden .ar-pre_bars i { background: var(--cream); transform: scaleY(0); }
+.arden .ar-pre_btn { position: absolute; left: 50%; bottom: 48px; transform: translateX(-50%); }
+.arden .ar-pre_btn .ar-btn { transform: none; }
+
+/* ---------- veil + legal ---------- */
+.arden .ar-veil { position: absolute; inset: 0; z-index: 60; background: #050505; opacity: 0; visibility: hidden; pointer-events: none; }
+.arden .ar-legal {
+  position: absolute; left: 34px; bottom: 12px; z-index: 25; max-width: 520px;
+  font-size: 8px; line-height: 1.3; letter-spacing: 0.06em; opacity: 0.42; pointer-events: none;
+}
+.arden.is-case .ar-legal { display: none; }
+
+/* ---------- case study ---------- */
+.arden .ar-case { position: absolute; inset: 0; z-index: 40; background: var(--cream); color: var(--ink); visibility: hidden; touch-action: pan-y; user-select: text; -webkit-user-select: text; }
+.arden.is-case .ar-case { visibility: visible; }
+.arden .cs-wrap { position: absolute; inset: 0; overflow-y: auto; overscroll-behavior: contain; }
+.arden .cs-in { position: relative; }
+.arden .cs-hero { height: 63vh; min-height: 380px; position: relative; overflow: hidden; background: #000; }
+.arden .cs-hero img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.arden .cs-back {
+  position: absolute; left: 34px; top: 122px; display: flex; align-items: center; gap: 12px; color: var(--cream);
+  font-family: var(--ar-serif), serif; font-size: 8.5px; letter-spacing: 0.3em; text-transform: uppercase;
+}
+.arden .cs-back_i { width: 20px; height: 20px; border-radius: 50%; background: var(--cream); color: var(--ink); display: grid; place-items: center; }
+.arden .cs-back_i svg { width: 9px; }
+.arden .cs-body { padding: 30px 0 0; text-align: center; }
+.arden .cs-eyeb { font-family: var(--ar-serif), serif; font-size: 9.6px; letter-spacing: 0.3em; text-transform: uppercase; margin-bottom: 14px; }
+.arden .cs-title {
+  font-size: 89.6px; line-height: 0.77; letter-spacing: -0.03em; font-weight: 500;
+  border-top: 1px solid rgba(0, 0, 0, 0.55);
+  background-image: linear-gradient(to bottom, transparent calc(100% - 1px), rgba(0, 0, 0, 0.55) calc(100% - 1px));
+  background-size: 100% 0.77em; background-repeat: repeat-y;
+}
+.arden .cs-title_l { display: block; }
+.arden .cs-down { display: grid; place-items: center; width: 22px; height: 22px; margin: 12px auto 0; border-radius: 50%; background: var(--ink); color: var(--cream); }
+.arden .cs-down svg { width: 9px; }
+.arden .cs-grid { display: grid; grid-template-columns: 1.35fr 1fr; gap: 70px; max-width: 1060px; margin: 90px auto 0; padding: 0 34px; text-align: left; }
+.arden .cs-syn { font-size: 25px; line-height: 1.18; letter-spacing: -0.01em; font-weight: 400; }
+.arden .cs-facts > div { display: flex; justify-content: space-between; gap: 20px; padding: 11px 0; border-top: 1px dashed rgba(0, 0, 0, 0.4); font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; }
+.arden .cs-facts > div:last-child { border-bottom: 1px dashed rgba(0, 0, 0, 0.4); }
+.arden .cs-facts dt { opacity: 0.55; }
+.arden .cs-crew { display: grid; grid-template-columns: 1fr 1fr; gap: 0; margin: 90px 34px 0; background: var(--ink); border-radius: 8px; overflow: hidden; }
+.arden .cs-card { padding: 34px 20px 40px; color: var(--cream); text-align: center; }
+.arden .cs-card + .cs-card { border-left: 1px dashed rgba(250, 247, 239, 0.4); }
+.arden .cs-card p { font-family: var(--ar-serif), serif; font-size: 8px; letter-spacing: 0.3em; text-transform: uppercase; margin-bottom: 14px; }
+.arden .cs-card h3 { font-size: 40px; line-height: 0.85; letter-spacing: -0.02em; }
+.arden .cs-next { margin: 70px 0 0; }
+.arden .cs-note { font-size: 10px; letter-spacing: 0.04em; opacity: 0.55; padding: 34px 20px 44px; }
+
+/* ---------- phone ---------- */
+@media (max-width: 767px) {
+  .arden .ar-content {
+    flex-direction: column; justify-content: space-between; align-items: center; text-align: center;
+    padding: 72px 22px 76px;
+  }
+  .arden .ar-col--l, .arden .ar-col--r { display: contents; }
+  .arden .ar-award { display: none; }
+  .arden .ar-notes { order: 1; display: grid; grid-template-columns: 1fr 1fr; gap: 14px; width: 100%; }
+  .arden .ar-notes li:nth-child(3) { display: none; }
+  .arden .ar-perf { gap: 6px; }
+  .arden .ar-perf i { width: 9px; height: 7px; }
+  .arden .ar-notes_l { font-size: 7.4px; margin: 14px 0 9px; }
+  .arden .ar-notes_t { font-size: 16.5px; }
+  .arden .ar-head { order: 2; margin-top: auto; width: 100%; }
+  .arden .ar-eyeb { font-size: 7.6px; margin-bottom: 14px; }
+  .arden .ar-title { font-size: 47px; }
+  .arden .ar-info { width: 236px; margin: 14px auto 0; font-size: 14px; }
+  .arden .ar-info > div { height: 11.5px; }
+  .arden .ar-explore { order: 3; margin-top: 24px; }
+  .arden .ar-explore .ar-btn, .arden .ar-btn--enter { color: var(--ink); height: 40px; }
+  .arden .ar-explore .ar-btn_l, .arden .ar-explore .ar-btn_r, .arden .ar-btn--enter .ar-btn_l, .arden .ar-btn--enter .ar-btn_r { background: var(--cream); border-color: var(--cream); }
+  .arden .ar-explore .ar-btn_r, .arden .ar-btn--enter .ar-btn_r { border-left: 1px dashed rgba(0, 0, 0, 0.35); width: 38px; }
+
+  .arden .ar-nav_logo { left: 16px; top: 20px; }
+  .arden .ar-logo_w { font-size: 38px; }
+  .arden .ar-logo_s { font-size: 4.6px; margin-top: 4px; }
+  .arden .ar-logo--xl .ar-logo_w { font-size: 96px; }
+  .arden .ar-logo--xl .ar-logo_s { font-size: 8px; }
+  .arden .ar-pre_mark { transform: none; }
+
+  .arden .tk { right: 16px; top: 20px; width: 38px; }
+  .arden .tk-main, .arden .tk-perf, .arden .tk-dot, .arden .tk-top::after, .arden .tk-panel--films { display: none; }
+  .arden .tk-top { height: 38px; justify-content: flex-end; }
+  .arden .tk-burger { width: 38px; height: 38px; border-radius: 3px; }
+  .arden .tk-burger i { width: 14px; margin-left: -7px; }
+  .arden .tk-burger i:nth-child(1) { transform: translateY(-4px); }
+  .arden .tk-burger i:nth-child(3) { transform: translateY(4px); }
+  .arden.is-main .tk-burger i:nth-child(1) { transform: rotate(-45deg) scaleX(0.9); }
+  .arden.is-main .tk-burger i:nth-child(3) { transform: rotate(45deg) scaleX(0.9); }
+  .arden .tk-panel--menu { position: absolute; right: 0; top: 50px; width: calc(100vw - 32px); }
+  .arden .tk-menu { border-radius: 3px; }
+  .arden .tk-links { padding: 22px 18px 22px; }
+  .arden .tk-link { font-size: 30px; }
+  .arden.is-main .ar-roll { opacity: 0.35; transition: opacity 0.5s; }
+
+  .arden .ar-tut { width: auto; left: 16px; right: 16px; margin-left: 0; }
+  .arden .ar-legal { left: 16px; right: 16px; bottom: 10px; text-align: center; font-size: 7px; max-width: none; }
+
+  .arden .cs-back { left: 16px; top: 82px; }
+  .arden .cs-hero { height: 52vh; min-height: 0; }
+  .arden .cs-title { font-size: 46px; }
+  .arden .cs-grid { grid-template-columns: 1fr; gap: 30px; margin-top: 50px; padding: 0 20px; }
+  .arden .cs-syn { font-size: 19px; }
+  .arden .cs-crew { grid-template-columns: 1fr; margin: 50px 16px 0; }
+  .arden .cs-card + .cs-card { border-left: 0; border-top: 1px dashed rgba(250, 247, 239, 0.4); }
+  .arden .cs-card h3 { font-size: 30px; }
+}
+
+/* ---------- static page (reduced motion, no WebGL) ---------- */
+.arden.is-static { position: relative; inset: auto; overflow: visible; touch-action: auto; min-height: 100vh; }
+.arden.is-static .ar-gl, .arden.is-static .ar-cursor, .arden.is-static .ar-tut, .arden.is-static .ar-pre { display: none; }
+.arden.is-static .ar-roll { position: relative; inset: auto; pointer-events: auto; padding: 150px 0 80px; }
+.arden.is-static .ar-item {
+  --u: calc(min(1158px, 90.5vw) / 1158);
+  position: relative; left: auto; top: auto; margin: 0 auto 96px; visibility: visible;
+  width: min(1158px, 90.5vw); height: auto; aspect-ratio: 1158 / 584; border-radius: 30px;
+}
+.arden.is-static .ar-frame { border-radius: calc(30 * var(--u)); }
+.arden.is-static .ar-still { display: block; position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.arden.is-static .ar-nav { position: fixed; }
+.arden.is-static .ar-legal { position: relative; left: auto; bottom: auto; margin: 0 auto; padding: 0 0 40px; text-align: center; max-width: 90vw; }
+.arden.is-static .ar-case, .arden.is-static .ar-veil { position: fixed; }
+@media (max-width: 767px) {
+  .arden.is-static .ar-roll { padding: 0; }
+  .arden.is-static .ar-item { width: 100%; aspect-ratio: auto; height: 100svh; margin: 0 0 10px; border-radius: 0; --u: 1px; }
+  .arden.is-static .ar-frame { border-radius: 0; }
+}
