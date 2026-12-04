@@ -47,6 +47,7 @@ const WING_OF: Record<string, WingId> = {
   lookout: "culture",
   vecindad: "culture",
   fadeline: "local",
+  chezlune: "food",
 };
 
 export function wingOf(slug: string, category: string): WingId {
@@ -129,6 +130,7 @@ const SPINES: Record<string, Spine> = {
   lookout: { bg: "#ffffff", ink: "#000000", font: "type", band: "#000000" },
   vecindad: { bg: "#ece7df", ink: "#0b0b0b", font: "cond", band: "#3a86ff" },
   fadeline: { bg: "#0d0d0d", ink: "#f2f2f2", font: "cond", band: "#d9d9d9" },
+  chezlune: { bg: "#f6f1e3", ink: "#1a2e18", font: "serif", band: "#e2913a" },
 };
 
 export function spineOf(slug: string): Spine {

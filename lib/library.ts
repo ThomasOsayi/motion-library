@@ -1283,4 +1283,22 @@ export const REPLICAS: Replica[] = [
     thumb: "/fadeline/thumb.jpg",
     added: "2026-12-04",
   },
+  {
+    slug: "chezlune",
+    name: "Chez Lune",
+    reference: "https://www.blanchettesoho.co.uk/",
+    category: "Food & drink / Bistro",
+    stack: ["Next.js", "GSAP ScrollTrigger"],
+    techniques: [
+      "Three arched windows with drawn vine frames under a centred serif headline",
+      "Four quick links with script-like lowercase labels",
+      "Tabbed photo strip with round arrow buttons",
+      "Alternating split sections with gentle image parallax",
+      "Event cards with round date badges",
+      "Two rows of review cards drifting in opposite directions",
+      "Illustrated booking block and a drawn street map",
+    ],
+    thumb: "/chezlune/thumb.jpg",
+    added: "2026-12-04",
+  },
 ];

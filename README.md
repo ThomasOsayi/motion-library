@@ -103,6 +103,7 @@ public/<slug>/thumb.jpg      Index thumbnail (also the book cover)
 | 65 | Lookout | starpartysl.com | Next.js, Canvas 2D, GSAP |
 | 66 | Vecindad | coloniazacamil.com | Next.js, three.js, GSAP |
 | 67 | Fadeline Barber Co. | premium-barbershop.ca | Next.js, GSAP ScrollTrigger, Lenis |
+| 68 | Chez Lune | blanchettesoho.co.uk | Next.js, GSAP ScrollTrigger |
 
 ## Testing tools
 
