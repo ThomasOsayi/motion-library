@@ -261,3 +261,24 @@ Claimed up front so parallel runs skip them.
 | diggs.pet | Awwwards-listed | 3 | 3 | 2 | 4 | rejected | Standard pet store behind a sale popup and cookie wall. |
 | cooperpetcare.com | Awwwards-listed | 3 | 3 | 2 | 4 | rejected | Now redirects to an unrelated Dutch pet food shop. |
 | flowerdose.com, oh-les-fleurs.fr | Awwwards-listed (florists) | ? | ? | ? | 1 | rejected | Did not load from here (502, tunnel failure). |
+
+## 2026-12-04 (eleventh run, ten more, side-by-side checks against each reference)
+
+Picked from the restaurant-hotel, health, food-drink, sports and real-estate category pages, checked headless first.
+
+| Site | Source | Craft | Reuse | Novelty | Practical | Decision | Why |
+|---|---|---|---|---|---|---|---|
+| thebendclub.com | Nominee (restaurant-hotel) | 4 | 4 | 4 | 4 | building | River residences club: serif on dark green, framed photos, membership story. |
+| vesuvio.it | Nominee (restaurant-hotel) | 4 | 4 | 3 | 4 | building | Grand hotel: curtain-blown hero, pastel room sections, classic serif. |
+| kingriver.com.au | Nominee (food-drink) | 4 | 4 | 4 | 4 | building | Wagyu producer: cinematic landscape hero, story chapters, products. |
+| cravburgers.shop | Nominee (restaurant-hotel) | 4 | 5 | 4 | 5 | building | Burger joint: loud red, giant display type, menu cards, locations. |
+| thestudiobyjuliegranger.com | Nominee (sports) | 4 | 5 | 3 | 5 | building | Pilates studio: soft editorial, class types, coaches, booking. |
+| clubcharlestown.com.au | Nominee (restaurant-hotel) | 3 | 5 | 3 | 5 | building | Community club: dining, bowls, events, membership, badge logo. |
+| bevel.health | Nominee (health) | 4 | 4 | 4 | 4 | building | Health app: soft gradients, phone mockups, feature sections. |
+| theobromachocolat.com | Nominee (food-drink) | 4 | 5 | 3 | 5 | building | Chocolate store: bold stacked type, product cards, shop sections. |
+| palmo.co.in | Nominee (food-drink) | 4 | 5 | 4 | 5 | building | Coconut water: cream and yellow, product drop, playful type. |
+| ballenacabo.com | Nominee (restaurant-hotel) | 4 | 4 | 4 | 4 | building | Fine dining: dark moody photo, coral panels, menu and story. |
+
+Also looked at and passed on today: hotel6000.ch and kubehotel-saint-tropez.com (under-construction or teaser), mont-rural and lesaintgeorges.ch (did not load),
+impastofornoantico.com (loader only), crispmtl.com (one-screen, barbershop already covered), cooverlaw.com (plain template),
+ccopadel.com (stuck loader), nitehawk.co (SaaS, covered), vanderhotel.com (popup over page), kroell-schenna.com and vineyard.co.za (close to existing hotel books).
