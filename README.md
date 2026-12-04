@@ -99,6 +99,7 @@ public/<slug>/thumb.jpg      Index thumbnail (also the book cover)
 | 61 | Quarry | moto-card.com | Next.js, GSAP ScrollTrigger, Lenis, three.js, Canvas 2D |
 | 62 | Pícaro | bar-topas.ch | Next.js, GSAP ScrollTrigger, Lenis, SVG |
 | 63 | Neel | qissa.co.uk | Next.js, GSAP ScrollTrigger, Lenis, Canvas 2D |
+| 64 | Bosco Nero | ledeliziedeltartufo.com | Next.js, GSAP ScrollTrigger, Lenis |
 
 ## Testing tools
 

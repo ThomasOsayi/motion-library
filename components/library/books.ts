@@ -41,6 +41,7 @@ const WING_OF: Record<string, WingId> = {
   quarry: "lux",
   picaro: "food",
   neel: "food",
+  bosco: "shop",
 };
 
 export function wingOf(slug: string, category: string): WingId {
@@ -109,6 +110,7 @@ const SPINES: Record<string, Spine> = {
   quarry: { bg: "#080808", ink: "#c9ced4", font: "sans", band: "#c9ced4" },
   picaro: { bg: "#b5123a", ink: "#f2ece1", font: "display", band: "#fbb81c" },
   neel: { bg: "#0d1640", ink: "#d8b46a", font: "serif", band: "#d8b46a" },
+  bosco: { bg: "#0f1a10", ink: "#f3efe6", font: "serif", band: "#bdd6ea" },
 };
 
 export function spineOf(slug: string): Spine {

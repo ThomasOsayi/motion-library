@@ -1213,4 +1213,22 @@ export const REPLICAS: Replica[] = [
     thumb: "/neel/thumb.jpg",
     added: "2026-12-04",
   },
+  {
+    slug: "bosco",
+    name: "Bosco Nero",
+    reference: "https://ledeliziedeltartufo.com/",
+    category: "E-commerce / Fine food",
+    stack: ["Next.js", "GSAP ScrollTrigger", "Lenis"],
+    techniques: [
+      "Hero that settles from a zoom with a floating product card",
+      "Badge whose ring of text turns slowly",
+      "Photos that wipe up from below and drift at their own speeds",
+      "Truffle carousel where each truffle rolls in and out in the direction you pick",
+      "Sky-blue collage with parallax tiles",
+      "Plate that turns with scroll, with a pulsing info hotspot",
+      "Big footer links with an underline that draws on hover",
+    ],
+    thumb: "/bosco/thumb.jpg",
+    added: "2026-12-04",
+  },
 ];
