@@ -1318,4 +1318,21 @@ export const REPLICAS: Replica[] = [
     thumb: "/linde/thumb.jpg",
     added: "2026-12-04",
   },
+  {
+    slug: "abstainer",
+    name: "The Abstainer",
+    reference: "https://therechabite.com.au/",
+    category: "Food & drink / Multi-venue pub",
+    stack: ["Next.js", "GSAP ScrollTrigger", "Lenis", "SVG"],
+    techniques: [
+      "Condensed headline with line doodles standing in for letters, wobbling gently",
+      "Film window clipped to an arch that opens as it rises, with a drawn crest",
+      "Event poster cards with tags, segmented tabs and arrows",
+      "Rounded colour banners with a doodle that turns with scroll",
+      "Pinned run of venues: backdrop colour changes and each photo rises through the title inside a triangle, arch, diamond or panel",
+      "About line whose letters flick on at random, newsletter card, serif wordmark footer with a colour stripe",
+    ],
+    thumb: "/abstainer/thumb.jpg",
+    added: "2026-12-04",
+  },
 ];
