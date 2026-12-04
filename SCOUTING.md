@@ -110,3 +110,45 @@ longer capture timeouts and gate handling.
 | cartier-waw-0225.dev.60fps.fr | Site of the Month, Aug 2025 | 5 | 3 | 5 | 3 | added (orrery) | Luxury watch launch: generated 3D watch and rooms, one-gesture chapters. No Cartier names, designs or shapes used. |
 
 Relay was rebuilt the same day after Thomas's review: cut-out public-domain Renaissance figure collages (finger-touch hero), the sparkle burn transition into the starry first chapter, cursor parallax on every collage, and live animated dashboards.
+
+## 2026-12-03 (sixth run, asked for 5 more)
+
+This run had the built-in browser on Thomas's computer, so candidates were opened live on awwwards.com and on
+each site (scrolled, clicked through, checked at desktop width) instead of guessed from winner lists. Picked for
+reach into client types the library still lacked: a barbershop, a coffee roaster, a safari lodge, a furniture
+store and a car club (the car club is the closest reference yet to Majestic Car Wash).
+
+| Site | Award | C | R | N | P | Decision | Why |
+|---|---|---|---|---|---|---|---|
+| myrendezvous.ca | Awwwards Honorable Mention, Jul 2025 | 4 | 5 | 4 | 5 | added (kestrel) | Barbershop group: giant italic serif, sticky clip thumbnail under a sliding cover, locations grid, phone tilt, black FAQ. First barbershop replica. |
+| deltacafes.com | Site of the Day | 5 | 5 | 5 | 4 | added (avelar) | Heritage coffee: pill nav, orbit photo collage, line-art capsules, quiz in a floating pack field, self-drawing line art. Already proven as the V4 Majestic mockup. |
+| tengilemalamala.com | Site of the Day | 5 | 4 | 4 | 5 | added (mareka) | Safari lodges: quiet light serif, word-fill paragraphs, veil reveals, cursor gallery, scattered depth photos. Hospitality without heavy GPU. |
+| noho.ink | Site of the Day | 4 | 4 | 4 | 5 | added (pello) | Furniture store: colour tile hero, inline photo chips, swatch product panels, pinned stories. Reviews and awards sections were replaced (we never invent them). |
+| 363sudbury.com | Awwwards-listed | 4 | 5 | 5 | 5 | added (paddock) | Car and social club: one-screen wheel slideshow, bento dashboard, tiles that open into detail panels. Directly reusable for car washes and detailers. |
+| sloshseltzer.com | Site of the Day | ? | 3 | ? | 3 | queued | Age gate blocked study (the confirm click was not allowed); retry with Thomas present. |
+| sondaven.com | Site of the Month | 5 | 2 | 4 | 3 | rejected | Illustration-led hotel; the craft is in bespoke drawings we cannot reuse. |
+| oryzo.ai | Site of the Month | 5 | 2 | 4 | 2 | rejected | Heavy WebGL product scenes; Floe and Orrery already cover heavy 3D. |
+| antara spa | Awwwards-listed | 3 | 3 | 2 | 4 | rejected | Arch reveals overlap Velaro. |
+| il colorista, heleen hulsmann, alice hair art | Awwwards-listed salons | 3 | 4 | 2 | 4 | rejected | Weaker than Rendezvous for the same client type. |
+| watson.la, inkfish, zentry, warm & fuzzy, white desert, butter | various | 3-4 | 2-3 | 2-3 | 3 | rejected | Agency or heavy-motion sites with little that the catalog lacks. |
+| montfort, belgrade arbor | Site of the Day | ? | ? | ? | 1 | rejected | Captures timed out twice. |
+
+## 2026-12-04 (seventh run, asked for 5 more)
+
+Scouted live in the browser pane from Sites of the Day plus the health, restaurant & hotel, real estate,
+fashion and sports categories. Aimed at client types the library still lacked: a restaurant, a health
+clinic, a loud DTC product brand, short-stay rentals and a tattoo or beauty studio.
+
+| Site | Award | C | R | N | P | Decision | Why |
+|---|---|---|---|---|---|---|---|
+| delice.ca | Awwwards-listed (restaurant & hotel) | 5 | 5 | 5 | 5 | added (bellino) | Family restaurant: blob-masked hero, colour-changing specials carousel, stacked stat circles, events, careers. First restaurant replica. |
+| functionhealth.com | Awwwards-listed (health) | 4 | 5 | 4 | 5 | added (evermore) | Clinic membership: step cards with mini dashboards, condition marquees, test panels, auto tabs. Fits clinics and medspas. |
+| sweet-tape.com | Site of the Day | 5 | 4 | 5 | 4 | added (holdup) | Loud DTC product: scrapbook, wavy text band, pinned giant word, throwable product pile. Fits THG and other DTC brands. |
+| casamomo.at | Site of the Day | 4 | 4 | 3 | 5 | added (olea) | Short-stay apartments: split title, word-fill statements, room swap, apartment grid. Fits rental hosts and boutique hotels. |
+| sondertattoolondon.com | Awwwards-listed (fashion) | 5 | 4 | 4 | 4 | added (wren) | Tattoo studio: botanical frieze, stacking artist panels, fanned cards, styles with cursor preview. Fits salons and beauty studios. |
+| tonal.com | Awwwards-listed (sports) | 3 | 3 | 2 | 4 | rejected | Mostly a standard store plus a product render sequence. |
+| theinfinitysocks.com | Awwwards-listed | 4 | 2 | 4 | 2 | queued | 3D sock on a hardwood scroll film; worth a look for THG but heavy. |
+| seedjewelry.com | Awwwards-listed | 3 | 3 | 2 | 4 | queued | Luxury jewellery e-commerce; possible fit for Elyéli, not opened live yet. |
+| blanchettesoho.co.uk | Awwwards-listed | 4 | 3 | 3 | 4 | rejected | Illustration-led restaurant; Délice covers the client type better. |
+| agrumeafarm.it, grail-app.com, huxleysaga.com | Site of the Day | 5 | 2 | 4 | 2 | rejected | Heavy Three.js storytelling. |
+| garcy.studio, auge-xp.com, two26-studio | Site of the Day | 4 | 2 | 3 | 4 | rejected | Agency portfolios, little client reuse. |

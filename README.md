@@ -11,12 +11,13 @@ Reusable pieces of every replica, with brand fit, cost and mobile behaviour, are
 ## Structure
 
 ```
-app/page.tsx                 Library index (reads lib/library.ts)
+app/page.tsx                 Library index: the 3D reading room (reads lib/library.ts and PATTERNS.md)
+components/library/          Shelf.tsx (bookshelf, reader, card catalog) and books.ts (wing + spine per slug)
 app/sites/<slug>/page.tsx    One route per replica
 app/sites/<slug>/<slug>.css  Replica styles, all nested under .<slug>
 components/sites/<slug>/     Replica components and content
 lib/library.ts               Registry: add one entry per replica
-public/thumbs/<slug>.jpg     Index thumbnail
+public/<slug>/thumb.jpg      Index thumbnail (also the book cover)
 ```
 
 ## Rules for new replicas
@@ -26,6 +27,10 @@ public/thumbs/<slug>.jpg     Index thumbnail
 - Scope every style under the replica's root class so sites never collide.
 - Use Unsplash (or client) imagery and write fresh copy.
 - Register the site in `lib/library.ts` with its reference URL and the techniques it shows.
+- Shelve it as a book: registering it in `lib/library.ts` puts it on the index shelves automatically
+  (wing guessed from its category, spine colour hashed from the slug). For a proper spine, add the slug to
+  `WING_OF` and `SPINES` in `components/library/books.ts` with the replica's own background, ink colour and
+  type style (`serif`, `cond`, `display`, `sans` or `type`). Its thumbnail becomes the book's reader page.
 
 ## Replicas
 
@@ -57,6 +62,16 @@ public/thumbs/<slug>.jpg     Index thumbnail
 | 24 | Halvorsen Museum | getty.edu/tracingart | Next.js, Three.js, GSAP, Lenis |
 | 25 | Relay Editions | shopify.com/editions/winter2026 | Next.js, GSAP ScrollTrigger, Lenis, WebGL |
 | 26 | Maison Orrery | cartier-waw-0225.dev.60fps.fr | Next.js, Three.js, GSAP, Lenis |
+| 27 | Kestrel Barbers | myrendezvous.ca | Next.js, GSAP ScrollTrigger, Lenis |
+| 28 | Avelar Cafés | deltacafes.com | Next.js, GSAP ScrollTrigger, Lenis, SVG |
+| 29 | Mareka River Collection | tengilemalamala.com | Next.js, GSAP ScrollTrigger, Lenis |
+| 30 | Pello | noho.ink | Next.js, GSAP ScrollTrigger, Lenis |
+| 31 | Paddock 41 | 363sudbury.com | Next.js, GSAP |
+| 32 | Bellino | delice.ca | Next.js, GSAP ScrollTrigger, Lenis, SVG |
+| 33 | Evermore Health | functionhealth.com | Next.js, GSAP ScrollTrigger, Lenis |
+| 34 | Hold Up! Tape Co. | sweet-tape.com | Next.js, GSAP ScrollTrigger, Lenis, SVG |
+| 35 | Casa Olea | casamomo.at | Next.js, GSAP ScrollTrigger, Lenis, SVG |
+| 36 | Wren & Ink | sondertattoolondon.com | Next.js, GSAP ScrollTrigger, Lenis |
 
 ## Testing tools
 
