@@ -1876,4 +1876,21 @@ export const REPLICAS: Replica[] = [
     thumb: "/solenne/thumb.jpg",
     added: "2026-12-04",
   },
+  {
+    slug: "alpina",
+    name: "Alpina Dental",
+    reference: "https://skyclinics.al/",
+    category: "Local service / dental clinic",
+    stack: ["Next.js", "GSAP ScrollTrigger", "Lenis", "Canvas 2D"],
+    techniques: [
+      "Mountain-above-the-clouds hero with a blurred-in spaced wordmark",
+      "Fixed canvas dot field drifting upward and reacting to scroll speed",
+      "Clinic film scaling up to full size, glass consultation button",
+      "Service blocks whose photos unclip and drift past their text",
+      "Sticky world section with a rotating wire globe, arcs and pins",
+      "Curved destinations list sliding past and a contact card taking over",
+    ],
+    thumb: "/alpina/thumb.jpg",
+    added: "2026-12-04",
+  },
 ];
