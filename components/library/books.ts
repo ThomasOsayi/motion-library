@@ -87,6 +87,7 @@ const WING_OF: Record<string, WingId> = {
   toast: "soft",
   cordova: "soft",
   daylit: "shop",
+  puddle: "shop",
 };
 
 export function wingOf(slug: string, category: string): WingId {
@@ -209,6 +210,7 @@ const SPINES: Record<string, Spine> = {
   toast: { bg: "#fff428", ink: "#1e1e1e", font: "sans", band: "#ff88c7" },
   cordova: { bg: "#1f4140", ink: "#fcf9eb", font: "sans", band: "#e04848" },
   daylit: { bg: "#142b6f", ink: "#ffffff", font: "sans", band: "#ffd84a" },
+  puddle: { bg: "#ff3fa6", ink: "#0d187d", font: "display", band: "#8fe6ff" },
 };
 
 export function spineOf(slug: string): Spine {

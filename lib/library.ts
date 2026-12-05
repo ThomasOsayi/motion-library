@@ -1978,4 +1978,21 @@ export const REPLICAS: Replica[] = [
     thumb: "/daylit/thumb.jpg",
     added: "2026-12-04",
   },
+  {
+    slug: "puddle",
+    name: "Puddle Pup Club",
+    reference: "https://www.dirtydogbeautyclub.com/",
+    category: "DTC / pet grooming store",
+    stack: ["Next.js", "GSAP ScrollTrigger", "Lenis"],
+    techniques: [
+      "Drawn product bottle flipping into a photo hero, elastic wave edge",
+      "Pinned ingredient storm: drawn ingredients fly past a spinning bottle at different depths",
+      "Colour-washed product cards with a mini bottle that tilts on hover",
+      "Starburst-clipped photo frames that rotate on hover",
+      "Chunky cards with hard shadows",
+      "Gradient social wall with floating tilted photo cards and twinkling sparkles",
+    ],
+    thumb: "/puddle/thumb.jpg",
+    added: "2026-12-04",
+  },
 ];
