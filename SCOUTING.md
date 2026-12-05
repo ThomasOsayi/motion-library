@@ -317,3 +317,21 @@ Goal: cover the page types client work needs that the library was thin on (booki
 | fondation.canadiens.com | Kids charity | added (playfield) | Loud stacked type, story cards, ways to give, news. |
 
 Passed: koba skincare (popup over everything, category already covered), abel fragrance (region modal), alternative aesthetics (illustration portfolio, not a clinic), 363 car social club (single-screen), goldust spa (blur overlay), juri jewelry (too sparse), ea financial (single ring animation), spiffy (lead-form modal), AG1 (bot wall), olivia harper homes (overlaps Haven), avagyan photography (single screen).
+
+## 2026-12-05 (scheduled daily run, 3 picks from the Sites of the Year pool)
+
+awwwards.com listing pages returned 502 from this cloud session again, so candidates came from Awwwards' own Annual Awards
+2024 page, the Sites of the Month archive and the Site of the Month nominee posts (all Sites of the Year contenders), then each was
+opened live in headless Chromium at 1280x800 and 390x844. Claimed up front so parallel runs skip them.
+
+| Site | Award | C | R | N | P | Decision | Why |
+|---|---|---|---|---|---|---|---|
+| dontboardme.com | Site of the Year 2024, Users' Choice | 5 | 5 | 5 | 4 | queued (building today) | Dog walking / pet sitting: bounce-a-ball gate, loud condensed type on pink, playful local service with pricing and booking. |
+| bennettandclive.com | Site of the Month, Mar 2024 | 4 | 4 | 4 | 5 | queued (building today) | Production company: giant client-name stack over full-bleed film, light and type-led. Fits agencies, studios, photographers, event crews. |
+| kozowood.com | Site of the Month nominee, Feb 2024 | 4 | 4 | 3 | 4 | queued (building today) | Timber homes builder: soft serif, gabled photo hero, projects and reserve flow. Fits builders, cabins, glamping, eco architecture. |
+| opalcamera.com (Opal Tadpole) | E-commerce Site of the Year 2024 | ? | 4 | ? | 1 | rejected | The awarded Tadpole product page is gone; every product URL now redirects to a long-form essay page. |
+| pasqua.it | Site of the Month, Jun 2023 | 4 | 2 | 3 | 2 | rejected | Gated "start the experience" WebGL tasting, one screen until entered; narrow reuse. |
+| kriss.ai | Site of the Month, Oct 2024 | ? | 2 | ? | 2 | rejected | Stuck on its 99% loader headless. |
+| thelinestudio.com | Site of the Month, Nov 2024 | 4 | 3 | 3 | 4 | rejected | Animation studio built on its own film reel; Bennett & Clive covers the type-over-film studio pattern more reusably. |
+| c2montreal.com, davidwhyte.com, dolcegabbana.com beauty | Site of the Month 2023/24, nominee | 3 | 2 | 2 | 3 | rejected | C2 is now a pause notice; David Whyte and D&G Beauty have been rebuilt as ordinary pages since their awards. |
+| thebetteringcompany.com, onnujonuson.com | Site of the Month nominee / winner | ? | ? | ? | 1 | rejected | Did not load from here (tunnel failure). |
