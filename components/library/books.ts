@@ -73,6 +73,7 @@ const WING_OF: Record<string, WingId> = {
   suds: "local",
   haulwell: "local",
   aerie: "local",
+  ridgeline: "local",
 };
 
 export function wingOf(slug: string, category: string): WingId {
@@ -181,6 +182,7 @@ const SPINES: Record<string, Spine> = {
   suds: { bg: "#00843d", ink: "#ffc400", font: "display", band: "#7d00b7" },
   haulwell: { bg: "#233152", ink: "#16d3a9", font: "sans", band: "#6994f4" },
   aerie: { bg: "#1e6b66", ink: "#fef9f3", font: "serif", band: "#ff7b5e" },
+  ridgeline: { bg: "#24262b", ink: "#ede9e2", font: "serif", band: "#ac9376" },
 };
 
 export function spineOf(slug: string): Spine {

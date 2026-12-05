@@ -1740,4 +1740,21 @@ export const REPLICAS: Replica[] = [
     thumb: "/aerie/thumb.jpg",
     added: "2026-12-04",
   },
+  {
+    slug: "ridgeline",
+    name: "Ridgeline Roofing",
+    reference: "https://klindworthroofing.com/",
+    category: "Local service / roofing contractor",
+    stack: ["Next.js", "GSAP ScrollTrigger", "Lenis"],
+    techniques: [
+      "Beige hero with a house photo cut by roof-line stripes that drop in",
+      "Centred pill burger opening a dark full-screen menu with a clip reveal",
+      "Statement paragraph brightening word by word, offset photos drifting at two speeds",
+      "Giant WORK title with project photos that stick, stack and dim",
+      "Services sentence revealing word by word over a card slider with progress line",
+      "KUDOS quote block, badge placeholders and a giant phone-number call to action",
+    ],
+    thumb: "/ridgeline/thumb.jpg",
+    added: "2026-12-04",
+  },
 ];

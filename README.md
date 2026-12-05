@@ -129,6 +129,7 @@ public/<slug>/thumb.jpg      Index thumbnail (also the book cover)
 | 91 | Suds Car Wash | dontdrivedirty.com | Next.js, GSAP ScrollTrigger |
 | 92 | Haulwell Moving | getbellhops.com | Next.js, GSAP ScrollTrigger |
 | 93 | Aerie Heat Pumps | quilt.com | Next.js, GSAP ScrollTrigger |
+| 94 | Ridgeline Roofing | klindworthroofing.com | Next.js, GSAP ScrollTrigger, Lenis |
 
 ## Testing tools
 
