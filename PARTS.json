@@ -1,6 +1,6 @@
 {
  "generated": "2026-12-05",
- "count": 329,
+ "count": 342,
  "parts": [
   {
    "id": "arc-footer",
@@ -151,6 +151,32 @@
     "culture"
    ],
    "moods": [],
+   "lines": 0
+  },
+  {
+   "id": "btn-dot-hop",
+   "kind": "embedded",
+   "role": "chrome",
+   "group": "Navigation and chrome",
+   "desc": "Pill button whose dot slides out on the right as a second dot slides in on the left of the label (0.15s each)",
+   "summary": "Pill button whose dot slides out on the right as a second dot slides in on the left of the label (0.15s each)",
+   "usage": "",
+   "cost": "light",
+   "costNote": "light",
+   "mobile": "static",
+   "file": "components/sites/zoomies/Site.tsx",
+   "demos": [
+    "zoomies"
+   ],
+   "usedBy": [
+    "zoomies"
+   ],
+   "exports": [],
+   "industries": [],
+   "moods": [
+    "playful",
+    "technical"
+   ],
    "lines": 0
   },
   {
@@ -911,6 +937,33 @@
     "playful"
    ],
    "lines": 88
+  },
+  {
+   "id": "logo-split-shrink",
+   "kind": "embedded",
+   "role": "chrome",
+   "group": "Navigation and chrome",
+   "desc": "Fixed wordmark split into three parts: fills the loader, shrinks into small centre-line placeholders, grows into a full-width footer wordmark as the footer arrives; difference blend after the hero",
+   "summary": "Fixed wordmark split into three parts: fills the loader, shrinks into small centre-line placeholders, grows into a full-width footer wordmark as the footer arrives; difference blend after the hero",
+   "usage": "",
+   "cost": "light",
+   "costNote": "light",
+   "mobile": "minifies to initials letter by letter",
+   "file": "components/sites/harlow/Site.tsx",
+   "demos": [
+    "harlow"
+   ],
+   "usedBy": [
+    "harlow"
+   ],
+   "exports": [],
+   "industries": [
+    "culture"
+   ],
+   "moods": [
+    "bold"
+   ],
+   "lines": 0
   },
   {
    "id": "motion-path-route",
@@ -3056,6 +3109,29 @@
    "lines": 0
   },
   {
+   "id": "cursor-letter-trail",
+   "kind": "embedded",
+   "role": "micro",
+   "group": "Cursors",
+   "desc": "The letters of a short phrase each chase the cursor with a staggered 1.2s power4.out, shown only while hovering a target (difference blend)",
+   "summary": "The letters of a short phrase each chase the cursor with a staggered 1.2s power4.out, shown only while hovering a target (difference blend)",
+   "usage": "",
+   "cost": "light",
+   "costNote": "light",
+   "mobile": "off",
+   "file": "components/sites/zoomies/Site.tsx",
+   "demos": [
+    "zoomies"
+   ],
+   "usedBy": [
+    "zoomies"
+   ],
+   "exports": [],
+   "industries": [],
+   "moods": [],
+   "lines": 0
+  },
+  {
    "id": "cursor-magic-ring",
    "kind": "module",
    "role": "micro",
@@ -3244,6 +3320,36 @@
    "lines": 0
   },
   {
+   "id": "circle-open",
+   "kind": "module",
+   "role": "section",
+   "group": "Scroll sections",
+   "desc": "Photo behind a small round window with a monogram over it; on scroll the circle opens to full frame, the monogram swells 1.2x and fades, the heading above fades, and the frame holds still while the next section rises over it; plays once on touch",
+   "summary": "Needs gsap + ScrollTrigger. A photo or film sits behind a small round window with a monogram over it. As the section scrolls, the window opens into the full frame, the monogram swells and fades, the heading above fades out, and on desktop the frame is carried down with the scroll so it holds still while the section",
+   "usage": "Pattern: circle-open (see PATTERNS.md). Needs gsap + ScrollTrigger.\nA photo or film sits behind a small round window with a monogram over it. As the section scrolls,\nthe window opens into the full frame, the monogram swells and fades, the heading above fades out,\nand on desktop the frame is carried down with the scroll so it holds still while the section\nscrolls away (no pin-spacer), letting the next section rise over it.\nOn touch it plays once as a short timeline when the monogram reaches mid-screen.\nMarkup: hold (static, 100vh tall) > frame (moves) > wrap (clipped, holds the media) + logo (c",
+   "cost": "light",
+   "costNote": "light",
+   "mobile": "plays once (power4.out 1.6 s) at mid-screen",
+   "file": "lib/patterns/circle-open.ts",
+   "demos": [
+    "larchmere"
+   ],
+   "usedBy": [
+    "larchmere"
+   ],
+   "exports": [
+    "circleOpen"
+   ],
+   "industries": [
+    "local",
+    "culture"
+   ],
+   "moods": [
+    "luxe"
+   ],
+   "lines": 73
+  },
+  {
    "id": "circle-stack",
    "kind": "embedded",
    "role": "section",
@@ -3353,6 +3459,37 @@
     "playful"
    ],
    "lines": 83
+  },
+  {
+   "id": "counter-rows",
+   "kind": "module",
+   "role": "section",
+   "group": "Scroll sections",
+   "desc": "Two rows of mixed-size photos wider than the screen slide in opposite directions by exactly their overflow across the section, photos at 1.2x drifting xPercent -10 to 10 inside their frames",
+   "summary": "Needs gsap + ScrollTrigger. Two (or more) rows of mixed-size photos, wider than the screen, slide in opposite directions as the section crosses the viewport: each row travels exactly its overflow, so its ends never show. Photos sit at scale 1.2 inside their frames and drift sideways for a second, slower parallax layer.",
+   "usage": "Pattern: counter-rows (see PATTERNS.md). Needs gsap + ScrollTrigger.\nTwo (or more) rows of mixed-size photos, wider than the screen, slide in opposite directions as the\nsection crosses the viewport: each row travels exactly its overflow, so its ends never show. Photos\nsit at scale 1.2 inside their frames and drift sideways for a second, slower parallax layer.\nconst kill = counterRows(section, { rows: \".lm-row\", photo: \"img\" });",
+   "cost": "light",
+   "costNote": "light",
+   "mobile": "half-size photos, same motion",
+   "file": "lib/patterns/counter-rows.ts",
+   "demos": [
+    "larchmere"
+   ],
+   "usedBy": [
+    "larchmere"
+   ],
+   "exports": [
+    "counterRows"
+   ],
+   "industries": [
+    "food",
+    "hospitality",
+    "culture"
+   ],
+   "moods": [
+    "calm"
+   ],
+   "lines": 46
   },
   {
    "id": "counter-strips",
@@ -3718,6 +3855,33 @@
    ],
    "moods": [],
    "lines": 0
+  },
+  {
+   "id": "list-scale-handoff",
+   "kind": "module",
+   "role": "section",
+   "group": "Scroll sections",
+   "desc": "Long list scrolls up the right edge; each item sticks at 52%, shrinks to 0 from its top-right as its twin grows from the bottom-left on a fixed left list that then scrolls off; difference blend over a sticky reel",
+   "summary": "Needs gsap + ScrollTrigger. A long list scrolls up the right edge; every item sticks at a line (default 52% of the viewport), and as the page moves on it shrinks to 0 from its top-right corner while its twin grows from 0 at the bottom-left of a fixed list on the left edge, which then scrolls away upward with the page. Both lists usually sit in mix-blend-mode:",
+   "usage": "Pattern: list-scale-handoff (see PATTERNS.md). Needs gsap + ScrollTrigger.\nA long list scrolls up the right edge; every item sticks at a line (default 52% of the viewport), and as the page\nmoves on it shrinks to 0 from its top-right corner while its twin grows from 0 at the bottom-left of a fixed list\non the left edge, which then scrolls away upward with the page. Both lists usually sit in mix-blend-mode:\ndifference so they read over photos and white alike.\nMarkup: right list items stick (`position: sticky; top: 52dvh`); a parallel invisible list of the same item heights,\nnot sticky, provides ",
+   "cost": "light",
+   "costNote": "light",
+   "mobile": "same, 36px type",
+   "file": "lib/patterns/scale-handoff.ts",
+   "demos": [
+    "harlow"
+   ],
+   "usedBy": [
+    "harlow"
+   ],
+   "exports": [
+    "scaleHandoff"
+   ],
+   "industries": [
+    "food"
+   ],
+   "moods": [],
+   "lines": 50
   },
   {
    "id": "live-sky",
@@ -5205,6 +5369,29 @@
    "lines": 62
   },
   {
+   "id": "scrub-card-pile",
+   "kind": "embedded",
+   "role": "section",
+   "group": "Scroll sections",
+   "desc": "400vh track with a sticky 100vh stage; each quarter scrubs one card from below the fold to a fixed top and tilt, forming a messy pile over the heading; step labels light up",
+   "summary": "400vh track with a sticky 100vh stage; each quarter scrubs one card from below the fold to a fixed top and tilt, forming a messy pile over the heading; step labels light up",
+   "usage": "",
+   "cost": "light",
+   "costNote": "light",
+   "mobile": "swipe row with scroll snap",
+   "file": "components/sites/zoomies/Site.tsx",
+   "demos": [
+    "zoomies"
+   ],
+   "usedBy": [
+    "zoomies"
+   ],
+   "exports": [],
+   "industries": [],
+   "moods": [],
+   "lines": 0
+  },
+  {
    "id": "sideways-menu",
    "kind": "embedded",
    "role": "section",
@@ -5642,6 +5829,34 @@
     "calm",
     "playful",
     "bold"
+   ],
+   "lines": 0
+  },
+  {
+   "id": "toy-ring-slider",
+   "kind": "embedded",
+   "role": "section",
+   "group": "Scroll sections",
+   "desc": "Auto service slider: a 5s progress line, then a ring of four round icon buttons turns 90deg (icons counter-rotate, the slot that leaves the screen is refilled) while slides crossfade and the number and title roll up",
+   "summary": "Auto service slider: a 5s progress line, then a ring of four round icon buttons turns 90deg (icons counter-rotate, the slot that leaves the screen is refilled) while slides crossfade and the number and title roll up",
+   "usage": "",
+   "cost": "light",
+   "costNote": "light",
+   "mobile": "ring hidden, prev/next arrows",
+   "file": "components/sites/zoomies/Site.tsx",
+   "demos": [
+    "zoomies"
+   ],
+   "usedBy": [
+    "zoomies"
+   ],
+   "exports": [],
+   "industries": [
+    "food",
+    "local"
+   ],
+   "moods": [
+    "playful"
    ],
    "lines": 0
   },
@@ -6342,6 +6557,33 @@
    "lines": 71
   },
   {
+   "id": "card-progress-slider",
+   "kind": "embedded",
+   "role": "signature",
+   "group": "Backgrounds and heroes",
+   "desc": "Frosted (22px backdrop blur) project card over a split hero: 10 s linear progress bars, swaps with media sliding in from -110% at 1.1x and text from -40% (power4.inOut 1.75 s), backdrop crossfades, pauses on hover, bars clickable",
+   "summary": "Frosted (22px backdrop blur) project card over a split hero: 10 s linear progress bars, swaps with media sliding in from -110% at 1.1x and text from -40% (power4.inOut 1.75 s), backdrop crossfades, pauses on hover, bars clickable",
+   "usage": "",
+   "cost": "light",
+   "costNote": "light",
+   "mobile": "same, card centred over the photo",
+   "file": "components/sites/larchmere/Site.tsx",
+   "demos": [
+    "larchmere"
+   ],
+   "usedBy": [
+    "larchmere"
+   ],
+   "exports": [],
+   "industries": [
+    "local",
+    "hospitality",
+    "culture"
+   ],
+   "moods": [],
+   "lines": 0
+  },
+  {
    "id": "card-ring-lock",
    "kind": "module",
    "role": "signature",
@@ -6729,6 +6971,37 @@
    "lines": 93
   },
   {
+   "id": "gate-ball-bounce",
+   "kind": "module",
+   "role": "signature",
+   "group": "Backgrounds and heroes",
+   "desc": "Full-screen colour plate with a big title; a ball trails the cursor; the first click bounces it down to the click point (bounce.out), pops it, and an SVG mask hole opens from there to reveal the page; scroll locked until open",
+   "summary": "Needs gsap. A playful entry gate: a full-screen colour plate covers the site with a big title (\"bounce a ball to get to the site\"). The plate is an SVG with a mask, so a circular hole can open in it. On fine pointers a ball trails the cursor (0.5s) and the hole's centre follows; the first click slides the copy away (xPercent -30,",
+   "usage": "Pattern: gate-ball-bounce (see PATTERNS.md). Needs gsap.\nA playful entry gate: a full-screen colour plate covers the site with a big title (\"bounce a ball to get\nto the site\"). The plate is an SVG with a mask, so a circular hole can open in it. On fine pointers a ball\ntrails the cursor (0.5s) and the hole's centre follows; the first click slides the copy away (xPercent -30,\n0.4s), bounces the ball down to the click point (scale 2 to 1, 1.2s bounce.out), pops it, then opens the hole\nfrom the click point (r to 1800, 1.3s power2.inOut) to reveal the page. On touch screens a \"loading 0%\"\ncounter r",
+   "cost": "light",
+   "costNote": "light",
+   "mobile": "\"loading 0%\" counter to 100 in 3s, then the hole opens from the centre",
+   "file": "lib/patterns/ball-gate.ts",
+   "demos": [
+    "zoomies"
+   ],
+   "usedBy": [
+    "zoomies"
+   ],
+   "exports": [
+    "ballGate"
+   ],
+   "industries": [
+    "food",
+    "local",
+    "commerce"
+   ],
+   "moods": [
+    "playful"
+   ],
+   "lines": 137
+  },
+  {
    "id": "gold-line-slider",
    "kind": "embedded",
    "role": "signature",
@@ -7021,6 +7294,35 @@
    "lines": 0
   },
   {
+   "id": "hero-gate-shrink",
+   "kind": "embedded",
+   "role": "signature",
+   "group": "Backgrounds and heroes",
+   "desc": "Enter gate: full-screen photo under a dark veil with the headline and an Enter pill; on click the veil lifts and the photo box resizes into the right half while a frosted card rises in",
+   "summary": "Enter gate: full-screen photo under a dark veil with the headline and an Enter pill; on click the veil lifts and the photo box resizes into the right half while a frosted card rises in",
+   "usage": "",
+   "cost": "light",
+   "costNote": "light",
+   "mobile": "no gate on phones, photo fills the lower 45%",
+   "file": "components/sites/larchmere/Site.tsx",
+   "demos": [
+    "larchmere"
+   ],
+   "usedBy": [
+    "larchmere"
+   ],
+   "exports": [],
+   "industries": [
+    "local",
+    "hospitality",
+    "luxury"
+   ],
+   "moods": [
+    "luxe"
+   ],
+   "lines": 0
+  },
+  {
    "id": "hero-helmet-3d",
    "kind": "module",
    "role": "signature",
@@ -7223,6 +7525,34 @@
     "technical"
    ],
    "lines": 245
+  },
+  {
+   "id": "hero-name-stack",
+   "kind": "module",
+   "role": "signature",
+   "group": "Backgrounds and heroes",
+   "desc": "Client or project names queue right-aligned below the middle of a sticky full-screen hero; each scroll step scales one out from its top-right while its twin grows at the top-left and the previous slides up; each name's full-bleed still wipes up from the bottom; scroll settles on the nearest name when idle",
+   "summary": "Needs gsap + ScrollTrigger. A tall hero (N triggers of 50lvh each plus 50lvh) holds a sticky full-screen stage. The upcoming names wait in a right-aligned stack below the middle; scrolling hands each one over: it scales to 0 from its top-right corner while the same name grows from 0 at the top-left (bottom-left origin) and the previous active name slides up and out.",
+   "usage": "Pattern: name-stack-hero (see PATTERNS.md). Needs gsap + ScrollTrigger.\nA tall hero (N triggers of 50lvh each plus 50lvh) holds a sticky full-screen stage. The upcoming names wait in a\nright-aligned stack below the middle; scrolling hands each one over: it scales to 0 from its top-right corner while\nthe same name grows from 0 at the top-left (bottom-left origin) and the previous active name slides up and out.\nEach name owns a full-bleed backdrop that wipes up from the bottom (outer box from 100%, inner layer from -100%),\nand when scrolling stops inside the hero the page settles on the nearest ",
+   "cost": "light",
+   "costNote": "light (stills; films optional)",
+   "mobile": "same layout at 60px type",
+   "file": "lib/patterns/name-stack.ts",
+   "demos": [
+    "harlow"
+   ],
+   "usedBy": [
+    "harlow"
+   ],
+   "exports": [
+    "nameStack"
+   ],
+   "industries": [
+    "commerce",
+    "culture"
+   ],
+   "moods": [],
+   "lines": 128
   },
   {
    "id": "hero-part-extrude",
@@ -8205,6 +8535,37 @@
    ],
    "moods": [],
    "lines": 35
+  },
+  {
+   "id": "line-fill-scrub",
+   "kind": "embedded",
+   "role": "type",
+   "group": "Text",
+   "desc": "Huge serif lines that each scrub from 30% to full opacity between 88% and 58% of the screen, a trailing phrase left at 40%",
+   "summary": "Huge serif lines that each scrub from 30% to full opacity between 88% and 58% of the screen, a trailing phrase left at 40%",
+   "usage": "",
+   "cost": "light",
+   "costNote": "light",
+   "mobile": "same",
+   "file": "components/sites/larchmere/Site.tsx",
+   "demos": [
+    "larchmere"
+   ],
+   "usedBy": [
+    "larchmere"
+   ],
+   "exports": [],
+   "industries": [
+    "local",
+    "hospitality",
+    "luxury"
+   ],
+   "moods": [
+    "editorial",
+    "bold",
+    "luxe"
+   ],
+   "lines": 0
   },
   {
    "id": "outline-tail",
