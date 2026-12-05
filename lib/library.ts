@@ -1723,4 +1723,21 @@ export const REPLICAS: Replica[] = [
     thumb: "/haulwell/thumb.jpg",
     added: "2026-12-04",
   },
+  {
+    slug: "aerie",
+    name: "Aerie Heat Pumps",
+    reference: "https://www.quilt.com/",
+    category: "Local service / HVAC heat pumps",
+    stack: ["Next.js", "GSAP ScrollTrigger"],
+    techniques: [
+      "Calm photo hero with serif headline and white and outline pills",
+      "Product gallery with thumbnail switcher crossfading, opening from an inset on scroll",
+      "Drawn isometric rooms floating into place with temperature chips popping and bobbing",
+      "Three-column homeowner story wall with coloured frames and video chips, columns drifting at different speeds",
+      "Coral panel of slanted repeating type, colour bento of benefits",
+      "Installer and partner pill pairs, black footer form",
+    ],
+    thumb: "/aerie/thumb.jpg",
+    added: "2026-12-04",
+  },
 ];
