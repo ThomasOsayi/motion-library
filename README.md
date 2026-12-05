@@ -140,6 +140,7 @@ public/<slug>/thumb.jpg      Index thumbnail (also the book cover)
 | 102 | Alpina Dental | skyclinics.al | Next.js, GSAP ScrollTrigger, Lenis, Canvas 2D |
 | 103 | Duet Therapy | twofoldny.com | Next.js, GSAP ScrollTrigger, Lenis |
 | 104 | Couchwise | therapyin.london | Next.js, GSAP ScrollTrigger, Lenis |
+| 105 | Toast Travel Insurance | butterinsurance.com.au | Next.js, GSAP ScrollTrigger |
 
 ## Testing tools
 

@@ -1927,4 +1927,21 @@ export const REPLICAS: Replica[] = [
     thumb: "/couchwise/thumb.jpg",
     added: "2026-12-04",
   },
+  {
+    slug: "toast",
+    name: "Toast Travel Insurance",
+    reference: "https://butterinsurance.com.au/",
+    category: "Insurance / travel insurance",
+    stack: ["Next.js", "GSAP ScrollTrigger"],
+    techniques: [
+      "Loud yellow hero with floating postage-stamp photos popping in and bobbing",
+      "Huge get-a-quote link with a sliding arrow, press marquee",
+      "Coloured review carousel",
+      "Pink policy grid with photo cards that lift and tilt",
+      "Colour fact tiles springing in",
+      "Toggle add-ons that swap the photo, tabbed FAQ, dark rounded call-to-action over a yellow footer",
+    ],
+    thumb: "/toast/thumb.jpg",
+    added: "2026-12-04",
+  },
 ];
