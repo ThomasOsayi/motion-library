@@ -148,6 +148,7 @@ public/<slug>/thumb.jpg      Index thumbnail (also the book cover)
 | 110 | Vantal Eyewear | x8.adencys.com | Next.js, GSAP ScrollTrigger, Lenis |
 | 111 | Meetwell | cal.com | Next.js, GSAP ScrollTrigger |
 | 112 | Forje | nomu.store | Next.js, GSAP ScrollTrigger |
+| 113 | Carely Rides | wingz.com | Next.js, GSAP ScrollTrigger, Lenis |
 
 ## Testing tools
 

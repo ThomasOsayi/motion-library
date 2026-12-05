@@ -2063,4 +2063,21 @@ export const REPLICAS: Replica[] = [
     thumb: "/forje/thumb.jpg",
     added: "2026-12-04",
   },
+  {
+    slug: "carely",
+    name: "Carely Rides",
+    reference: "https://www.wingz.com/",
+    category: "Platform / medical rideshare",
+    stack: ["Next.js", "GSAP ScrollTrigger", "Lenis"],
+    techniques: [
+      "Care photo hero with a slow push-in",
+      "Tile map of the service area lighting up in a random sweep on scroll",
+      "Pale card of lifting feature tiles",
+      "Pinned ecosystem section where tabs advance with scroll",
+      "Rotating violet orbit rings with counter-rotating nodes that highlight with the active tab",
+      "Partner and driver cards over a pale footer card",
+    ],
+    thumb: "/carely/thumb.jpg",
+    added: "2026-12-04",
+  },
 ];

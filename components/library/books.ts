@@ -92,6 +92,7 @@ const WING_OF: Record<string, WingId> = {
   vantal: "shop",
   meetwell: "soft",
   forje: "soft",
+  carely: "soft",
 };
 
 export function wingOf(slug: string, category: string): WingId {
@@ -219,6 +220,7 @@ const SPINES: Record<string, Spine> = {
   vantal: { bg: "#000000", ink: "#ffffff", font: "cond", band: "#ffe500" },
   meetwell: { bg: "#111111", ink: "#ffffff", font: "sans", band: "#f4f4f4" },
   forje: { bg: "#fff9f6", ink: "#0f151d", font: "sans", band: "#ff6a3d" },
+  carely: { bg: "#12171a", ink: "#e7f3f3", font: "sans", band: "#00f9b8" },
 };
 
 export function spineOf(slug: string): Spine {
