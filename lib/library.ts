@@ -1944,4 +1944,21 @@ export const REPLICAS: Replica[] = [
     thumb: "/toast/thumb.jpg",
     added: "2026-12-04",
   },
+  {
+    slug: "cordova",
+    name: "Cordova Benefits",
+    reference: "https://groupesolar.com/",
+    category: "Consulting / employee benefits",
+    stack: ["Next.js", "GSAP ScrollTrigger", "Lenis"],
+    techniques: [
+      "Uppercase headline drawn between ruled lines over drifting blurred colour glows",
+      "Offset photos with colour blocks that grow in",
+      "Mission paragraph with inline colour dots",
+      "Client logo marquee on a split band",
+      "Service list that swaps a sticky photo",
+      "Six-step process whose hexagon icons draw themselves, fixed vertical evaluation tab",
+    ],
+    thumb: "/cordova/thumb.jpg",
+    added: "2026-12-04",
+  },
 ];

@@ -1,0 +1,70 @@
+.cd {
+  --teal: #1f4140;
+  --red: #e04848;
+  --cream: #fcf9eb;
+  --mist: #b8d0d0;
+  background: var(--cream);
+  color: var(--teal);
+  font: 400 16px/1.5 var(--cd-sans), system-ui, sans-serif;
+  overflow-x: clip;
+
+  & img { display: block; width: 100%; height: 100%; object-fit: cover; }
+  & a { color: inherit; text-decoration: none; }
+  & figure { margin: 0; }
+  & button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; }
+  & ul { list-style: none; margin: 0; padding: 0; }
+  & h1, & h2, & h3, & h4 { margin: 0; font-weight: 500; text-transform: uppercase; }
+  & h2 { font-size: 48px; line-height: 1.2; }
+  & .cd-k { font-size: 13px; text-transform: uppercase; letter-spacing: .04em; margin: 0 0 22px; }
+  & .cd-btn { display: inline-block; font-size: 13px; text-transform: uppercase; padding: 14px 22px; transition: background .3s, color .3s, transform .3s; &:hover { transform: translateY(-2px); } &.l { background: var(--cream); color: var(--teal); } &.d { background: var(--teal); color: var(--cream); } &.t { padding-left: 0; padding-right: 0; border-bottom: 1px solid transparent; &:hover { border-color: currentColor; } } }
+  & .cd-blob { position: absolute; border-radius: 50%; filter: blur(60px); pointer-events: none; z-index: 0; &.b1 { right: -120px; top: -120px; width: 520px; height: 520px; background: radial-gradient(circle, rgba(224,72,72,.9), rgba(224,72,72,0) 70%); } &.b2 { right: 120px; top: 260px; width: 420px; height: 420px; background: radial-gradient(circle, rgba(184,208,208,.7), transparent 70%); } &.b3 { right: -100px; bottom: -100px; width: 500px; height: 500px; background: radial-gradient(circle, rgba(224,72,72,.7), rgba(184,208,208,.4) 45%, transparent 70%); } &.b4 { left: 30%; top: -200px; width: 600px; height: 400px; background: radial-gradient(circle, rgba(184,208,208,.25), transparent 70%); } }
+
+  & .cd-head { position: absolute; top: 0; left: 0; right: 0; z-index: 30; display: flex; align-items: center; padding: 40px 96px; color: var(--cream); & nav { display: flex; gap: 48px; margin-left: auto; margin-right: 60px; font-size: 13px; text-transform: uppercase; & a { position: relative; } & a::after { content: ""; position: absolute; left: 0; right: 0; bottom: -4px; height: 1px; background: currentColor; transform: scaleX(0); transition: transform .3s; transform-origin: left; } & a:hover::after { transform: scaleX(1); } } }
+  & .cd-logo { display: flex; align-items: center; gap: 8px; font-size: 18px; letter-spacing: .02em; & svg { width: 22px; height: 22px; } & b { font-weight: 600; } }
+  & .cd-burger { width: 56px; height: 20px; display: flex; flex-direction: column; justify-content: center; gap: 6px; position: relative; z-index: 41; & i { height: 1px; background: currentColor; transition: transform .4s; } &.is-x i:first-child { transform: translateY(3.5px) rotate(20deg); } &.is-x i:last-child { transform: translateY(-3.5px) rotate(-20deg); } }
+  & .cd-menu { position: fixed; inset: 0 0 0 auto; width: 520px; z-index: 40; background: var(--teal); color: var(--cream); display: flex; flex-direction: column; justify-content: center; padding: 0 70px; transform: translateX(100%); transition: transform .7s cubic-bezier(.7,0,.2,1); & a { font-size: 30px; text-transform: uppercase; padding: 10px 0; border-bottom: 1px solid rgba(252,249,235,.2); } &.is-open { transform: none; } }
+  & .cd-tab { position: fixed; right: 0; top: 320px; z-index: 35; width: 48px; height: 252px; background: var(--red); color: var(--cream); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 16px; font-size: 14px; text-transform: uppercase; transition: width .3s; & span { writing-mode: vertical-rl; transform: rotate(180deg); } & i { font-style: normal; } &:hover { width: 56px; } }
+
+  & .cd-hero { position: relative; background: var(--teal); color: var(--cream); padding: 220px 96px 0; overflow: hidden; & > *:not(.cd-blob) { position: relative; z-index: 1; } }
+  & .cd-kick { font-size: 24px; margin: 0 0 30px; }
+  & .cd-rule { display: block; height: 1px; background: rgba(252,249,235,.8); width: 1248px; max-width: 100%; }
+  & .cd-hero h1 { font-size: 64px; line-height: 1; overflow: hidden; padding: 6px 0 2px; & span { display: block; } }
+  & .cd-hero-img { position: relative; height: 560px; margin: 70px -96px 0 220px; clip-path: inset(0 0 0 -240px); & img { height: 120%; position: relative; top: -10%; } }
+  & .cd-block { position: absolute; z-index: 2; &.red { left: -220px; top: 0; width: 220px; height: 100px; background: var(--red); } }
+
+  & .cd-mission { position: relative; display: grid; grid-template-columns: 1fr; background: var(--teal); color: var(--cream); padding: 0 96px 120px; overflow: hidden; margin-top: -2px;
+    & .cd-mimg { height: 620px; margin: 0 0 0 450px; position: relative; z-index: 1; } & > div { position: relative; z-index: 1; margin-top: 120px; width: 960px; } & p:not(.cd-k) { font-size: 32px; line-height: 1.25; margin: 0 0 60px; } & .dot { display: inline-block; width: 18px; height: 18px; border-radius: 50%; vertical-align: middle; &.r { background: var(--red); } &.b { background: var(--mist); } } }
+
+  & .cd-trust { display: grid; grid-template-columns: 300px 1fr; align-items: center; height: 240px; background: #fff; & > p { background: var(--mist); height: 100%; display: flex; align-items: center; padding-left: 96px; margin: 0; font-size: 24px; } }
+  & .cd-logos-w { overflow: hidden; } & .cd-logos { display: flex; gap: 60px; width: max-content; & span { font-weight: 600; font-size: 14px; border: 1px dashed rgba(31,65,64,.3); padding: 20px 26px; } }
+
+  & .cd-serv { padding: 140px 96px 140px; }
+  & .cd-serv-h { display: grid; grid-template-columns: 1fr 432px; gap: 100px; & p { font-size: 20px; line-height: 1.2; margin: 0; } }
+  & .cd-serv-g { display: grid; grid-template-columns: 1fr 560px; gap: 80px; margin-top: 120px; position: relative; &::before { content: ""; position: absolute; left: -96px; top: 0; width: 20px; height: 260px; background: var(--red); } }
+  & .cd-serv li { padding: 30px 0 40px; border-bottom: 1px solid rgba(31,65,64,.15); cursor: pointer; & h3 { display: flex; align-items: center; gap: 16px; font-size: 24px; & .cd-hex { width: 28px; } } & p { width: 620px; margin: 14px 0 30px; font-size: 15px; } & span { display: flex; justify-content: space-between; font-size: 18px; transition: transform .3s; } & small { font-size: 11px; text-transform: uppercase; } &.is-on span { transform: translateX(10px); } }
+  & .cd-serv-img { position: sticky; top: 100px; height: 600px; overflow: hidden; & img { position: absolute; inset: 0; opacity: 0; transition: opacity .6s, transform 1s; transform: scale(1.05); &.is-on { opacity: 1; transform: none; } } }
+
+  & .cd-proc { position: relative; background: var(--teal); color: var(--cream); text-align: center; padding: 160px 96px 140px; overflow: hidden; & .cd-btn { margin-top: 40px; } & > * { position: relative; z-index: 1; } }
+  & .cd-steps { display: grid; grid-template-columns: repeat(3, 1fr); margin-top: 160px; text-align: left; & article { padding: 40px 50px 60px 30px; border-left: 1px solid rgba(252,249,235,.2); } & h4 { font-size: 16px; text-transform: none; font-weight: 400; } & .cd-hex { width: 80px; margin: 40px 0 40px 60px; } & p { font-size: 13px; margin: 0; } }
+
+  & .cd-cta { position: relative; display: grid; grid-template-columns: 1fr 680px; align-items: stretch; & > div { padding: 140px 96px 120px; } & h2 { font-size: 48px; } & p { font-size: 14px; width: 500px; margin: 30px 0 40px; } & figure { overflow: hidden; } }
+  & .cd-strip { position: absolute; left: 0; right: 0; top: 0; height: 30px; background: var(--red); }
+  & .cd-btns { display: flex; gap: 40px; align-items: center; }
+
+  & .cd-foot { position: relative; display: grid; grid-template-columns: 1fr 1fr; padding: 200px 96px 60px; background: linear-gradient(180deg, var(--cream), #dde8e3); & nav { display: flex; flex-direction: column; & a { font-size: 22px; text-transform: uppercase; border-top: 1px solid rgba(31,65,64,.4); padding: 4px 0; transition: padding .3s; &:hover { padding-left: 10px; } } & small { margin-top: 40px; font-size: 12px; } } & .cd-foot-l p { width: 400px; font-size: 13px; margin: 24px 0; } }
+  & .cd-red { position: absolute; left: 0; top: 0; width: 50%; height: 120px; background: var(--red); }
+  & .cd-in { display: inline-flex; width: 30px; height: 30px; background: var(--teal); color: var(--cream); align-items: center; justify-content: center; font-size: 12px; }
+
+  @media (max-width: 899px) {
+    & h2 { font-size: 32px; }
+    & .cd-head { padding: 24px 16px; & nav { display: none; } & .cd-burger { margin-left: auto; } } & .cd-menu { width: 100%; padding: 0 30px; }
+    & .cd-tab { top: auto; bottom: 120px; height: 180px; width: 36px; font-size: 12px; }
+    & .cd-hero { padding: 150px 16px 0; } & .cd-kick { font-size: 18px; } & .cd-hero h1 { font-size: 34px; } & .cd-hero-img { height: 340px; margin: 50px -16px 0 40px; } & .cd-block.red { left: -40px; width: 40px; height: 70px; }
+    & .cd-mission { padding: 0 16px 80px; & .cd-mimg { height: 300px; margin: 0 -16px 0 60px; } & > div { width: auto; margin-top: 60px; } & p:not(.cd-k) { font-size: 22px; } }
+    & .cd-trust { grid-template-columns: 1fr; height: auto; & > p { padding: 30px 16px; } } & .cd-logos { padding: 30px 0; }
+    & .cd-serv { padding: 80px 16px; } & .cd-serv-h { grid-template-columns: 1fr; gap: 20px; & p { font-size: 17px; } } & .cd-serv-g { grid-template-columns: 1fr; gap: 30px; margin-top: 50px; &::before { display: none; } } & .cd-serv li p { width: auto; } & .cd-serv-img { position: relative; top: 0; height: 320px; }
+    & .cd-proc { padding: 90px 16px; } & .cd-steps { grid-template-columns: 1fr 1fr; margin-top: 70px; & article { padding: 20px 14px 30px; } & .cd-hex { margin: 20px 0; width: 60px; } }
+    & .cd-cta { grid-template-columns: 1fr; & > div { padding: 80px 16px 50px; } & p { width: auto; } & figure { height: 320px; } } & .cd-btns { flex-wrap: wrap; gap: 20px; }
+    & .cd-foot { grid-template-columns: 1fr; gap: 40px; padding: 150px 16px 40px; & .cd-foot-l p { width: auto; } & nav a { font-size: 18px; } } & .cd-red { width: 70%; height: 80px; }
+  }
+}
