@@ -1,0 +1,288 @@
+/* Larchmere: design replica after kozowood.com. Everything scoped under .larchmere */
+.larchmere {
+  --dark: #3e362e;
+  --tan: #ab8867;
+  --gold: #ba945a;
+  --cream: #e7decf;
+  --paper: #f4efeb;
+  --light-tan: #c4a07a;
+  --ease: cubic-bezier(.19, 1, .22, 1);
+  --serif: var(--lm-serif), "Cormorant", Georgia, serif;
+  --sans: var(--lm-sans), "Figtree", system-ui, sans-serif;
+  --mk: var(--lm-mark), "Lexend Exa", system-ui, sans-serif;
+  --pad: 3.05vw;
+  background: var(--tan);
+  color: var(--dark);
+  font-family: var(--sans);
+  overflow-x: clip;
+  -webkit-font-smoothing: antialiased;
+}
+.larchmere *, .larchmere *::before, .larchmere *::after { box-sizing: border-box; }
+.larchmere img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.larchmere a { color: inherit; text-decoration: none; }
+.larchmere button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; padding: 0; }
+.larchmere h1, .larchmere h2, .larchmere h3, .larchmere h4, .larchmere h5, .larchmere p, .larchmere ul, .larchmere figure { margin: 0; padding: 0; }
+.larchmere ul { list-style: none; }
+
+/* ---------- buttons: pill whose fill swells on hover ---------- */
+.larchmere .lm-btn { position: relative; display: inline-flex; align-items: center; gap: 12px; height: 64px; padding: 0 32px; color: var(--paper); isolation: isolate; font-family: var(--serif); font-weight: 500; font-size: 22px; letter-spacing: -.01em; }
+.larchmere .lm-btn-bg { position: absolute; inset: 0; z-index: -1; border-radius: 128px; background: var(--btn, var(--dark)); transition: transform 1s var(--ease), background-color .5s var(--ease); }
+.larchmere .lm-btn:hover .lm-btn-bg { transform: scale(1.05); }
+.larchmere .lm-btn-m { height: 48px; padding: 0 24px; font-size: 18px; }
+.larchmere .lm-sans { font-family: var(--sans); font-weight: 400; font-size: 16px; letter-spacing: -.02em; }
+.larchmere .lm-ico { width: 18px; height: 14px; flex: none; }
+.larchmere .lm-spark { width: 16px; height: 16px; flex: none; }
+
+/* ---------- header ---------- */
+.larchmere .lm-head { position: fixed; z-index: 50; inset: 0 0 auto 0; height: 0; }
+.larchmere .lm-logo { position: absolute; left: 42px; top: 28px; font-family: var(--mk); font-weight: 400; font-size: 21px; letter-spacing: .02em; color: var(--dark); transition: opacity .6s var(--ease), transform .8s var(--ease), color .5s; }
+.larchmere .lm-mark { position: absolute; left: 45px; top: 25px; width: 20px; height: 28px; color: var(--dark); opacity: 0; transform: translateY(10px); transition: opacity .6s var(--ease), transform .8s var(--ease), color .5s; }
+.larchmere.is-scrolled .lm-logo { opacity: 0; transform: translateY(-14px); pointer-events: none; }
+.larchmere.is-scrolled .lm-mark { opacity: 1; transform: none; }
+.larchmere .lm-head-r { position: absolute; right: 38px; top: 23px; display: flex; gap: 6px; }
+.larchmere .lm-pill { height: 31px; border-radius: 40px; display: grid; place-items: center; transition: background-color .5s, color .5s, border-color .5s, transform .6s var(--ease); }
+.larchmere .lm-pill:hover { transform: scale(1.05); }
+.larchmere .lm-pill svg { width: 30px; height: 12px; }
+.larchmere .lm-sound { width: 55px; border: 1px solid var(--dark); color: var(--dark); }
+.larchmere .lm-sound .lm-pulse { stroke-dasharray: 4 3; }
+.larchmere .lm-sound.is-on .lm-pulse { animation: lm-pulse 1.2s linear infinite; }
+@keyframes lm-pulse { to { stroke-dashoffset: -14; } }
+.larchmere .lm-burger { width: 79px; background: var(--dark); color: var(--paper); }
+.larchmere .lm-burger svg path { transition: d .5s; }
+.larchmere[data-head="dark"] .lm-mark, .larchmere[data-head="dark"] .lm-logo { color: var(--tan); }
+.larchmere[data-head="dark"] .lm-sound { border-color: var(--tan); color: var(--tan); }
+.larchmere[data-head="dark"] .lm-burger, .larchmere .lm-burger.is-open { background: var(--tan); color: var(--dark); }
+.larchmere.is-gated .lm-head .lm-logo { color: var(--dark); }
+.larchmere.is-gated .lm-head-r { opacity: 0; pointer-events: none; }
+.larchmere .lm-head-r { transition: opacity .8s; }
+
+/* ---------- menu overlay ---------- */
+.larchmere .lm-menu { position: fixed; z-index: 45; inset: 0; background: var(--dark); color: var(--tan); display: grid; grid-template-columns: 1fr 20.3vw; padding-top: 40px; clip-path: inset(0 0 100% 0); visibility: hidden; transition: clip-path 1s cubic-bezier(.77, 0, .175, 1), visibility 0s 1s; }
+.larchmere .lm-menu.is-open { clip-path: inset(0 0 0 0); visibility: visible; transition: clip-path 1s cubic-bezier(.77, 0, .175, 1), visibility 0s; }
+.larchmere .lm-menu-side { border-left: 1px solid rgba(171, 136, 103, .5); border-top: 1px solid rgba(171, 136, 103, .5); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 30px; font-size: 15px; }
+
+/* nav rows (menu + footer) */
+.larchmere .lm-nav { border-top: 1px solid rgba(171, 136, 103, .5); }
+.larchmere .lm-nav-row { border-bottom: 1px solid rgba(171, 136, 103, .5); overflow: hidden; }
+.larchmere .lm-nav-row a { display: block; padding: 0 var(--pad); height: 7.5vw; max-height: 96px; min-height: 52px; display: flex; align-items: center; font-family: var(--serif); font-weight: 500; font-size: max(30px, calc(22.69px + 2.9vw)); letter-spacing: -.01em; line-height: 1; color: var(--tan); }
+.larchmere .lm-nav-row a span { display: inline-block; transition: transform .8s var(--ease), color .5s; }
+.larchmere .lm-nav-row a:hover span { transform: translateX(14px); color: var(--light-tan); }
+.larchmere .lm-social { display: flex; flex-direction: column; gap: 24px; }
+.larchmere .lm-social a { width: 36px; height: 36px; border-radius: 50%; background: var(--tan); display: grid; place-items: center; transition: transform .6s var(--ease); }
+.larchmere .lm-social a:hover { transform: scale(1.1); }
+.larchmere .lm-social svg { width: 22px; height: 22px; fill: var(--dark); }
+
+/* ---------- hero ---------- */
+.larchmere .lm-hero { position: relative; height: 100vh; min-height: 620px; overflow: hidden; background: var(--tan); }
+.larchmere .lm-bgwrap { position: absolute; inset: 0; }
+.larchmere .lm-bgbox { position: absolute; top: 0; bottom: 0; left: 50%; right: 0; overflow: hidden; }
+.larchmere .lm-bg-img { position: absolute; inset: 0; }
+.larchmere .lm-bgbox img { position: absolute; inset: 0; width: 100%; height: 100%; }
+.larchmere .lm-dim { position: absolute; inset: 0; background: rgba(40, 33, 27, .38); }
+.larchmere.is-gated .lm-bgbox { left: 0; }
+.larchmere .lm-hero-title { position: absolute; z-index: 3; left: 38px; top: 78px; width: 29vw; min-width: 330px; }
+.larchmere .lm-hero-title h1 { font-family: var(--sans); font-weight: 400; font-size: max(30px, calc(23.448px + 1.68vw)); line-height: 1.05; letter-spacing: -.04em; color: var(--dark); }
+.larchmere .lm-enter { margin-top: 26px; height: 64px; padding: 0 32px 0 32px; font-size: 20px; }
+.larchmere .lm-cardwrap { position: absolute; inset: 0; z-index: 2; pointer-events: none; }
+.larchmere .lm-card { pointer-events: auto; position: absolute; left: 50%; top: 19.1vh; width: 32.9vw; transform: translateX(-50%); padding: 1.25vw 1.25vw 1.9vw; background: rgba(171, 136, 103, .6); backdrop-filter: blur(22px); -webkit-backdrop-filter: blur(22px); }
+.larchmere .lm-card { margin-left: calc(-16.45vw); transform: none; }
+.larchmere .lm-media { position: relative; width: 100%; aspect-ratio: 388 / 347; overflow: hidden; }
+.larchmere .lm-slide { position: absolute; inset: 0; pointer-events: none; }
+.larchmere .lm-slide.is-on { pointer-events: auto; }
+.larchmere .lm-slide-media { position: absolute; inset: 0; overflow: hidden; }
+.larchmere .lm-view { position: absolute; left: 50%; top: 79%; transform: translate(-50%, -50%); display: flex; align-items: center; gap: 10px; height: 48px; padding: 0 24px; border-radius: 60px; background: #ebe6dc; color: var(--dark); font-family: var(--serif); font-weight: 500; font-size: 20px; transition: transform 1s var(--ease); }
+.larchmere .lm-view:hover { transform: translate(-50%, -50%) scale(1.06); }
+.larchmere .lm-content { position: relative; height: 128px; margin-top: 22px; overflow: hidden; text-align: center; color: var(--paper); }
+.larchmere .lm-slide-content { position: absolute; inset: 0; }
+.larchmere .lm-upper { font-family: var(--serif); font-weight: 500; font-size: 15px; letter-spacing: .04em; text-transform: uppercase; }
+.larchmere .lm-content h2 { font-family: var(--serif); font-weight: 500; font-size: max(28px, 3.05vw); line-height: 1.05; letter-spacing: .02em; margin-top: 2px; }
+.larchmere .lm-desc { font-size: 15px; line-height: 1.3; color: rgba(244, 239, 235, .72); letter-spacing: -.01em; margin: 6px auto 0; max-width: 92%; }
+.larchmere .lm-bars { display: flex; gap: 8px; margin-top: 8px; }
+.larchmere .lm-bar { flex: 1; height: 14px; display: flex; align-items: center; }
+.larchmere .lm-bar i { display: block; width: 100%; height: 1px; background: var(--paper); transform: scaleX(0); transform-origin: left; box-shadow: 0 0 0 0 transparent; }
+.larchmere .lm-bar { background: linear-gradient(rgba(244, 239, 235, .35), rgba(244, 239, 235, .35)) center / 100% 1px no-repeat; }
+.larchmere .lm-cue { position: absolute; z-index: 3; left: 38px; bottom: 40px; display: flex; align-items: center; gap: 8px; font-family: var(--serif); font-weight: 600; font-size: 12px; letter-spacing: .3em; text-transform: uppercase; }
+.larchmere .lm-cue .lm-ico { width: 12px; transform: rotate(90deg); }
+.larchmere .lm-veil { position: absolute; inset: 0; z-index: 4; background: var(--dark); opacity: 0; pointer-events: none; }
+.larchmere.is-gated .lm-veil { display: none; }
+
+/* ---------- craft: monogram window ---------- */
+.larchmere .lm-craft { position: relative; z-index: 1; background: var(--dark); padding-top: 60px; }
+.larchmere .lm-craft h2 { position: relative; z-index: 2; text-align: center; font-family: var(--sans); font-weight: 400; font-size: max(30px, calc(23.448px + 1.68vw)); line-height: 1.05; letter-spacing: -.04em; color: var(--tan); max-width: 820px; margin: 0 auto; padding: 0 20px; }
+.larchmere .lm-hold { position: relative; height: 100vh; margin-top: -10vh; }
+.larchmere .lm-frame { position: absolute; inset: 0; }
+.larchmere .lm-frame-clip { position: absolute; inset: 0; overflow: hidden; clip-path: circle(10% at 50% 50%); }
+.larchmere .lm-frame-logo { position: absolute; left: 50%; top: 50%; width: 7.4vw; min-width: 64px; height: auto; aspect-ratio: 120 / 170; translate: -50% -50%; color: var(--dark); }
+
+/* ---------- gold: filling lines + gallery ---------- */
+.larchmere .lm-gold { position: relative; z-index: 2; background: var(--gold); padding: 9.4vw 0 9vw; }
+.larchmere .lm-lines { padding-left: 8.98vw; padding-right: var(--pad); }
+.larchmere .lm-lines .lm-fill { font-family: var(--serif); font-weight: 500; font-size: 7.4vw; line-height: 1.08; letter-spacing: -.015em; color: var(--dark); }
+.larchmere .lm-lines .lm-fill span { opacity: .4; }
+.larchmere .lm-gallery { margin: 3.5vw 0 7vw; display: flex; flex-direction: column; gap: 2.8vw; overflow: hidden; }
+.larchmere .lm-row { display: flex; gap: 2.6vw; width: max-content; padding: 0 2.6vw; }
+.larchmere .lm-row-0 { align-items: flex-end; }
+.larchmere .lm-row-1 { align-items: flex-start; }
+.larchmere .lm-row figure { width: calc(var(--w) / 12.8 * 1vw); height: calc(var(--h) / 12.8 * 1vw); overflow: hidden; flex: none; }
+.larchmere .lm-lines-b .lm-lead { font-family: var(--sans); font-size: max(22px, calc(22.412px + .92vw)); line-height: 1.05; letter-spacing: -.04em; max-width: 46vw; margin: 3vw 0 2.6vw; }
+
+/* ---------- works ---------- */
+.larchmere .lm-works { position: relative; z-index: 2; background: var(--cream); padding: 7.5vw 4.45vw 6vw; }
+.larchmere .lm-works-logo { display: flex; align-items: center; justify-content: center; gap: 10px; font-family: var(--mk); font-weight: 500; font-size: 21px; letter-spacing: .01em; }
+.larchmere .lm-sq { width: 32px; height: 32px; border: 1.5px solid var(--dark); display: grid; place-items: center; }
+.larchmere .lm-sq svg { width: 12px; height: 17px; }
+.larchmere .lm-works-text { font-size: max(28px, calc(23.448px + 1.68vw)); line-height: 1.05; letter-spacing: -.04em; text-align: center; max-width: 62vw; margin: 1.8vw auto 0; }
+.larchmere .lm-brands { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin-top: 5.5vw; }
+.larchmere .lm-brand { position: relative; aspect-ratio: 574 / 548; overflow: hidden; color: var(--paper); }
+.larchmere .lm-brand img { position: absolute; inset: 0; transition: transform 1.4s var(--ease); }
+.larchmere .lm-brand:hover img { transform: scale(1.05); }
+.larchmere .lm-brand-shade { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(40, 33, 27, .38), rgba(40, 33, 27, .05) 40%, rgba(40, 33, 27, .35)); }
+.larchmere .lm-brand-top { position: absolute; left: 6.4%; top: 6.4%; right: 6.4%; display: flex; flex-direction: column; align-items: flex-start; gap: 14px; }
+.larchmere .lm-brand p { max-width: 82%; font-size: max(17px, 1.75vw); line-height: 1.2; letter-spacing: -.02em; }
+.larchmere .lm-more { height: 32px; padding: 0 14px; border-radius: 40px; background: #ebe6dc; color: var(--dark); font-size: 14px; display: flex; align-items: center; opacity: 0; transform: translateY(10px); transition: opacity .6s var(--ease), transform .8s var(--ease); }
+.larchmere .lm-brand:hover .lm-more { opacity: 1; transform: none; }
+.larchmere .lm-brand strong { position: absolute; left: 6.4%; bottom: 8.6%; font-family: var(--mk); font-weight: 400; font-size: max(24px, 2.7vw); letter-spacing: .02em; }
+.larchmere .lm-flex { display: flex; justify-content: space-between; align-items: flex-start; gap: 30px; margin-top: 5.6vw; }
+.larchmere .lm-flex p { font-size: max(24px, 2.85vw); letter-spacing: -.045em; line-height: 1.1; }
+.larchmere .lm-flex p span { opacity: .45; }
+.larchmere .lm-flex .lm-btn { flex: none; }
+.larchmere .lm-clt { display: flex; gap: 22px; width: 42.3vw; min-width: 520px; margin: 15vw auto 0; padding: 11px; border-radius: 22px; background: rgba(62, 54, 46, .07); }
+.larchmere .lm-clt img { width: 188px; height: 210px; border-radius: 12px; flex: none; }
+.larchmere .lm-clt h4 { font-weight: 400; font-size: 22px; line-height: 1.2; letter-spacing: -.02em; margin-top: 18px; }
+.larchmere .lm-clt p { font-size: 15px; line-height: 1.3; opacity: .8; margin: 8px 0 14px; }
+
+/* ---------- inspiration ---------- */
+.larchmere .lm-insp { position: relative; z-index: 2; background: var(--tan); padding: 16vw 0 9vw; overflow: hidden; }
+.larchmere .lm-insp-media { position: relative; margin-left: 11.9vw; width: 76.2vw; }
+.larchmere .lm-insp-frame { width: 100%; height: 47vw; overflow: hidden; transform-origin: 50% 0; }
+.larchmere .lm-insp-thumb { position: absolute; left: -5.4vw; top: 6vw; width: 18.6vw; height: 27.9vw; overflow: hidden; z-index: 2; }
+.larchmere .lm-insp-a, .larchmere .lm-insp-b { font-family: var(--serif); font-weight: 500; font-size: 10.2vw; line-height: .9; letter-spacing: -.02em; }
+.larchmere .lm-insp-a { position: relative; z-index: 3; margin: -9.6vw 0 0 11.9vw; color: var(--light-tan); }
+.larchmere .lm-insp-row { display: flex; justify-content: space-between; margin: 0 9.6vw 0 11.9vw; }
+.larchmere .lm-insp-copy { width: 28.6vw; padding-top: 3vw; }
+.larchmere .lm-insp-copy p { font-size: max(17px, 1.72vw); line-height: 1.2; letter-spacing: -.02em; margin-bottom: 3.2vw; }
+.larchmere .lm-insp-right { display: flex; flex-direction: column; align-items: flex-end; }
+.larchmere .lm-insp-b { color: var(--dark); margin-top: .2vw; }
+.larchmere .lm-sketch { width: 33vw; color: var(--dark); opacity: .72; margin-top: -1vw; }
+
+/* ---------- articles ---------- */
+.larchmere .lm-arts { position: relative; z-index: 2; background: var(--dark); padding: 5vw var(--pad) 8vw; text-align: center; }
+.larchmere .lm-arts h3 { font-family: var(--serif); font-weight: 500; font-size: max(34px, calc(22.69px + 2.9vw)); color: var(--tan); letter-spacing: -.01em; }
+.larchmere .lm-arts-row { display: flex; justify-content: center; align-items: flex-start; gap: 2vw; margin-top: 4.4vw; }
+.larchmere .lm-art { width: 21.9vw; background: var(--tan); padding: 13px; text-align: left; color: var(--dark); transition: transform .9s var(--ease); }
+.larchmere .lm-art:hover { transform: translateY(-8px); }
+.larchmere .lm-art.is-mid { margin-top: -15px; }
+.larchmere .lm-art figure { position: relative; aspect-ratio: 254 / 168; overflow: hidden; }
+.larchmere .lm-art figure img { transition: transform 1.2s var(--ease); }
+.larchmere .lm-art:hover figure img { transform: scale(1.06); }
+.larchmere .lm-tag { position: absolute; left: 50%; top: 20px; translate: -50% 0; height: 30px; padding: 0 16px 0 20px; border: 1px solid rgba(244, 239, 235, .55); border-radius: 30px; display: flex; align-items: center; font-family: var(--serif); font-weight: 600; font-size: 12px; letter-spacing: .3em; text-transform: uppercase; color: var(--paper); }
+.larchmere .lm-art p { font-size: 18px; line-height: 1.3; letter-spacing: -.02em; margin: 16px 0 18px; max-width: 86%; }
+.larchmere .lm-read { display: flex; align-items: center; gap: 10px; font-family: var(--serif); font-weight: 600; font-size: 12px; letter-spacing: .3em; text-transform: uppercase; }
+.larchmere .lm-read .lm-spark { width: 12px; height: 12px; }
+.larchmere .lm-sample { margin-top: 30px; font-size: 13px; color: rgba(171, 136, 103, .7); }
+
+/* ---------- footer ---------- */
+.larchmere .lm-foot { position: relative; z-index: 2; background: var(--dark); padding-top: 40px; overflow: hidden; }
+.larchmere .lm-foot-grid { display: grid; grid-template-columns: 1fr 20.3vw; }
+.larchmere .lm-foot-side { border-left: 1px solid rgba(171, 136, 103, .5); border-top: 1px solid rgba(171, 136, 103, .5); display: grid; grid-template-rows: 1fr auto auto; color: var(--tan); }
+.larchmere .lm-foot-side .lm-social { justify-content: center; align-items: center; padding: 30px 0; }
+.larchmere .lm-legal li { border-top: 1px solid rgba(171, 136, 103, .5); text-align: center; font-size: 15px; line-height: 23px; }
+.larchmere .lm-legal li:last-child { border-bottom: 1px solid rgba(171, 136, 103, .5); }
+.larchmere .lm-legal a:hover { color: var(--paper); }
+.larchmere .lm-credit { font-size: 12px; line-height: 1.35; text-align: center; padding: 26px 18px; opacity: .85; }
+.larchmere .lm-giant { font-family: var(--mk); font-weight: 400; color: var(--tan); font-size: 14.1vw; line-height: .78; letter-spacing: -.02em; white-space: nowrap; margin: 2.4vw 0 -2.4vw -0.6vw; }
+
+/* ---------- chat ---------- */
+.larchmere .lm-chat { position: fixed; z-index: 40; right: 38px; bottom: 36px; width: 64px; height: 74px; border-radius: 46% 46% 50% 50% / 42% 42% 58% 58%; background: var(--dark); color: var(--paper); display: grid; place-items: center; transition: background-color .5s, color .5s, transform .8s var(--ease); }
+.larchmere .lm-chat:hover { transform: scale(1.06); }
+.larchmere .lm-chat svg { width: 20px; height: 20px; }
+.larchmere[data-foot="dark"] .lm-chat { background: var(--tan); color: var(--dark); }
+.larchmere.is-gated .lm-chat { opacity: 0; pointer-events: none; }
+.larchmere .lm-chat-panel { position: fixed; z-index: 40; right: 38px; bottom: 124px; width: 320px; padding: 22px; border-radius: 22px; background: var(--paper); color: var(--dark); box-shadow: 0 20px 50px rgba(30, 24, 18, .25); opacity: 0; transform: translateY(16px) scale(.97); transform-origin: 100% 100%; pointer-events: none; transition: opacity .5s var(--ease), transform .7s var(--ease); }
+.larchmere .lm-chat-panel.is-open { opacity: 1; transform: none; pointer-events: auto; }
+.larchmere .lm-chat-panel h5 { font-family: var(--serif); font-weight: 500; font-size: 30px; margin-bottom: 14px; }
+.larchmere .lm-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 14px; }
+.larchmere .lm-chips input { position: absolute; opacity: 0; }
+.larchmere .lm-chips span { display: inline-flex; height: 32px; padding: 0 14px; align-items: center; border: 1px solid var(--dark); border-radius: 40px; font-size: 14px; cursor: pointer; }
+.larchmere .lm-chips input:checked + span { background: var(--dark); color: var(--paper); }
+.larchmere .lm-chat-panel input[type="email"] { width: 100%; height: 44px; border: 0; border-bottom: 1px solid var(--dark); background: none; font: inherit; font-size: 16px; margin-bottom: 16px; outline: none; }
+.larchmere .lm-chat-ok { font-size: 15px; line-height: 1.4; }
+
+/* ---------- phones ---------- */
+@media (max-width: 768px) {
+  .larchmere { --pad: 10px; }
+  .larchmere .lm-logo { left: 10px; top: 22px; font-size: 17px; }
+  .larchmere .lm-mark { left: 12px; top: 18px; }
+  .larchmere .lm-head-r { right: 8px; top: 16px; }
+  .larchmere .lm-sound { display: none; }
+  .larchmere .lm-burger { width: 76px; height: 28px; }
+  .larchmere .lm-hero { height: 100svh; min-height: 680px; }
+  .larchmere .lm-bgbox { left: 0; top: 55%; }
+  .larchmere .lm-hero-title { left: 10px; top: 56px; width: calc(100% - 20px); min-width: 0; }
+  .larchmere .lm-hero-title h1 { font-size: 30px; max-width: 300px; }
+  .larchmere .lm-card { top: 234px; left: 28px; right: 28px; width: auto; margin-left: 0; padding: 16px 16px 20px; }
+  .larchmere .lm-content { height: 112px; margin-top: 18px; }
+  .larchmere .lm-content h2 { font-size: 24px; }
+  .larchmere .lm-upper { font-size: 13px; }
+  .larchmere .lm-desc { font-size: 13px; }
+  .larchmere .lm-view { height: 40px; padding: 0 18px; font-size: 17px; }
+  .larchmere .lm-cue { display: none; }
+  .larchmere .lm-craft { padding-top: 70px; }
+  .larchmere .lm-craft h2 { font-size: 26px; }
+  .larchmere .lm-hold { height: 90svh; margin-top: 0; }
+  .larchmere .lm-gold { padding: 70px 0 70px; }
+  .larchmere .lm-lines { padding-left: 16px; padding-right: 16px; }
+  .larchmere .lm-lines .lm-fill { font-size: 34px; line-height: 1.1; }
+  .larchmere .lm-gallery { margin: 26px 0 50px; gap: 14px; }
+  .larchmere .lm-row { gap: 12px; padding: 0 12px; }
+  .larchmere .lm-row figure { width: calc(var(--w) * .5px); height: calc(var(--h) * .5px); }
+  .larchmere .lm-lines-b .lm-lead { font-size: 20px; max-width: none; margin: 22px 0; }
+  .larchmere .lm-btn { height: 48px; padding: 0 22px; font-size: 18px; }
+  .larchmere .lm-works { padding: 60px 16px 60px; }
+  .larchmere .lm-works-logo { font-size: 15px; }
+  .larchmere .lm-sq { width: 26px; height: 26px; }
+  .larchmere .lm-works-text { font-size: 26px; max-width: none; margin-top: 18px; }
+  .larchmere .lm-brands { grid-template-columns: 1fr; gap: 12px; margin-top: 34px; }
+  .larchmere .lm-brand { aspect-ratio: 358 / 400; }
+  .larchmere .lm-brand p { font-size: 19px; max-width: 70%; }
+  .larchmere .lm-more { opacity: 1; transform: none; }
+  .larchmere .lm-flex { flex-direction: column; margin-top: 30px; gap: 16px; }
+  .larchmere .lm-flex p { font-size: 24px; }
+  .larchmere .lm-clt { flex-direction: column; width: auto; min-width: 0; margin-top: 60px; }
+  .larchmere .lm-clt img { width: 100%; height: 190px; }
+  .larchmere .lm-clt h4 { margin-top: 4px; font-size: 19px; }
+  .larchmere .lm-insp { padding: 80px 0 70px; }
+  .larchmere .lm-insp-media { margin: 0 16px; width: auto; }
+  .larchmere .lm-insp-frame { height: 64vw; }
+  .larchmere .lm-insp-thumb { display: none; }
+  .larchmere .lm-insp-a, .larchmere .lm-insp-b { font-size: 15vw; }
+  .larchmere .lm-insp-a { margin: -11vw 0 0 16px; }
+  .larchmere .lm-insp-row { flex-direction: column-reverse; margin: 0 16px; }
+  .larchmere .lm-insp-copy { width: auto; }
+  .larchmere .lm-insp-copy p { font-size: 18px; margin-bottom: 22px; }
+  .larchmere .lm-sketch { width: 80vw; }
+  .larchmere .lm-arts { padding: 60px 16px 70px; }
+  .larchmere .lm-arts-row { flex-direction: column; align-items: center; gap: 22px; margin-top: 30px; }
+  .larchmere .lm-art { width: min(100%, 340px); }
+  .larchmere .lm-art.is-mid { margin-top: 0; }
+  .larchmere .lm-foot-grid { grid-template-columns: 1fr; }
+  .larchmere .lm-foot-side { order: -1; border-left: 0; grid-template-rows: auto; }
+  .larchmere .lm-foot-side .lm-social { flex-direction: row; justify-content: flex-start; padding: 0 10px 18px; gap: 10px; }
+  .larchmere .lm-foot-side .lm-social a { width: 28px; height: 28px; }
+  .larchmere .lm-foot-side .lm-social svg { width: 18px; height: 18px; }
+  .larchmere .lm-legal { display: flex; flex-wrap: wrap; gap: 4px 14px; padding: 0 10px 14px; }
+  .larchmere .lm-legal li, .larchmere .lm-legal li:last-child { border: 0; text-align: left; font-size: 12px; line-height: 1.4; }
+  .larchmere .lm-credit { text-align: left; padding: 0 10px 22px; }
+  .larchmere .lm-nav-row a { height: 46px; min-height: 0; font-size: 26px; }
+  .larchmere .lm-menu { grid-template-columns: 1fr; padding-top: 70px; align-content: start; }
+  .larchmere .lm-menu-side { border: 0; align-items: flex-start; padding: 30px 10px; }
+  .larchmere .lm-menu-side .lm-social { flex-direction: row; }
+  .larchmere .lm-chat { right: 12px; bottom: 14px; width: 52px; height: 60px; }
+  .larchmere .lm-chat-panel { right: 12px; left: 12px; width: auto; bottom: 86px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .larchmere *, .larchmere *::before, .larchmere *::after { transition-duration: .01ms !important; animation: none !important; }
+  .larchmere .lm-frame-clip { clip-path: none; }
+  .larchmere .lm-frame-logo { display: none; }
+}
