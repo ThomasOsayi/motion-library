@@ -1706,4 +1706,21 @@ export const REPLICAS: Replica[] = [
     thumb: "/suds/thumb.jpg",
     added: "2026-12-04",
   },
+  {
+    slug: "haulwell",
+    name: "Haulwell Moving",
+    reference: "https://www.getbellhops.com/",
+    category: "Local service / Moving company",
+    stack: ["Next.js", "GSAP ScrollTrigger"],
+    techniques: [
+      "Sticky header gaining a shadow, quote-first hero with a rounded photo wiping down and dotted accents",
+      "Line icons that draw themselves across service grids, check badges popping after",
+      "Video about band, stats counting up on scroll (sample figures)",
+      "Navy review band with placeholder cards overlapping the next section",
+      "Mission cards lifting on hover in a staggered grid",
+      "Alternating how-it-works steps with phone mockups, chat bubbles and a move code, and region tabs",
+    ],
+    thumb: "/haulwell/thumb.jpg",
+    added: "2026-12-04",
+  },
 ];

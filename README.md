@@ -127,6 +127,7 @@ public/<slug>/thumb.jpg      Index thumbnail (also the book cover)
 | 89 | Cardón | ballenacabo.com | Next.js, GSAP ScrollTrigger, Lenis |
 | 90 | Sparkway Cleaning | homeaglow.com | Next.js, GSAP ScrollTrigger |
 | 91 | Suds Car Wash | dontdrivedirty.com | Next.js, GSAP ScrollTrigger |
+| 92 | Haulwell Moving | getbellhops.com | Next.js, GSAP ScrollTrigger |
 
 ## Testing tools
 
