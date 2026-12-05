@@ -82,6 +82,7 @@ const WING_OF: Record<string, WingId> = {
   tilde: "shop",
   solenne: "local",
   alpina: "local",
+  duet: "local",
 };
 
 export function wingOf(slug: string, category: string): WingId {
@@ -199,6 +200,7 @@ const SPINES: Record<string, Spine> = {
   tilde: { bg: "#043f1c", ink: "#ffffff", font: "serif", band: "#f3f1ee" },
   solenne: { bg: "#f8eeec", ink: "#32140c", font: "serif", band: "#ff7a1a" },
   alpina: { bg: "#003934", ink: "#e8e7e5", font: "sans", band: "#1a9e8f" },
+  duet: { bg: "#ebe8e3", ink: "#000000", font: "sans", band: "#ffffff" },
 };
 
 export function spineOf(slug: string): Spine {

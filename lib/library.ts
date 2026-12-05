@@ -1893,4 +1893,21 @@ export const REPLICAS: Replica[] = [
     thumb: "/alpina/thumb.jpg",
     added: "2026-12-04",
   },
+  {
+    slug: "duet",
+    name: "Duet Therapy",
+    reference: "https://twofoldny.com/",
+    category: "Local service / psychotherapy practice",
+    stack: ["Next.js", "GSAP ScrollTrigger", "Lenis"],
+    techniques: [
+      "Breathing double-exposure duotone portraits built from two layered photos",
+      "Full-width white wordmark rising over the hero",
+      "Centred service line cycling with a blur-in",
+      "Big photo opening out of an inset on scroll",
+      "Hanging-indent paragraphs on a strict Swiss grid",
+      "Numbered service rows with a cursor-following photo peek and a slide-in text menu",
+    ],
+    thumb: "/duet/thumb.jpg",
+    added: "2026-12-04",
+  },
 ];
