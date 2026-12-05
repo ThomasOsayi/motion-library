@@ -1859,4 +1859,21 @@ export const REPLICAS: Replica[] = [
     thumb: "/tilde/thumb.jpg",
     added: "2026-12-04",
   },
+  {
+    slug: "solenne",
+    name: "Solenne Clinic",
+    reference: "https://klearmindclinics.com/",
+    category: "Local service / wellness clinic",
+    stack: ["Next.js", "GSAP ScrollTrigger", "Lenis"],
+    techniques: [
+      "Flower photo card unclipping beside a centred serif headline",
+      "Gradient sun rising behind a statement as the section enters",
+      "Cream care panel with lifting service cards",
+      "Sticky stacking step cards beside a sticky intro",
+      "Arc of photo tiles swinging open around a headline",
+      "FAQ accordion and a giant serif wordmark with a drawn flower rising through it",
+    ],
+    thumb: "/solenne/thumb.jpg",
+    added: "2026-12-04",
+  },
 ];

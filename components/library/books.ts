@@ -80,6 +80,7 @@ const WING_OF: Record<string, WingId> = {
   kirana: "local",
   maren: "local",
   tilde: "shop",
+  solenne: "local",
 };
 
 export function wingOf(slug: string, category: string): WingId {
@@ -195,6 +196,7 @@ const SPINES: Record<string, Spine> = {
   kirana: { bg: "#425e40", ink: "#c5beb1", font: "serif", band: "#78694e" },
   maren: { bg: "#f5f5f5", ink: "#121212", font: "sans", band: "#ffd400" },
   tilde: { bg: "#043f1c", ink: "#ffffff", font: "serif", band: "#f3f1ee" },
+  solenne: { bg: "#f8eeec", ink: "#32140c", font: "serif", band: "#ff7a1a" },
 };
 
 export function spineOf(slug: string): Spine {

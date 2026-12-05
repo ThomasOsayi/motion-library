@@ -136,6 +136,7 @@ public/<slug>/thumb.jpg      Index thumbnail (also the book cover)
 | 98 | Kirana Spa | antaraspawellness.com | Next.js, GSAP ScrollTrigger, Lenis |
 | 99 | Maren Hair & Art | alicehairart.se | Next.js, GSAP ScrollTrigger, Lenis |
 | 100 | Tilde Nails | switch-nails.com | Next.js, GSAP ScrollTrigger |
+| 101 | Solenne Clinic | klearmindclinics.com | Next.js, GSAP ScrollTrigger, Lenis |
 
 ## Testing tools
 
