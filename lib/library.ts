@@ -1774,4 +1774,21 @@ export const REPLICAS: Replica[] = [
     thumb: "/hollis/thumb.jpg",
     added: "2026-12-04",
   },
+  {
+    slug: "fernbrook",
+    name: "Fernbrook Landscapes",
+    reference: "https://cedarsprings.net/",
+    category: "Local service / landscaping and pools",
+    stack: ["Next.js", "GSAP ScrollTrigger", "Lenis"],
+    techniques: [
+      "Frosted glass side rail fixed over the page with burger, bobbing scroll cue and socials",
+      "Full-bleed photo heroes in light display type with slow settle and parallax",
+      "Intro photo unclipping upward with a rating placeholder",
+      "Full-width featured project slider with dash progress",
+      "Hand-drawn site plan whose lines draw themselves on scroll",
+      "Fixed footer revealed under the page, side rail clearing at the end",
+    ],
+    thumb: "/fernbrook/thumb.jpg",
+    added: "2026-12-04",
+  },
 ];
