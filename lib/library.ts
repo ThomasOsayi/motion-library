@@ -2012,4 +2012,21 @@ export const REPLICAS: Replica[] = [
     thumb: "/liora/thumb.jpg",
     added: "2026-12-04",
   },
+  {
+    slug: "vantal",
+    name: "Vantal Eyewear",
+    reference: "https://x8.adencys.com/",
+    category: "DTC / eyewear label",
+    stack: ["Next.js", "GSAP ScrollTrigger", "Lenis"],
+    techniques: [
+      "Scroll-scrubbed campaign film built from pinned frames that slowly push in",
+      "Pinned product strip sliding sideways with quick-add on hover",
+      "Full-screen product cards that stick and stack, the one beneath shrinking and darkening",
+      "Huge lowercase link menu dropping in",
+      "Narrow uppercase UI type on black",
+      "Corner drop badge",
+    ],
+    thumb: "/vantal/thumb.jpg",
+    added: "2026-12-04",
+  },
 ];
