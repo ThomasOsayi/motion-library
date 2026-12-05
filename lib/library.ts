@@ -1672,4 +1672,21 @@ export const REPLICAS: Replica[] = [
     thumb: "/cardon/thumb.jpg",
     added: "2026-12-04",
   },
+  {
+    slug: "sparkway",
+    name: "Sparkway Cleaning",
+    reference: "https://www.homeaglow.com/",
+    category: "Local service / Home cleaning membership",
+    stack: ["Next.js", "GSAP ScrollTrigger"],
+    techniques: [
+      "Promo strip and photo hero with a floating zip-code card and a floating label input",
+      "Booking column with a ticking offer timer, gift row and selectable hour packages with best-deal tag",
+      "Reviews column with placeholder cards and a rating block",
+      "Hours chart rows and a line drawing that sketches itself before the badge and sparkles pop",
+      "What's included list, grid-row accordion FAQ and a service-area zip check",
+      "Sticky mobile booking bar",
+    ],
+    thumb: "/sparkway/thumb.jpg",
+    added: "2026-12-04",
+  },
 ];

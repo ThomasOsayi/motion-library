@@ -69,6 +69,7 @@ const WING_OF: Record<string, WingId> = {
   kakaw: "food",
   nalu: "food",
   cardon: "food",
+  sparkway: "local",
 };
 
 export function wingOf(slug: string, category: string): WingId {
@@ -173,6 +174,7 @@ const SPINES: Record<string, Spine> = {
   kakaw: { bg: "#2f1b12", ink: "#fff4e3", font: "display", band: "#c2db6f" },
   nalu: { bg: "#463721", ink: "#ffe386", font: "cond", band: "#ece2b1" },
   cardon: { bg: "#c76a55", ink: "#f8f2e5", font: "cond", band: "#779580" },
+  sparkway: { bg: "#fed346", ink: "#1b1a1a", font: "sans", band: "#d7edf5" },
 };
 
 export function spineOf(slug: string): Spine {
