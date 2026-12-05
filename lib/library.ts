@@ -1791,4 +1791,21 @@ export const REPLICAS: Replica[] = [
     thumb: "/fernbrook/thumb.jpg",
     added: "2026-12-04",
   },
+  {
+    slug: "halo",
+    name: "Halo Skin Studio",
+    reference: "https://www.muselaserspa.com/",
+    category: "Local service / med spa and laser clinic",
+    stack: ["Next.js", "GSAP ScrollTrigger", "Lenis"],
+    techniques: [
+      "Rising serif hero with treatment chips and a photo unclipping upward",
+      "Stat card placeholders and an endless review marquee",
+      "Tilted photo card that crossfades to the hovered service",
+      "Before and after words splitting apart as photos float up",
+      "Glass offer cards on sage, policy and FAQ accordions with sticky photo",
+      "Blog slider, consult form and slow drifting leaf shadows",
+    ],
+    thumb: "/halo/thumb.jpg",
+    added: "2026-12-04",
+  },
 ];

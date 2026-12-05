@@ -132,6 +132,7 @@ public/<slug>/thumb.jpg      Index thumbnail (also the book cover)
 | 94 | Ridgeline Roofing | klindworthroofing.com | Next.js, GSAP ScrollTrigger, Lenis |
 | 95 | Hollis Homes | havenconstructions.com.au | Next.js, GSAP ScrollTrigger, Lenis |
 | 96 | Fernbrook Landscapes | cedarsprings.net | Next.js, GSAP ScrollTrigger, Lenis |
+| 97 | Halo Skin Studio | muselaserspa.com | Next.js, GSAP ScrollTrigger, Lenis |
 
 ## Testing tools
 
