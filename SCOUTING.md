@@ -4,7 +4,7 @@ Every site reviewed for the library, so later runs never repeat work. Scores are
 **C** craft, **R** reusability, **N** novelty against the catalog, **P** practicality (runs on a normal laptop and phones).
 Decision is one of: added, queued, rejected.
 
-Already in the library (never re-pick): forgeautomotive.co.uk (atelier), content.software (margin),
+Already in the library (never re-pick): dontboardme.com (zoomies), bennettandclive.com (harlow), kozowood.com (larchmere), forgeautomotive.co.uk (atelier), content.software (margin),
 igloo.inc (floe), vandanar.design (osayi), firstchair.app (homeroom), terminal-industries.com (dockline),
 brand.dropbox.com (kiteframe), era-residence.com (velaro), aventuradentalarts.com (calder), penelope-care.com (mirabel),
 grabandgo.pt (nook), phive.pt (forma), triplettapizza.com (brava), kuemmerlein.de (halberg), overlake.org (alder),
@@ -326,9 +326,9 @@ opened live in headless Chromium at 1280x800 and 390x844. Claimed up front so pa
 
 | Site | Award | C | R | N | P | Decision | Why |
 |---|---|---|---|---|---|---|---|
-| dontboardme.com | Site of the Year 2024, Users' Choice | 5 | 5 | 5 | 4 | queued (building today) | Dog walking / pet sitting: bounce-a-ball gate, loud condensed type on pink, playful local service with pricing and booking. |
-| bennettandclive.com | Site of the Month, Mar 2024 | 4 | 4 | 4 | 5 | queued (building today) | Production company: giant client-name stack over full-bleed film, light and type-led. Fits agencies, studios, photographers, event crews. |
-| kozowood.com | Site of the Month nominee, Feb 2024 | 4 | 4 | 3 | 4 | queued (building today) | Timber homes builder: soft serif, gabled photo hero, projects and reserve flow. Fits builders, cabins, glamping, eco architecture. |
+| dontboardme.com | Site of the Year 2024, Users' Choice | 5 | 5 | 5 | 4 | added (zoomies) | Dog walking / pet sitting: bounce-a-ball gate, loud condensed type on pink, playful local service with pricing and booking. |
+| bennettandclive.com | Site of the Month, Mar 2024 | 4 | 4 | 4 | 5 | added (harlow) | Production company: giant client-name stack over full-bleed film, light and type-led. Fits agencies, studios, photographers, event crews. |
+| kozowood.com | Site of the Month nominee, Feb 2024 | 4 | 4 | 3 | 4 | added (larchmere) | Timber homes builder: soft serif, gabled photo hero, projects and reserve flow. Fits builders, cabins, glamping, eco architecture. |
 | opalcamera.com (Opal Tadpole) | E-commerce Site of the Year 2024 | ? | 4 | ? | 1 | rejected | The awarded Tadpole product page is gone; every product URL now redirects to a long-form essay page. |
 | pasqua.it | Site of the Month, Jun 2023 | 4 | 2 | 3 | 2 | rejected | Gated "start the experience" WebGL tasting, one screen until entered; narrow reuse. |
 | kriss.ai | Site of the Month, Oct 2024 | ? | 2 | ? | 2 | rejected | Stuck on its 99% loader headless. |
