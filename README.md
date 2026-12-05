@@ -126,6 +126,7 @@ public/<slug>/thumb.jpg      Index thumbnail (also the book cover)
 | 88 | Nalu Coconut Co. | palmo.co.in | Next.js, GSAP ScrollTrigger, Lenis, SVG |
 | 89 | Cardón | ballenacabo.com | Next.js, GSAP ScrollTrigger, Lenis |
 | 90 | Sparkway Cleaning | homeaglow.com | Next.js, GSAP ScrollTrigger |
+| 91 | Suds Car Wash | dontdrivedirty.com | Next.js, GSAP ScrollTrigger |
 
 ## Testing tools
 

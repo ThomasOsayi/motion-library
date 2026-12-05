@@ -1689,4 +1689,21 @@ export const REPLICAS: Replica[] = [
     thumb: "/sparkway/thumb.jpg",
     added: "2026-12-04",
   },
+  {
+    slug: "suds",
+    name: "Suds Car Wash",
+    reference: "https://www.dontdrivedirty.com/",
+    category: "Local service / Express car wash",
+    stack: ["Next.js", "GSAP ScrollTrigger"],
+    techniques: [
+      "Inset photo hero with pill nav, tilted badge logo and a zip plan finder",
+      "Unlimited or single wash toggle whose green pill slides and pops the prices on every plan card",
+      "Three membership cards at staggered heights, featured dark card with badge and multi-car note, check and cross feature lists",
+      "Benefit tiles with hover zoom and a drawn otter mascot bobbing on purple",
+      "Merch banner where a colour wave slides in and the mascot bounces on",
+      "Green review wall with columns drifting at different speeds",
+    ],
+    thumb: "/suds/thumb.jpg",
+    added: "2026-12-04",
+  },
 ];
