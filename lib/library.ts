@@ -2046,4 +2046,21 @@ export const REPLICAS: Replica[] = [
     thumb: "/meetwell/thumb.jpg",
     added: "2026-12-04",
   },
+  {
+    slug: "forje",
+    name: "Forje",
+    reference: "https://nomu.store/",
+    category: "SaaS / AI product manufacturing",
+    stack: ["Next.js", "GSAP ScrollTrigger"],
+    techniques: [
+      "Warm grid hero with drawn merch popping between products",
+      "Floating pill nav and a violet case-study banner",
+      "Auto-advancing six-stage production tracker with filling steps",
+      "Logo and product card marquees, stat placeholders",
+      "Feature rows with dotted factory maps, pins and an agent checkout mock",
+      "Orange footer card with a huge email field",
+    ],
+    thumb: "/forje/thumb.jpg",
+    added: "2026-12-04",
+  },
 ];

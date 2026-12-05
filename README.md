@@ -147,6 +147,7 @@ public/<slug>/thumb.jpg      Index thumbnail (also the book cover)
 | 109 | Liora Vale Jewelry | nidatabba.com | Next.js, GSAP ScrollTrigger, Lenis |
 | 110 | Vantal Eyewear | x8.adencys.com | Next.js, GSAP ScrollTrigger, Lenis |
 | 111 | Meetwell | cal.com | Next.js, GSAP ScrollTrigger |
+| 112 | Forje | nomu.store | Next.js, GSAP ScrollTrigger |
 
 ## Testing tools
 

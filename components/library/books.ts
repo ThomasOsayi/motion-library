@@ -91,6 +91,7 @@ const WING_OF: Record<string, WingId> = {
   liora: "lux",
   vantal: "shop",
   meetwell: "soft",
+  forje: "soft",
 };
 
 export function wingOf(slug: string, category: string): WingId {
@@ -217,6 +218,7 @@ const SPINES: Record<string, Spine> = {
   liora: { bg: "#3d2722", ink: "#ccac78", font: "serif", band: "#f2d6b8" },
   vantal: { bg: "#000000", ink: "#ffffff", font: "cond", band: "#ffe500" },
   meetwell: { bg: "#111111", ink: "#ffffff", font: "sans", band: "#f4f4f4" },
+  forje: { bg: "#fff9f6", ink: "#0f151d", font: "sans", band: "#ff6a3d" },
 };
 
 export function spineOf(slug: string): Spine {
