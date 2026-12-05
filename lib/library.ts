@@ -1842,4 +1842,21 @@ export const REPLICAS: Replica[] = [
     thumb: "/maren/thumb.jpg",
     added: "2026-12-04",
   },
+  {
+    slug: "tilde",
+    name: "Tilde Nails",
+    reference: "https://switch-nails.com/",
+    category: "DTC / press-on nails store",
+    stack: ["Next.js", "GSAP ScrollTrigger"],
+    techniques: [
+      "Shopify-style storefront: announcement bars, sticky header, crossfading hero slideshow",
+      "Product carousels with photo swap on hover, wishlist hearts, add-to-cart feedback and progress line",
+      "Campaign banners with parallax",
+      "Shoppable video row with product chips",
+      "Story block with USP strip, wide wordmark footer with green panel",
+      "Welcome-gift quiz popup that remembers dismissal per session",
+    ],
+    thumb: "/tilde/thumb.jpg",
+    added: "2026-12-04",
+  },
 ];
