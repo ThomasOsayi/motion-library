@@ -289,31 +289,31 @@ Goal: cover the page types client work needs that the library was thin on (booki
 
 | Site | Gap filled | Decision | Why |
 |---|---|---|---|
-| dontdrivedirty.com | Car wash | building | Membership tiers with an unlimited/single toggle, location finder, loud brand. |
-| homeaglow.com | Cleaning service | building | Zip-code hero, hour packages pricing, reviews, FAQ, how it works. |
-| getbellhops.com | Moving company | building | Quote-first hero, service grid, stats, booking steps. |
-| quilt.com | HVAC / home tech | building | Calm product hero, homeowner proof, installer flow. |
-| klindworthroofing.com | Roofing contractor | building | Diagonal hero, project names in giant type, services, testimonial. |
-| havenconstructions.com.au | Builder | building | Huge wordmark hero, bespoke projects, process copy. |
-| cedarsprings.net | Landscaping and pools | building | Big photo hero, project panels, design process plan drawing. |
-| muselaserspa.com | Med spa | building | Services, team, locations, reviews, policies, FAQ. |
-| antaraspawellness.com | Spa | building | Tracked serif hero, green arches, room panels. |
-| alicehairart.se | Hair salon | building | Editorial collage of stylists, minimal mono type. |
-| switch-nails.com | Nail store | building | Product grid with add to cart, collections, combos, store. |
-| klearmindclinics.com | Clinic | building | Soft illustrated hero, care steps, FAQ, referral block. |
-| skyclinics.al | Dental clinic | building | Misty hero, dotted backdrop, treatments, country globe. |
-| twofoldny.com | Therapy practice | building | Quiet photo-led practice site, services copy. |
-| therapyin.london | Therapist finder | building | Search card hero with need and location, drawn interiors, articles. |
-| butterinsurance.com.au | Insurance | building | Bright quote flow, cover cards, toggles, FAQ. |
-| groupesolar.com | Professional services | building | Consulting firm: services list, process, client logos band. |
-| ritual.com | Supplements DTC | building | Product shop sections, traceability map, science blocks. |
-| dirtydogbeautyclub.com | Pet DTC | building | Loud gradients, floating products, best sellers. |
-| nidatabba.com | Jewelry DTC | building | Editorial collections, map story, newsletter. |
-| x8.adencys.com | Eyewear DTC | building | Product strip, close-up crops, model editorial. |
-| cal.com | Scheduling SaaS | building | App screenshots, feature grid, testimonials wall, pricing. |
-| nomu.store | AI SaaS | building | Prompt-to-product hero, process cards, stats, FAQ. |
-| wingz.com | Service platform | building | Coverage map, feature cards, ecosystem rings. |
-| higherlifefoundation.org | Foundation | building | Cinematic hero, programme rows, impact stats. |
-| fondation.canadiens.com | Kids charity | building | Loud stacked type, story cards, ways to give, news. |
+| dontdrivedirty.com | Car wash | added (suds) | Membership tiers with an unlimited/single toggle, location finder, loud brand. |
+| homeaglow.com | Cleaning service | added (sparkway) | Zip-code hero, hour packages pricing, reviews, FAQ, how it works. |
+| getbellhops.com | Moving company | added (haulwell) | Quote-first hero, service grid, stats, booking steps. |
+| quilt.com | HVAC / home tech | added (aerie) | Calm product hero, homeowner proof, installer flow. |
+| klindworthroofing.com | Roofing contractor | added (ridgeline) | Diagonal hero, project names in giant type, services, testimonial. |
+| havenconstructions.com.au | Builder | added (hollis) | Huge wordmark hero, bespoke projects, process copy. |
+| cedarsprings.net | Landscaping and pools | added (fernbrook) | Big photo hero, project panels, design process plan drawing. |
+| muselaserspa.com | Med spa | added (halo) | Services, team, locations, reviews, policies, FAQ. |
+| antaraspawellness.com | Spa | added (kirana) | Tracked serif hero, green arches, room panels. |
+| alicehairart.se | Hair salon | added (maren) | Editorial collage of stylists, minimal mono type. |
+| switch-nails.com | Nail store | added (tilde) | Product grid with add to cart, collections, combos, store. |
+| klearmindclinics.com | Clinic | added (solenne) | Soft illustrated hero, care steps, FAQ, referral block. |
+| skyclinics.al | Dental clinic | added (alpina) | Misty hero, dotted backdrop, treatments, country globe. |
+| twofoldny.com | Therapy practice | added (duet) | Quiet photo-led practice site, services copy. |
+| therapyin.london | Therapist finder | added (couchwise) | Search card hero with need and location, drawn interiors, articles. |
+| butterinsurance.com.au | Insurance | added (toast) | Bright quote flow, cover cards, toggles, FAQ. |
+| groupesolar.com | Professional services | added (cordova) | Consulting firm: services list, process, client logos band. |
+| ritual.com | Supplements DTC | added (daylit) | Product shop sections, traceability map, science blocks. |
+| dirtydogbeautyclub.com | Pet DTC | added (puddle) | Loud gradients, floating products, best sellers. |
+| nidatabba.com | Jewelry DTC | added (liora) | Editorial collections, map story, newsletter. |
+| x8.adencys.com | Eyewear DTC | added (vantal) | Product strip, close-up crops, model editorial. |
+| cal.com | Scheduling SaaS | added (meetwell) | App screenshots, feature grid, testimonials wall, pricing. |
+| nomu.store | AI SaaS | added (forje) | Prompt-to-product hero, process cards, stats, FAQ. |
+| wingz.com | Service platform | added (carely) | Coverage map, feature cards, ecosystem rings. |
+| higherlifefoundation.org | Foundation | added (kindred) | Cinematic hero, programme rows, impact stats. |
+| fondation.canadiens.com | Kids charity | added (playfield) | Loud stacked type, story cards, ways to give, news. |
 
 Passed: koba skincare (popup over everything, category already covered), abel fragrance (region modal), alternative aesthetics (illustration portfolio, not a clinic), 363 car social club (single-screen), goldust spa (blur overlay), juri jewelry (too sparse), ea financial (single ring animation), spiffy (lead-form modal), AG1 (bot wall), olivia harper homes (overlaps Haven), avagyan photography (single screen).
