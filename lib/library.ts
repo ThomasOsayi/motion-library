@@ -1757,4 +1757,21 @@ export const REPLICAS: Replica[] = [
     thumb: "/ridgeline/thumb.jpg",
     added: "2026-12-04",
   },
+  {
+    slug: "hollis",
+    name: "Hollis Homes",
+    reference: "https://www.havenconstructions.com.au/",
+    category: "Local service / custom home builder",
+    stack: ["Next.js", "GSAP ScrollTrigger", "Lenis"],
+    techniques: [
+      "Giant blue wordmark hero drawn to the full content width",
+      "Grey pill menu unfolding into a dark panel",
+      "Inset film that opens to full bleed on scroll",
+      "Pinned gallery whose frame grows while photos swap and side words drift apart",
+      "Line-masked paragraph reveals and staggered project cards with parallax",
+      "Partner list driving an image slider, client story cards, blue footer with white wordmark",
+    ],
+    thumb: "/hollis/thumb.jpg",
+    added: "2026-12-04",
+  },
 ];
