@@ -1995,4 +1995,21 @@ export const REPLICAS: Replica[] = [
     thumb: "/puddle/thumb.jpg",
     added: "2026-12-04",
   },
+  {
+    slug: "liora",
+    name: "Liora Vale Jewelry",
+    reference: "https://nidatabba.com/",
+    category: "DTC / jewelry house",
+    stack: ["Next.js", "GSAP ScrollTrigger", "Lenis"],
+    techniques: [
+      "Crossfading collection slider with a gold serif wordmark and a fine gold line drawing itself",
+      "Thumbnail strip of the next collections that widen on hover",
+      "Editorial photo collages drifting at different speeds",
+      "Hand-drawn loop tracing around a big serif line on scroll",
+      "Illustrative map with hoverable collection names lighting regions",
+      "Dark subscribe card with a ghost wordmark, paragraph brightening word by word",
+    ],
+    thumb: "/liora/thumb.jpg",
+    added: "2026-12-04",
+  },
 ];

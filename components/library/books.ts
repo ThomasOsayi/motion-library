@@ -88,6 +88,7 @@ const WING_OF: Record<string, WingId> = {
   cordova: "soft",
   daylit: "shop",
   puddle: "shop",
+  liora: "lux",
 };
 
 export function wingOf(slug: string, category: string): WingId {
@@ -211,6 +212,7 @@ const SPINES: Record<string, Spine> = {
   cordova: { bg: "#1f4140", ink: "#fcf9eb", font: "sans", band: "#e04848" },
   daylit: { bg: "#142b6f", ink: "#ffffff", font: "sans", band: "#ffd84a" },
   puddle: { bg: "#ff3fa6", ink: "#0d187d", font: "display", band: "#8fe6ff" },
+  liora: { bg: "#3d2722", ink: "#ccac78", font: "serif", band: "#f2d6b8" },
 };
 
 export function spineOf(slug: string): Spine {

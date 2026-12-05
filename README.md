@@ -144,6 +144,7 @@ public/<slug>/thumb.jpg      Index thumbnail (also the book cover)
 | 106 | Cordova Benefits | groupesolar.com | Next.js, GSAP ScrollTrigger, Lenis |
 | 107 | Daylit Vitamins | ritual.com | Next.js, GSAP ScrollTrigger |
 | 108 | Puddle Pup Club | dirtydogbeautyclub.com | Next.js, GSAP ScrollTrigger, Lenis |
+| 109 | Liora Vale Jewelry | nidatabba.com | Next.js, GSAP ScrollTrigger, Lenis |
 
 ## Testing tools
 
