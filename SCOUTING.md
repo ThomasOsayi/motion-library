@@ -282,3 +282,38 @@ Picked from the restaurant-hotel, health, food-drink, sports and real-estate cat
 Also looked at and passed on today: hotel6000.ch and kubehotel-saint-tropez.com (under-construction or teaser), mont-rural and lesaintgeorges.ch (did not load),
 impastofornoantico.com (loader only), crispmtl.com (one-screen, barbershop already covered), cooverlaw.com (plain template),
 ccopadel.com (stuck loader), nitehawk.co (SaaS, covered), vanderhotel.com (popup over page), kroell-schenna.com and vineyard.co.za (close to existing hotel books).
+
+## 2026-12-04 (twelfth run, 26 gap fillers for local services, DTC, SaaS and nonprofits)
+
+Goal: cover the page types client work needs that the library was thin on (booking, memberships and pricing, quote flows, service menus, product grids, clinics, home services). Found through Awwwards keyword searches (2024 to 2026 honorable mentions) plus well-built category leaders where Awwwards had nothing (car wash, cleaning, moving, HVAC, supplements, scheduling). Headless-checked on desktop first.
+
+| Site | Gap filled | Decision | Why |
+|---|---|---|---|
+| dontdrivedirty.com | Car wash | building | Membership tiers with an unlimited/single toggle, location finder, loud brand. |
+| homeaglow.com | Cleaning service | building | Zip-code hero, hour packages pricing, reviews, FAQ, how it works. |
+| getbellhops.com | Moving company | building | Quote-first hero, service grid, stats, booking steps. |
+| quilt.com | HVAC / home tech | building | Calm product hero, homeowner proof, installer flow. |
+| klindworthroofing.com | Roofing contractor | building | Diagonal hero, project names in giant type, services, testimonial. |
+| havenconstructions.com.au | Builder | building | Huge wordmark hero, bespoke projects, process copy. |
+| cedarsprings.net | Landscaping and pools | building | Big photo hero, project panels, design process plan drawing. |
+| muselaserspa.com | Med spa | building | Services, team, locations, reviews, policies, FAQ. |
+| antaraspawellness.com | Spa | building | Tracked serif hero, green arches, room panels. |
+| alicehairart.se | Hair salon | building | Editorial collage of stylists, minimal mono type. |
+| switch-nails.com | Nail store | building | Product grid with add to cart, collections, combos, store. |
+| klearmindclinics.com | Clinic | building | Soft illustrated hero, care steps, FAQ, referral block. |
+| skyclinics.al | Dental clinic | building | Misty hero, dotted backdrop, treatments, country globe. |
+| twofoldny.com | Therapy practice | building | Quiet photo-led practice site, services copy. |
+| therapyin.london | Therapist finder | building | Search card hero with need and location, drawn interiors, articles. |
+| butterinsurance.com.au | Insurance | building | Bright quote flow, cover cards, toggles, FAQ. |
+| groupesolar.com | Professional services | building | Consulting firm: services list, process, client logos band. |
+| ritual.com | Supplements DTC | building | Product shop sections, traceability map, science blocks. |
+| dirtydogbeautyclub.com | Pet DTC | building | Loud gradients, floating products, best sellers. |
+| nidatabba.com | Jewelry DTC | building | Editorial collections, map story, newsletter. |
+| x8.adencys.com | Eyewear DTC | building | Product strip, close-up crops, model editorial. |
+| cal.com | Scheduling SaaS | building | App screenshots, feature grid, testimonials wall, pricing. |
+| nomu.store | AI SaaS | building | Prompt-to-product hero, process cards, stats, FAQ. |
+| wingz.com | Service platform | building | Coverage map, feature cards, ecosystem rings. |
+| higherlifefoundation.org | Foundation | building | Cinematic hero, programme rows, impact stats. |
+| fondation.canadiens.com | Kids charity | building | Loud stacked type, story cards, ways to give, news. |
+
+Passed: koba skincare (popup over everything, category already covered), abel fragrance (region modal), alternative aesthetics (illustration portfolio, not a clinic), 363 car social club (single-screen), goldust spa (blur overlay), juri jewelry (too sparse), ea financial (single ring animation), spiffy (lead-form modal), AG1 (bot wall), olivia harper homes (overlaps Haven), avagyan photography (single screen).
