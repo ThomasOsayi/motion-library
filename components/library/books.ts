@@ -90,6 +90,7 @@ const WING_OF: Record<string, WingId> = {
   puddle: "shop",
   liora: "lux",
   vantal: "shop",
+  meetwell: "soft",
 };
 
 export function wingOf(slug: string, category: string): WingId {
@@ -215,6 +216,7 @@ const SPINES: Record<string, Spine> = {
   puddle: { bg: "#ff3fa6", ink: "#0d187d", font: "display", band: "#8fe6ff" },
   liora: { bg: "#3d2722", ink: "#ccac78", font: "serif", band: "#f2d6b8" },
   vantal: { bg: "#000000", ink: "#ffffff", font: "cond", band: "#ffe500" },
+  meetwell: { bg: "#111111", ink: "#ffffff", font: "sans", band: "#f4f4f4" },
 };
 
 export function spineOf(slug: string): Spine {

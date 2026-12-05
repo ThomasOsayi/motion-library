@@ -2029,4 +2029,21 @@ export const REPLICAS: Replica[] = [
     thumb: "/vantal/thumb.jpg",
     added: "2026-12-04",
   },
+  {
+    slug: "meetwell",
+    name: "Meetwell",
+    reference: "https://cal.com/",
+    category: "SaaS / scheduling",
+    stack: ["Next.js", "GSAP ScrollTrigger"],
+    techniques: [
+      "Headline holding inline chips: a photo, a booking card and a ticking clock",
+      "Working booking widget in a browser frame that tilts up into place",
+      "Auto-advancing step tabs with progress bars beside an inbox card",
+      "Insights dashboard with a filling ring",
+      "Feature bento and an integrations hub whose lines draw in",
+      "Tilted enterprise cards and a footer wordmark filled with a sliding photo",
+    ],
+    thumb: "/meetwell/thumb.jpg",
+    added: "2026-12-04",
+  },
 ];
