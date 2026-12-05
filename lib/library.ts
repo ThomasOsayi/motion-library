@@ -1808,4 +1808,21 @@ export const REPLICAS: Replica[] = [
     thumb: "/halo/thumb.jpg",
     added: "2026-12-04",
   },
+  {
+    slug: "kirana",
+    name: "Kirana Spa",
+    reference: "https://antaraspawellness.com/",
+    category: "Local service / spa and wellness retreat",
+    stack: ["Next.js", "GSAP ScrollTrigger", "Lenis"],
+    techniques: [
+      "Spaced hairline serif wordmark across a candlelit hero with ruled header cells",
+      "Colour panels rising as round arches that flatten as they reach the top",
+      "Italic thin serif statements rising in",
+      "Treatment photos travelling sideways as a horizontal strip",
+      "Drawn fronds rising over a lounge photo with a tilted Reach Us card",
+      "Tilted promo cards on deep green, drawn arc around the social handle, circle-wipe menu from a side pill",
+    ],
+    thumb: "/kirana/thumb.jpg",
+    added: "2026-12-04",
+  },
 ];
