@@ -53,7 +53,7 @@ export default function Site() {
       });
       gsap.utils.toArray<HTMLElement>(".hw-num b").forEach((el) => {
         const end = Number(el.dataset.n); const o = { v: 0 };
-        gsap.to(o, { v: end, duration: 1.8, ease: "power2.out", scrollTrigger: { trigger: el, start: "top 85%" }, onUpdate: () => (el.textContent = (end % 1 ? o.v.toFixed(1) : Math.round(o.v).toString())) });
+        gsap.to(o, { v: end, duration: 1.8, ease: "power2.out", scrollTrigger: { trigger: el, start: "top 85%" }, onUpdate: () => { el.textContent = end % 1 ? o.v.toFixed(1) : Math.round(o.v).toString(); } });
       });
       gsap.from(".hw-rev", { y: 50, opacity: 0, duration: 0.8, stagger: 0.12, ease: "power3.out", scrollTrigger: { trigger: ".hw-revs", start: "top 70%" } });
       gsap.from(".hw-card", { y: 60, opacity: 0, duration: 0.8, stagger: 0.08, ease: "power3.out", scrollTrigger: { trigger: ".hw-cards", start: "top 80%" } });
