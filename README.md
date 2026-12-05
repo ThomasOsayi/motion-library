@@ -142,6 +142,7 @@ public/<slug>/thumb.jpg      Index thumbnail (also the book cover)
 | 104 | Couchwise | therapyin.london | Next.js, GSAP ScrollTrigger, Lenis |
 | 105 | Toast Travel Insurance | butterinsurance.com.au | Next.js, GSAP ScrollTrigger |
 | 106 | Cordova Benefits | groupesolar.com | Next.js, GSAP ScrollTrigger, Lenis |
+| 107 | Daylit Vitamins | ritual.com | Next.js, GSAP ScrollTrigger |
 
 ## Testing tools
 

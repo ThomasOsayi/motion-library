@@ -1961,4 +1961,21 @@ export const REPLICAS: Replica[] = [
     thumb: "/cordova/thumb.jpg",
     added: "2026-12-04",
   },
+  {
+    slug: "daylit",
+    name: "Daylit Vitamins",
+    reference: "https://ritual.com/",
+    category: "DTC / supplements store",
+    stack: ["Next.js", "GSAP ScrollTrigger"],
+    techniques: [
+      "Photo wiping open beside a headline with an italic serif word",
+      "Spinning offer badge on a promo photo",
+      "Product carousel of drawn capsule bottles that float, with add buttons revealed on hover",
+      "Icon trust row and a photo that irises open on scroll",
+      "Traceability map with pulsing pins",
+      "Category tiles, community photo marquee and a delayed offer popup remembered per session",
+    ],
+    thumb: "/daylit/thumb.jpg",
+    added: "2026-12-04",
+  },
 ];
