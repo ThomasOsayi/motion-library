@@ -1825,4 +1825,21 @@ export const REPLICAS: Replica[] = [
     thumb: "/kirana/thumb.jpg",
     added: "2026-12-04",
   },
+  {
+    slug: "maren",
+    name: "Maren Hair & Art",
+    reference: "https://www.alicehairart.se/",
+    category: "Local service / hair salon and gallery",
+    stack: ["Next.js", "GSAP ScrollTrigger", "Lenis"],
+    techniques: [
+      "Hero collage of black and white portraits that keeps snapping into new grid positions",
+      "Header row that starts mid-hero and slides up to become the fixed top bar",
+      "Typewriter reveals on tiny tracked caps",
+      "Difference-blend fixed header and footer bars with stepped black highlight hovers",
+      "Stylist rows that light up on a grey panel",
+      "Exhibition wall of original generative paintings",
+    ],
+    thumb: "/maren/thumb.jpg",
+    added: "2026-12-04",
+  },
 ];

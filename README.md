@@ -134,6 +134,7 @@ public/<slug>/thumb.jpg      Index thumbnail (also the book cover)
 | 96 | Fernbrook Landscapes | cedarsprings.net | Next.js, GSAP ScrollTrigger, Lenis |
 | 97 | Halo Skin Studio | muselaserspa.com | Next.js, GSAP ScrollTrigger, Lenis |
 | 98 | Kirana Spa | antaraspawellness.com | Next.js, GSAP ScrollTrigger, Lenis |
+| 99 | Maren Hair & Art | alicehairart.se | Next.js, GSAP ScrollTrigger, Lenis |
 
 ## Testing tools
 
