@@ -94,6 +94,7 @@ const WING_OF: Record<string, WingId> = {
   forje: "soft",
   carely: "soft",
   kindred: "culture",
+  playfield: "culture",
 };
 
 export function wingOf(slug: string, category: string): WingId {
@@ -223,6 +224,7 @@ const SPINES: Record<string, Spine> = {
   forje: { bg: "#fff9f6", ink: "#0f151d", font: "sans", band: "#ff6a3d" },
   carely: { bg: "#12171a", ink: "#e7f3f3", font: "sans", band: "#00f9b8" },
   kindred: { bg: "#13183a", ink: "#ffffff", font: "sans", band: "#c4f264" },
+  playfield: { bg: "#2b8cff", ink: "#ffffff", font: "display", band: "#ff3b4f" },
 };
 
 export function spineOf(slug: string): Spine {

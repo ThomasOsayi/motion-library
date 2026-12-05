@@ -2097,4 +2097,21 @@ export const REPLICAS: Replica[] = [
     thumb: "/kindred/thumb.jpg",
     added: "2026-12-04",
   },
+  {
+    slug: "playfield",
+    name: "Playfield Kids Foundation",
+    reference: "https://fondation.canadiens.com/",
+    category: "Charity / youth sport foundation",
+    stack: ["Next.js", "GSAP ScrollTrigger", "Lenis"],
+    techniques: [
+      "Chunky uppercase display type bouncing up over a photo hero",
+      "Pinned statement where a small photo grows to fill the screen",
+      "Colour story panels springing in beside zooming photos",
+      "Bobbing doodle mascot",
+      "Tilted stat cards popping onto a pink section",
+      "How-to-help slider, campaign card, partner marquee and a footer of stacked cards over a photo",
+    ],
+    thumb: "/playfield/thumb.jpg",
+    added: "2026-12-04",
+  },
 ];
