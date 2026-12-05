@@ -319,6 +319,7 @@ export default function Shelf({ replicas, patterns }: { replicas: Replica[]; pat
         <nav>
           <a href="#stacks">The stacks</a>
           <a href="#catalog">Card catalog</a>
+          <a href="/parts">Parts bin</a>
           <a href="https://github.com/ThomasOsayi/motion-library" target="_blank" rel="noreferrer">GitHub ↗</a>
           <button className="ml-motion" onClick={toggleMotion} aria-pressed={!motion}>{motion ? "Motion on" : "Motion off"}</button>
         </nav>
