@@ -1910,4 +1910,21 @@ export const REPLICAS: Replica[] = [
     thumb: "/duet/thumb.jpg",
     added: "2026-12-04",
   },
+  {
+    slug: "couchwise",
+    name: "Couchwise",
+    reference: "https://www.therapyin.london/",
+    category: "Directory / therapist finder",
+    stack: ["Next.js", "GSAP ScrollTrigger", "Lenis"],
+    techniques: [
+      "Ruled notebook paper background with a sticky envelope hero",
+      "Search fields on an envelope and a scalloped blue note that drops in",
+      "Hand-drawn furniture doodles drawing themselves on scroll",
+      "Green squiggle underlines and octagon article photos that square off on hover",
+      "Folder-tab step cards with sticky article header",
+      "Marquee of rings and a scalloped footer with stacked tab panels",
+    ],
+    thumb: "/couchwise/thumb.jpg",
+    added: "2026-12-04",
+  },
 ];

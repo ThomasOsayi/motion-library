@@ -139,6 +139,7 @@ public/<slug>/thumb.jpg      Index thumbnail (also the book cover)
 | 101 | Solenne Clinic | klearmindclinics.com | Next.js, GSAP ScrollTrigger, Lenis |
 | 102 | Alpina Dental | skyclinics.al | Next.js, GSAP ScrollTrigger, Lenis, Canvas 2D |
 | 103 | Duet Therapy | twofoldny.com | Next.js, GSAP ScrollTrigger, Lenis |
+| 104 | Couchwise | therapyin.london | Next.js, GSAP ScrollTrigger, Lenis |
 
 ## Testing tools
 
