@@ -2080,4 +2080,21 @@ export const REPLICAS: Replica[] = [
     thumb: "/carely/thumb.jpg",
     added: "2026-12-04",
   },
+  {
+    slug: "kindred",
+    name: "Kindred Roots Foundation",
+    reference: "https://higherlifefoundation.org/",
+    category: "Charity / development foundation",
+    stack: ["Next.js", "GSAP ScrollTrigger", "Lenis"],
+    techniques: [
+      "Full photo hero settling in, lime arrow links",
+      "Founders block with photos drifting at different speeds",
+      "Programme slider on a dark translucent card",
+      "Pinned what-we-do section: text, photo and underlined list advance with scroll",
+      "Media banner opening out of an inset",
+      "Pinned impact section with photos crossfading behind stat placeholders",
+    ],
+    thumb: "/kindred/thumb.jpg",
+    added: "2026-12-04",
+  },
 ];

@@ -149,6 +149,7 @@ public/<slug>/thumb.jpg      Index thumbnail (also the book cover)
 | 111 | Meetwell | cal.com | Next.js, GSAP ScrollTrigger |
 | 112 | Forje | nomu.store | Next.js, GSAP ScrollTrigger |
 | 113 | Carely Rides | wingz.com | Next.js, GSAP ScrollTrigger, Lenis |
+| 114 | Kindred Roots Foundation | higherlifefoundation.org | Next.js, GSAP ScrollTrigger, Lenis |
 
 ## Testing tools
 

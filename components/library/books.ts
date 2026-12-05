@@ -93,6 +93,7 @@ const WING_OF: Record<string, WingId> = {
   meetwell: "soft",
   forje: "soft",
   carely: "soft",
+  kindred: "culture",
 };
 
 export function wingOf(slug: string, category: string): WingId {
@@ -221,6 +222,7 @@ const SPINES: Record<string, Spine> = {
   meetwell: { bg: "#111111", ink: "#ffffff", font: "sans", band: "#f4f4f4" },
   forje: { bg: "#fff9f6", ink: "#0f151d", font: "sans", band: "#ff6a3d" },
   carely: { bg: "#12171a", ink: "#e7f3f3", font: "sans", band: "#00f9b8" },
+  kindred: { bg: "#13183a", ink: "#ffffff", font: "sans", band: "#c4f264" },
 };
 
 export function spineOf(slug: string): Spine {
