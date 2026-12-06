@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-05",
+ "generated": "2026-12-06",
  "count": 342,
  "parts": [
   {
@@ -7240,16 +7240,16 @@
   },
   {
    "id": "hero-gallery-room",
-   "kind": "embedded",
+   "kind": "module",
    "role": "signature",
    "group": "Backgrounds and heroes",
    "desc": "Three.js white gallery room: a film plays on a screen in the partition and dimly on the walls, mirrored floor, bench; camera glides in, dollies with the pointer, tilts on scroll",
-   "summary": "Three.js white gallery room: a film plays on a screen in the partition and dimly on the walls, mirrored floor, bench; camera glides in, dollies with the pointer, tilts on scroll",
-   "usage": "",
+   "summary": "Needs three. A small white gallery room built from boxes in three.js. A film (a canvas slideshow of // photos with slow push-ins and blue-graded cuts) plays on a screen cut into the back partition and is // projected dimly on the side walls and ceiling; a glossy floor mirrors it all; a bench sits in front.",
+   "usage": "Pattern: hero-gallery-room (see PATTERNS.md). Needs three.\nA small white gallery room built from boxes in three.js. A film (a canvas slideshow of\n// photos with slow push-ins and blue-graded cuts) plays on a screen cut into the back partition and is\n// projected dimly on the side walls and ceiling; a glossy floor mirrors it all; a bench sits in front.\n// Camera: glides in from the upper left after the loader, breathes, dollies with the pointer, and on\n// scroll sinks while tilting up so the room lifts away.\n//   const room = await makeRoom(canvas, { images, grade: \"#1638ff\", onShot: (i) => {} ",
    "cost": "heavy",
    "costNote": "medium GPU (DPR 1.5)",
    "mobile": "camera pulls back, scroll effect off",
-   "file": "components/sites/umbra/room.ts",
+   "file": "lib/patterns/gallery-room.ts",
    "demos": [
     "umbra"
    ],
@@ -7262,9 +7262,10 @@
     "culture"
    ],
    "moods": [
+    "calm",
     "luxe"
    ],
-   "lines": 0
+   "lines": 229
   },
   {
    "id": "hero-gate",
