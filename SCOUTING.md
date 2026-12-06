@@ -335,3 +335,15 @@ opened live in headless Chromium at 1280x800 and 390x844. Claimed up front so pa
 | thelinestudio.com | Site of the Month, Nov 2024 | 4 | 3 | 3 | 4 | rejected | Animation studio built on its own film reel; Bennett & Clive covers the type-over-film studio pattern more reusably. |
 | c2montreal.com, davidwhyte.com, dolcegabbana.com beauty | Site of the Month 2023/24, nominee | 3 | 2 | 2 | 3 | rejected | C2 is now a pause notice; David Whyte and D&G Beauty have been rebuilt as ordinary pages since their awards. |
 | thebetteringcompany.com, onnujonuson.com | Site of the Month nominee / winner | ? | ? | ? | 1 | rejected | Did not load from here (tunnel failure). |
+
+## 2026-12-06 (scheduled daily run, 3 picks)
+
+awwwards.com listing pages returned 502 to headless Chromium and robots errors to the fetch tool again, so candidates came from
+Awwwards site pages surfaced by search (awwwards.com/sites/...) in categories the catalog lacks (florist, photographer, interior studio),
+then each was opened live at 1280x800 and 390x844. Claimed up front so parallel runs skip them; scores and notes follow when each ships.
+
+| Site | Award | C | R | N | P | Decision | Why |
+|---|---|---|---|---|---|---|---|
+| ottografie.nl | Awwwards Site of the Day | - | - | - | - | queued (in progress) | Beauty and fashion photographer. |
+| aebeleinteriors.com | Awwwards Site of the Day | - | - | - | - | queued (in progress) | Turnkey interior design studio. |
+| ohlesfleurs.com | Awwwards honoree | - | - | - | - | queued (in progress) | Artisan florist with delivery and shop. |
