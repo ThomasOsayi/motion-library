@@ -4,7 +4,7 @@
 // projected dimly on the side walls and ceiling; a glossy floor mirrors it all; a bench sits in front.
 // Camera: glides in from the upper left after the loader, breathes, dollies with the pointer, and on
 // scroll sinks while tilting up so the room lifts away.
-//   const room = await makeRoom(canvas, { images, grade: "#1638ff", onShot: (i) => {} });
+//   const room = await makeRoom(canvas, { images, grade: "#1638ff", onShot: (i) => {}, scroll: "dolly" });
 //   room.start(); room.setScroll(p); room.pointer(x, y); room.kill();
 */
 import * as THREE from "three";
@@ -19,6 +19,10 @@ export type RoomOpts = {
   shot?: number;
   /** called with the index of the image now on screen whenever the film cuts */
   onShot?: (i: number) => void;
+  /** what setScroll does. "lift" (default): the camera sinks and tilts up so the room lifts away.
+      "dolly": the camera walks in. 0 = rest, `roomAt` = the room's opening fills the frame, 1 = the screen fills it. */
+  scroll?: "lift" | "dolly";
+  roomAt?: number;
 };
 export type Room = Awaited<ReturnType<typeof makeRoom>>;
 
@@ -155,6 +159,10 @@ export async function makeRoom(canvas: HTMLCanvasElement, o: RoomOpts) {
   const base = new THREE.Vector3();
   let introT = -1, introDur = 2, scrollP = 0, scrollOn = true, pX = 0, pY = 0, oX = 0, oY = 0, breath = 0, time = 0;
   const startPos = new THREE.Vector3();
+  // dolly stops: the opening fills the frame, then the screen does
+  const roomPos = new THREE.Vector3(), roomLook = new THREE.Vector3(0, FLOOR + H / 2, PART);
+  const scrPos = new THREE.Vector3(), scrLook = new THREE.Vector3(0, SY, PART);
+  const smooth = (t: number) => t * t * (3 - 2 * t);
   const fit = () => {
     const w = canvas.clientWidth || innerWidth, h = canvas.clientHeight || innerHeight;
     const dpr = Math.min(devicePixelRatio || 1, w < 768 ? 1.25 : 1.5);
@@ -165,6 +173,8 @@ export async function makeRoom(canvas: HTMLCanvasElement, o: RoomOpts) {
     const needW = cam.aspect < 1 ? 3.1 : 6.2;
     rest.z = Math.max(17, needW / (half * cam.aspect));
     rest.y = cam.aspect < 1 ? 1.5 : 1.1;
+    roomPos.set(0, FLOOR + H / 2, FRONT + Math.min(H / (2 * half), W / (2 * half * cam.aspect)) * 0.985);
+    scrPos.set(0, SY, PART + Math.min(SH / (2 * half), SW / (2 * half * cam.aspect)) * 0.96);
     cam.updateProjectionMatrix();
   };
   fit();
@@ -190,8 +200,14 @@ export async function makeRoom(canvas: HTMLCanvasElement, o: RoomOpts) {
       base.x += oX * 0.35; base.y += oY * 0.12; base.z -= oX * 0.6;
     }
     const sp = scrollOn ? scrollP : 0;
-    cam.position.set(base.x, base.y - sp * 2.4, base.z);
-    v3.set(look.x, look.y + sp * 3.2, look.z);
+    if (o.scroll === "dolly") {
+      const a = o.roomAt ?? 0.7;
+      if (sp <= a) { const k = smooth(sp / a); cam.position.lerpVectors(base, roomPos, k); v3.lerpVectors(look, roomLook, k); }
+      else { const k = smooth((sp - a) / (1 - a)); cam.position.lerpVectors(roomPos, scrPos, k); v3.lerpVectors(roomLook, scrLook, k); }
+    } else {
+      cam.position.set(base.x, base.y - sp * 2.4, base.z);
+      v3.set(look.x, look.y + sp * 3.2, look.z);
+    }
     cam.lookAt(v3);
     renderer.render(scene, cam);
   };

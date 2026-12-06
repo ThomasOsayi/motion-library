@@ -3544,28 +3544,34 @@
   },
   {
    "id": "depth-cloud",
-   "kind": "embedded",
+   "kind": "module",
    "role": "section",
    "group": "Scroll sections",
    "desc": "Pinned field of scattered photos that each fly past the camera at their own depth while a central title holds",
-   "summary": "Pinned field of scattered photos that each fly past the camera at their own depth while a central title holds",
-   "usage": "",
+   "summary": "Needs gsap + ScrollTrigger. A field of scattered photos that fly past the camera as the section scrolls: each photo has a depth d (0 far .. 1 near); near ones start bigger, grow more and leave the frame faster, so the field reads as moving through a cloud of pictures while a centred title holds still.",
+   "usage": "Pattern: depth-cloud (see PATTERNS.md). Needs gsap + ScrollTrigger.\nA field of scattered photos that fly past the camera as the section scrolls: each photo has a depth\nd (0 far .. 1 near); near ones start bigger, grow more and leave the frame faster, so the field reads\nas moving through a cloud of pictures while a centred title holds still.\nMarkup: a stage (100vh, overflow hidden) with absolutely placed items carrying\ndata-x / data-y (0..100, position in the stage) and data-d (0..1 depth), plus an optional title.\nEither let ScrollTrigger pin the stage ({ pin: true }) or make the stage CSS-stic",
    "cost": "medium",
    "costNote": "medium (many images)",
    "mobile": "smaller photos",
-   "file": "components/sites/rally/Site.tsx",
+   "file": "lib/patterns/depth-cloud.ts",
    "demos": [
     "rally"
    ],
    "usedBy": [
     "rally"
    ],
-   "exports": [],
+   "exports": [
+    "depthCloud"
+   ],
    "industries": [
+    "local",
     "culture"
    ],
-   "moods": [],
-   "lines": 0
+   "moods": [
+    "playful",
+    "bold"
+   ],
+   "lines": 48
   },
   {
    "id": "depth-field",
@@ -7245,7 +7251,7 @@
    "group": "Backgrounds and heroes",
    "desc": "Three.js white gallery room: a film plays on a screen in the partition and dimly on the walls, mirrored floor, bench; camera glides in, dollies with the pointer, tilts on scroll",
    "summary": "Needs three. A small white gallery room built from boxes in three.js. A film (a canvas slideshow of // photos with slow push-ins and blue-graded cuts) plays on a screen cut into the back partition and is // projected dimly on the side walls and ceiling; a glossy floor mirrors it all; a bench sits in front.",
-   "usage": "Pattern: hero-gallery-room (see PATTERNS.md). Needs three.\nA small white gallery room built from boxes in three.js. A film (a canvas slideshow of\n// photos with slow push-ins and blue-graded cuts) plays on a screen cut into the back partition and is\n// projected dimly on the side walls and ceiling; a glossy floor mirrors it all; a bench sits in front.\n// Camera: glides in from the upper left after the loader, breathes, dollies with the pointer, and on\n// scroll sinks while tilting up so the room lifts away.\n//   const room = await makeRoom(canvas, { images, grade: \"#1638ff\", onShot: (i) => {} ",
+   "usage": "Pattern: hero-gallery-room (see PATTERNS.md). Needs three.\nA small white gallery room built from boxes in three.js. A film (a canvas slideshow of\n// photos with slow push-ins and blue-graded cuts) plays on a screen cut into the back partition and is\n// projected dimly on the side walls and ceiling; a glossy floor mirrors it all; a bench sits in front.\n// Camera: glides in from the upper left after the loader, breathes, dollies with the pointer, and on\n// scroll sinks while tilting up so the room lifts away.\n//   const room = await makeRoom(canvas, { images, grade: \"#1638ff\", onShot: (i) => {},",
    "cost": "heavy",
    "costNote": "medium GPU (DPR 1.5)",
    "mobile": "camera pulls back, scroll effect off",
@@ -7265,7 +7271,7 @@
     "calm",
     "luxe"
    ],
-   "lines": 229
+   "lines": 245
   },
   {
    "id": "hero-gate",
@@ -8824,26 +8830,32 @@
   },
   {
    "id": "text-letter-lift",
-   "kind": "embedded",
+   "kind": "module",
    "role": "type",
    "group": "Text",
    "desc": "Big letters push away from the cursor like they float",
-   "summary": "Big letters push away from the cursor like they float",
-   "usage": "",
+   "summary": "Pattern: text-role-rotator + text-letter-lift (see PATTERNS.md). No dependencies (Web Animations API). A huge two-line title that cycles through word pairs, and every switch uses a different effect in turn: roll (split-flap), bleed (blur out, focus in), split (lines slide off opposite edges) and decode (glyph scramble). letterLift makes big letters push away from the cursor as if they float.",
+   "usage": "Pattern: text-role-rotator + text-letter-lift (see PATTERNS.md). No dependencies (Web Animations API).\nA huge two-line title that cycles through word pairs, and every switch uses a different effect in turn:\nroll (split-flap), bleed (blur out, focus in), split (lines slide off opposite edges) and decode (glyph\nscramble). letterLift makes big letters push away from the cursor as if they float.\nCSS the host needs (class names are fixed):\n.role { display: grid; white-space: nowrap; text-transform: uppercase; }\n.role-layer { grid-area: 1 / 1; display: flex; flex-direction: column; }\n.role-layer .ln",
    "cost": "light",
    "costNote": "light",
    "mobile": "off",
-   "file": "osayi/Site.tsx",
+   "file": "lib/patterns/role-rotator.ts",
    "demos": [
     "osayi"
    ],
    "usedBy": [
     "osayi"
    ],
-   "exports": [],
+   "exports": [
+    "roleRotator",
+    "letterLift"
+   ],
    "industries": [],
-   "moods": [],
-   "lines": 0
+   "moods": [
+    "bold",
+    "technical"
+   ],
+   "lines": 159
   },
   {
    "id": "text-line-fill",
@@ -8938,7 +8950,7 @@
    "cost": "light",
    "costNote": "light",
    "mobile": "same",
-   "file": "osayi/Site.tsx",
+   "file": "lib/patterns/role-rotator.ts",
    "demos": [
     "osayi"
    ],

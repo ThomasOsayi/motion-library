@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import Lenis from "lenis";
+import { depthCloud } from "@/lib/patterns/depth-cloud";
 import { U, HERO, STATS, CLOUD, PROGRAMS, PLANS, COURTS, FAQ, TEXTS, WALL, CTA } from "./content";
 
 gsap.registerPlugin(ScrollTrigger);
@@ -62,12 +63,7 @@ export default function Site() {
       gsap.from(".rh-stat i", { scaleX: 0, transformOrigin: "left", stagger: 0.1, duration: 1, ease: "power3.out", scrollTrigger: { trigger: ".rh-stats", start: "top 85%" } });
 
       // coach cloud: pinned, photos fly past the camera at their own depth
-      const cloud = gsap.timeline({ scrollTrigger: { trigger: ".rh-cloud", start: "top top", end: "+=180%", pin: true, scrub: 1 } });
-      gsap.utils.toArray<HTMLElement>(".rh-cphoto").forEach((el) => {
-        const d = +el.dataset.d!; const x = +el.dataset.x! - 50, y = +el.dataset.y! - 50;
-        cloud.fromTo(el, { scale: 0.3 + d * 0.4, xPercent: 0, yPercent: 0, opacity: 0.2 + d * 0.5 }, { scale: 1.6 + d * 2.4, x: `${x * (1.4 + d)}vw`, y: `${y * (1 + d)}vh`, opacity: 1, ease: "power1.in", duration: 1 }, 0);
-      });
-      cloud.fromTo(".rh-cloud-txt", { scale: 0.9 }, { scale: 1.05, duration: 1, ease: "none" }, 0);
+      depthCloud(document.querySelector<HTMLElement>(".rh-cloud")!, { items: ".rh-cphoto", title: ".rh-cloud-txt", pin: true, end: "+=180%" });
 
       // memberships: pinned sideways reel of programmes
       const mm = gsap.matchMedia();
