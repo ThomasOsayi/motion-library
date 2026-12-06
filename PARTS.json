@@ -1,6 +1,6 @@
 {
- "generated": "2026-12-05",
- "count": 342,
+ "generated": "2026-12-06",
+ "count": 352,
  "parts": [
   {
    "id": "arc-footer",
@@ -699,6 +699,38 @@
    "lines": 0
   },
   {
+   "id": "footer-shape-rain",
+   "kind": "module",
+   "role": "chrome",
+   "group": "Navigation and chrome",
+   "desc": "Giant letters or flat shapes rain into the footer on every entry and pile up with rigid body physics (overlapping circles per shape: rotation, stacking, friction); stops once settled",
+   "summary": "No dependencies. Giant letters or flat shapes rain into a footer when it scrolls into view and tumble into a pile on its floor: real rigid bodies (rotation, stacking, restitution, friction) built from a few overlapping circles per shape, so a W, an S, a ring or a flower collide by their actual outline, not a bounding box.",
+   "usage": "Pattern: shape-rain (see PATTERNS.md). No dependencies.\nGiant letters or flat shapes rain into a footer when it scrolls into view and tumble into a pile on its\nfloor: real rigid bodies (rotation, stacking, restitution, friction) built from a few overlapping circles\nper shape, so a W, an S, a ring or a flower collide by their actual outline, not a bounding box.\nEach entry re-drops them from above, staggered by height, with a random tilt and a downward kick.\nPure DOM transforms on a handful of elements; the loop stops once everything has settled or the\nstage scrolls back out.\nconst rain = shapeR",
+   "cost": "light",
+   "costNote": "light (4 to 6 DOM transforms)",
+   "mobile": "larger shapes, deeper footer",
+   "file": "lib/patterns/shape-rain.ts",
+   "demos": [
+    "wildstem"
+   ],
+   "usedBy": [
+    "wildstem"
+   ],
+   "exports": [
+    "shapeRain",
+    "strokeCircles"
+   ],
+   "industries": [
+    "food",
+    "commerce"
+   ],
+   "moods": [
+    "playful",
+    "bold"
+   ],
+   "lines": 203
+  },
+  {
    "id": "glass-side-rail",
    "kind": "embedded",
    "role": "chrome",
@@ -1239,6 +1271,61 @@
    ],
    "exports": [],
    "industries": [],
+   "moods": [],
+   "lines": 0
+  },
+  {
+   "id": "nav-index-corner",
+   "kind": "embedded",
+   "role": "chrome",
+   "group": "Navigation and chrome",
+   "desc": "Fixed small uppercase index list at the bottom right with a gold double chevron on the active item; on phones a dark sheet slides in from the right while the page shifts half a screen",
+   "summary": "Fixed small uppercase index list at the bottom right with a gold double chevron on the active item; on phones a dark sheet slides in from the right while the page shifts half a screen",
+   "usage": "",
+   "cost": "light",
+   "costNote": "light",
+   "mobile": "full-screen sheet with cube-flip letters",
+   "file": "components/sites/ostra/Site.tsx",
+   "demos": [
+    "ostra"
+   ],
+   "usedBy": [
+    "ostra"
+   ],
+   "exports": [],
+   "industries": [
+    "luxury",
+    "culture"
+   ],
+   "moods": [
+    "editorial",
+    "luxe"
+   ],
+   "lines": 0
+  },
+  {
+   "id": "nav-morph-island",
+   "kind": "embedded",
+   "role": "chrome",
+   "group": "Navigation and chrome",
+   "desc": "Frosted bottom pill that resizes and rolls its text between category, project-on-hover, next-category with a 0-100 indicator, about, and browse with arrows; stacked round thumbnails slide per state",
+   "summary": "Frosted bottom pill that resizes and rolls its text between category, project-on-hover, next-category with a 0-100 indicator, about, and browse with arrows; stacked round thumbnails slide per state",
+   "usage": "",
+   "cost": "light",
+   "costNote": "light",
+   "mobile": "59.2vw pill, tap to browse",
+   "file": "components/sites/ellingsen/Site.tsx",
+   "demos": [
+    "ellingsen"
+   ],
+   "usedBy": [
+    "ellingsen"
+   ],
+   "exports": [],
+   "industries": [
+    "local",
+    "culture"
+   ],
    "moods": [],
    "lines": 0
   },
@@ -2487,6 +2574,37 @@
    "lines": 0
   },
   {
+   "id": "ui-promo-popup",
+   "kind": "module",
+   "role": "chrome",
+   "group": "Navigation and chrome",
+   "desc": "Promo dialog (image left, white card right, CLOSE text top-right) fades in over a 30% black backdrop after a delay, fades out on CLOSE, a backdrop click or Esc; optional once-per-session memory",
+   "summary": "Needs gsap. A promo dialog (image left, white card right, small CLOSE text top-right) that fades in over a dimmed page a few seconds after load and fades out for good on CLOSE, a backdrop click or Escape. Optional per-session memory so it only shows once.",
+   "usage": "Pattern: promo-popup (see PATTERNS.md). Needs gsap.\nA promo dialog (image left, white card right, small CLOSE text top-right) that fades in over a dimmed\npage a few seconds after load and fades out for good on CLOSE, a backdrop click or Escape.\nOptional per-session memory so it only shows once.\nconst popup = promoPopup(el, { delay: 5, close: \".x\", backdrop: \".bg\", remember: \"promo-seen\" });\npopup.open(); popup.close(); popup.kill();",
+   "cost": "light",
+   "costNote": "light",
+   "mobile": "single column card, image on top",
+   "file": "lib/patterns/promo-popup.ts",
+   "demos": [
+    "ostra"
+   ],
+   "usedBy": [
+    "ostra"
+   ],
+   "exports": [
+    "promoPopup"
+   ],
+   "industries": [
+    "hospitality",
+    "commerce",
+    "luxury"
+   ],
+   "moods": [
+    "luxe"
+   ],
+   "lines": 82
+  },
+  {
    "id": "ui-roi-calc",
    "kind": "module",
    "role": "chrome",
@@ -3318,6 +3436,37 @@
    ],
    "moods": [],
    "lines": 0
+  },
+  {
+   "id": "carousel-letter-handoff",
+   "kind": "module",
+   "role": "section",
+   "group": "Scroll sections",
+   "desc": "Fixed full-screen category carousel on a virtual scroll: a giant split title over a scatter grid; at the end of each grid the word collapses into its first letter, which carries over to the next category; plus a browse state with random card shrink",
+   "summary": "",
+   "usage": "",
+   "cost": "medium",
+   "costNote": "light-medium (transforms only, one ticker)",
+   "mobile": "first letter only at 48vw, touch drag x2.5",
+   "file": "lib/patterns/letter-handoff.ts",
+   "demos": [
+    "ellingsen"
+   ],
+   "usedBy": [
+    "ellingsen"
+   ],
+   "exports": [
+    "letterHandoff"
+   ],
+   "industries": [
+    "commerce",
+    "culture"
+   ],
+   "moods": [
+    "bold",
+    "technical"
+   ],
+   "lines": 247
   },
   {
    "id": "circle-open",
@@ -4355,6 +4504,33 @@
    "industries": [],
    "moods": [],
    "lines": 0
+  },
+  {
+   "id": "scroll-card-parade",
+   "kind": "module",
+   "role": "section",
+   "group": "Scroll sections",
+   "desc": "A row of big tilted colour cards slides across a sticky title, each swinging from one tilt to the opposite (seeded from-to pairs) and closing up from one card-width apart, all scrubbed",
+   "summary": "Needs gsap + ScrollTrigger. A row of big tilted colour cards parades across a sticky section title while you scroll: the track slides in from beyond the right edge and leaves past the left, and each card swings from one tilt to the opposite one (from-to pairs such as -50 -> 20 or 50 -> -20), starts spread one card-width apart",
+   "usage": "Pattern: card-parade (see PATTERNS.md). Needs gsap + ScrollTrigger.\nA row of big tilted colour cards parades across a sticky section title while you scroll: the track\nslides in from beyond the right edge and leaves past the left, and each card swings from one tilt to\nthe opposite one (from-to pairs such as -50 -> 20 or 50 -> -20), starts spread one card-width apart\nand closes up, with a little vertical jitter. All scrubbed, transforms only.\nMarkup: section (tall, e.g. 300vh) > stage (position: sticky; top: 0; height: 100vh; overflow: hidden)\nholding the title and the track (display: inline-fle",
+   "cost": "light",
+   "costNote": "light (transforms only)",
+   "mobile": "same, cards 320px wide",
+   "file": "lib/patterns/card-parade.ts",
+   "demos": [
+    "wildstem"
+   ],
+   "usedBy": [
+    "wildstem"
+   ],
+   "exports": [
+    "cardParade"
+   ],
+   "industries": [
+    "local"
+   ],
+   "moods": [],
+   "lines": 75
   },
   {
    "id": "scroll-chapter-step",
@@ -7239,6 +7415,33 @@
    "lines": 295
   },
   {
+   "id": "hero-frame-converge",
+   "kind": "embedded",
+   "role": "signature",
+   "group": "Backgrounds and heroes",
+   "desc": "Tilted photo frames start small and scattered around a big headline and drift down into a fanned stack below it while the headline lines slide against each other, all scrubbed over the hero",
+   "summary": "Tilted photo frames start small and scattered around a big headline and drift down into a fanned stack below it while the headline lines slide against each other, all scrubbed over the hero",
+   "usage": "",
+   "cost": "light",
+   "costNote": "light",
+   "mobile": "off below 768px (static fan)",
+   "file": "components/sites/wildstem/Site.tsx",
+   "demos": [
+    "wildstem"
+   ],
+   "usedBy": [
+    "wildstem"
+   ],
+   "exports": [],
+   "industries": [
+    "food",
+    "commerce",
+    "culture"
+   ],
+   "moods": [],
+   "lines": 0
+  },
+  {
    "id": "hero-gallery-room",
    "kind": "embedded",
    "role": "signature",
@@ -7882,6 +8085,37 @@
    "lines": 272
   },
   {
+   "id": "hero-wordmark-collage",
+   "kind": "module",
+   "role": "signature",
+   "group": "Backgrounds and heroes",
+   "desc": "Giant wordmark between photos that each move at their own extra speed (e.g. 1/5, 0, 1/8, 1/3 of scroll) while the hero is on screen; optional intro where the letters rise 20vw into place (3s expo.inOut)",
+   "summary": "Needs gsap (ticker only). Photos scattered around a giant wordmark, each with its own speed: while the section is on screen every item travels up by `scroll * speed` on top of the normal scroll (speed 0 = moves with the page, 0.33 = a third faster). Optional intro: the wordmark letters rise into place with a long expo.inOut.",
+   "usage": "Pattern: scroll-collage (see PATTERNS.md). Needs gsap (ticker only).\nPhotos scattered around a giant wordmark, each with its own speed: while the section is on screen\nevery item travels up by `scroll * speed` on top of the normal scroll (speed 0 = moves with the page,\n0.33 = a third faster). Optional intro: the wordmark letters rise into place with a long expo.inOut.\nconst kill = scrollCollage(section, { items: \".img\", letters: \".letter\", intro: { delay: 2.5 } });\nSpeeds come from `data-speed` on each item (0.2 means 1/5). Works with Lenis or native scroll.",
+   "cost": "light",
+   "costNote": "light (transforms only)",
+   "mobile": "two photos, same speeds",
+   "file": "lib/patterns/scroll-collage.ts",
+   "demos": [
+    "ostra"
+   ],
+   "usedBy": [
+    "ostra"
+   ],
+   "exports": [
+    "scrollCollage"
+   ],
+   "industries": [
+    "hospitality",
+    "commerce",
+    "luxury"
+   ],
+   "moods": [
+    "bold"
+   ],
+   "lines": 49
+  },
+  {
    "id": "hero-xray-skeleton",
    "kind": "module",
    "role": "signature",
@@ -8017,6 +8251,40 @@
     "calm"
    ],
    "lines": 0
+  },
+  {
+   "id": "loader-count-wipe",
+   "kind": "module",
+   "role": "signature",
+   "group": "Backgrounds and heroes",
+   "desc": "Black loader: category labels and a two-digit serif counter that rolls to the real load %, then a wordmark rises and full-bleed photos wipe up from a bottom strip one per second, with a Skip pill; exports stripReveal for the page reveal",
+   "summary": "",
+   "usage": "",
+   "cost": "light",
+   "costNote": "light (DOM transforms, one box resized per frame)",
+   "mobile": "stacked labels, 25.6vw counter, strip inset 100/375",
+   "file": "lib/patterns/count-wipe-loader.ts",
+   "demos": [
+    "ellingsen"
+   ],
+   "usedBy": [
+    "ellingsen"
+   ],
+   "exports": [
+    "stripReveal",
+    "countWipeLoader"
+   ],
+   "industries": [
+    "commerce",
+    "luxury",
+    "culture"
+   ],
+   "moods": [
+    "editorial",
+    "bold",
+    "luxe"
+   ],
+   "lines": 149
   },
   {
    "id": "metal-card-3d",
@@ -8788,6 +9056,37 @@
    ],
    "moods": [],
    "lines": 39
+  },
+  {
+   "id": "text-cube-flip",
+   "kind": "module",
+   "role": "type",
+   "group": "Text",
+   "desc": "Letters sit on small 3D cubes turned 90deg away and turn to face the viewer one after another (1.4s cubic-bezier(.425,.005,0,1), 40ms stagger); start chains several lines into one stagger",
+   "summary": "Plain DOM + CSS transitions, no library. Splits a line of display type into letters that each sit on the face of a small 3D cube turned 90deg away; play() turns the cubes to face the viewer one after another (1.4s cubic-bezier(.425,.005,0,1), 40ms stagger) while each face fades in. Self-contained: all 3D styles are set inline.",
+   "usage": "Pattern: cube-flip (see PATTERNS.md). Plain DOM + CSS transitions, no library.\nSplits a line of display type into letters that each sit on the face of a small 3D cube turned 90deg\naway; play() turns the cubes to face the viewer one after another (1.4s cubic-bezier(.425,.005,0,1),\n40ms stagger) while each face fades in. Self-contained: all 3D styles are set inline.\nconst flip = cubeFlip(lineEl, { stagger: 40 });  flip.play(); flip.reset(); flip.kill();",
+   "cost": "light",
+   "costNote": "light (CSS transitions)",
+   "mobile": "same",
+   "file": "lib/patterns/cube-flip.ts",
+   "demos": [
+    "ostra"
+   ],
+   "usedBy": [
+    "ostra"
+   ],
+   "exports": [
+    "cubeFlip"
+   ],
+   "industries": [
+    "commerce",
+    "luxury"
+   ],
+   "moods": [
+    "editorial",
+    "luxe"
+   ],
+   "lines": 65
   },
   {
    "id": "text-curve",
