@@ -12,7 +12,7 @@ jeton.com (kova), flowfest.co.uk (brightside), oflyn.fr (umbra), bertani.net (vo
 siena.film (arden), santionispirits.com (vellara), floema.com (lindgren), getty.edu/tracingart (halvorsen),
 shopify.com/editions/winter2026 (relay), cartier-waw-0225.dev.60fps.fr (orrery), landonorris.com (castell), scoutmotors.com (ridgeback), ponpon-mania.com (moko),
 mindmarket.com (thinkwell), why.zero.university (nullpoint), animejs.com (kinetica), phamilypharma.com (apotheka),
-osmo.supply (toolshed), lamalama.com (bonebox), kelvinzero.com (frostline).
+osmo.supply (toolshed), lamalama.com (bonebox), kelvinzero.com (frostline), ottografie.nl (ellingsen), aebeleinteriors.com (ostra), ohlesfleurs.com (wildstem).
 
 ## 2026-12-03
 
@@ -340,10 +340,12 @@ opened live in headless Chromium at 1280x800 and 390x844. Claimed up front so pa
 
 awwwards.com listing pages returned 502 to headless Chromium and robots errors to the fetch tool again, so candidates came from
 Awwwards site pages surfaced by search (awwwards.com/sites/...) in categories the catalog lacks (florist, photographer, interior studio),
-then each was opened live at 1280x800 and 390x844. Claimed up front so parallel runs skip them; scores and notes follow when each ships.
+then each was opened live at 1280x800 and 390x844. Claimed up front so parallel runs skip them.
 
 | Site | Award | C | R | N | P | Decision | Why |
 |---|---|---|---|---|---|---|---|
-| ottografie.nl | Awwwards Site of the Day | - | - | - | - | queued (in progress) | Beauty and fashion photographer. |
-| aebeleinteriors.com | Awwwards Site of the Day | - | - | - | - | queued (in progress) | Turnkey interior design studio. |
-| ohlesfleurs.com | Awwwards honoree | - | - | - | - | queued (in progress) | Artisan florist with delivery and shop. |
+| ottografie.nl | Awwwards Site of the Day | 5 | 4 | 5 | 3 | added (ellingsen) | Beauty and fashion photographer: no native scroll, a virtual-scroll category carousel where the giant serif word collapses into its first letter and hands it to the next category, counter-and-photo-wipe loader, morphing frosted island. Fills the empty photographer / portfolio-with-categories gap. Practicality 3: plain headless phone captures show a rotate notice, though iPhone emulation runs it. |
+| aebeleinteriors.com | Awwwards Site of the Day | 4 | 4 | 3 | 5 | added (ostra) | Turnkey interior design studio: giant gold serif wordmark in a speed-layered photo collage, cube-flip display type, self-writing script words, corner index nav, delayed promo popup. Cheap moves that suit interiors, architecture and premium real estate. |
+| ohlesfleurs.com | Awwwards honoree | 4 | 4 | 4 | 5 | added (wildstem) | Artisan florist with delivery and shop: frames converging around a rounded display headline, tilted value-card parade, drawn flower row, physics shape rain in the footer. Fills the florist gap and suits any warm local shop. Rate-limits (HTTP 429) on repeat visits. |
+
+Also looked at and passed on today: flowerdose.com and flur.de (502 from here), obsesd.com (domain parked), panike.co.uk, kremogkanel.no, eislab.de, bobaicecream.com, wildwoodbakery.com, kin.studio and andreadiego.com (did not load from here), gentlemonster.com (403).

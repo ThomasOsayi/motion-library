@@ -154,6 +154,9 @@ public/<slug>/thumb.jpg      Index thumbnail (also the book cover)
 | 116 | Zoomies Walk Club | dontboardme.com | Next.js, GSAP ScrollTrigger, SplitText, Lenis, SVG |
 | 117 | Harlow & Finch | bennettandclive.com | Next.js, GSAP ScrollTrigger, Lenis |
 | 118 | Larchmere | kozowood.com | Next.js, GSAP ScrollTrigger, Lenis, Web Audio |
+| 119 | Mara Ellingsen | ottografie.nl | Next.js, GSAP, CSS grid |
+| 120 | Ostra Interiors | aebeleinteriors.com | Next.js, GSAP ScrollTrigger, Lenis, SVG |
+| 121 | Wildstem | ohlesfleurs.com | Next.js, GSAP ScrollTrigger, Lenis, SVG |
 
 ## Testing tools
 
