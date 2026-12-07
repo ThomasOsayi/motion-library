@@ -349,3 +349,15 @@ then each was opened live at 1280x800 and 390x844. Claimed up front so parallel 
 | ohlesfleurs.com | Awwwards honoree | 4 | 4 | 4 | 5 | added (wildstem) | Artisan florist with delivery and shop: frames converging around a rounded display headline, tilted value-card parade, drawn flower row, physics shape rain in the footer. Fills the florist gap and suits any warm local shop. Rate-limits (HTTP 429) on repeat visits. |
 
 Also looked at and passed on today: flowerdose.com and flur.de (502 from here), obsesd.com (domain parked), panike.co.uk, kremogkanel.no, eislab.de, bobaicecream.com, wildwoodbakery.com, kin.studio and andreadiego.com (did not load from here), gentlemonster.com (403).
+
+## 2026-12-07 (scheduled daily run, 3 picks)
+
+awwwards.com listing pages returned 502 to headless Chromium and robots errors to the fetch tool again, so candidates came from
+Awwwards site pages surfaced by search (awwwards.com/sites/...) in categories the catalog lacks (bakery, architecture practice,
+family attraction), then each was opened live at 1280x800 and 390x844. Claimed up front so parallel runs skip them.
+
+| Site | Award | C | R | N | P | Decision | Why |
+|---|---|---|---|---|---|---|---|
+| bernicebakery.com | Awwwards Honorable Mention | 4 | 5 | 4 | 5 | queued (claimed, building) | Bakery with pickup ordering. |
+| oharchitecture.com.au | Awwwards Site of the Day | 4 | 4 | 4 | 5 | queued (claimed, building) | Architecture practice. |
+| theicecreamfarm.co.uk | Awwwards Honorable Mention | 3 | 5 | 4 | 5 | queued (claimed, building) | Family attraction. |
