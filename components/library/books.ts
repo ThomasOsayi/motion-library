@@ -101,6 +101,9 @@ const WING_OF: Record<string, WingId> = {
   ellingsen: "culture",
   ostra: "local",
   wildstem: "local",
+  dulcie: "food",
+  kerrow: "stay",
+  merrydown: "food",
 };
 
 export function wingOf(slug: string, category: string): WingId {
@@ -237,6 +240,9 @@ const SPINES: Record<string, Spine> = {
   ellingsen: { bg: "#f5f0eb", ink: "#181716", font: "serif", band: "#181716" },
   ostra: { bg: "#f9f5ef", ink: "#c19a5b", font: "serif", band: "#1f1f1f" },
   wildstem: { bg: "#2b8487", ink: "#f8f4ef", font: "display", band: "#f37a6f" },
+  dulcie: { bg: "#f8f8f2", ink: "#112229", font: "display", band: "#147c98" },
+  kerrow: { bg: "#fcfcfc", ink: "#080807", font: "sans", band: "#080807" },
+  merrydown: { bg: "#83afb4", ink: "#ffffff", font: "display", band: "#df668a" },
 };
 
 export function spineOf(slug: string): Spine {

@@ -12,7 +12,7 @@ jeton.com (kova), flowfest.co.uk (brightside), oflyn.fr (umbra), bertani.net (vo
 siena.film (arden), santionispirits.com (vellara), floema.com (lindgren), getty.edu/tracingart (halvorsen),
 shopify.com/editions/winter2026 (relay), cartier-waw-0225.dev.60fps.fr (orrery), landonorris.com (castell), scoutmotors.com (ridgeback), ponpon-mania.com (moko),
 mindmarket.com (thinkwell), why.zero.university (nullpoint), animejs.com (kinetica), phamilypharma.com (apotheka),
-osmo.supply (toolshed), lamalama.com (bonebox), kelvinzero.com (frostline), ottografie.nl (ellingsen), aebeleinteriors.com (ostra), ohlesfleurs.com (wildstem).
+osmo.supply (toolshed), lamalama.com (bonebox), kelvinzero.com (frostline), ottografie.nl (ellingsen), aebeleinteriors.com (ostra), ohlesfleurs.com (wildstem), bernicebakery.com (dulcie), oharchitecture.com.au (kerrow), theicecreamfarm.co.uk (merrydown).
 
 ## 2026-12-03
 
@@ -358,6 +358,9 @@ family attraction), then each was opened live at 1280x800 and 390x844. Claimed u
 
 | Site | Award | C | R | N | P | Decision | Why |
 |---|---|---|---|---|---|---|---|
-| bernicebakery.com | Awwwards Honorable Mention | 4 | 5 | 4 | 5 | queued (claimed, building) | Bakery with pickup ordering. |
-| oharchitecture.com.au | Awwwards Site of the Day | 4 | 4 | 4 | 5 | queued (claimed, building) | Architecture practice. |
-| theicecreamfarm.co.uk | Awwwards Honorable Mention | 3 | 5 | 4 | 5 | queued (claimed, building) | Family attraction. |
+| bernicebakery.com | Awwwards Honorable Mention | 4 | 4 | 3 | 4 | added (dulcie) | Montreal bakery with pickup ordering: tilted rising hero words, bitten sticker and buttons that drop crumbs, arch cards over a tilted marquee, arch-window row, tipping product browser, arc-text order CTA, footer revealed under the page. First bakery; the bite, pointer-fill and footer-reveal pieces suit any cafe, snack or playful shop. |
+| oharchitecture.com.au | Awwwards Site of the Day | 4 | 4 | 4 | 4 | added (kerrow) | Residential architecture practice: monogram roll loader, sticky featured-project hero whose exterior photo peels up to reveal the interior, offset project grid, drop menu and an eight-step enquiry drawer. Quiet editorial system for architects, builders, interiors and real estate. |
+| theicecreamfarm.co.uk | Awwwards Honorable Mention | 3 | 4 | 3 | 4 | added (merrydown) | Family attraction (ice cream parlour, play, birthdays): split two-venue splash chooser with paint-splash blobs, ticket-stub Book Tickets tab, dripping header edge, events and speech-bubble carousels. Fills the family attraction / kids gap; motion is modest. |
+
+Also looked at and passed on today: mahzedahrbakery.com (store offline), keithhomemadecakes.com, und.nyc, rickmanarch.com, mrpops.ie, pierresicecream.com and connoisseur.com.au (did not load from here),
+estatesandwines.com (502), 75cl.wine (plain one-pager), luccianos.com (restaurant, already well covered).

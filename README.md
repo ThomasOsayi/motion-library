@@ -157,6 +157,9 @@ public/<slug>/thumb.jpg      Index thumbnail (also the book cover)
 | 119 | Mara Ellingsen | ottografie.nl | Next.js, GSAP, CSS grid |
 | 120 | Ostra Interiors | aebeleinteriors.com | Next.js, GSAP ScrollTrigger, Lenis, SVG |
 | 121 | Wildstem | ohlesfleurs.com | Next.js, GSAP ScrollTrigger, Lenis, SVG |
+| 122 | Dulcie | bernicebakery.com | Next.js, GSAP ScrollTrigger, Lenis, Canvas 2D, SVG |
+| 123 | Kerrow Architecture | oharchitecture.com.au | Next.js, GSAP ScrollTrigger, CustomEase, Lenis |
+| 124 | Merrydown Farm | theicecreamfarm.co.uk | Next.js, GSAP ScrollTrigger, Lenis, SVG |
 
 ## Testing tools
 
