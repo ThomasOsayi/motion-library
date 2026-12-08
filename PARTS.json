@@ -1,6 +1,6 @@
 {
- "generated": "2026-12-07",
- "count": 360,
+ "generated": "2026-12-08",
+ "count": 369,
  "parts": [
   {
    "id": "arc-footer",
@@ -211,6 +211,34 @@
     "technical"
    ],
    "lines": 0
+  },
+  {
+   "id": "call-bar",
+   "kind": "module",
+   "role": "chrome",
+   "group": "Navigation and chrome",
+   "desc": "Phone-only sticky booking strip: one-line offer over \"Call \\",
+   "summary": "No dependencies. Phone-only sticky booking bar for local services: a slim strip pinned to the bottom of the screen with a one-line offer (\"New clients · Assessment £80\") over two text actions (Call | Book). It waits below the screen (translateY(110%)) and slides up once the visitor has scrolled past `threshold` of a viewport",
+   "usage": "Pattern: call-bar (see PATTERNS.md). No dependencies.\nPhone-only sticky booking bar for local services: a slim strip pinned to the bottom of the screen with a\none-line offer (\"New clients · Assessment £80\") over two text actions (Call | Book). It waits below the\nscreen (translateY(110%)) and slides up once the visitor has scrolled past `threshold` of a viewport\n(0.7s cubic-bezier(.075,.82,.165,1)), and drops away again while `hidden()` is true (menu open, footer\nin view, a form focused). Pass `pad` to reserve its height at the bottom of the page so nothing is covered.\n<div class=\"bar\"><p>New c",
+   "cost": "light",
+   "costNote": "local services, clinics, salons, studios, trades",
+   "mobile": "light",
+   "file": "lib/patterns/call-bar.ts",
+   "demos": [
+    "marsh"
+   ],
+   "usedBy": [
+    "marsh"
+   ],
+   "exports": [
+    "callBar"
+   ],
+   "industries": [
+    "food",
+    "local"
+   ],
+   "moods": [],
+   "lines": 56
   },
   {
    "id": "canned-chat",
@@ -744,10 +772,12 @@
    "mobile": "static (footer usually taller than the screen)",
    "file": "lib/patterns/footer-reveal.ts",
    "demos": [
-    "dulcie"
+    "dulcie",
+    "ferrand"
    ],
    "usedBy": [
-    "dulcie"
+    "dulcie",
+    "ferrand"
    ],
    "exports": [
     "footerReveal"
@@ -3470,6 +3500,38 @@
    "lines": 69
   },
   {
+   "id": "cursor-stick-ring",
+   "kind": "module",
+   "role": "micro",
+   "group": "Cursors",
+   "desc": "5px dot exactly on the pointer plus a 30px outline ring trailing at lerp .2; over [data-stick] targets the ring docks on the centre or the left/right edge middle and swells to 80px, shrinking back on leave",
+   "summary": "No dependencies. A small solid dot that sits exactly on the pointer plus a thin outline ring that trails it (lerp .2 per frame). Over a \"sticky\" target the ring leaves the pointer, docks on the target (its centre, or the middle of its left or right edge) and swells frame by frame (x1.08 per frame) up to `max` px; when the pointer",
+   "usage": "Pattern: stick-ring (see PATTERNS.md). No dependencies.\nA small solid dot that sits exactly on the pointer plus a thin outline ring that trails it (lerp .2 per\nframe). Over a \"sticky\" target the ring leaves the pointer, docks on the target (its centre, or the middle\nof its left or right edge) and swells frame by frame (x1.08 per frame) up to `max` px; when the pointer\nleaves it shrinks back (x0.92 per frame) to `size` and follows the pointer again. Reads as a calm, precise\ncursor for editorial studios, clinics and boutique services.\nconst kill = stickRing({ color: \"rgba(220,64,51,.7)\", dot: \"#",
+   "cost": "light",
+   "costNote": "light (2 nodes)",
+   "mobile": "off (fine pointers only)",
+   "file": "lib/patterns/stick-ring.ts",
+   "demos": [
+    "marsh"
+   ],
+   "usedBy": [
+    "marsh"
+   ],
+   "exports": [
+    "stickRing"
+   ],
+   "industries": [
+    "local",
+    "culture"
+   ],
+   "moods": [
+    "calm",
+    "editorial",
+    "technical"
+   ],
+   "lines": 97
+  },
+  {
    "id": "amount-columns",
    "kind": "embedded",
    "role": "section",
@@ -4118,6 +4180,36 @@
    ],
    "moods": [],
    "lines": 0
+  },
+  {
+   "id": "glide-tabs",
+   "kind": "module",
+   "role": "section",
+   "group": "Scroll sections",
+   "desc": "Huge headline tabs on an endless strip (active at the left at 100% opacity, the next far right at 10%, 45% on hover); a click glides the strip (1.8s expo.out), cross-fades the panel below (.5s) and eases its height (.25s)",
+   "summary": "Needs gsap. Big headline tabs on an endless strip (\"Our prices.\" ... \"Opening times.\" ... \"Our prices.\" ...): the active heading sits at the left at full opacity, the next one waits far to the right at 10% (45% on hover). Clicking any heading glides the whole strip slowly until that heading reaches the left (default 1.8s",
+   "usage": "Pattern: glide-tabs (see PATTERNS.md). Needs gsap.\nBig headline tabs on an endless strip (\"Our prices.\" ... \"Opening times.\" ... \"Our prices.\" ...): the active\nheading sits at the left at full opacity, the next one waits far to the right at 10% (45% on hover).\nClicking any heading glides the whole strip slowly until that heading reaches the left (default 1.8s\nexpo.out, a lazy flick feel), cross-fades the matching panel underneath (.5s) and eases the panel box to the\nnew height (.25s). The strip repeats the tab set `copies` times and quietly re-bases after each glide, so it\nnever runs out. Good",
+   "cost": "light",
+   "costNote": "light",
+   "mobile": "same, 34px headings, 10vw gaps",
+   "file": "lib/patterns/glide-tabs.ts",
+   "demos": [
+    "marsh"
+   ],
+   "usedBy": [
+    "marsh"
+   ],
+   "exports": [
+    "glideTabs"
+   ],
+   "industries": [
+    "food"
+   ],
+   "moods": [
+    "calm",
+    "bold"
+   ],
+   "lines": 111
   },
   {
    "id": "grade-scale",
@@ -4944,10 +5036,12 @@
    "demos": [
     "volpe",
     "holdup",
+    "liaison",
     "pello"
    ],
    "usedBy": [
     "holdup",
+    "liaison",
     "pello",
     "volpe"
    ],
@@ -5000,10 +5094,12 @@
    "mobile": "works on touch (`syncTouch`)",
    "file": "lib/patterns/lap-palette.ts",
    "demos": [
-    "brava"
+    "brava",
+    "liaison"
    ],
    "usedBy": [
-    "brava"
+    "brava",
+    "liaison"
    ],
    "exports": [
     "attachLapPalette",
@@ -5076,6 +5172,33 @@
     "technical"
    ],
    "lines": 133
+  },
+  {
+   "id": "scroll-pair-merge",
+   "kind": "module",
+   "role": "section",
+   "group": "Scroll sections",
+   "desc": "Two halves of one photo (back half with a hatched cut-out ghost, front half the masked cut-out) slide in from opposite sides, lock together behind a big headline, then shrink to a 0.3 print; pinned and scrubbed on desktop",
+   "summary": "Needs gsap + ScrollTrigger. \"Make the match\" scene: two halves of one photo enter from opposite sides of a light section and lock together behind a big headline, then shrink to a small print. The back half is the full photo with a ghost (hatched cut-out) where the subject should be; the front half is only the cut-out subject (a mask or a",
+   "usage": "Pattern: pair-merge (see PATTERNS.md). Needs gsap + ScrollTrigger.\n\"Make the match\" scene: two halves of one photo enter from opposite sides of a light section and lock\ntogether behind a big headline, then shrink to a small print. The back half is the full photo with a ghost\n(hatched cut-out) where the subject should be; the front half is only the cut-out subject (a mask or a\ntransparent PNG), so the picture is complete only once both meet.\nDesktop: the section pins when its bottom reaches the bottom of the screen and a scrubbed timeline runs over\n`distance` px (slide in for half, shrink for h",
+   "cost": "light",
+   "costNote": "light",
+   "mobile": "plays once when the section crosses 75% of the screen",
+   "file": "lib/patterns/pair-merge.ts",
+   "demos": [
+    "liaison"
+   ],
+   "usedBy": [
+    "liaison"
+   ],
+   "exports": [
+    "pairMerge"
+   ],
+   "industries": [
+    "software"
+   ],
+   "moods": [],
+   "lines": 49
   },
   {
    "id": "scroll-panels",
@@ -5786,6 +5909,37 @@
    "lines": 0
   },
   {
+   "id": "shear-wipe",
+   "kind": "module",
+   "role": "section",
+   "group": "Scroll sections",
+   "desc": "A page-coloured panel sheared 13deg slides off photos as they enter (transform only, staggered per position, capped); includes rowStagger() for rules that draw and rows that lift with per-row delays",
+   "summary": "No dependencies. Editorial reveal for photos: a panel the colour of the page sits over each picture, sheared 13 degrees, and slides off to the right (translateX 100%, .65s cubic-bezier(.62,0,.16,1)) when the picture enters the viewport, so the photo is uncovered along a slanted edge. Pictures that enter together are staggered",
+   "usage": "Pattern: shear-wipe (see PATTERNS.md). No dependencies.\nEditorial reveal for photos: a panel the colour of the page sits over each picture, sheared 13 degrees,\nand slides off to the right (translateX 100%, .65s cubic-bezier(.62,0,.16,1)) when the picture enters the\nviewport, so the photo is uncovered along a slanted edge. Pictures that enter together are staggered\n(55ms apart, capped at 270ms) in reading order. Only transforms on a plain coloured span: no clip-path\ntweening, no filters. Pictures already above the viewport (fast scroll, anchor jump) show at once.\n<figure style=\"position:relativ",
+   "cost": "light",
+   "costNote": "light",
+   "mobile": "shorter .45s",
+   "file": "lib/patterns/shear-wipe.ts",
+   "demos": [
+    "ferrand"
+   ],
+   "usedBy": [
+    "ferrand"
+   ],
+   "exports": [
+    "shearWipe",
+    "rowStagger"
+   ],
+   "industries": [
+    "luxury",
+    "culture"
+   ],
+   "moods": [
+    "editorial"
+   ],
+   "lines": 109
+  },
+  {
    "id": "sideways-menu",
    "kind": "embedded",
    "role": "section",
@@ -5993,6 +6147,31 @@
     "technical"
    ],
    "lines": 0
+  },
+  {
+   "id": "tabbed-sticky-story",
+   "kind": "module",
+   "role": "section",
+   "group": "Scroll sections",
+   "desc": "Tall sticky stage that shows one text block per third of scroll (arrives .38s from the scroll direction), cross-fades photos in a frame sheared with a static polygon, tab rules turn solid and tabs jump to their step; falls back to a stack if text does not fit or motion is reduced",
+   "summary": "No dependencies, native scroll or Lenis. A tall section with a sticky stage: a short label, a row of tabs with a top rule, a stack of text blocks and a framed photo (sheared with a static clip-path polygon). Scroll progress through the section picks ONE block at a time (floor(progress * n)); the new block arrives with a short keyframe (opacity .15 and",
+   "usage": "Pattern: tabbed-sticky-story (see PATTERNS.md). No dependencies, native scroll or Lenis.\nA tall section with a sticky stage: a short label, a row of tabs with a top rule, a stack of text blocks\nand a framed photo (sheared with a static clip-path polygon). Scroll progress through the section picks\nONE block at a time (floor(progress * n)); the new block arrives with a short keyframe (opacity .15 and\n18px from the scroll direction, .38s) even if the visitor stops between steps, the photos cross-fade and\nthe matching tab's rule turns solid. Clicking a tab scrolls to the middle of its window.\n<sec",
+   "cost": "light",
+   "costNote": "light",
+   "mobile": "photo above text, frame bottom slanted",
+   "file": "lib/patterns/tabbed-sticky-story.ts",
+   "demos": [
+    "ferrand"
+   ],
+   "usedBy": [
+    "ferrand"
+   ],
+   "exports": [
+    "tabbedStickyStory"
+   ],
+   "industries": [],
+   "moods": [],
+   "lines": 114
   },
   {
    "id": "text-marker-title",
@@ -7487,6 +7666,38 @@
    "lines": 79
   },
   {
+   "id": "hero-card-grow",
+   "kind": "module",
+   "role": "signature",
+   "group": "Backgrounds and heroes",
+   "desc": "Paper \"business card\" centred over a fixed full-bleed photo grows from 0.667 to 1 while one screen of scroll passes, then continues as a long paper text column; the photo fades to 0.1 over the intro",
+   "summary": "Needs gsap + ScrollTrigger; Lenis optional. A \"business card\" hero: a full-bleed photo stays fixed behind a centred paper card that starts at two thirds of its size and grows to fill the viewport height while the visitor scrolls one screen. The card then simply carries on as a long paper column of text (put the next block right under the stage, same width), and the",
+   "usage": "Pattern: card-grow (see PATTERNS.md). Needs gsap + ScrollTrigger; Lenis optional.\nA \"business card\" hero: a full-bleed photo stays fixed behind a centred paper card that starts at two thirds\nof its size and grows to fill the viewport height while the visitor scrolls one screen. The card then simply\ncarries on as a long paper column of text (put the next block right under the stage, same width), and the\nphoto behind fades to a ghost as the whole intro scrolls away.\n<section data-intro style=\"position:relative\">                       intro (photo + stage + paper column)\n<div data-bg-wrap style=\"",
+   "cost": "light",
+   "costNote": "light",
+   "mobile": "card sits at full size at the bottom-left (75% wide), photo still fades",
+   "file": "lib/patterns/card-grow.ts",
+   "demos": [
+    "liaison"
+   ],
+   "usedBy": [
+    "liaison"
+   ],
+   "exports": [
+    "cardGrow"
+   ],
+   "industries": [
+    "hospitality",
+    "commerce",
+    "luxury",
+    "culture"
+   ],
+   "moods": [
+    "luxe"
+   ],
+   "lines": 79
+  },
+  {
    "id": "hero-cinema-canvas",
    "kind": "module",
    "role": "signature",
@@ -8722,6 +8933,37 @@
    "lines": 0
   },
   {
+   "id": "slant-split-intro",
+   "kind": "module",
+   "role": "signature",
+   "group": "Backgrounds and heroes",
+   "desc": "Brand entrance: two words slide out of a mark, a slanted hairline crosses the screen and two paper panels cut along it part perpendicular (static clip-path polygons, transforms only), once per session, blocks scroll",
+   "summary": "No dependencies. Brand entrance for a wordmark made of two words around a mark. The page is covered by two paper panels cut along a slanted line (static clip-path polygons, never tweened). The two words slide out from the mark (4% and .8s), the mark fills from the bottom, a hairline grows through it across the whole screen",
+   "usage": "Pattern: slant-split-intro (see PATTERNS.md). No dependencies.\nBrand entrance for a wordmark made of two words around a mark. The page is covered by two paper panels\ncut along a slanted line (static clip-path polygons, never tweened). The two words slide out from the\nmark (4% and .8s), the mark fills from the bottom, a hairline grows through it across the whole screen\n(.45s), and the panels part perpendicular to that line, one up-left and one down-right (1.05s\ncubic-bezier(.75,0,.2,1)), uncovering the page. Wheel, touch and paging keys are blocked until it ends;\na click or key press skips the ",
+   "cost": "light",
+   "costNote": "light",
+   "mobile": "same, words scale with vw",
+   "file": "lib/patterns/slant-split-intro.ts",
+   "demos": [
+    "ferrand"
+   ],
+   "usedBy": [
+    "ferrand"
+   ],
+   "exports": [
+    "slantSplitIntro"
+   ],
+   "industries": [
+    "luxury"
+   ],
+   "moods": [
+    "editorial",
+    "bold",
+    "luxe"
+   ],
+   "lines": 155
+  },
+  {
    "id": "snap-collage",
    "kind": "embedded",
    "role": "signature",
@@ -9216,6 +9458,36 @@
     "luxe"
    ],
    "lines": 84
+  },
+  {
+   "id": "text-bracket-roles",
+   "kind": "module",
+   "role": "type",
+   "group": "Text",
+   "desc": "One bold word pinned between big italic brackets swaps at fixed points of the pin (30% and 80%), rolling a 2em line with a 0.3 s crossfade; depthDrift makes photos around it scroll at their own speeds and lean from the pointer with per-photo inertia",
+   "summary": "Needs gsap + ScrollTrigger; Lenis recommended. A dark scene where one bold word sits pinned in the middle of the screen between two big italic brackets and swaps to the next word at fixed points of the scroll (default 30% and 80% of the pin): the stack of words rolls up one line (0.5 s sine.out) while the old word fades out and the new one fades in (CSS, 0.3 s). Around it,",
+   "usage": "Pattern: bracket-roles (see PATTERNS.md). Needs gsap + ScrollTrigger; Lenis recommended.\nA dark scene where one bold word sits pinned in the middle of the screen between two big italic brackets and\nswaps to the next word at fixed points of the scroll (default 30% and 80% of the pin): the stack of words rolls\nup one line (0.5 s sine.out) while the old word fades out and the new one fades in (CSS, 0.3 s). Around it,\nphotos drift past at different depths: each one scrolls at its own speed (0.8 to 1.1 x the page, like\nScrollSmoother's data-speed, with optional extra lag) and leans away from the po",
+   "cost": "light",
+   "costNote": "light",
+   "mobile": "pin ends at \"top 60%\", no pointer lean or scroll speeds",
+   "file": "lib/patterns/bracket-roles.ts",
+   "demos": [
+    "liaison"
+   ],
+   "usedBy": [
+    "liaison"
+   ],
+   "exports": [
+    "bracketRoles",
+    "depthDrift"
+   ],
+   "industries": [
+    "commerce"
+   ],
+   "moods": [
+    "bold"
+   ],
+   "lines": 128
   },
   {
    "id": "text-char-sweep",
