@@ -364,3 +364,21 @@ family attraction), then each was opened live at 1280x800 and 390x844. Claimed u
 
 Also looked at and passed on today: mahzedahrbakery.com (store offline), keithhomemadecakes.com, und.nyc, rickmanarch.com, mrpops.ie, pierresicecream.com and connoisseur.com.au (did not load from here),
 estatesandwines.com (502), 75cl.wine (plain one-pager), luccianos.com (restaurant, already well covered).
+
+## 2026-12-08 (scheduled daily run, 3 picks)
+
+awwwards.com listing pages (Sites of the Year included) returned 502 to headless Chromium and robots errors to the fetch tool again.
+A stored copy of the Sites of the Month list (the Sites of the Year pool) was readable: its unused winners are mostly agency reels,
+web3 and WebGL experiences (Zentry, Hatom, Navigate, Immersive Garden, Akaru, Locomotive, Active Theory, Synchrodogs), and Montfort and
+Watson returned 502 from here. So candidates came from Awwwards Site of the Day and Business & Services Honors winners (the same awards
+that feed the annual Sites of the Year) in categories the catalog lacks: talent and creative agency, boutique business law, private
+Pilates studio. Each was opened live at 1280x800 and 390x844. Claimed up front so parallel runs skip them.
+
+| Site | Award | C | R | N | P | Decision | Why |
+|---|---|---|---|---|---|---|---|
+| curatr.paris | Awwwards Site of the Day, Dec 2023, Business & Services Honors | 4 | 4 | 5 | 4 | queued (liaison) | Brand-to-creative matchmaking agency: a white business card over a full-bleed B&W fashion photo that grows as you scroll, bracketed role words with drifting photos on black, a cut-out "meet" scene, split identify/detect/connect panels. Fills the talent, model and PR agency gap. |
+| cahnwilson.com | Awwwards Site of the Day | 4 | 4 | 3 | 5 | queued (ferrand) | Boutique business-crisis law firm: Playfair display with italic accents on warm grey, sticky three-tab engagement section with a sheared B&W tower photo, competences accordion, anonymised references list, sectors marquee, timeline, dark footer with a giant watermark. Quieter and more reusable for law, finance and advisory than Halberg Lowe. |
+| trevorblountpilates.com | Awwwards honoree | 3 | 4 | 3 | 4 | queued (marsh) | Private Pilates studio: big serif with a red dot over the i, offset photo hero, round menu button, pricing tables by teacher tier with an offer pill, opening times and map, sticky Call / Book bar on phones. Practical template for one-to-one studios, physios and personal trainers. |
+
+Also looked at and passed on today: zentry.com (web3 3D, heavy), hatom.com and navigate (web3), immersive-g.com, akaru.fr and locomotive.ca (agency reels), synchrodogs.com (photographer, Ellingsen covers it),
+coreatelierpilates.com (cookie wall, photo-led template), duckenglish.com (now an ESL worksheet site), montfort.com, watsondg.com, pxrlegal.com and the Alessandra Zanghi wedding studio (502 or no reachable domain from here).
