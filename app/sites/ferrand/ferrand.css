@@ -1,0 +1,451 @@
+/* Ferrand Hale: design replica after cahnwilson.com. Everything scoped under .ferrand */
+.ferrand {
+  --paper: #e5e1de;
+  --paper-high: #efedeb;
+  --ink: #221f20;
+  --night: #060c11;
+  --bg: var(--paper);
+  --fg: var(--ink);
+  --fg-70: #514e50;
+  --fg-55: #625e60;
+  --fg-38: rgba(34, 31, 32, .42);
+  --rule: rgba(34, 31, 32, .18);
+  --rule-strong: rgba(34, 31, 32, .4);
+  --surface: rgba(255, 255, 255, .42);
+  --gutter: clamp(1.25rem, 3.4vw, 4rem);
+  --head: 84px;
+  --coupe: 13deg;
+  --t: .28s cubic-bezier(.22, .61, .36, 1);
+  --lame: cubic-bezier(.62, 0, .16, 1);
+  --eo: cubic-bezier(.16, 1, .3, 1);
+  --serif: var(--fh-serif), "Playfair Display", Georgia, serif;
+  --sans: var(--fh-sans), "Figtree", -apple-system, "Segoe UI", Helvetica, Arial, sans-serif;
+  position: relative;
+  background: var(--ink);
+  color: var(--fg);
+  font-family: var(--sans);
+  font-size: clamp(1.02rem, .98rem + .2vw, 1.09rem);
+  font-weight: 400;
+  line-height: 1.6;
+  overflow-x: clip;
+  -webkit-font-smoothing: antialiased;
+}
+@media (max-width: 720px) { .ferrand { --head: 64px; } }
+.ferrand *, .ferrand *::before, .ferrand *::after { box-sizing: border-box; }
+.ferrand ::selection { background: var(--ink); color: var(--paper); }
+.ferrand :focus-visible { outline: 2px solid var(--fg); outline-offset: 3px; }
+.ferrand a { color: inherit; text-decoration: none; }
+.ferrand button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; }
+.ferrand h1, .ferrand h2, .ferrand h3, .ferrand p, .ferrand ul, .ferrand ol, .ferrand figure { margin: 0; padding: 0; }
+.ferrand ul, .ferrand ol { list-style: none; }
+.ferrand img { display: block; max-width: none; }
+.ferrand strong em, .ferrand em { font-style: italic; }
+
+/* ---------- wordmark: serif FERRAND, lozenge, sans HALE ---------- */
+.ferrand .fh-mk { display: inline-block; flex: none; background: currentColor; transform: rotate(45deg); }
+.ferrand .fh-wm { display: inline-flex; align-items: center; gap: .5em; white-space: nowrap; line-height: 1; font-size: 21px; color: var(--fg); }
+.ferrand .fh-wm b { font-family: var(--serif); font-weight: 600; letter-spacing: .04em; }
+.ferrand .fh-wm span { font-family: var(--sans); font-weight: 500; letter-spacing: .14em; font-size: .92em; }
+.ferrand .fh-wm .fh-mk { width: .4em !important; height: .4em !important; }
+@media (max-width: 560px) { .ferrand .fh-wm { font-size: 17px; } }
+
+/* ---------- header ---------- */
+.ferrand .fh-head {
+  position: fixed; inset: 0 0 auto 0; z-index: 100; height: var(--head);
+  display: flex; align-items: center; justify-content: space-between; gap: 2rem; padding-inline: var(--gutter);
+  border-bottom: 1px solid transparent;
+  transition: background-color var(--t), border-color var(--t);
+}
+.ferrand .fh-head.is-stuck {
+  background: color-mix(in srgb, var(--paper) 84%, transparent);
+  backdrop-filter: blur(14px) saturate(1.3); -webkit-backdrop-filter: blur(14px) saturate(1.3);
+  border-bottom-color: var(--rule);
+}
+.ferrand .fh-logo { display: block; }
+.ferrand .fh-nav { display: flex; align-items: center; gap: clamp(1.1rem, 2.2vw, 2.2rem); }
+.ferrand .fh-nav a {
+  font-size: .875rem; font-weight: 500; letter-spacing: .01em; color: var(--fg-70);
+  padding-block: .35rem; border-bottom: 1px solid transparent; transition: color var(--t), border-color var(--t);
+}
+.ferrand .fh-nav a:hover { color: var(--fg); border-bottom-color: var(--fg); }
+.ferrand .fh-nav .fh-lang { color: var(--fg-55); }
+.ferrand .fh-burger { display: none; padding: .4rem .1rem; font-size: 1rem; font-weight: 500; letter-spacing: .01em; color: var(--fg); }
+@media (max-width: 880px) {
+  .ferrand .fh-burger { display: block; }
+  .ferrand .fh-nav {
+    position: fixed; inset: var(--head) 0 auto 0; flex-direction: column; align-items: flex-start; gap: 0;
+    background: var(--bg); border-bottom: 1px solid var(--rule); padding: .5rem var(--gutter) 2rem;
+    max-height: calc(100dvh - var(--head)); overflow-y: auto;
+    transform: translateY(-8px); opacity: 0; visibility: hidden;
+    transition: opacity var(--t), transform var(--t), visibility var(--t);
+  }
+  .ferrand .fh-nav.is-open { transform: none; opacity: 1; visibility: visible; }
+  .ferrand .fh-nav a { width: 100%; font-size: 1rem; padding-block: .95rem; border-bottom: 1px solid var(--rule); }
+}
+@media (max-width: 720px) {
+  .ferrand .fh-head { background: var(--paper); gap: 1rem; }
+}
+
+/* ---------- page body over the footer ---------- */
+.ferrand .fh-main { position: relative; z-index: 1; background: var(--paper); box-shadow: 0 2.5rem 4rem -1.5rem rgba(0, 0, 0, .5); }
+
+/* ---------- reveal states (only when JS adds .is-am) ---------- */
+.ferrand.is-am [data-am] { transition-property: opacity, transform; transition-timing-function: var(--eo); transition-delay: var(--ad, 0ms); }
+.ferrand.is-am [data-am="hero"]:not(.am-in) { opacity: 0; transform: translate3d(0, var(--ay, 8px), 0); }
+.ferrand.is-am .fh-sig { --ay: 12px; transition-duration: .65s; }
+.ferrand.is-am .fh-sub { --ay: 8px; --ad: 120ms; transition-duration: .4s; }
+.ferrand.is-am .fh-claim { --ay: 6px; --ad: 220ms; transition-duration: .4s; }
+@media (max-width: 720px) {
+  .ferrand.is-am .fh-sig { --ay: 6px; transition-duration: .45s; }
+  .ferrand.is-am .fh-sub { --ay: 4px; --ad: 80ms; transition-duration: .3s; }
+  .ferrand.is-am .fh-claim { --ay: 3px; --ad: 140ms; transition-duration: .3s; }
+}
+.ferrand.is-am [data-am="photo-txt"]:not(.am-in) { opacity: 0; transform: translate3d(0, 6px, 0); }
+.ferrand.is-am [data-am="photo-txt"] { transition-duration: .35s; --ad: 350ms !important; }
+@media (max-width: 720px) { .ferrand.is-am [data-am="photo-txt"] { --ad: 220ms !important; } }
+.ferrand.is-am [data-am="lede"]:not(.am-in) { opacity: 0; transform: translate3d(0, 10px, 0); }
+.ferrand.is-am [data-am="lede"] { transition-duration: .5s; }
+.ferrand.is-am :is([data-am="txt"], [data-am="jalon"]):not(.am-in) { opacity: 0; transform: translate3d(0, 8px, 0); }
+.ferrand.is-am :is([data-am="txt"], [data-am="jalon"]) { transition-duration: .42s; }
+/* list rows: the bottom rule draws left to right, then the row lifts 6px */
+.ferrand.is-am [data-am="line"] { position: relative; border-bottom-color: transparent !important; }
+.ferrand.is-am [data-am="line"]::after {
+  content: ""; position: absolute; left: 0; right: 0; bottom: -1px; height: 1px; background: var(--am-rule, var(--rule));
+  transform-origin: left center; transform: scaleX(0); transition: transform .38s var(--eo) var(--ad, 0ms);
+}
+.ferrand.is-am [data-am="line"].am-in::after { transform: none; }
+.ferrand.is-am [data-am="line"] > * { transition: opacity .36s var(--eo), transform .36s var(--eo), background var(--t), color var(--t); transition-delay: calc(var(--ad, 0ms) + 60ms); }
+.ferrand.is-am [data-am="line"]:not(.am-in) > * { opacity: 0; transform: translate3d(0, 6px, 0); }
+/* columns: the top rule draws, label then text lift 8px */
+.ferrand.is-am [data-am="eng"] { position: relative; border-top-color: transparent !important; }
+.ferrand.is-am [data-am="eng"]::before {
+  content: ""; position: absolute; left: 0; right: 0; top: -1px; height: 1px; background: var(--am-rule, var(--fg));
+  transform-origin: left center; transform: scaleX(0); transition: transform .42s var(--eo) var(--ad, 0ms);
+}
+.ferrand.is-am [data-am="eng"].am-in::before { transform: none; }
+.ferrand.is-am [data-am="eng"] > * { transition: opacity .42s var(--eo), transform .42s var(--eo); }
+.ferrand.is-am [data-am="eng"] > :nth-child(1) { transition-delay: calc(var(--ad, 0ms) + 80ms); }
+.ferrand.is-am [data-am="eng"] > :nth-child(n + 2) { transition-delay: calc(var(--ad, 0ms) + 140ms); }
+.ferrand.is-am [data-am="eng"]:not(.am-in) > * { opacity: 0; transform: translate3d(0, 8px, 0); }
+
+/* ---------- hero ---------- */
+.ferrand .fh-hero { padding: calc(var(--head) + clamp(3rem, 9vw, 7.5rem)) var(--gutter) clamp(1.5rem, 3vw, 2.5rem); }
+.ferrand .fh-sig { font-family: var(--serif); font-weight: 400; font-size: clamp(2.6rem, 1rem + 7vw, 8rem); line-height: .96; letter-spacing: -.028em; max-width: 14ch; text-wrap: balance; color: var(--fg); }
+.ferrand .fh-sig em { font-style: italic; }
+.ferrand .fh-sub { text-wrap: balance; color: var(--fg-70); font-size: clamp(1.125rem, 1.5vw, 1.375rem); line-height: 1.4; margin-top: 1.8rem; max-width: 36ch; }
+.ferrand .fh-claim { margin-top: 2.2rem; max-width: 42rem; color: var(--fg-70); font-size: clamp(1.06rem, 1rem + .3vw, 1.19rem); line-height: 1.65; }
+.ferrand .fh-claim strong em, .ferrand .fh-comp-intro strong em, .ferrand .fh-cases-p strong em { font-weight: 600; }
+@media (min-width: 1200px) { .ferrand .fh-claim, .ferrand .fh-team-i, .ferrand .fh-cases-p, .ferrand .fh-comp-c p { font-size: 1.25rem; } }
+@media (max-width: 720px) {
+  .ferrand .fh-hero { padding: calc(var(--head) + 2rem) var(--gutter) 1.5rem; }
+  .ferrand .fh-sig { font-size: clamp(2.4rem, 10.8vw, 4rem); line-height: 1.06; max-width: none; }
+  .ferrand .fh-sub { font-size: 1.05rem; line-height: 1.45; margin-top: 1.3rem; }
+  .ferrand .fh-claim { font-size: 1.06rem; line-height: 1.55; margin-top: 1.5rem; }
+}
+
+/* ---------- team ---------- */
+.ferrand .fh-team-t { font-family: var(--serif); font-size: clamp(1.6rem, 1.2rem + 1.4vw, 2.4rem); font-weight: 500; line-height: 1.15; letter-spacing: -.01em; padding: clamp(1.5rem, 3vw, 2.5rem) var(--gutter) 0; margin: 0 0 clamp(1.25rem, 2.5vw, 2rem); }
+.ferrand .fh-team-i { padding: 0 var(--gutter); margin: .4rem 0 1.4rem; font-size: clamp(1.06rem, 1rem + .3vw, 1.19rem); line-height: 1.65; color: var(--fg-70); }
+.ferrand .fh-faces { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: clamp(.75rem, 1.5vw, 1.5rem); padding-inline: var(--gutter); }
+.ferrand .fh-face { display: flex; flex-direction: column; }
+.ferrand .fh-pf { position: relative; display: block; width: 100%; aspect-ratio: 4 / 5; overflow: hidden; background: var(--surface); }
+.ferrand .fh-pf img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 0; transition: transform .35s var(--eo); }
+/* colour version wipes in along the same 13deg cut (CSS transition between two 4-point polygons) */
+.ferrand .fh-pf-c { clip-path: polygon(0 0, 0 0, -29% 100%, -29% 100%); transition: clip-path .62s var(--lame), transform .35s var(--eo) !important; }
+.ferrand .fh-face:is(:hover, :focus-visible) .fh-pf-c { clip-path: polygon(0 0, 129% 0, 100% 100%, -29% 100%); }
+.ferrand .fh-face:is(:hover, :focus-visible) .fh-pf img { transform: scale(1.025); }
+.ferrand .fh-face-n { font-family: var(--serif); font-size: clamp(1.15rem, .9rem + .7vw, 1.6rem); line-height: 1.15; letter-spacing: -.01em; padding-top: .85rem; text-wrap: balance; color: var(--fg); }
+.ferrand .fh-face-r { font-size: 1rem; line-height: 1.4; margin-top: .45rem; color: var(--fg-70); }
+@media (max-width: 1000px) { .ferrand .fh-faces { grid-template-columns: repeat(3, minmax(0, 1fr)); row-gap: 2rem; } }
+@media (max-width: 720px) {
+  .ferrand .fh-team-t { padding-top: 1.5rem; margin-bottom: 1.1rem; }
+  .ferrand .fh-faces {
+    grid-auto-flow: column; grid-template-columns: none; grid-auto-columns: 62vw; gap: .75rem; overflow-x: auto; overflow-y: hidden;
+    overscroll-behavior-x: contain; scroll-snap-type: x mandatory; scrollbar-width: none; scroll-padding-inline: var(--gutter);
+  }
+  .ferrand .fh-faces::-webkit-scrollbar { display: none; }
+  .ferrand .fh-face { scroll-snap-align: start; }
+  .ferrand .fh-face-n { font-size: 1.15rem; padding-top: .8rem; }
+  .ferrand .fh-face-r { font-size: .9375rem; }
+}
+@media (hover: none) {
+  .ferrand .fh-pf-c { clip-path: none; opacity: 0; transition: opacity .6s ease !important; }
+}
+
+/* ---------- commitment: sticky stage, tabs, one block at a time, sheared photo ---------- */
+.ferrand .fh-eng { padding: clamp(3rem, 7vw, 7rem) var(--gutter); }
+.ferrand .fh-eng-label { font-family: var(--serif); font-size: 1.125rem; font-weight: 700; line-height: 1.3; color: var(--fg); }
+.ferrand .fh-eng-tabs, .ferrand .fh-eng-fig { display: none; }
+.ferrand .fh-eng-items { display: grid; gap: 2.4rem; margin-top: 1.6rem; }
+.ferrand .fh-eng-k { display: flex; align-items: center; gap: .75em; padding-left: .3em; font-size: clamp(1rem, .95rem + .3vw, 1.2rem); font-weight: 600; color: var(--fg); }
+.ferrand .fh-eng-k .fh-mk { opacity: .7; }
+.ferrand .fh-eng-big { margin-top: 1rem; font-family: var(--serif); font-size: clamp(1.9rem, 1.2rem + 3.2vw, 4.6rem); line-height: 1.06; letter-spacing: -.02em; color: var(--fg); max-width: 15ch; text-wrap: balance; }
+.ferrand .fh-eng-big strong, .ferrand .fh-eng-big strong em { font-weight: 700; font-style: italic; }
+.ferrand .fh-eng-suite { display: block; margin-top: 1.4rem; font-family: var(--sans); font-size: clamp(1.02rem, .95rem + .35vw, 1.25rem); line-height: 1.55; letter-spacing: 0; color: var(--fg-70); max-width: 38ch; }
+
+.ferrand .fh-eng.is-story { height: 280svh; padding: 0; }
+.ferrand .fh-eng.is-story .fh-eng-stage {
+  position: sticky; top: var(--head); height: calc(100svh - var(--head));
+  display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr); gap: clamp(2rem, 5vw, 5.5rem); align-items: stretch;
+  padding: clamp(1.5rem, 4vh, 3rem) var(--gutter);
+}
+.ferrand .fh-eng.is-story .fh-eng-txt { position: relative; display: flex; flex-direction: column; min-height: 0; }
+.ferrand .fh-eng.is-story .fh-eng-head { display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap; }
+.ferrand .fh-eng.is-story .fh-eng-tabs { display: flex; gap: 1.1rem; }
+.ferrand .fh-eng-tabs button {
+  border-top: 2px solid var(--rule); padding: .65rem 0; color: var(--fg-70); font: 500 .9375rem/1.3 var(--sans); min-height: 44px;
+  transition: border-color .5s ease, color .5s ease;
+}
+.ferrand .fh-eng-tabs button:hover { color: var(--fg); }
+.ferrand .fh-eng-tabs button.is-on { border-color: var(--fg); color: var(--fg); }
+.ferrand .fh-eng.is-story .fh-eng-items { position: relative; flex: 1; margin: 0; overflow: clip; overflow-clip-margin: .6rem; }
+.ferrand .fh-eng.is-story .fh-eng-item { position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: center; visibility: hidden; }
+.ferrand .fh-eng.is-story .fh-eng-item.is-vu { visibility: visible; }
+.ferrand .fh-eng.is-story .fh-eng-item.is-changing { animation: fh-arrive .38s cubic-bezier(.2, .7, .2, 1) both; }
+@keyframes fh-arrive { from { opacity: .15; transform: translateY(var(--story-enter, 18px)); } to { opacity: 1; transform: none; } }
+.ferrand .fh-eng.is-story .fh-eng-fig {
+  display: block; position: relative; height: 100%; overflow: hidden; background: var(--paper-high);
+  clip-path: polygon(11% 0, 100% 0, 100% 100%, 0 100%);
+}
+.ferrand .fh-eng-fig img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity .45s ease; }
+.ferrand .fh-eng-fig img.is-on { opacity: 1; }
+@media (max-width: 900px) {
+  .ferrand .fh-eng.is-story { height: 300svh; margin-top: 1.5rem; }
+  .ferrand .fh-eng.is-story .fh-eng-stage { display: flex; flex-direction: column; gap: 0; padding-block: .9rem max(1.2rem, env(safe-area-inset-bottom)); }
+  .ferrand .fh-eng.is-story .fh-eng-txt { display: contents; }
+  .ferrand .fh-eng.is-story .fh-eng-head { order: 0; display: block; }
+  .ferrand .fh-eng.is-story .fh-eng-label { font-size: 1.1rem; }
+  .ferrand .fh-eng.is-story .fh-eng-tabs { margin-top: .7rem; gap: .8rem; }
+  .ferrand .fh-eng-tabs button { flex: 1; text-align: left; }
+  .ferrand .fh-eng.is-story .fh-eng-fig { order: 1; flex: 0 0 38%; height: auto; min-height: 0; margin: 1rem calc(var(--gutter) * -1) 0; clip-path: polygon(0 0, 100% 0, 100% 100%, 0 90%); }
+  .ferrand .fh-eng.is-story .fh-eng-items { order: 2; flex: 1 1 auto; }
+  .ferrand .fh-eng.is-story .fh-eng-item { justify-content: center; padding: 0; }
+  .ferrand .fh-eng-k { font-size: .85rem; font-weight: 500; }
+  .ferrand .fh-eng.is-story .fh-eng-big { font-size: clamp(2.3rem, 10.6vw, 3.3rem); line-height: 1.06; max-width: 12ch; margin-top: .7rem; }
+  .ferrand .fh-eng.is-story .fh-eng-suite { font-size: 1.02rem; max-width: 30ch; margin-top: 1rem; }
+  .ferrand .fh-eng-fig img { transition: opacity .5s ease, transform 1.2s cubic-bezier(.2, .7, .2, 1); transform: scale(1.06); }
+  .ferrand .fh-eng-fig img.is-on { transform: none; }
+}
+
+/* ---------- dark photo bands ---------- */
+.ferrand .fh-photo { position: relative; overflow: hidden; display: grid; place-items: center; color: var(--paper); background: var(--night); }
+.ferrand .fh-photo-img { position: absolute; inset: -24% 0; transform: scale(1.04); }
+.ferrand .fh-photo-img img { width: 100%; height: 100%; object-fit: cover; }
+.ferrand .fh-photo::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to bottom, rgba(6, 12, 17, .3), rgba(6, 12, 17, .55)); }
+.ferrand .fh-photo > :not(.fh-photo-img) { position: relative; z-index: 1; }
+.ferrand .fh-photo--q { height: clamp(14rem, 36svh, 22rem); justify-items: start; }
+.ferrand .fh-photo-q {
+  font-family: var(--serif); font-size: clamp(1.5rem, 1rem + 2.2vw, 3rem); line-height: 1.08; letter-spacing: -.016em; max-width: 24ch; margin-inline: var(--gutter); text-wrap: balance;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, .55), 0 2px 18px rgba(0, 0, 0, .55), 0 0 42px rgba(0, 0, 0, .35);
+}
+.ferrand .fh-photo-q strong em { font-weight: 700; }
+.ferrand .fh-photo--cta { height: clamp(13rem, 32svh, 19rem); justify-items: center; align-items: end; padding-bottom: 3rem; }
+.ferrand .fh-photo--cta .fh-photo-img img { object-position: 100% 50%; }
+.ferrand .fh-photo-a { display: grid; justify-items: center; gap: .6rem; padding-inline: var(--gutter); text-align: center; color: var(--paper); }
+.ferrand .fh-photo-k { font-size: 1.1rem; font-weight: 500; opacity: .9; }
+.ferrand .fh-photo-l {
+  font-family: var(--serif); font-size: clamp(1.4rem, 1rem + 1.8vw, 2.4rem); line-height: 1.2; max-width: 28ch;
+  text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .2em; text-decoration-color: rgba(236, 232, 227, .5); transition: text-decoration-color .25s;
+}
+.ferrand .fh-photo-a:is(:hover, :focus-visible) .fh-photo-l { text-decoration-color: currentColor; }
+.ferrand .fh-photo-a:focus-visible { outline-color: var(--paper); outline-offset: 6px; }
+@media (max-width: 900px) {
+  .ferrand .fh-photo--q { height: clamp(20rem, 52svh, 26rem); align-items: end; padding-bottom: 2.5rem; }
+  .ferrand .fh-photo--cta { min-height: 22rem; padding-block: 3rem; }
+}
+@media (max-width: 720px) {
+  .ferrand .fh-photo--q { height: clamp(20rem, 52svh, 28rem); padding-bottom: 3rem; }
+  .ferrand .fh-photo-q { font-size: clamp(1.9rem, 8.4vw, 2.5rem); line-height: 1.12; }
+  .ferrand .fh-photo--cta { height: clamp(18rem, 46svh, 25rem); min-height: 0; }
+}
+
+/* ---------- bands and labels ---------- */
+.ferrand .fh-band { padding: clamp(2.75rem, 6vw, 6rem) var(--gutter); background: var(--paper); }
+.ferrand .fh-band--high { background: var(--paper-high); padding-bottom: clamp(2.5rem, 4vw, 3.75rem); }
+.ferrand .fh-lbl { display: flex; align-items: center; gap: .7rem; font-family: var(--sans); font-size: clamp(1.1rem, 1rem + .45vw, 1.3rem); font-weight: 500; line-height: 1.3; color: var(--fg); margin: 0 0 clamp(1.25rem, 2.5vw, 2rem); }
+.ferrand .fh-lbl i { flex: none; width: 7px; height: 7px; background: var(--fg-55); transform: rotate(45deg); }
+.ferrand .fh-link {
+  display: inline-flex; align-items: center; gap: .45rem; min-height: 44px; font-size: 1rem; font-weight: 500; color: var(--fg); white-space: nowrap;
+  text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .45em; text-decoration-color: color-mix(in srgb, var(--fg) 45%, transparent);
+}
+.ferrand .fh-link:is(:hover, :focus-visible) { text-decoration-color: currentColor; }
+.ferrand .fh-arr { text-decoration: none; display: inline-block; }
+
+/* ---------- expertise accordion ---------- */
+.ferrand .fh-comp-intro { margin: clamp(1rem, 2vw, 1.6rem) 0 clamp(1.6rem, 3vw, 2.4rem); font-family: var(--serif); font-size: clamp(1.2rem, 1rem + .7vw, 1.6rem); line-height: 1.35; color: var(--fg); }
+.ferrand .fh-comps { border-top: 1px solid color-mix(in srgb, var(--fg) 25%, transparent); }
+.ferrand .fh-comp { --am-rule: color-mix(in srgb, var(--fg) 25%, transparent); border-bottom: 1px solid color-mix(in srgb, var(--fg) 25%, transparent); scroll-margin-top: calc(var(--head) + 1rem); }
+.ferrand .fh-comp summary { display: flex; align-items: center; justify-content: space-between; gap: 1.5rem; padding: clamp(1.1rem, 2vw, 1.6rem) 0; cursor: pointer; list-style: none; }
+.ferrand .fh-comp summary::-webkit-details-marker { display: none; }
+.ferrand .fh-comp-t { font-family: var(--serif); font-size: clamp(1.4rem, 1.05rem + 1.2vw, 2.1rem); line-height: 1.15; letter-spacing: -.01em; color: var(--fg); }
+.ferrand .fh-comp summary:hover .fh-comp-t { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .18em; text-decoration-color: color-mix(in srgb, var(--fg) 45%, transparent); }
+.ferrand .fh-comp-i { position: relative; flex: none; width: 1.1rem; height: 1.1rem; }
+.ferrand .fh-comp-i::before, .ferrand .fh-comp-i::after { content: ""; position: absolute; left: 0; right: 0; top: 50%; height: 1.5px; background: var(--fg); transition: transform .3s var(--eo); }
+.ferrand .fh-comp-i::after { transform: rotate(90deg); }
+.ferrand .fh-comp[open] .fh-comp-i::after { transform: rotate(0deg); }
+.ferrand .fh-comp-c { max-width: 46rem; padding: 0 0 clamp(1.4rem, 2.5vw, 2rem); }
+.ferrand .fh-comp-c p { margin: 0 0 1rem; font-size: clamp(1.06rem, 1rem + .3vw, 1.19rem); line-height: 1.7; color: var(--fg-70); }
+.ferrand .fh-comp[open] .fh-comp-c { animation: fh-open .35s var(--eo) both; }
+@keyframes fh-open { from { opacity: 0; transform: translateY(-6px); } to { opacity: 1; transform: none; } }
+
+/* ---------- cases list ---------- */
+.ferrand .fh-band--cases { padding-bottom: clamp(1.5rem, 2.5vw, 2.5rem); }
+.ferrand .fh-cases-head { display: flex; justify-content: space-between; align-items: baseline; gap: 1.5rem 3rem; }
+.ferrand .fh-cases-p { font-size: clamp(1.06rem, 1rem + .3vw, 1.19rem); line-height: 1.7; color: var(--fg-70); max-width: 62rem; }
+.ferrand .fh-cases-head .fh-link { flex: none; }
+.ferrand .fh-refs { margin-top: clamp(2rem, 3.5vw, 3rem); border-top: 1px solid var(--fg); }
+.ferrand .fh-ref {
+  position: relative; display: grid; grid-template-columns: 1.4rem minmax(0, 13rem) minmax(0, 1fr) 1.6rem; gap: .35rem clamp(.8rem, 2vw, 1.6rem);
+  align-items: start; padding: 1.2rem .4rem; border-bottom: 1px solid var(--rule); transition: background var(--t);
+}
+.ferrand .fh-ref > * { grid-row: 1; }
+.ferrand .fh-ref-g { grid-column: 1; align-self: start; margin-top: .55rem; width: 7px; height: 7px; background: var(--fg-38); transform: rotate(45deg); transition: background var(--t); }
+.ferrand .fh-ref-c { grid-column: 2; padding-top: .34rem; font-size: .8125rem; font-weight: 500; letter-spacing: .02em; line-height: 1.5; color: var(--fg-55); }
+.ferrand .fh-ref-t { grid-column: 3; font-family: var(--serif); font-size: clamp(1.05rem, .95rem + .45vw, 1.4rem); line-height: 1.3; letter-spacing: -.008em; color: var(--fg); }
+.ferrand .fh-ref-go { grid-column: 4; justify-self: end; align-self: center; font-size: 1.15rem; color: var(--fg-55); transition: color var(--t), transform var(--t) !important; }
+.ferrand .fh-ref:is(:hover, :focus-visible) { background: var(--surface); }
+.ferrand .fh-ref:is(:hover, :focus-visible) .fh-ref-g { background: var(--fg); }
+.ferrand .fh-ref:is(:hover, :focus-visible) .fh-ref-go { color: var(--fg); transform: translateX(3px); }
+.ferrand .fh-cases-all { display: none; }
+@media (max-width: 900px) {
+  .ferrand .fh-cases-head { flex-wrap: wrap; }
+  .ferrand .fh-ref { grid-template-columns: 1.2rem minmax(0, 1fr); gap: .2rem .8rem; padding-block: 1rem; padding-right: 1.8rem; }
+  .ferrand .fh-ref-g { grid-row: 1 / 3; margin-top: .4rem; }
+  .ferrand .fh-ref-c { grid-column: 2; grid-row: 1; padding-top: 0; }
+  .ferrand .fh-ref-t { grid-column: 2; grid-row: 2; }
+  .ferrand .fh-ref-go { position: absolute; right: .2rem; top: 50%; translate: 0 -50%; }
+}
+@media (max-width: 720px) {
+  .ferrand .fh-ref:nth-child(n + 5) { display: none; }
+  .ferrand .fh-cases-head .fh-link { display: none; }
+  .ferrand .fh-cases-all { display: block; margin: 1.5rem 0 0; }
+}
+
+/* ---------- the firm: lede, three columns, sectors marquee, milestones ---------- */
+.ferrand .fh-band--firm { padding-top: clamp(2rem, 3.5vw, 3.5rem); padding-bottom: clamp(2.5rem, 4.5vw, 4rem); }
+.ferrand .fh-firm { display: flex; justify-content: space-between; align-items: flex-end; gap: 1.5rem 3rem; }
+.ferrand .fh-firm-lede { flex: 1 1 0; font-family: var(--serif); font-size: clamp(1.45rem, 1.1rem + 1.2vw, 2.2rem); line-height: 1.3; letter-spacing: -.01em; color: var(--fg); }
+.ferrand .fh-firm .fh-link { flex: none; }
+.ferrand .fh-quis { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(1.5rem, 4vw, 3.5rem); margin-top: clamp(2.5rem, 5vw, 4rem); }
+.ferrand .fh-qui { border-top: 1px solid var(--fg); padding-top: 1.25rem; }
+.ferrand .fh-qui h3 { font-family: var(--sans); font-size: clamp(1.05rem, 1rem + .2vw, 1.15rem); font-weight: 500; color: var(--fg); margin: 0 0 .9rem; }
+.ferrand .fh-qui p { font-family: var(--serif); font-size: clamp(1.1rem, 1rem + .4vw, 1.35rem); line-height: 1.45; color: var(--fg); }
+.ferrand .fh-sectors { margin-top: clamp(2.25rem, 4vw, 3rem); }
+.ferrand .fh-sectors-k { font-size: 1.06rem; font-weight: 600; color: var(--fg); margin: 0 0 .9rem; }
+.ferrand .fh-sectors-i { margin: 0 0 1rem; font-size: clamp(1.02rem, .98rem + .25vw, 1.15rem); line-height: 1.6; color: var(--fg-70); }
+.ferrand .fh-defile {
+  display: flex; overflow: hidden; border-block: 1px solid color-mix(in srgb, var(--fg) 18%, transparent);
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 3%, #000 97%, transparent); mask-image: linear-gradient(90deg, transparent, #000 3%, #000 97%, transparent);
+}
+.ferrand .fh-defile-track { display: flex; flex: none; animation: fh-defile 48s linear infinite; }
+.ferrand .fh-defile-track li { display: flex; align-items: center; flex: none; padding: .8rem 0; font-family: var(--serif); font-size: clamp(1.1rem, .95rem + .45vw, 1.35rem); line-height: 1.6; color: var(--fg); white-space: nowrap; }
+.ferrand .fh-defile-track li::after { content: ""; width: 6px; height: 6px; margin: 0 1.3rem; background: var(--fg-55); transform: rotate(45deg); }
+.ferrand .fh-defile:hover .fh-defile-track { animation-play-state: paused; }
+@keyframes fh-defile { to { transform: translateX(-100%); } }
+.ferrand .fh-frise-k { margin: clamp(2rem, 4vw, 3rem) 0 0; }
+.ferrand .fh-frise { margin-top: 1.4rem; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 1.5rem clamp(1rem, 2.5vw, 2rem); border-top: 1px solid var(--rule-strong); }
+.ferrand .fh-jalon { position: relative; padding-top: 1.6rem; }
+.ferrand .fh-jalon::before { content: ""; position: absolute; top: -5px; left: 1px; width: 8px; height: 8px; background: var(--fg); transform: rotate(45deg); }
+.ferrand .fh-jalon-a { display: block; font-family: var(--serif); font-size: clamp(1.6rem, 1.2rem + 1.2vw, 2.3rem); line-height: 1; letter-spacing: -.01em; color: var(--fg); }
+.ferrand .fh-jalon-d { display: block; margin-top: .7rem; font-size: 1.06rem; line-height: 1.55; color: var(--fg-70); }
+@media (min-width: 901px) {
+  .ferrand .fh-sectors { display: grid; grid-template-columns: minmax(9rem, 13rem) minmax(0, 1fr); grid-template-areas: "k intro" "defile defile"; align-items: center; gap: 1.1rem 2rem; }
+  .ferrand .fh-sectors-k { grid-area: k; margin: 0; }
+  .ferrand .fh-sectors-i { grid-area: intro; margin: 0; }
+  .ferrand .fh-defile { grid-area: defile; }
+}
+@media (max-width: 900px) {
+  .ferrand .fh-firm { flex-direction: column; align-items: flex-start; }
+  .ferrand .fh-quis { grid-template-columns: 1fr; }
+  .ferrand .fh-frise { grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 720px) {
+  .ferrand .fh-quis {
+    grid-auto-flow: column; grid-template-columns: none; grid-auto-columns: 82%; gap: 1.25rem; overflow-x: auto; overflow-y: hidden;
+    overscroll-behavior-x: contain; scroll-snap-type: x mandatory; scrollbar-width: none;
+    margin-inline: calc(-1 * var(--gutter)); padding-inline: var(--gutter); scroll-padding-inline: var(--gutter); align-items: start;
+  }
+  .ferrand .fh-quis::-webkit-scrollbar { display: none; }
+  .ferrand .fh-quis > * { scroll-snap-align: start; }
+  /* vertical timeline: a thread from the first marker to the last, filled by scroll */
+  .ferrand .fh-frise { position: relative; display: block; border-top: 0; margin-top: 1.4rem; padding: .25rem 0 0 1.9rem; --p: 1; }
+  .ferrand .fh-frise::before, .ferrand .fh-frise::after { content: ""; position: absolute; left: 5px; top: var(--f0, .6rem); height: calc(var(--f1, 100%) - var(--f0, .6rem)); width: 1px; }
+  .ferrand .fh-frise::before { background: var(--rule-strong); }
+  .ferrand .fh-frise::after { background: var(--fg); transform-origin: top; transform: scaleY(var(--p)); }
+  .ferrand .fh-jalon { display: grid; grid-template-columns: 4.6rem minmax(0, 1fr); column-gap: .9rem; align-items: baseline; padding: 0 0 1.9rem; }
+  .ferrand .fh-jalon:last-child { padding-bottom: 0; }
+  .ferrand .fh-jalon::before { top: .55rem; left: calc(-1.9rem + 1px); width: 9px; height: 9px; background: var(--bg); box-shadow: inset 0 0 0 1px var(--fg); }
+  .ferrand .fh-jalon::after { content: ""; position: absolute; top: .55rem; left: calc(-1.9rem + 1px); width: 9px; height: 9px; background: var(--fg); transform: rotate(45deg) scale(1.1); }
+  .ferrand .fh-jalon-a { font-size: 1.65rem; }
+  .ferrand .fh-jalon-d { margin-top: 0; font-size: .9375rem; line-height: 1.5; }
+  .ferrand.is-frise .fh-frise { --p: 0; }
+  .ferrand.is-frise .fh-jalon::after { opacity: 0; transform: rotate(45deg) scale(.2); transition: opacity .18s ease, transform .18s var(--eo); }
+  .ferrand.is-frise .fh-jalon.is-lit::after { opacity: 1; transform: rotate(45deg) scale(1.1); }
+  .ferrand.is-frise :is(.fh-jalon-a, .fh-jalon-d) { transform: translate3d(0, 4px, 0); transition: transform .3s var(--eo); }
+  .ferrand.is-frise .fh-jalon.is-lit :is(.fh-jalon-a, .fh-jalon-d) { transform: none; }
+}
+
+/* ---------- contact band ---------- */
+.ferrand .fh-photo--contact { height: auto; min-height: clamp(18rem, 40svh, 26rem); place-items: stretch; align-content: center; }
+.ferrand .fh-photo--contact::after { background: linear-gradient(to bottom, rgba(6, 12, 17, .72), rgba(6, 12, 17, .82)); }
+.ferrand .fh-contact { width: 100%; padding: clamp(3rem, 6vw, 5rem) var(--gutter); color: var(--paper); }
+.ferrand .fh-contact .fh-lbl { color: rgba(236, 232, 227, .95); }
+.ferrand .fh-contact .fh-lbl i { background: rgba(236, 232, 227, .6); }
+.ferrand .fh-contact-cols { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2rem clamp(1.5rem, 4vw, 3.5rem); }
+.ferrand .fh-contact-col { --am-rule: rgba(236, 232, 227, .35); border-top: 1px solid rgba(236, 232, 227, .35); padding-top: 1.1rem; container-type: inline-size; }
+.ferrand .fh-contact-k { display: block; font-size: 1rem; font-weight: 500; color: rgba(236, 232, 227, .75); margin-bottom: .8rem; }
+.ferrand .fh-contact-v { display: block; font-family: var(--serif); font-size: min(clamp(1.3rem, 1rem + 1vw, 1.9rem), 8.2cqi); line-height: 1.3; color: var(--paper); overflow-wrap: anywhere; }
+.ferrand a.fh-contact-v:is(:hover, :focus-visible) { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .2em; }
+.ferrand .fh-contact :focus-visible { outline-color: var(--paper); }
+@media (max-width: 900px) {
+  .ferrand .fh-contact-cols { grid-template-columns: 1fr; }
+  .ferrand .fh-photo--contact::after { background: linear-gradient(to bottom, rgba(6, 12, 17, .5), rgba(6, 12, 17, .7)); }
+}
+
+/* ---------- footer (waits under the page) ---------- */
+.ferrand .fh-foot {
+  --fg-70: rgba(229, 225, 222, .72); --fg-55: rgba(229, 225, 222, .56); --rule: rgba(229, 225, 222, .16);
+  position: relative; overflow: hidden; isolation: isolate; background: var(--ink); color: var(--paper);
+  padding: clamp(3rem, 7vw, 5rem) var(--gutter) 2rem; border-top: 1px solid rgba(236, 232, 227, .14);
+}
+.ferrand .fh-foot :focus-visible { outline-color: var(--paper); }
+.ferrand .fh-foot-giant { position: absolute; z-index: -1; left: var(--gutter); bottom: 3.6rem; width: calc(100% - 2 * var(--gutter)); height: auto; fill: currentColor; opacity: .06; pointer-events: none; }
+.ferrand .fh-foot-giant text { font-size: 118px; }
+.ferrand .fh-g-serif { font-family: var(--serif); font-weight: 600; }
+.ferrand .fh-g-sans { font-family: var(--sans); font-weight: 500; }
+.ferrand .fh-g-mk { font-size: 46px; }
+.ferrand .fh-foot-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr)); gap: 2.5rem 3rem; }
+.ferrand .fh-wm.is-foot { font-size: 27px; color: var(--paper); margin: 0 0 1.5rem; }
+.ferrand .fh-foot address { font-style: normal; font-size: 1rem; line-height: 1.75; color: var(--fg-70); }
+.ferrand .fh-foot address a, .ferrand .fh-foot li a { font-size: 1rem; color: var(--fg-70); transition: color var(--t); }
+.ferrand .fh-foot address a:hover, .ferrand .fh-foot li a:hover { color: var(--paper); }
+.ferrand .fh-foot h3 { font-size: .9375rem; font-weight: 400; letter-spacing: .01em; color: var(--fg-55); margin-bottom: 1rem; }
+.ferrand .fh-foot li { margin-bottom: .55rem; line-height: 1.45; }
+.ferrand .fh-foot-reg { font-size: 1rem; color: var(--fg-70); max-width: 22rem; line-height: 1.6; }
+.ferrand .fh-foot-note { margin-top: clamp(2rem, 4vw, 3rem); font-size: .875rem; color: var(--fg-55); }
+.ferrand .fh-foot-base {
+  display: flex; flex-wrap: wrap; gap: .6rem 2rem; justify-content: space-between; margin-top: 1.2rem; padding-top: 1.5rem;
+  border-top: 1px solid var(--rule); font-size: .9375rem; color: var(--fg-55);
+}
+.ferrand .fh-foot-base a:hover { color: var(--paper); }
+@media (min-width: 721px) and (max-width: 1060px) { .ferrand .fh-foot-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 720px) {
+  .ferrand .fh-foot { padding-bottom: calc(23vw + 1.5rem); }
+  .ferrand .fh-foot-giant { bottom: .4rem; }
+  .ferrand .fh-foot-grid { gap: 1.5rem; }
+  .ferrand .fh-foot-grid > div:nth-child(3) { display: none; }
+  .ferrand .fh-foot-grid > div:nth-child(2) h3, .ferrand .fh-foot-grid > div:nth-child(4) h3 { display: none; }
+  .ferrand .fh-foot-grid > div:nth-child(2) ul { display: flex; flex-wrap: wrap; gap: .35rem 1.25rem; }
+  .ferrand .fh-foot-grid > div:nth-child(2) li { margin: 0; }
+  .ferrand .fh-wm.is-foot { font-size: 22px; }
+}
+
+/* ---------- reduced motion ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .ferrand .fh-defile { -webkit-mask-image: none; mask-image: none; }
+  .ferrand .fh-defile-track { animation: none; flex-wrap: wrap; flex: 1; }
+  .ferrand .fh-defile-track[aria-hidden="true"] { display: none; }
+  .ferrand .fh-comp[open] .fh-comp-c { animation: none; }
+  .ferrand .fh-comp-i::before, .ferrand .fh-comp-i::after, .ferrand .fh-pf-c, .ferrand .fh-eng-fig img { transition: none !important; }
+  .ferrand .fh-eng-fig img { transform: none; }
+}
