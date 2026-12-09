@@ -1,6 +1,6 @@
 {
  "generated": "2026-12-09",
- "count": 378,
+ "count": 384,
  "parts": [
   {
    "id": "arc-footer",
@@ -1345,6 +1345,34 @@
    "lines": 99
   },
   {
+   "id": "nav-hide-header",
+   "kind": "module",
+   "role": "chrome",
+   "group": "Navigation and chrome",
+   "desc": "Transparent fixed header that slides up out of view on scroll down past a threshold and back on scroll up (transform .3s linear, plain scroll listener); grey drop-downs under items with sub pages",
+   "summary": "No dependencies. Fixed transparent header that slides up out of view when scrolling down past `after` px and slides back when scrolling up (transform .3s linear, like site-builder \"disappear on scroll\" headers). Uses a plain scroll listener (safe with Lenis on phones, see README Lessons).",
+   "usage": "Pattern: hide-header (see PATTERNS.md). No dependencies.\nFixed transparent header that slides up out of view when scrolling down past `after` px and slides\nback when scrolling up (transform .3s linear, like site-builder \"disappear on scroll\" headers).\nUses a plain scroll listener (safe with Lenis on phones, see README Lessons).\nconst kill = hideHeader(header, { after: 200, minDelta: 6 });",
+   "cost": "light",
+   "costNote": "light",
+   "mobile": "same, with a burger",
+   "file": "lib/patterns/hide-header.ts",
+   "demos": [
+    "calloway"
+   ],
+   "usedBy": [
+    "calloway"
+   ],
+   "exports": [
+    "hideHeader"
+   ],
+   "industries": [
+    "local",
+    "culture"
+   ],
+   "moods": [],
+   "lines": 24
+  },
+  {
    "id": "nav-hide-show",
    "kind": "embedded",
    "role": "chrome",
@@ -1421,6 +1449,34 @@
    ],
    "moods": [],
    "lines": 0
+  },
+  {
+   "id": "nav-sheet-menu",
+   "kind": "module",
+   "role": "chrome",
+   "group": "Navigation and chrome",
+   "desc": "Phone menu: cream sheet slides in from the right (.45s), centred uppercase links, chevron accordions for sub pages (height tween, chevron turns), a line figure turning on its Y axis below (5s linear)",
+   "summary": "Needs gsap. Phone menu: a full-height sheet slides in from the right edge (0.45s), links sit centred, items with a sub list get a chevron on the left that opens an accordion (height tween, chevron turns 180deg). Escape, the close button and any link close it. Body scroll is left to the caller (stop Lenis in onToggle).",
+   "usage": "Pattern: sheet-menu (see PATTERNS.md). Needs gsap.\nPhone menu: a full-height sheet slides in from the right edge (0.45s), links sit centred, items with a\nsub list get a chevron on the left that opens an accordion (height tween, chevron turns 180deg).\nEscape, the close button and any link close it. Body scroll is left to the caller (stop Lenis in onToggle).\nconst m = sheetMenu(sheet, { close: \".x\", toggles: \"[data-sub-toggle]\", onToggle: (open) => ... });\nm.open(); m.close(); m.kill();",
+   "cost": "light",
+   "costNote": "light",
+   "mobile": "phone only",
+   "file": "lib/patterns/sheet-menu.ts",
+   "demos": [
+    "calloway"
+   ],
+   "usedBy": [
+    "calloway"
+   ],
+   "exports": [
+    "sheetMenu"
+   ],
+   "industries": [
+    "food",
+    "culture"
+   ],
+   "moods": [],
+   "lines": 70
   },
   {
    "id": "nav-slab-menu",
@@ -2804,9 +2860,11 @@
    "mobile": "single column card, image on top",
    "file": "lib/patterns/promo-popup.ts",
    "demos": [
-    "ostra"
+    "ostra",
+    "calloway"
    ],
    "usedBy": [
+    "calloway",
     "ostra"
    ],
    "exports": [
@@ -2906,6 +2964,32 @@
    "industries": [],
    "moods": [],
    "lines": 62
+  },
+  {
+   "id": "ui-season-poster",
+   "kind": "embedded",
+   "role": "chrome",
+   "group": "Navigation and chrome",
+   "desc": "Season show poster as a timed popup: cream card with line art, show title in italic serif, dates and venue, green ticket button; reuses promoPopup (10s delay, 1.2s fade, once per session)",
+   "summary": "Season show poster as a timed popup: cream card with line art, show title in italic serif, dates and venue, green ticket button; reuses promoPopup (10s delay, 1.2s fade, once per session)",
+   "usage": "",
+   "cost": "light",
+   "costNote": "light",
+   "mobile": "scaled card",
+   "file": "components/sites/calloway/Site.tsx",
+   "demos": [
+    "calloway"
+   ],
+   "usedBy": [
+    "calloway"
+   ],
+   "exports": [],
+   "industries": [],
+   "moods": [
+    "playful",
+    "editorial"
+   ],
+   "lines": 0
   },
   {
    "id": "ui-select-notes",
@@ -4375,6 +4459,31 @@
    "lines": 0
   },
   {
+   "id": "line-figures",
+   "kind": "embedded",
+   "role": "section",
+   "group": "Scroll sections",
+   "desc": "Original continuous-line dancer drawings as inline SVG (currentColor, non-scaling stroke) for value and testimonial columns",
+   "summary": "Original continuous-line dancer drawings as inline SVG (currentColor, non-scaling stroke) for value and testimonial columns",
+   "usage": "",
+   "cost": "light",
+   "costNote": "light",
+   "mobile": "same",
+   "file": "components/sites/calloway/Figures.tsx",
+   "demos": [
+    "calloway"
+   ],
+   "usedBy": [
+    "calloway"
+   ],
+   "exports": [],
+   "industries": [],
+   "moods": [
+    "calm"
+   ],
+   "lines": 0
+  },
+  {
    "id": "list-scale-handoff",
    "kind": "module",
    "role": "section",
@@ -4769,6 +4878,36 @@
    ],
    "moods": [],
    "lines": 41
+  },
+  {
+   "id": "ruled-grid",
+   "kind": "embedded",
+   "role": "section",
+   "group": "Scroll sections",
+   "desc": "Hairline-ruled three-column grid under giant uppercase title bars: text cells with centred line drawings, rounded photo cells, rows split by full-width rules; stacks to single ruled cells on phones",
+   "summary": "Hairline-ruled three-column grid under giant uppercase title bars: text cells with centred line drawings, rounded photo cells, rows split by full-width rules; stacks to single ruled cells on phones",
+   "usage": "",
+   "cost": "light",
+   "costNote": "light",
+   "mobile": "stacked, photos dropped",
+   "file": ".cb-cols",
+   "demos": [
+    "calloway"
+   ],
+   "usedBy": [
+    "calloway"
+   ],
+   "exports": [],
+   "industries": [
+    "culture"
+   ],
+   "moods": [
+    "calm",
+    "editorial",
+    "bold",
+    "technical"
+   ],
+   "lines": 0
   },
   {
    "id": "scrapbook",
@@ -9901,6 +10040,35 @@
     "editorial"
    ],
    "lines": 47
+  },
+  {
+   "id": "text-enter-preset",
+   "kind": "module",
+   "role": "type",
+   "group": "Text",
+   "desc": "Site-builder entrance presets played once on entering view: float (60px drift + fade, 1.2s sine in-out), reveal (left-to-right wipe by widening an overflow box, no clip-path tween) and fade, each with its own delay",
+   "summary": "Needs gsap. Site-builder style entrance presets, played once when an element first enters the viewport: - \"float\": fades in while drifting from an offset (default 60px from above), 1.2s sine in-out - \"reveal\": wipes in from the left by widening an overflow box (child width pinned, no clip-path tween)",
+   "usage": "Pattern: enter-preset (see PATTERNS.md). Needs gsap.\nSite-builder style entrance presets, played once when an element first enters the viewport:\n- \"float\":  fades in while drifting from an offset (default 60px from above), 1.2s sine in-out\n- \"reveal\": wipes in from the left by widening an overflow box (child width pinned, no clip-path tween)\n- \"fade\":   plain opacity fade\nDelays are per element, so a hero can stagger title (0s), sub copy (0.5s) and button (0.5s).\nconst kill = enterPreset([title], { type: \"float\", y: -60 });\nenterPreset([button], { type: \"reveal\", delay: 0.5, ease: \"power2.inOu",
+   "cost": "light",
+   "costNote": "light",
+   "mobile": "same",
+   "file": "lib/patterns/enter-preset.ts",
+   "demos": [
+    "calloway"
+   ],
+   "usedBy": [
+    "calloway"
+   ],
+   "exports": [
+    "enterPreset"
+   ],
+   "industries": [
+    "local"
+   ],
+   "moods": [
+    "calm"
+   ],
+   "lines": 62
   },
   {
    "id": "text-letter-lift",

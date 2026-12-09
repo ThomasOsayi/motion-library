@@ -165,6 +165,7 @@ public/<slug>/thumb.jpg      Index thumbnail (also the book cover)
 | 127 | Ilse Marsh Pilates | trevorblountpilates.com | Next.js, GSAP ScrollTrigger, Lenis, SVG |
 | 128 | Oriel Clay | ombiastudio.com | Next.js, GSAP, Lenis |
 | 129 | Halyard Records | rcarecords.com | Next.js, GSAP ScrollTrigger, Lenis, SVG |
+| 130 | Calloway Ballet | arraisballet.com | Next.js, GSAP, Lenis, SVG |
 
 ## Testing tools
 

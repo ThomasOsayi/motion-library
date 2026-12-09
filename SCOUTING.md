@@ -393,5 +393,5 @@ Claimed up front so parallel runs skip them.
 | Site | Award | C | R | N | P | Decision | Why |
 |---|---|---|---|---|---|---|---|
 | ombiastudio.com | Awwwards Site of the Day | 4 | 4 | 5 | 5 | added (oriel) | Hand-built sculptural ceramics studio: one-screen grid with giant vertical wordmark columns framing a single figure, figure index strip. Fills the maker / artist studio gap. |
-| arraisballet.com | Awwwards honoree | 4 | 4 | 4 | 5 | queued (claimed, building) | Ballet and Pilates school: full-bleed dance hero, serif display, programs grid with line drawings, faculty, season popup. Fills the dance school / kids classes gap. |
+| arraisballet.com | Awwwards honoree | 4 | 4 | 4 | 5 | added (calloway) | Ballet and Pilates school: full-bleed dance hero, serif display, programs grid with line drawings, faculty, season popup. Fills the dance school / kids classes gap. |
 | rcarecords.com | Awwwards Site of the Day | 4 | 3 | 5 | 4 | added (halyard) | Record label: disc-to-film hero intro, outline wordmark, repeating condensed section bands, draggable merch rail, artist roster whose centred name swaps the backdrop, click-to-start decade timeline, loud green join band. Fills the music / label / venue gap; the roster and timeline suit venues, festivals, agencies and any brand with a history. |
