@@ -1,6 +1,6 @@
 {
- "generated": "2026-12-08",
- "count": 369,
+ "generated": "2026-12-09",
+ "count": 372,
  "parts": [
   {
    "id": "arc-footer",
@@ -7462,6 +7462,37 @@
    "lines": 0
   },
   {
+   "id": "frame-diagonal",
+   "kind": "module",
+   "role": "signature",
+   "group": "Backgrounds and heroes",
+   "desc": "Image box with a 1px border and a single corner-to-corner hairline (rotated 1px div, re-measured on resize) that shows while the photo loads; photo fades in once decoded, optional paper mat makes it read as a print",
+   "summary": "",
+   "usage": "",
+   "cost": "light",
+   "costNote": "light",
+   "mobile": "same",
+   "file": "lib/patterns/diagonal-frame.tsx",
+   "demos": [
+    "oriel"
+   ],
+   "usedBy": [
+    "oriel"
+   ],
+   "exports": [
+    "DiagonalFrame"
+   ],
+   "industries": [
+    "culture"
+   ],
+   "moods": [
+    "calm",
+    "editorial",
+    "technical"
+   ],
+   "lines": 71
+  },
+  {
    "id": "framed-hero",
    "kind": "embedded",
    "role": "signature",
@@ -8337,6 +8368,37 @@
    "lines": 196
   },
   {
+   "id": "hero-ruled-wordmark",
+   "kind": "embedded",
+   "role": "signature",
+   "group": "Backgrounds and heroes",
+   "desc": "One-screen ruled grid: giant vertical wordmark in the outer columns (left reads bottom to top via scale(-1)), a single framed print in the middle, 1px column and row rules running edge to edge; uses diagonal-frame for the print",
+   "summary": "One-screen ruled grid: giant vertical wordmark in the outer columns (left reads bottom to top via scale(-1)), a single framed print in the middle, 1px column and row rules running edge to edge; uses diagonal-frame for the print",
+   "usage": "",
+   "cost": "light",
+   "costNote": "light (CSS only)",
+   "mobile": "wordmarks turn horizontal above and below the photo, side rules on the hero",
+   "file": "components/sites/oriel/Site.tsx",
+   "demos": [
+    "oriel"
+   ],
+   "usedBy": [
+    "oriel"
+   ],
+   "exports": [],
+   "industries": [
+    "luxury",
+    "culture"
+   ],
+   "moods": [
+    "calm",
+    "bold",
+    "technical",
+    "luxe"
+   ],
+   "lines": 0
+  },
+  {
    "id": "hero-scroll-defocus",
    "kind": "embedded",
    "role": "signature",
@@ -8743,6 +8805,35 @@
     "luxe"
    ],
    "lines": 149
+  },
+  {
+   "id": "loader-print-scatter",
+   "kind": "module",
+   "role": "signature",
+   "group": "Backgrounds and heroes",
+   "desc": "Hairline draws across the middle, eight small numbered grayscale prints (\"Fig. 1\" to \"Fig. 8\", mono captions) pop in pair by pair from the outside in (scale .8 to 1, .7s power3.inOut), fade at 2s, then the page assembles out of the screen centre: hero frame grows from scale 0 at the centre, column rules grow from the centre, hairline and nav rule slide to their rows, wordmark panels slide in",
+   "summary": "Needs GSAP. A loader for makers, galleries and photographers. A screen-wide hairline draws across the middle, then a loose scatter of small numbered prints (\"Fig. 1\" ... \"Fig. 8\", top half anchored to the line from below, bottom half from above) pops in pair by pair from the outside in: each image scales .8 to 1 and its card",
+   "usage": "Pattern: print-scatter (see PATTERNS.md). Needs GSAP.\nA loader for makers, galleries and photographers. A screen-wide hairline draws across the middle, then a\nloose scatter of small numbered prints (\"Fig. 1\" ... \"Fig. 8\", top half anchored to the line from below,\nbottom half from above) pops in pair by pair from the outside in: each image scales .8 to 1 and its card\nfades in (.7s power3.inOut, pairs at 0 / .2 / .3 / .35s). At 2s the prints fade away (.4s) and the page\nassembles out of the centre of the screen: the hero frame grows from scale 0 at the screen centre into\nplace, the two column ru",
+   "cost": "light",
+   "costNote": "light (DOM transforms)",
+   "mobile": "three prints per row at 132x92, the page fades up under them instead of assembling",
+   "file": "lib/patterns/print-scatter.ts",
+   "demos": [
+    "oriel"
+   ],
+   "usedBy": [
+    "oriel"
+   ],
+   "exports": [
+    "printScatter",
+    "drawHairline"
+   ],
+   "industries": [],
+   "moods": [
+    "playful",
+    "bold"
+   ],
+   "lines": 94
   },
   {
    "id": "metal-card-3d",

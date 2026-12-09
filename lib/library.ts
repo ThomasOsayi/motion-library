@@ -2363,4 +2363,23 @@ export const REPLICAS: Replica[] = [
     thumb: "/marsh/thumb.jpg",
     added: "2026-12-08",
   },
+  {
+    slug: "oriel",
+    name: "Oriel Clay",
+    reference: "https://ombiastudio.com/",
+    category: "Maker / Sculptural ceramics studio and shop",
+    stack: ["Next.js", "GSAP", "Lenis"],
+    techniques: [
+      "Loader: the screen fades in (.6s power3.inOut), a hairline draws across the middle (power4.inOut), then eight numbered grayscale prints ('Fig. 1' to 'Fig. 8', mono captions) pop in pair by pair from the outside in: image scale .8 to 1, card fades, .7s power3.inOut at 0 / .2 / .3 / .35s",
+      "At 2s the prints fade (.4s) and the page assembles out of the screen centre: the framed photo grows from scale 0 at the centre into its slot, the two column rules grow from the centre (scaleY 0 to 1, starting 60% of the way in), the hairline and nav rule slide to their rows (.8s power3.inOut from 2.9s), wordmark panels fade and slide 100 design-px inwards from 3s",
+      "One-screen ruled grid: giant vertical wordmark columns (the left one reads bottom to top), a 1px-bordered frame in the middle with a paper mat round the photo and a corner-to-corner hairline that shows while it loads",
+      "Nav: centred 'Shop, Studio, Archive' list with drawn commas, items fade in from the centre (stagger .1), logo and Inquire after; underline grows from the left on hover and leaves to the right (.3s)",
+      "Product row fades up 1.3s after the intro; portrait 2:3 photos fade in once decoded (1s), a 'View' label appears on hover (.4s)",
+      "Fade page transitions between Home, Shop (category filter that cross-fades the grid), Studio (sticky framed portrait, numbered text sections) and Archive (sticky vertical title, ruled middle column, stacked framed prints)",
+      "Footer in the right half with a vertical rule at 50%; both rules draw in when it enters (1.2s)",
+      "Phones: prints shrink to 132x92 and three per row, the page fades up under them at 2s; horizontal wordmarks above and below the photo, centred full-screen menu with 70px links and a split footer, burger that folds into an X",
+    ],
+    thumb: "/oriel/thumb.jpg",
+    added: "2026-12-09",
+  },
 ];

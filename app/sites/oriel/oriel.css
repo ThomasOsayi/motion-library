@@ -1,0 +1,309 @@
+/* Oriel Clay: everything nested under .oriel */
+body:has(.oriel) { background: #88837c; }
+
+.oriel {
+  --bg: #88837c;
+  --ink: #000;
+  --frame: #837e78;
+  --mat: #f3f1ec;
+  --u: calc(100vw / 1920);
+  --margin: calc(20 * var(--u));
+  --gutter: calc(20 * var(--u));
+  --col: calc((100vw - var(--margin) * 2 - var(--gutter) * 11) / 12);
+  --sans: var(--or-sans-f), "Helvetica Neue", Arial, sans-serif;
+  --mono: var(--or-mono-f), "Courier New", monospace;
+  position: relative;
+  min-height: 100vh;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--sans);
+  font-weight: 400;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: clip;
+}
+.oriel *, .oriel *::before, .oriel *::after { box-sizing: border-box; }
+.oriel h1, .oriel h2, .oriel h3, .oriel h4, .oriel p, .oriel ul, .oriel figure { margin: 0; padding: 0; font-weight: 400; }
+.oriel ul { list-style: none; }
+.oriel a { color: inherit; text-decoration: none; }
+.oriel button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; text-transform: inherit; }
+.oriel img { display: block; }
+.oriel p { font-size: 14px; line-height: 1.53; }
+
+/* underline: grows from the left on hover, leaves to the right; stays on the active link */
+.oriel .or-ul { position: relative; }
+.oriel .or-ul::after {
+  content: ""; position: absolute; left: 0; bottom: -2px; width: 100%; height: 1px; background: var(--ink);
+  transform: scaleX(0); transform-origin: right top; transition: transform .3s;
+}
+@media (min-width: 768px) { .oriel .or-ul:hover::after { transform: scaleX(1); transform-origin: left top; } }
+.oriel .or-ul.is-on::after { transform: scaleX(1); transform-origin: left top; }
+
+/* diagonal-frame base */
+.oriel .df { position: relative; border: 1px solid var(--ink); overflow: hidden; background: var(--frame); }
+.oriel .df-line { position: absolute; top: 0; left: 0; width: 1px; height: var(--df-len); background: var(--ink); transform: rotate(var(--df-deg)); transform-origin: top left; }
+.oriel .df-img { position: absolute; inset: 0; z-index: 2; background: var(--mat); }
+.oriel .df-img img { width: 100%; height: 100%; object-fit: cover; }
+
+/* ---------------- loader ---------------- */
+.oriel .or-pre { position: fixed; inset: 0; z-index: 20; pointer-events: none; }
+.oriel .or-pre-fader { position: absolute; inset: 0; background: var(--bg); z-index: 3; }
+.oriel .or-pre-line { display: none; position: absolute; top: 50%; left: 0; width: 100vw; height: 1px; background: var(--ink); z-index: 2; }
+.oriel .or-pre-top, .oriel .or-pre-bottom { position: absolute; left: 0; width: 100vw; height: 50vh; }
+.oriel .or-pre-top { top: 0; }
+.oriel .or-pre-bottom { bottom: 0; }
+.oriel .or-pre ul { position: absolute; inset: 0; }
+.oriel .or-pre li { position: absolute; opacity: 0; visibility: hidden; }
+.oriel .or-fig { position: relative; overflow: hidden; background: var(--mat); padding: 5% 7%; }
+.oriel .or-fig img { width: 100%; height: 100%; object-fit: cover; filter: grayscale(1) contrast(1.08); }
+.oriel .or-pre p { font-family: var(--mono); font-size: 10px; line-height: 1; text-align: center; margin-top: calc(6 * var(--u)); }
+.oriel .or-pre .or-m { display: none; }
+.oriel .or-pre-top li:nth-child(1) { left: 15.6%; bottom: 7.8%; }
+.oriel .or-pre-top li:nth-child(1) .or-fig { width: calc(340 * var(--u)); height: calc(241 * var(--u)); }
+.oriel .or-pre-top li:nth-child(2) { left: 31.6%; bottom: 32.2%; }
+.oriel .or-pre-top li:nth-child(2) .or-fig { width: calc(338 * var(--u)); height: calc(240 * var(--u)); }
+.oriel .or-pre-top li:nth-child(3) { left: 56.8%; bottom: 32.2%; }
+.oriel .or-pre-top li:nth-child(3) .or-fig { width: calc(338 * var(--u)); height: calc(240 * var(--u)); }
+.oriel .or-pre-top li:nth-child(4) { left: 66.6%; bottom: 11.7%; }
+.oriel .or-pre-top li:nth-child(4) .or-fig { width: calc(318 * var(--u)); height: calc(222 * var(--u)); }
+.oriel .or-pre-bottom li:nth-child(1) { left: 14.3%; top: 5.2%; }
+.oriel .or-pre-bottom li:nth-child(1) .or-fig { width: calc(342 * var(--u)); height: calc(243 * var(--u)); }
+.oriel .or-pre-bottom li:nth-child(2) { left: 27.4%; top: 37.9%; }
+.oriel .or-pre-bottom li:nth-child(2) .or-fig { width: calc(264 * var(--u)); height: calc(188 * var(--u)); }
+.oriel .or-pre-bottom li:nth-child(3) { left: 54.4%; top: 50.5%; }
+.oriel .or-pre-bottom li:nth-child(3) .or-fig { width: calc(288 * var(--u)); height: calc(205 * var(--u)); }
+.oriel .or-pre-bottom li:nth-child(4) { left: 70.8%; top: 19.7%; }
+.oriel .or-pre-bottom li:nth-child(4) .or-fig { width: calc(343 * var(--u)); height: calc(238 * var(--u)); }
+
+/* intro start states (the loader timeline takes over from these) */
+.oriel.is-intro .or-panel, .oriel.is-intro .or-vid { opacity: 0; }
+.oriel.is-intro .or-nav-main li, .oriel.is-intro .or-logo, .oriel.is-intro .or-inquire { opacity: 0; }
+
+/* ---------------- nav ---------------- */
+.oriel .or-nav {
+  position: fixed; top: 0; left: 0; z-index: 5; display: flex; align-items: center; width: 100vw;
+  height: calc(60 * var(--u)); padding: 0 var(--margin); background: var(--bg); text-transform: uppercase;
+}
+.oriel .or-nav-main { display: flex; flex: 0 0 100%; align-items: center; justify-content: space-between; }
+.oriel .or-nav a, .oriel .or-nav span { font-size: calc(18 * var(--u)); line-height: 1.3; }
+.oriel .or-nav span { line-height: .8; display: inline-block; }
+.oriel .or-nav-main .or-ul::after { bottom: 0; }
+.oriel .or-nav-main ul { position: absolute; top: 50%; left: calc(25% + 109.5 * var(--u)); transform: translate3d(-50%, -50%, 0); white-space: nowrap; }
+.oriel .or-nav-main li { display: inline-block; position: relative; }
+.oriel .or-nav-main li:not(:last-child) { margin-right: calc(14 * var(--u)); }
+.oriel .or-nav-main li:not(:last-child)::after { content: ","; position: absolute; bottom: 0; right: calc(-4.5 * var(--u)); font-size: calc(14 * var(--u)); }
+.oriel .or-inquire { white-space: nowrap; }
+.oriel .or-burger, .oriel .or-mob { display: none; }
+.oriel .or-nav-hor { position: absolute; bottom: 0; left: 0; width: 100vw; height: 1px; background: var(--ink); }
+
+/* ---------------- page ---------------- */
+.oriel .or-page { padding: calc(60 * var(--u)) var(--margin) 0; }
+
+/* hero: vertical wordmark | framed print | vertical wordmark, ruled into columns */
+.oriel .or-hero { position: relative; display: flex; width: 100%; }
+.oriel .or-panel { display: flex; position: relative; }
+.oriel .or-panel h1 {
+  width: 100%; display: flex; align-self: center; writing-mode: vertical-rl; text-transform: uppercase;
+  font-size: calc(170 * var(--u)); line-height: .8; letter-spacing: -.005em;
+}
+.oriel .or-panel h1 span { align-self: center; }
+.oriel .or-left { margin-right: var(--gutter); flex: 0 0 calc(var(--col) * 3 + var(--gutter) * 2); min-height: 70vh; }
+.oriel .or-left h1 span { transform: scale(-1); }
+.oriel .or-right { margin-left: var(--gutter); flex: 0 0 calc(var(--col) * 3 + var(--gutter) * 3); }
+.oriel .or-imagery {
+  position: relative; display: flex; align-items: center; justify-content: center;
+  padding: calc(226 * var(--u)) 0; flex: 0 0 calc(var(--col) * 6 + var(--gutter) * 5);
+}
+.oriel .or-vid { width: calc(730 * var(--u)); height: calc(584 * var(--u)); }
+.oriel .or-vert { position: absolute; top: 0; height: 100%; width: 1px; background: var(--ink); }
+.oriel .or-vert-l { left: calc(var(--col) * 3 + var(--gutter) * 2); }
+.oriel .or-vert-r { right: calc(var(--col) * 3 + var(--gutter) * 2); }
+.oriel .or-hor { position: absolute; bottom: 0; left: calc(-1 * var(--margin)); width: 100vw; height: 1px; background: var(--ink); }
+
+/* shop row and grid */
+.oriel .or-shop { position: relative; padding: calc(42 * var(--u)) 0 calc(152 * var(--u)); }
+.oriel .or-shop::before, .oriel .or-shopall::before {
+  content: ""; position: absolute; top: 0; left: calc(-1 * var(--margin)); width: 100vw; height: 1px; background: var(--ink);
+}
+.oriel .or-grid { display: flex; flex-wrap: wrap; gap: calc(42 * var(--u)) var(--gutter); }
+.oriel .or-prod { flex: 0 0 calc((100% - var(--gutter) * 3) / 4); display: flex; flex-direction: column; }
+.oriel .or-prod-img { position: relative; width: 100%; padding-top: 150%; overflow: hidden; background: rgba(0, 0, 0, .04); }
+.oriel .or-prod-img img { position: absolute; top: 50%; left: 50%; width: 101%; height: 101%; object-fit: cover; transform: translate3d(-50%, -50%, 0); transition: opacity 1s cubic-bezier(.65, 0, .35, 1); }
+.oriel .or-prod-desc { margin-top: calc(30 * var(--u)); }
+.oriel .or-prod-desc p { font-size: calc(14 * var(--u)); line-height: 1.21; }
+.oriel .or-prod-cta { display: inline-block; align-self: flex-start; text-transform: uppercase; margin-top: calc(42 * var(--u)); font-size: calc(14 * var(--u)); line-height: 1; }
+@media (hover: hover) {
+  .oriel .or-prod-cta { opacity: 0; transition: opacity 400ms ease; }
+  .oriel .or-prod:hover .or-prod-cta { opacity: 1; }
+}
+
+/* shop all view */
+.oriel .or-shopall { position: relative; padding: calc(42 * var(--u)) 0 calc(152 * var(--u)); }
+.oriel .or-shopall::before { display: none; }
+.oriel .or-shop-head {
+  position: relative; display: grid; grid-template-columns: 1fr calc(var(--col) * 1) calc(var(--col) * 3) calc(var(--col) * 3);
+  column-gap: var(--gutter); align-items: start; padding: calc(30 * var(--u)) 0 calc(80 * var(--u)); margin-bottom: calc(60 * var(--u));
+  text-transform: uppercase; font-size: calc(14 * var(--u)); line-height: 1.2;
+}
+.oriel .or-shop-head::after { content: ""; position: absolute; bottom: 0; left: calc(var(--col) + var(--gutter)); right: calc(var(--col) + var(--gutter)); height: 1px; background: var(--ink); }
+.oriel .or-shop-head h2, .oriel .or-shop-head button, .oriel .or-shop-count { font-size: calc(14 * var(--u)); line-height: 1.2; justify-self: start; }
+.oriel .or-shop-head li button { font-size: calc(14 * var(--u)); }
+.oriel .or-shop-head .or-ul::after { bottom: 0; }
+.oriel .or-empty { font-size: calc(14 * var(--u)); text-transform: uppercase; }
+
+/* studio view */
+.oriel .or-studio { position: relative; display: grid; grid-template-columns: calc(var(--col) * 4 + var(--gutter) * 3) 1fr; column-gap: calc(var(--col) * 1 + var(--gutter) * 2); padding: calc(30 * var(--u)) 0 calc(160 * var(--u)); }
+.oriel .or-studio-img { position: relative; }
+.oriel .or-studio-frame { position: sticky; top: calc(90 * var(--u)); width: 100%; padding-top: 120%; }
+.oriel .or-studio-text { padding-top: calc(10 * var(--u)); }
+.oriel .or-studio-sec { display: grid; grid-template-columns: calc(var(--col) + var(--gutter)) calc(var(--col) * 3 + var(--gutter) * 2); margin-bottom: calc(150 * var(--u)); }
+.oriel .or-n { font-size: calc(14 * var(--u)); line-height: 1.2; }
+.oriel .or-studio-sec h4 { font-size: calc(13 * var(--u)); text-transform: uppercase; margin-bottom: calc(22 * var(--u)); line-height: 1; }
+.oriel .or-studio-sec p, .oriel .or-studio-sec li { font-size: calc(15 * var(--u)); line-height: 1.35; }
+.oriel .or-studio-sec p + p { margin-top: calc(18 * var(--u)); }
+
+/* archive view: sticky vertical title, ruled middle column, stacked prints on the right */
+.oriel .or-archive { position: relative; display: flex; align-items: flex-start; }
+.oriel .or-arch-title { position: sticky; top: calc(60 * var(--u)); height: calc(100vh - 60 * var(--u)); align-self: flex-start; }
+.oriel .or-arch-title h1 { font-size: calc(170 * var(--u)); }
+.oriel .or-arch-mid { flex: 0 0 calc(var(--col) * 6 + var(--gutter) * 5); }
+.oriel .or-arch-list { flex: 1; margin-left: var(--gutter); padding: calc(30 * var(--u)) 0 calc(160 * var(--u)); }
+.oriel .or-arch-item + .or-arch-item { margin-top: calc(120 * var(--u)); }
+.oriel .or-arch-frame { width: 100%; padding-top: 110%; }
+.oriel .or-arch-item figcaption { display: flex; gap: calc(40 * var(--u)); margin-top: calc(16 * var(--u)); text-transform: uppercase; font-size: calc(11 * var(--u)); line-height: 1.2; }
+.oriel .or-archive .or-vert-l { left: calc(var(--col) * 3 + var(--gutter) * 2); }
+
+/* footer: right half, ruled */
+.oriel .or-foot { position: relative; display: flex; width: 100%; justify-content: flex-end; background: var(--bg); }
+.oriel .or-foot-hor { position: absolute; top: 0; left: calc(-1 * var(--margin)); width: calc(100% + var(--margin) * 2); height: 1px; background: var(--ink); }
+.oriel .or-foot-vert { position: absolute; top: 0; left: 50%; width: 1px; height: 100%; background: var(--ink); }
+.oriel .or-foot-details {
+  position: relative; display: flex; flex-wrap: wrap;
+  flex: 0 0 calc((100vw - var(--margin) * 2 - var(--gutter) * 23) * .5 + var(--gutter) * 11);
+  padding: calc(166 * var(--u)) calc(var(--col) * .5 + var(--gutter) * .5) calc(38 * var(--u));
+}
+.oriel .or-foot-details h3 { flex: 0 0 100%; font-family: var(--mono); text-transform: uppercase; font-size: 26px; line-height: 1; text-align: center; margin-bottom: calc(94 * var(--u)); }
+.oriel .or-foot-detail { text-transform: uppercase; flex: 1; }
+.oriel .or-foot-detail:nth-of-type(2) { margin-left: var(--gutter); }
+.oriel .or-foot-detail h4, .oriel .or-foot-detail p, .oriel .or-foot-detail a, .oriel .or-foot-detail span { font-size: 10px; line-height: 1.2; display: block; }
+.oriel .or-foot-detail:first-of-type h4 { padding-left: calc(60 * var(--u)); }
+.oriel .or-foot-detail:first-of-type .or-foot-info a { display: inline-block; }
+.oriel .or-foot-detail:first-of-type .or-ul::after { bottom: 0; }
+.oriel .or-foot-info { position: relative; line-height: 1.2; }
+.oriel .or-foot-detail:first-of-type .or-foot-info p { padding-left: calc(60 * var(--u)); }
+.oriel .or-foot-detail:first-of-type .or-foot-info a { margin-left: calc(60 * var(--u)); }
+.oriel .or-foot-detail:nth-of-type(2) .or-foot-info span { position: absolute; left: 0; top: 0; }
+.oriel .or-foot-detail:nth-of-type(2) .or-foot-info div { padding-left: calc(60 * var(--u)); }
+.oriel .or-foot-detail:nth-of-type(2) h4 { padding-left: calc(60 * var(--u)); }
+.oriel .or-foot-top { display: none; }
+.oriel .or-foot-note { flex: 0 0 100%; margin-top: calc(60 * var(--u)); font-size: 9px; line-height: 1.3; text-transform: uppercase; opacity: .75; }
+
+/* ---------------- phones ---------------- */
+@media (max-width: 479px) {
+  .oriel { --margin: 22px; --gutter: 16px; }
+  .oriel .or-pre-line { display: block; transform: scaleX(0); }
+  .oriel .or-pre p { margin-top: 6px; }
+  .oriel .or-pre .or-d { display: none; }
+  .oriel .or-pre .or-m { display: inline; }
+  .oriel .or-pre .or-fig { width: 132px !important; height: 92px !important; }
+  .oriel .or-pre-top li:nth-child(1) { left: -5.33%; bottom: 5.6%; }
+  .oriel .or-pre-top li:nth-child(2) { left: 32.5%; bottom: 31.5%; }
+  .oriel .or-pre-top li:nth-child(3) { left: 61.6%; bottom: 16%; }
+  .oriel .or-pre-top li:nth-child(4), .oriel .or-pre-bottom li:nth-child(4) { display: none; }
+  .oriel .or-pre-bottom li:nth-child(1) { left: 5.3%; top: 18.22%; }
+  .oriel .or-pre-bottom li:nth-child(2) { left: 37.33%; top: 38.4%; }
+  .oriel .or-pre-bottom li:nth-child(3) { left: 61.87%; top: 6.4%; }
+  .oriel.is-intro .or-panel, .oriel.is-intro .or-vid { opacity: 1; }
+  .oriel.is-intro .or-page, .oriel.is-intro .or-nav { opacity: 0; }
+
+  .oriel .or-nav { height: 30px; }
+  .oriel .or-nav-main { position: relative; z-index: 1; height: 100%; }
+  .oriel .or-nav-main ul { display: none; }
+  .oriel .or-nav a, .oriel .or-nav span { font-size: 12px; line-height: .8; }
+  .oriel .or-logo { margin-right: auto; }
+  .oriel .or-inquire { margin-left: auto; margin-right: 16px; }
+  .oriel .or-burger { display: block; flex-shrink: 0; margin-left: 10px; }
+  .oriel .or-burger svg { display: block; width: 16px; height: 12px; fill: currentColor; overflow: visible; }
+  .oriel .or-bl { transform-box: view-box; transform-origin: 50% 50%; transition: transform 500ms ease, opacity 500ms ease; }
+  .oriel .is-x .or-bl-t { transform: translate3d(0, 5.5px, 0) rotate(45deg); }
+  .oriel .is-x .or-bl-m { transform: scaleX(0); opacity: 0; }
+  .oriel .is-x .or-bl-b { transform: translate3d(0, -5.5px, 0) rotate(-45deg); }
+  .oriel .or-mob {
+    display: flex; flex-direction: column; position: absolute; top: 30px; left: 0; width: 100%; height: calc(100dvh - 30px);
+    z-index: 0; opacity: 0; visibility: hidden; touch-action: none;
+  }
+  .oriel .or-mob ul { position: relative; margin: auto 0; z-index: 1; }
+  .oriel .or-mob li { text-align: center; opacity: 0; }
+  .oriel .or-mob li:not(:last-child) { margin-bottom: 24px; }
+  .oriel .or-mob li a { font-size: 70px; line-height: .8; }
+  .oriel .or-mob li .or-ul::after { bottom: -6px; }
+  .oriel .or-mob-foot { position: relative; z-index: 1; display: flex; align-items: center; height: 54px; opacity: 0; }
+  .oriel .or-mob-foot::before { content: ""; position: absolute; top: 0; left: 0; width: 100%; height: 1px; background: var(--ink); }
+  .oriel .or-mob-foot::after { content: ""; position: absolute; top: 0; left: 50%; width: 1px; height: 100%; background: var(--ink); }
+  .oriel .or-mob-foot a { flex: 0 0 50%; text-align: center; font-size: 12px; text-transform: uppercase; }
+  .oriel .or-mob-bg { position: absolute; inset: 0; z-index: 0; background: var(--bg); }
+
+  .oriel .or-page { padding: 30px var(--margin); }
+  .oriel .or-hero { flex-wrap: wrap; text-align: center; }
+  .oriel .or-hero::before, .oriel .or-hero::after { content: ""; position: absolute; top: 0; height: 100%; width: 1px; background: var(--ink); }
+  .oriel .or-hero::before { left: 0; }
+  .oriel .or-hero::after { right: 0; }
+  .oriel .or-panel { flex: 0 0 100% !important; margin: 0; min-height: 0; justify-content: center; position: relative; z-index: 3; }
+  .oriel .or-panel h1 { writing-mode: horizontal-tb; font-size: 70px; justify-content: center; }
+  .oriel .or-left h1 span { transform: none; }
+  .oriel .or-left { margin-top: 45px; }
+  .oriel .or-right { margin-bottom: 45px; }
+  .oriel .or-imagery { flex: 0 0 100%; padding: 0 32px; }
+  .oriel .or-vid { width: 100%; height: auto; padding-top: 80%; }
+  .oriel .or-hero .or-vert { display: none; }
+  .oriel .or-hor { left: calc(-1 * var(--margin)); }
+  .oriel .or-shop { padding: 60px 0 80px; }
+  .oriel .or-grid { gap: 40px var(--gutter); }
+  .oriel .or-prod { flex: 0 0 calc(50% - var(--gutter) / 2); }
+  .oriel .or-prod-desc { margin-top: 20px; }
+  .oriel .or-prod-desc p { font-size: 12px; }
+  .oriel .or-prod-cta { display: none; }
+
+  .oriel .or-shopall { padding: 30px 0 80px; }
+  .oriel .or-shop-head { grid-template-columns: 1fr auto; row-gap: 14px; padding: 10px 0 24px; margin-bottom: 30px; font-size: 12px; }
+  .oriel .or-shop-head::after { left: calc(-1 * var(--margin)); right: calc(-1 * var(--margin)); }
+  .oriel .or-shop-head h2, .oriel .or-shop-head button, .oriel .or-shop-count, .oriel .or-shop-head li button, .oriel .or-empty { font-size: 12px; }
+  .oriel .or-shop-head > button { grid-column: 1; }
+  .oriel .or-shop-head ul { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 8px 16px; }
+
+  .oriel .or-studio { grid-template-columns: 1fr; row-gap: 40px; padding: 30px 0 80px; }
+  .oriel .or-studio-frame { position: relative; top: 0; }
+  .oriel .or-studio-sec { grid-template-columns: 40px 1fr; margin-bottom: 56px; }
+  .oriel .or-n, .oriel .or-studio-sec h4 { font-size: 12px; }
+  .oriel .or-studio-sec h4 { margin-bottom: 14px; }
+  .oriel .or-studio-sec p, .oriel .or-studio-sec li { font-size: 14px; line-height: 1.4; }
+  .oriel .or-studio-sec p + p { margin-top: 12px; }
+
+  .oriel .or-archive { flex-direction: column; }
+  .oriel .or-arch-title { position: relative; top: 0; height: auto; margin: 30px 0 10px; justify-content: center; }
+  .oriel .or-arch-title h1 { font-size: 70px; writing-mode: horizontal-tb; }
+  .oriel .or-arch-title h1 span { transform: none; }
+  .oriel .or-arch-mid, .oriel .or-archive .or-vert { display: none; }
+  .oriel .or-arch-list { margin: 0; width: 100%; padding: 30px 0 80px; }
+  .oriel .or-arch-item + .or-arch-item { margin-top: 48px; }
+  .oriel .or-arch-item figcaption { font-size: 10px; gap: 24px; margin-top: 10px; }
+
+  .oriel .or-foot { padding: 94px 0 140px; }
+  .oriel .or-foot-vert { display: none; }
+  .oriel .or-foot-details { flex: 0 0 100%; padding: 0; }
+  .oriel .or-foot-details h3 { margin-bottom: 80px; }
+  .oriel .or-foot-detail { flex: 0 0 100%; }
+  .oriel .or-foot-detail:nth-of-type(2) { margin: 20px 0 0; }
+  .oriel .or-foot-detail:first-of-type h4, .oriel .or-foot-detail:nth-of-type(2) h4 { padding-left: 60px; }
+  .oriel .or-foot-detail:first-of-type .or-foot-info p { padding-left: 60px; }
+  .oriel .or-foot-detail:first-of-type .or-foot-info a { margin-left: 60px; }
+  .oriel .or-foot-detail:nth-of-type(2) .or-foot-info div { padding-left: 60px; }
+  .oriel .or-foot-detail:nth-of-type(2) .or-foot-info span { top: 0; }
+  .oriel .or-foot-top { display: inline-flex; align-items: center; margin: 20px 0 0 60px; }
+  .oriel .or-foot-top span { font-size: 10px; text-transform: uppercase; }
+  .oriel .or-foot-top svg { width: 8px; margin-right: 4px; fill: currentColor; }
+  .oriel .or-foot-note { margin-top: 40px; padding-left: 60px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .oriel .or-ul::after, .oriel .or-prod-img img, .oriel .or-prod-cta, .oriel .or-bl { transition: none !important; }
+}
