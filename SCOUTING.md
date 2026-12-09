@@ -382,3 +382,16 @@ Pilates studio. Each was opened live at 1280x800 and 390x844. Claimed up front s
 
 Also looked at and passed on today: zentry.com (web3 3D, heavy), hatom.com and navigate (web3), immersive-g.com, akaru.fr and locomotive.ca (agency reels), synchrodogs.com (photographer, Ellingsen covers it),
 coreatelierpilates.com (cookie wall, photo-led template), duckenglish.com (now an ESL worksheet site), montfort.com, watsondg.com, pxrlegal.com and the Alessandra Zanghi wedding studio (502 or no reachable domain from here).
+
+## 2026-12-09 (scheduled daily run, 3 picks)
+
+awwwards.com listing pages (Sites of the Year included) returned 502 to headless Chromium and robots errors to the fetch tool again,
+so candidates came from Awwwards site pages surfaced by search (awwwards.com/sites/...) in categories the catalog lacks
+(ceramics and maker studios, dance schools, music and record labels), then each was opened live at 1280x800 and 390x844.
+Claimed up front so parallel runs skip them.
+
+| Site | Award | C | R | N | P | Decision | Why |
+|---|---|---|---|---|---|---|---|
+| ombiastudio.com | Awwwards Site of the Day | 4 | 4 | 5 | 5 | queued (claimed, building) | Hand-built sculptural ceramics studio: one-screen grid with giant vertical wordmark columns framing a single figure, figure index strip. Fills the maker / artist studio gap. |
+| arraisballet.com | Awwwards honoree | 4 | 4 | 4 | 5 | queued (claimed, building) | Ballet and Pilates school: full-bleed dance hero, serif display, programs grid with line drawings, faculty, season popup. Fills the dance school / kids classes gap. |
+| rcarecords.com | Awwwards Site of the Day | 4 | 3 | 5 | 4 | queued (claimed, building) | Record label: outline wordmark over black, repeating condensed section-title marquees, merch rail, artist name list with hover photo, loud green join band. Fills the music / label / venue gap. |
