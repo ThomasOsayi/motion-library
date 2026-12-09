@@ -1,6 +1,6 @@
 {
  "generated": "2026-12-09",
- "count": 372,
+ "count": 378,
  "parts": [
   {
    "id": "arc-footer",
@@ -3358,6 +3358,38 @@
    "lines": 0
   },
   {
+   "id": "cursor-ball-badge",
+   "kind": "module",
+   "role": "micro",
+   "group": "Cursors",
+   "desc": "Two difference-blended balls: a 30px ball trailing the pointer (.4s) and a 10px dot (.1s); over [data-hover] targets the big ball scales x4 and a small brand mark fades in inside it",
+   "summary": "Needs gsap. Two difference-blended balls: a 30px ball that trails the pointer (0.4s) and a 10px dot that follows closely (0.1s). Over `selector` targets the big ball scales x4 and a small badge (your mark) fades in inside it. Fine pointers only; returns a cleanup.",
+   "usage": "Pattern: cursor-ball-badge (see PATTERNS.md). Needs gsap.\nTwo difference-blended balls: a 30px ball that trails the pointer (0.4s) and a 10px dot that follows\nclosely (0.1s). Over `selector` targets the big ball scales x4 and a small badge (your mark) fades in\ninside it. Fine pointers only; returns a cleanup.\nMarkup (both fixed, top-left, pointer-events none, mix-blend-mode difference):\n<div class=\"big\"><svg width=30 height=30><circle cx=15 cy=15 r=12/></svg><span class=\"badge\">..</span></div>\n<div class=\"small\"><svg width=10 height=10><circle cx=5 cy=5 r=4/></svg></div>",
+   "cost": "light",
+   "costNote": "light (2 nodes, gsap tweens)",
+   "mobile": "off (fine pointers only)",
+   "file": "lib/patterns/ball-cursor.ts",
+   "demos": [
+    "halyard"
+   ],
+   "usedBy": [
+    "halyard"
+   ],
+   "exports": [
+    "ballCursor"
+   ],
+   "industries": [
+    "local"
+   ],
+   "moods": [
+    "playful",
+    "editorial",
+    "bold",
+    "technical"
+   ],
+   "lines": 46
+  },
+  {
    "id": "cursor-dot-label",
    "kind": "module",
    "role": "micro",
@@ -4290,6 +4322,33 @@
    "lines": 0
   },
   {
+   "id": "hover-timeline",
+   "kind": "module",
+   "role": "section",
+   "group": "Scroll sections",
+   "desc": "Row of full-width decade or chapter panels parked on panel one until a half-disc tab on the right edge is clicked; then it glides one panel (1.2s), the wheel moves it sideways while hovered (page held until an end), leaving glides back (1s); panels reveal h2/h3/p once at 1.5/1.8/2s; swipe and snap on touch",
+   "summary": "No dependencies. A row of full-width panels (decades, chapters, steps) in an overflow box that stays parked on panel 1 until a half-disc \"starter\" tab on the right edge is clicked. Then it glides one panel over (1.2s, linear) and, while the pointer is over the box, the mouse wheel moves it sideways with eased smoothing",
+   "usage": "Pattern: hover-timeline (see PATTERNS.md). No dependencies.\nA row of full-width panels (decades, chapters, steps) in an overflow box that stays parked on panel 1\nuntil a half-disc \"starter\" tab on the right edge is clicked. Then it glides one panel over (1.2s,\nlinear) and, while the pointer is over the box, the mouse wheel moves it sideways with eased smoothing\n(exponential out, like Lenis), holding the page still until either end is reached. Leaving the box\nglides it back to the first panel (1s, linear) and parks it again. Panels after the first reveal their\nheading, tagline and copy once (y ",
+   "cost": "light",
+   "costNote": "light",
+   "mobile": "native swipe with snap, tab taps next",
+   "file": "lib/patterns/hover-timeline.ts",
+   "demos": [
+    "halyard"
+   ],
+   "usedBy": [
+    "halyard"
+   ],
+   "exports": [
+    "hoverTimeline"
+   ],
+   "industries": [
+    "hospitality"
+   ],
+   "moods": [],
+   "lines": 105
+  },
+  {
    "id": "ingredient-storm",
    "kind": "embedded",
    "role": "section",
@@ -4685,6 +4744,33 @@
    "lines": 0
   },
   {
+   "id": "roster-backdrop",
+   "kind": "module",
+   "role": "section",
+   "group": "Scroll sections",
+   "desc": "Long name list in its own smooth scroll box (scrollbar on the left, 40vh padding) over a full-bleed photo; the name crossing the viewport middle turns the accent colour and swaps the backdrop, hover previews another, leaving returns; photos preloaded",
+   "summary": "No dependencies. A long name list in its own scroll box over a full-bleed backdrop. Whichever name sits at the middle of the viewport (checked on page scroll and on the list's own scroll) turns the accent colour and swaps the backdrop to its photo. Hovering a name previews its photo and colour; leaving returns",
+   "usage": "Pattern: roster-backdrop (see PATTERNS.md). No dependencies.\nA long name list in its own scroll box over a full-bleed backdrop. Whichever name sits at the\nmiddle of the viewport (checked on page scroll and on the list's own scroll) turns the accent colour\nand swaps the backdrop to its photo. Hovering a name previews its photo and colour; leaving returns\nto the centred one. Photos are preloaded so swaps never flash.\nconst kill = rosterBackdrop(list, backdrop, { accent: \"#4CFF64\" });\nItems: <a data-image=\"url\">Name</a> inside `list` (selector configurable).",
+   "cost": "light",
+   "costNote": "light (one background swap)",
+   "mobile": "same, list scrolls by touch",
+   "file": "lib/patterns/roster-backdrop.ts",
+   "demos": [
+    "halyard"
+   ],
+   "usedBy": [
+    "halyard"
+   ],
+   "exports": [
+    "rosterBackdrop"
+   ],
+   "industries": [
+    "food"
+   ],
+   "moods": [],
+   "lines": 41
+  },
+  {
    "id": "scrapbook",
    "kind": "embedded",
    "role": "section",
@@ -4878,7 +4964,7 @@
    "kind": "module",
    "role": "section",
    "group": "Scroll sections",
-   "desc": "Endless photo strip that drifts, stops while the pointer rests on a card, can be dragged and flung (vertical page scroll still works)",
+   "desc": "Endless photo strip that drifts, stops while the pointer rests on a card, can be dragged and flung (vertical page scroll still works); pauseOnHover: false keeps a shop rail drifting at 70px/s like a record-label merch row",
    "summary": "No dependencies. An endless row of cards that drifts sideways on its own, stops while the pointer rests on a card, and can be grabbed and flung with mouse or touch (vertical page scroll still works on touch). Children are cloned until the row is at least twice the viewport wide, then the offset wraps",
    "usage": "Pattern: drag-marquee (see PATTERNS.md). No dependencies.\nAn endless row of cards that drifts sideways on its own, stops while the pointer rests on a card,\nand can be grabbed and flung with mouse or touch (vertical page scroll still works on touch).\nChildren are cloned until the row is at least twice the viewport wide, then the offset wraps\nseamlessly every \"set\" width. Only one transform is written per frame.\nconst kill = dragMarquee(track, { speed: 60, pauseOnHover: true });   // speed in px per second\nMarkup: <div class=\"viewport\" style=\"overflow:hidden\"><div class=\"track\" style=\"display:fl",
    "cost": "light",
@@ -4887,19 +4973,22 @@
    "file": "lib/patterns/drag-marquee.ts",
    "demos": [
     "alder",
+    "halyard",
     "avelar",
     "mareka"
    ],
    "usedBy": [
     "alder",
     "avelar",
+    "halyard",
     "mareka"
    ],
    "exports": [
     "dragMarquee"
    ],
    "industries": [
-    "hospitality"
+    "hospitality",
+    "commerce"
    ],
    "moods": [],
    "lines": 86
@@ -7790,6 +7879,37 @@
    "lines": 81
   },
   {
+   "id": "hero-dot-expand",
+   "kind": "module",
+   "role": "signature",
+   "group": "Backgrounds and heroes",
+   "desc": "On a white page a small black disc drops to the centre (1.6s), grows into the full-bleed hero film with 99px corners (2.8s overshoot curve), squares off, then wordmark, mark, CTA disc and release list arrive in sequence; width/height/radius tweened, never clip-path strings",
+   "summary": "No dependencies; the motion lives in CSS. Intro for a full-bleed hero film or photo: on a white page a small black disc drops from above the fold to the centre, then grows into the full hero with rounded corners whose radius then squares off; after that the chrome (wordmark, mark, CTA disc, release list, scroll cue) arrives in sequence.",
+   "usage": "Pattern: hero-dot-expand (see PATTERNS.md). No dependencies; the motion lives in CSS.\nIntro for a full-bleed hero film or photo: on a white page a small black disc drops from above the\nfold to the centre, then grows into the full hero with rounded corners whose radius then squares off;\nafter that the chrome (wordmark, mark, CTA disc, release list, scroll cue) arrives in sequence.\nThis helper only adds stage classes on a timer so the CSS transitions run; reduced motion jumps to the end.\nconst kill = dotExpand(hero, { stages: [[\"is-drop\", 0], [\"is-open\", 2800], [\"is-square\", 3800], [\"is-chrome\",",
+   "cost": "light",
+   "costNote": "light (CSS transitions on one box)",
+   "mobile": "same, smaller chrome",
+   "file": "lib/patterns/dot-expand.ts",
+   "demos": [
+    "halyard"
+   ],
+   "usedBy": [
+    "halyard"
+   ],
+   "exports": [
+    "DOT_EXPAND_STAGES",
+    "dotExpand"
+   ],
+   "industries": [
+    "culture"
+   ],
+   "moods": [
+    "bold",
+    "luxe"
+   ],
+   "lines": 26
+  },
+  {
    "id": "hero-drift-gallery",
    "kind": "module",
    "role": "signature",
@@ -9520,6 +9640,31 @@
    "lines": 0
   },
   {
+   "id": "text-band-triple",
+   "kind": "embedded",
+   "role": "type",
+   "group": "Text",
+   "desc": "Section titles as endless condensed bands: three lists of four repeats in a 300% track sliding -66.6% over 30s, 2px rules above and below, hover inverts a linked band; ultra-condensed face (Six Caps)",
+   "summary": "Section titles as endless condensed bands: three lists of four repeats in a 300% track sliding -66.6% over 30s, 2px rules above and below, hover inverts a linked band; ultra-condensed face (Six Caps)",
+   "usage": "",
+   "cost": "light",
+   "costNote": "light (CSS animation)",
+   "mobile": "260% wide band, 15vw type",
+   "file": "app/sites/halyard/halyard.css",
+   "demos": [
+    "halyard"
+   ],
+   "usedBy": [
+    "halyard"
+   ],
+   "exports": [],
+   "industries": [
+    "commerce"
+   ],
+   "moods": [],
+   "lines": 0
+  },
+  {
    "id": "text-blur-words",
    "kind": "module",
    "role": "type",
@@ -9579,6 +9724,33 @@
     "bold"
    ],
    "lines": 128
+  },
+  {
+   "id": "text-char-ink",
+   "kind": "module",
+   "role": "type",
+   "group": "Text",
+   "desc": "Copy split into characters that switch on one by one across a scrubbed scroll range (gsap .set style flips, not fades): ink turns a 10% tint to full ink as you read, rise makes a statement's letters jump up 115px in order",
+   "summary": "Needs gsap ScrollTrigger; reuses splitChars from char-sweep. Splits copy into characters and switches them on one by one as a scrubbed scroll range is crossed (gsap-style .set stagger, so each char flips, it does not fade). Style the switch in CSS: - ink: `.ci-c { color: rgba(0,0,0,.1); transition: none } .ci-c.on { color: #000 }` for paragraphs",
+   "usage": "Pattern: char-ink (see PATTERNS.md). Needs gsap ScrollTrigger; reuses splitChars from char-sweep.\nSplits copy into characters and switches them on one by one as a scrubbed scroll range is crossed\n(gsap-style .set stagger, so each char flips, it does not fade). Style the switch in CSS:\n- ink: `.ci-c { color: rgba(0,0,0,.1); transition: none } .ci-c.on { color: #000 }` for paragraphs\nthat ink in from a 10% tint as you read down a section\n- rise: `.ci-c { opacity:0; transform: translateY(115px); transition: all .5s } .ci-c.on { opacity:1; transform:none }`\nfor a big statement whose letters jump u",
+   "cost": "light",
+   "costNote": "light (one span per char)",
+   "mobile": "same",
+   "file": "lib/patterns/char-ink.ts",
+   "demos": [
+    "halyard"
+   ],
+   "usedBy": [
+    "halyard"
+   ],
+   "exports": [
+    "charInk"
+   ],
+   "industries": [],
+   "moods": [
+    "editorial"
+   ],
+   "lines": 31
   },
   {
    "id": "text-char-sweep",

@@ -108,6 +108,7 @@ const WING_OF: Record<string, WingId> = {
   liaison: "culture",
   marsh: "local",
   oriel: "culture",
+  halyard: "culture",
 };
 
 export function wingOf(slug: string, category: string): WingId {
@@ -251,6 +252,7 @@ const SPINES: Record<string, Spine> = {
   liaison: { bg: "#f3f3f3", ink: "#121212", font: "display", band: "#121212" },
   marsh: { bg: "#f7efe7", ink: "#312c38", font: "serif", band: "#dc4033" },
   oriel: { bg: "#88837c", ink: "#000000", font: "sans", band: "#f3f1ec" },
+  halyard: { bg: "#000000", ink: "#ffffff", font: "cond", band: "#4cff64" },
 };
 
 export function spineOf(slug: string): Spine {

@@ -164,6 +164,7 @@ public/<slug>/thumb.jpg      Index thumbnail (also the book cover)
 | 126 | Liaison | curatr.paris | Next.js, GSAP ScrollTrigger, Lenis, CSS mask |
 | 127 | Ilse Marsh Pilates | trevorblountpilates.com | Next.js, GSAP ScrollTrigger, Lenis, SVG |
 | 128 | Oriel Clay | ombiastudio.com | Next.js, GSAP, Lenis |
+| 129 | Halyard Records | rcarecords.com | Next.js, GSAP ScrollTrigger, Lenis, SVG |
 
 ## Testing tools
 

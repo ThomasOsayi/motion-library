@@ -1,0 +1,300 @@
+/* Halyard Records: design replica after rcarecords.com. Everything scoped under .halyard */
+.halyard {
+  --main: #000;
+  --main-10: rgba(0, 0, 0, .1);
+  --bg: #fff;
+  --light-bg: #d9d9d9;
+  --green: #4cff64;
+  --hi: #ff4a23;
+  --pink: #ff94b0;
+  --light: var(--hy-light-f), "Six Caps", "Arial Narrow", sans-serif;
+  --bold: var(--hy-bold-f), "Anton", Impact, sans-serif;
+  --serif: var(--hy-serif-f), "Playfair Display", Georgia, serif;
+  --sans: var(--hy-sans-f), "Inter", "Helvetica Neue", Arial, sans-serif;
+  --wide: var(--hy-wide-f), "Unbounded", sans-serif;
+  position: relative;
+  background: var(--bg);
+  color: var(--main);
+  font-family: var(--sans);
+  font-weight: 500;
+  font-size: 16px;
+  letter-spacing: .5px;
+  overflow-x: clip;
+  -webkit-font-smoothing: antialiased;
+}
+.halyard *, .halyard *::before, .halyard *::after { box-sizing: border-box; }
+.halyard img { display: block; }
+.halyard a { color: inherit; text-decoration: none; }
+.halyard button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; }
+.halyard h1, .halyard h2, .halyard h3, .halyard p, .halyard ul { margin: 0; }
+.halyard ul { list-style: none; padding: 0; }
+.halyard .hy-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.halyard :focus-visible { outline: 2px solid var(--hi); outline-offset: 3px; }
+@media (hover: hover) and (pointer: fine) { .halyard, .halyard a, .halyard button { cursor: none; } }
+
+/* ---------- cursor: two difference balls ---------- */
+.halyard .hy-ball { position: fixed; top: 0; left: 0; z-index: 1000; pointer-events: none; mix-blend-mode: difference; }
+.halyard .hy-ball svg { display: block; }
+.halyard .hy-ball circle { fill: #f7f8fa; }
+.halyard .hy-ball-badge { position: absolute; left: 50%; top: 50%; width: 60%; transform: translate(-50%, -50%); opacity: 0; color: #000; }
+.halyard .hy-ball-badge svg { width: 100%; height: auto; }
+@media not all and (hover: hover) and (pointer: fine) { .halyard .hy-ball { display: none; } }
+
+/* ---------- hero intro ---------- */
+.halyard .hy-hero {
+  position: relative; height: 100vh; height: 100svh; min-height: 900px; overflow: hidden;
+  display: flex; align-items: flex-end; justify-content: center; padding-bottom: 60px; background: var(--bg);
+}
+.halyard .hy-frame {
+  position: absolute; top: -10%; left: 50%; width: 173px; height: 173px; transform: translate(-50%, -50%);
+  overflow: hidden; background: #000; border-radius: 50%; z-index: 0;
+  transition: width 2.8s cubic-bezier(.22, -.09, .32, 1.28), height 2.8s cubic-bezier(.22, -.09, .32, 1.28), border-radius 2.8s cubic-bezier(.22, -.09, .32, 1.28);
+}
+.halyard .hy-frame img {
+  position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0;
+  transition: opacity 1.2s ease .6s; animation: hy-drift 22s ease-in-out infinite alternate;
+}
+.halyard .hy-hero.is-drop .hy-frame { animation: hy-drop 1.6s ease-in-out .7s forwards; }
+.halyard .hy-hero.is-open .hy-frame { width: 100%; height: 100%; border-radius: 99px; }
+.halyard .hy-hero.is-open .hy-frame img { opacity: .82; }
+.halyard .hy-hero.is-square .hy-frame { border-radius: 0; }
+@keyframes hy-drop { from { top: -10%; } to { top: 50%; } }
+@keyframes hy-drift { from { transform: scale(1.08) translateX(-1%); } to { transform: scale(1) translateX(1%); } }
+
+.halyard .hy-logo { position: absolute; top: -10%; left: 50%; transform: translateX(-50%); z-index: 10; width: 310px; mix-blend-mode: exclusion; }
+.halyard .hy-logo svg { width: 100%; height: auto; display: block; }
+.halyard .hy-wm-line { font-family: var(--wide); font-weight: 800; font-size: 108px; letter-spacing: -2px; fill: none; stroke: #fff; stroke-width: 2.4; }
+.halyard .hy-wm-fill { font-family: var(--wide); font-weight: 800; font-size: 108px; letter-spacing: -2px; fill: #fff; }
+.halyard .hy-hero.is-logo .hy-logo { animation: hy-logo .8s ease-out forwards; }
+@keyframes hy-logo { from { top: -10%; } to { top: 60px; } }
+
+.halyard .hy-mark {
+  position: absolute; top: 170px; right: 100px; width: 12vw; max-width: 200px; z-index: 10; color: #fff;
+  mix-blend-mode: exclusion; opacity: 0;
+}
+.halyard .hy-mark svg { width: 100%; height: auto; display: block; }
+.halyard .hy-hero.is-mark .hy-mark { animation: hy-fade .8s ease-out forwards; }
+@keyframes hy-fade { to { opacity: 1; } }
+
+.halyard .hy-scroll {
+  position: absolute; left: 30px; top: 50%; z-index: 10; display: flex; align-items: center; gap: 10px;
+  transform: translateX(-50%) rotate(-90deg); mix-blend-mode: exclusion; color: #fff;
+}
+.halyard .hy-scroll-arrow { position: relative; overflow: hidden; display: flex; align-items: center; width: 30px; height: 24px; }
+.halyard .hy-scroll-arrow svg { width: 24px; height: 24px; transform: translateX(50px); opacity: 0; transition: transform 1s cubic-bezier(.25, .46, .45, .94), opacity 1s; }
+.halyard .hy-scroll-text { position: relative; overflow: hidden; width: 80px; height: 60px; display: flex; align-items: center; }
+.halyard .hy-scroll-text span {
+  position: absolute; font-family: var(--light); font-weight: 300; font-size: 34px; text-transform: uppercase; letter-spacing: .5px;
+  transform: translateX(80px); opacity: 0; transition: transform 1s cubic-bezier(.25, .46, .45, .94), opacity 1s;
+}
+.halyard .hy-hero.is-cta .hy-scroll-text span { transform: none; opacity: 1; }
+.halyard .hy-hero.is-list .hy-scroll-arrow svg { transform: none; opacity: 1; animation: hy-arrow 2s 1.1s infinite; }
+.halyard .hy-scroll:hover .hy-scroll-arrow svg { translate: -10px 0; }
+@keyframes hy-arrow { 0% { opacity: 0; transform: translateX(20px); } 50%, 75% { opacity: 1; transform: none; } 100% { opacity: 0; transform: translateX(-20px); } }
+
+.halyard .hy-watch {
+  position: absolute; top: 50%; left: 50%; z-index: 10; width: 173px; height: 173px; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center; background: var(--light-bg); color: #000; mix-blend-mode: exclusion;
+  font-family: var(--light); font-weight: 400; font-size: 44px; line-height: 1; text-transform: uppercase; text-align: center; letter-spacing: .5px;
+  transform: translate(-50%, -50%) scale(0); opacity: 0; transition: width .2s, height .2s;
+}
+.halyard .hy-hero.is-cta .hy-watch { animation: hy-cta .8s cubic-bezier(.31, .98, 1, 1.02) forwards; }
+.halyard .hy-watch:hover { width: 240px; height: 240px; }
+@keyframes hy-cta { to { opacity: 1; transform: translate(-50%, -50%) scale(1); } }
+
+.halyard .hy-releases { position: relative; z-index: 10; max-width: 100%; }
+.halyard .hy-releases ul { display: flex; flex-direction: column; gap: 1.3vh; }
+.halyard .hy-line { height: 48px; position: relative; overflow: hidden; }
+.halyard .hy-li {
+  display: inline-block; position: relative; transform: translateY(48px); mix-blend-mode: exclusion;
+  transition: transform .5s cubic-bezier(.25, .46, .45, .94);
+}
+.halyard .hy-hero.is-list .hy-li { transform: none; }
+.halyard .hy-hero.is-list .hy-line:nth-child(2) .hy-li { transition-delay: .1s; }
+.halyard .hy-hero.is-list .hy-line:nth-child(3) .hy-li { transition-delay: .2s; }
+.halyard .hy-hero.is-list .hy-line:nth-child(4) .hy-li { transition-delay: .3s; }
+.halyard .hy-li a {
+  font-size: clamp(20px, 2.1vw, 32px); color: #fff; display: inline-block; line-height: 1.4; border-bottom: 3px solid transparent; letter-spacing: .5px;
+}
+.halyard .hy-li a:hover { border-bottom-color: #fff; }
+.halyard .hy-hero.is-instant * { transition: none !important; animation-duration: 0s !important; animation-delay: 0s !important; }
+.halyard .hy-hero.is-instant .hy-frame { top: 50%; }
+
+/* sign-up dialog (opened by the mark) */
+.halyard .hy-dialog { margin: auto; min-width: 300px; min-height: 100px; padding: 50px 20px 20px; border: 0; background: #fff; color: #000; }
+.halyard .hy-dialog::backdrop { background: rgba(0, 0, 0, .55); }
+.halyard .hy-close { position: absolute; right: 20px; top: 10px; padding: 5px 0; transition: rotate .4s; }
+.halyard .hy-close:hover { rotate: 360deg; }
+.halyard .hy-form { display: flex; flex-direction: column; gap: 10px; min-width: 280px; font-size: 14px; }
+.halyard .hy-form input { border: 0; border-bottom: 1px solid #000; padding: 8px 0; font: inherit; outline: none; }
+.halyard .hy-form p { font-size: 12px; opacity: .7; }
+.halyard .hy-form button { align-self: flex-end; font-family: var(--light); font-weight: 300; font-size: 40px; line-height: 34px; text-transform: uppercase; border-bottom: 2px solid #000; }
+
+/* ---------- condensed bands ---------- */
+.halyard .hy-mq {
+  position: relative; height: 90px; overflow: hidden; display: flex; align-items: center;
+  border-top: 2px solid var(--main); border-bottom: 2px solid var(--main); background: #fff;
+}
+.halyard .hy-mq-band {
+  position: absolute; left: 0; width: 100%; z-index: 1; white-space: nowrap; background: #fff; color: var(--main);
+  font-family: var(--light); font-size: 46px; text-transform: uppercase; letter-spacing: 0;
+}
+.halyard .hy-mq-band.is-link:hover { filter: invert(1); }
+.halyard .hy-mq-content { width: 300%; display: flex; animation: hy-mq 30s linear infinite; pointer-events: none; }
+.halyard .hy-mq-list { display: flex; justify-content: space-around; width: 33.33%; }
+.halyard .hy-mq-list li { font-size: 58px; line-height: 87px; font-weight: 300; font-family: var(--light); }
+@keyframes hy-mq { from { transform: translateX(0); } to { transform: translateX(-66.6%); } }
+
+/* ---------- merch rail ---------- */
+.halyard .hy-rail { height: 600px; overflow: hidden; touch-action: pan-y; user-select: none; cursor: grab; }
+.halyard .hy-rail-track { display: flex; height: 100%; will-change: transform; }
+.halyard .hy-box {
+  flex-shrink: 0; width: 33.4vw; height: 100%; padding: 33px; border-left: 2px solid var(--main); background: #fff;
+  display: flex; flex-direction: column; justify-content: space-between; align-items: center;
+}
+.halyard .hy-price-row { display: flex; justify-content: space-between; align-items: center; width: 100%; min-height: 34px; }
+.halyard .hy-badge {
+  font-size: 12px; font-weight: 400; text-transform: uppercase; background: var(--hi); border-radius: 20px;
+  width: 100px; height: 34px; display: flex; align-items: center; justify-content: center;
+}
+.halyard .hy-price { font-size: 14px; }
+.halyard .hy-prod { height: 420px; width: 100%; max-width: 420px; overflow: hidden; }
+.halyard .hy-prod img { width: 100%; height: 100%; object-fit: cover; pointer-events: none; transition: transform .8s cubic-bezier(.2, .7, .2, 1); }
+.halyard .hy-prod.fit-contain img { object-fit: contain; }
+.halyard .hy-box:hover .hy-prod img { transform: scale(1.05) rotate(-1.5deg); }
+.halyard .hy-prod-title { display: flex; justify-content: space-between; align-items: center; width: 100%; }
+.halyard .hy-prod-title span { font-size: 14px; letter-spacing: 0; }
+.halyard .hy-diag { width: 21px; height: 21px; transition: transform .2s; }
+.halyard .hy-box:hover .hy-diag { transform: scale(1.2); }
+
+/* ---------- roster ---------- */
+.halyard .hy-roster { position: relative; height: 90vh; height: 90svh; min-height: 800px; width: 100%; overflow: hidden; background: gray; }
+.halyard .hy-roster-bg { position: absolute; inset: 0; background-size: cover; background-position: center; z-index: 0; }
+.halyard .hy-roster-bg::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(0, 0, 0, .35), rgba(0, 0, 0, 0) 55%); }
+.halyard .hy-roster-list {
+  position: relative; z-index: 1; left: 50px; height: 100%; max-width: 600px; overflow-y: scroll; direction: rtl; text-align: left;
+  border-right: 2px solid #fff; scrollbar-color: var(--hi) transparent; overscroll-behavior: contain;
+}
+.halyard .hy-roster-list ul { direction: ltr; display: flex; flex-direction: column; padding: 40vh 0 40vh 60px; }
+.halyard .hy-roster-list li { direction: ltr; }
+.halyard .hy-roster-list a {
+  display: inline-block; padding: 16px 0; font-size: clamp(25px, 2.6vw, 50px); font-weight: 700; line-height: 1.02; text-transform: uppercase;
+  color: #fff; letter-spacing: .5px; transition: color .2s;
+}
+.halyard .hy-legacy { font-size: clamp(25px, 2.6vw, 50px); font-weight: 700; color: var(--pink); text-transform: uppercase; padding: 16px 0; line-height: 1.02; }
+
+/* ---------- about timeline ---------- */
+.halyard .hy-about { position: relative; height: 90vh; height: 90svh; min-height: 800px; display: flex; overflow-x: hidden; overflow-y: hidden; }
+.halyard .hy-tl-start {
+  position: absolute; right: 0; top: 50%; transform: translateY(-50%); width: 120px; height: 230px;
+  z-index: 100; background: var(--hi); color: #000; border-radius: 200% 0 0 200% / 100% 0 0 100%;
+  display: flex; align-items: center; justify-content: flex-end; padding-right: 32px; transition: opacity 1.5s cubic-bezier(.25, .46, .45, .94);
+}
+.halyard .hy-tl-start svg { width: 44px; height: 44px; transform: rotate(180deg); }
+.halyard .hy-tl-start.is-gone { opacity: 0; pointer-events: none; }
+.halyard .hy-block {
+  flex: 0 0 100vw; min-width: 100vw; height: 100%; display: flex; flex-direction: row; align-items: center; padding: 0 18%; gap: 140px;
+  background-size: cover; background-position: top center; overflow: hidden; color: #fff;
+}
+.halyard .hy-block.is-reverse { flex-direction: row-reverse; }
+.halyard .hy-block.is-light { color: #000; }
+.halyard .hy-about-copy { display: flex; flex-direction: column; gap: 20px; flex: 1 1 0; min-width: 0; }
+.halyard .hy-about-media { flex: 0 0 auto; display: flex; flex-direction: column; gap: 20px; }
+.halyard .hy-about-media:empty { display: none; }
+.halyard .hy-about-media img { max-width: 300px; width: 300px; aspect-ratio: 4 / 5; object-fit: cover; }
+.halyard .hy-about-mark { width: 300px; height: auto; }
+.halyard .hy-block h2 { font-family: var(--bold); font-weight: 400; font-size: 8vw; line-height: .9; text-transform: uppercase; letter-spacing: 0; }
+.halyard .hy-block h3 { font-family: var(--serif); font-weight: 700; font-size: clamp(20px, 2.1vw, 40px); line-height: 1; text-transform: uppercase; letter-spacing: 1px; }
+.halyard .hy-block p { font-size: 20px; line-height: 30px; }
+.halyard .hy-block.is-first p { max-width: 380px; }
+.halyard .hy-block.is-first p .cs-c { color: rgba(255, 255, 255, .22); }
+.halyard .hy-block.is-first p .cs-c.on { color: #fcfdf8; }
+
+/* ---------- fund ---------- */
+.halyard .hy-fund { display: flex; height: 95vh; height: 95svh; background: var(--light-bg); font-size: 25px; line-height: 40px; }
+.halyard .hy-fund-img { flex: 0 0 50%; overflow: hidden; }
+.halyard .hy-fund-img img { width: 100%; height: 100%; object-fit: cover; }
+.halyard .hy-fund-copy { flex: 1 1 auto; padding: 100px 100px 0 60px; display: flex; flex-direction: column; gap: 40px; max-width: 640px; }
+.halyard .hy-fund p .cs-c { color: var(--main-10); }
+.halyard .hy-fund p .cs-c.on { color: var(--main); }
+
+/* ---------- new sound ---------- */
+.halyard .hy-sound { display: flex; flex-direction: column; justify-content: center; align-items: center; height: 80vh; height: 80svh; background: var(--green); overflow: hidden; }
+.halyard .hy-sound h2 {
+  font-family: var(--bold); font-weight: 400; font-size: 8vw; line-height: 1; text-transform: uppercase; text-align: center; max-width: 60%;
+  color: var(--main); letter-spacing: 1px;
+}
+.halyard .hy-sound h2 .cs-c { opacity: 0; transform: translateY(115px); transition: all .5s; }
+.halyard .hy-sound h2 .cs-c.on { opacity: 1; transform: none; }
+.halyard .hy-jobs {
+  display: flex; align-items: center; justify-content: center; width: 100%; padding: 20px 0; font-size: 14px; text-transform: uppercase;
+  border-top: 1px solid var(--main); border-bottom: 1px solid var(--main); background: var(--bg); transition: background-color .4s;
+}
+.halyard .hy-jobs:hover { background: var(--green); }
+
+/* ---------- footer ---------- */
+.halyard .hy-foot { background: var(--bg); padding: 80px 100px 30px; display: flex; flex-direction: column; }
+.halyard .hy-foot-row { display: flex; justify-content: space-between; }
+.halyard .hy-social { display: flex; flex-direction: column; gap: 20px; align-items: flex-start; margin-bottom: 30px; }
+.halyard .hy-social a {
+  font-size: 35px; line-height: 1; border-bottom: 3px solid var(--main); letter-spacing: 0;
+  transform: translateX(-150px); opacity: 0; transition: border-color .5s;
+}
+.halyard .hy-social a:hover { border-bottom-color: var(--green); }
+.halyard .hy-signup { display: flex; flex-direction: column; justify-content: space-between; align-items: flex-end; }
+.halyard .hy-foot-form { display: flex; align-items: flex-end; gap: 20px; }
+.halyard .hy-foot-form input { border: 0; border-bottom: 1px solid var(--main); font: inherit; font-size: 12px; padding: 8px 0; width: 200px; outline: none; background: transparent; }
+.halyard .hy-foot-form button { font-family: var(--light); font-weight: 300; font-size: 40px; line-height: 34px; text-transform: uppercase; border-bottom: 2px solid var(--main); }
+.halyard .hy-foot-mark { width: 150px; color: #000; }
+.halyard .hy-legal { text-align: center; padding-top: 50px; }
+.halyard .hy-legal p { font-size: 8px; text-transform: uppercase; letter-spacing: 0; }
+.halyard .hy-legal a { margin-left: 10px; border-bottom: 1px solid transparent; }
+.halyard .hy-legal a:hover { border-bottom-color: var(--main); }
+.halyard .hy-legal .hy-note { margin-top: 10px; text-transform: none; font-size: 10px; opacity: .6; }
+
+/* ---------- tablet and phone ---------- */
+@media (max-width: 62em) {
+  .halyard .hy-block { padding: 0 10%; gap: 60px; }
+}
+@media (max-width: 48em) {
+  .halyard .hy-hero { min-height: 0; padding-bottom: 30px; }
+  .halyard .hy-logo { width: 130px; }
+  .halyard .hy-mark { top: 130px; right: 30px; width: 120px; }
+  .halyard .hy-li a { font-size: 6vw; }
+  .halyard .hy-line { height: 38px; }
+  .halyard .hy-releases { width: 100%; padding: 0; }
+  .halyard .hy-releases ul { gap: 4px; }
+  .halyard .hy-mq-band { width: 260%; }
+  .halyard .hy-mq-list li { font-size: 15.3vw; }
+  .halyard .hy-rail { height: 500px; }
+  .halyard .hy-box { width: 90vw; padding: 24px; }
+  .halyard .hy-prod { height: 340px; }
+  .halyard .hy-roster { min-height: 600px; }
+  .halyard .hy-roster-list { left: 0; }
+  .halyard .hy-roster-list ul { padding-left: 40px; }
+  .halyard .hy-about { min-height: 700px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; }
+  .halyard .hy-about::-webkit-scrollbar { display: none; }
+  .halyard .hy-block { scroll-snap-align: start; flex-direction: column; padding: 0 5%; gap: 50px; justify-content: center; }
+  .halyard .hy-block.is-reverse { flex-direction: column-reverse; }
+  .halyard .hy-block h2 { font-size: 58px; }
+  .halyard .hy-block p { font-size: 17px; line-height: 26px; }
+  .halyard .hy-about-media img { width: 200px; max-width: 200px; }
+  .halyard .hy-about-mark { width: 200px; }
+  .halyard .hy-tl-start { width: 55px; height: 110px; padding-right: 12px; }
+  .halyard .hy-tl-start svg { width: 26px; height: 26px; }
+  .halyard .hy-fund { flex-direction: column; height: auto; font-size: 20px; line-height: 32px; }
+  .halyard .hy-fund-img { flex-basis: auto; height: 60vh; }
+  .halyard .hy-fund-copy { padding: 50px 20px 60px; }
+  .halyard .hy-sound { height: 60vh; }
+  .halyard .hy-sound h2 { font-size: 48px; max-width: 94%; line-height: 49px; }
+  .halyard .hy-foot { padding: 80px 20px 30px; }
+  .halyard .hy-foot-row { flex-direction: column; gap: 40px; }
+  .halyard .hy-signup { align-items: center; gap: 30px; }
+  .halyard .hy-foot-mark { width: 120px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .halyard .hy-mq-content, .halyard .hy-frame img { animation: none; }
+  .halyard .hy-social a { transform: none; opacity: 1; }
+  .halyard .hy-sound h2 .cs-c { transition: none; }
+}

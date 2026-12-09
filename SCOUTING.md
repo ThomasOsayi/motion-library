@@ -12,7 +12,7 @@ jeton.com (kova), flowfest.co.uk (brightside), oflyn.fr (umbra), bertani.net (vo
 siena.film (arden), santionispirits.com (vellara), floema.com (lindgren), getty.edu/tracingart (halvorsen),
 shopify.com/editions/winter2026 (relay), cartier-waw-0225.dev.60fps.fr (orrery), landonorris.com (castell), scoutmotors.com (ridgeback), ponpon-mania.com (moko),
 mindmarket.com (thinkwell), why.zero.university (nullpoint), animejs.com (kinetica), phamilypharma.com (apotheka),
-osmo.supply (toolshed), lamalama.com (bonebox), kelvinzero.com (frostline), ottografie.nl (ellingsen), aebeleinteriors.com (ostra), ohlesfleurs.com (wildstem), bernicebakery.com (dulcie), oharchitecture.com.au (kerrow), theicecreamfarm.co.uk (merrydown), ombiastudio.com (oriel).
+osmo.supply (toolshed), lamalama.com (bonebox), kelvinzero.com (frostline), ottografie.nl (ellingsen), aebeleinteriors.com (ostra), ohlesfleurs.com (wildstem), bernicebakery.com (dulcie), oharchitecture.com.au (kerrow), theicecreamfarm.co.uk (merrydown), ombiastudio.com (oriel), rcarecords.com (halyard).
 
 ## 2026-12-03
 
@@ -394,4 +394,4 @@ Claimed up front so parallel runs skip them.
 |---|---|---|---|---|---|---|---|
 | ombiastudio.com | Awwwards Site of the Day | 4 | 4 | 5 | 5 | added (oriel) | Hand-built sculptural ceramics studio: one-screen grid with giant vertical wordmark columns framing a single figure, figure index strip. Fills the maker / artist studio gap. |
 | arraisballet.com | Awwwards honoree | 4 | 4 | 4 | 5 | queued (claimed, building) | Ballet and Pilates school: full-bleed dance hero, serif display, programs grid with line drawings, faculty, season popup. Fills the dance school / kids classes gap. |
-| rcarecords.com | Awwwards Site of the Day | 4 | 3 | 5 | 4 | queued (claimed, building) | Record label: outline wordmark over black, repeating condensed section-title marquees, merch rail, artist name list with hover photo, loud green join band. Fills the music / label / venue gap. |
+| rcarecords.com | Awwwards Site of the Day | 4 | 3 | 5 | 4 | added (halyard) | Record label: disc-to-film hero intro, outline wordmark, repeating condensed section bands, draggable merch rail, artist roster whose centred name swaps the backdrop, click-to-start decade timeline, loud green join band. Fills the music / label / venue gap; the roster and timeline suit venues, festivals, agencies and any brand with a history. |
