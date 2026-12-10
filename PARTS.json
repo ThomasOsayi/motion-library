@@ -1,6 +1,6 @@
 {
  "generated": "2026-12-10",
- "count": 396,
+ "count": 402,
  "parts": [
   {
    "id": "arc-footer",
@@ -2875,6 +2875,36 @@
    "lines": 49
   },
   {
+   "id": "ui-jump-game",
+   "kind": "module",
+   "role": "chrome",
+   "group": "Navigation and chrome",
+   "desc": "Footer runner: a character walks on the spot over a scrolling line landscape and clouds, Space / click / tap jumps with real gravity, floating good items score (happy pose, rainbow \"YUM!\"), ground hazards end the run (sad pose, \"OOPS!!!\"); pauses off screen, idle until started",
+   "summary": "Needs gsap (ticker only). A tiny footer runner: a character walks on the spot while the ground and props scroll past; Space, a click or a tap makes it jump (real gravity, one jump at a time). Items ride in from the right: \"good\" ones float at jump height and score when caught, \"bad\" ones sit on the ground and end the run when hit.",
+   "usage": "Pattern: jump-game (see PATTERNS.md). Needs gsap (ticker only).\nA tiny footer runner: a character walks on the spot while the ground and props scroll past; Space,\na click or a tap makes it jump (real gravity, one jump at a time). Items ride in from the right: \"good\"\nones float at jump height and score when caught, \"bad\" ones sit on the ground and end the run when hit.\nThe stage gets `is-walk`, `is-jump`, `is-happy`, `is-sad` classes to swap poses, and `onEvent` lets the\npage flash a word. Pauses when off screen; nothing runs until `start()`.\nconst g = jumpGame(stage, { hero, make: (kind) => el",
+   "cost": "light",
+   "costNote": "light",
+   "mobile": "tap to jump, slower world",
+   "file": "lib/patterns/jump-game.ts",
+   "demos": [
+    "zumi"
+   ],
+   "usedBy": [
+    "zumi"
+   ],
+   "exports": [
+    "jumpGame"
+   ],
+   "industries": [
+    "local"
+   ],
+   "moods": [
+    "playful",
+    "bold"
+   ],
+   "lines": 104
+  },
+  {
    "id": "ui-loader-dots",
    "kind": "embedded",
    "role": "chrome",
@@ -2925,6 +2955,33 @@
    ],
    "moods": [],
    "lines": 0
+  },
+  {
+   "id": "ui-morph-pill",
+   "kind": "module",
+   "role": "chrome",
+   "group": "Navigation and chrome",
+   "desc": "Flavour or option pill where only the current label shows; switching grows the new pill out of the old one's width and colour (.5s power4.inOut) and fades the label in at .2s; pressable style with a dark copy .15em below that the face drops onto on hover",
+   "summary": "Needs gsap. A row of pill labels where only the current one shows. Switching hides the old pill and grows the new one out of the old pill's width and colour (.5s power4.inOut), fading the new label in at .2s, so the pill looks like one object that stretches and repaints. Pair it with a \"pressable\" pill: a dark copy",
+   "usage": "Pattern: morph-pill (see PATTERNS.md). Needs gsap.\nA row of pill labels where only the current one shows. Switching hides the old pill and grows the new\none out of the old pill's width and colour (.5s power4.inOut), fading the new label in at .2s, so the\npill looks like one object that stretches and repaints. Pair it with a \"pressable\" pill: a dark copy\noffset .15em below and the face dropping onto it on hover.\nMarkup: <div class=\"pills\"><span class=\"pill\"><span class=\"face\"><span class=\"ghost\">Name</span><span class=\"label\">Name</span></span></span>...</div>\nCSS: .pill:not(.is-on){display:non",
+   "cost": "light",
+   "costNote": "light",
+   "mobile": "same",
+   "file": "lib/patterns/morph-pill.ts",
+   "demos": [
+    "zumi"
+   ],
+   "usedBy": [
+    "zumi"
+   ],
+   "exports": [
+    "morphPill"
+   ],
+   "industries": [
+    "commerce"
+   ],
+   "moods": [],
+   "lines": 37
   },
   {
    "id": "ui-motion-toggle",
@@ -5330,6 +5387,35 @@
    ],
    "moods": [],
    "lines": 75
+  },
+  {
+   "id": "scroll-card-wheel",
+   "kind": "module",
+   "role": "section",
+   "group": "Scroll sections",
+   "desc": "Pinned section whose slots sit on a 450vw circle at set angles (title, cards, closing line); scrolling 3 viewport widths turns the circle so each slot swings over the top like a ferris wheel seen from very close (power1.inOut); phones stack the slots with a scrubbed drift and random tilt",
+   "summary": "Needs gsap + ScrollTrigger. A pinned section whose content sits on the rim of a huge circle (450vw wide, centred 225vw below the section top). Each item is a viewport-sized slot rotated to its own angle; scrolling turns the circle so the slots swing up over the top one after another, like cards on a ferris wheel seen from very close.",
+   "usage": "Pattern: card-wheel (see PATTERNS.md). Needs gsap + ScrollTrigger.\nA pinned section whose content sits on the rim of a huge circle (450vw wide, centred 225vw below the\nsection top). Each item is a viewport-sized slot rotated to its own angle; scrolling turns the circle\nso the slots swing up over the top one after another, like cards on a ferris wheel seen from very close.\nZumi: title at 0, four benefit cards at 25 / 50 / 75 / 100 degrees and the \"only the best\" line at 130,\npinned for 3 viewport widths, power1.inOut.\nCSS: .wheel{position:absolute;width:450vw;height:450vw;left:calc(50% - 225vw)",
+   "cost": "light",
+   "costNote": "light",
+   "mobile": "stacked cards",
+   "file": "lib/patterns/card-wheel.ts",
+   "demos": [
+    "zumi"
+   ],
+   "usedBy": [
+    "zumi"
+   ],
+   "exports": [
+    "cardWheel"
+   ],
+   "industries": [
+    "commerce"
+   ],
+   "moods": [
+    "bold"
+   ],
+   "lines": 43
   },
   {
    "id": "scroll-chapter-step",
@@ -7792,8 +7878,8 @@
    "kind": "embedded",
    "role": "signature",
    "group": "Backgrounds and heroes",
-   "desc": "Three.js drinks can whose label is painted on a canvas texture, driven by one scrubbed proxy through several sections and re-labelled per flavour",
-   "summary": "Three.js drinks can whose label is painted on a canvas texture, driven by one scrubbed proxy through several sections and re-labelled per flavour",
+   "desc": "Three.js drinks can whose label is painted on a canvas texture, driven by one scrubbed proxy through several sections and re-labelled per flavour (mesh now shared: extended by hero-flavor-can)",
+   "summary": "Three.js drinks can whose label is painted on a canvas texture, driven by one scrubbed proxy through several sections and re-labelled per flavour (mesh now shared: extended by hero-flavor-can)",
    "usage": "",
    "cost": "heavy",
    "costNote": "heavy (one WebGL scene)",
@@ -8513,6 +8599,40 @@
    "lines": 295
   },
   {
+   "id": "hero-flavor-can",
+   "kind": "module",
+   "role": "signature",
+   "group": "Backgrounds and heroes",
+   "desc": "Procedural three.js drinks can (buildCan) with a code-painted label per flavour and RoomEnvironment metal; pointer lean (.6s power3 quickTo), flavour swap that winds up .6 turn, swaps the label and lands on a full turn with a loose elastic while sliding sideways; outer group free for scroll poses (Zumi tumbles it from hero to the top of a pinned section, then turns it once and pops the ring pull)",
+   "summary": "Needs three. Extends code-can (tuned). A drinks can built from primitives (open cylinder body wearing a canvas label, metal neck, lid, ring pull and base), so the packaging is all code. `buildCan()` is the bare mesh (Tuned uses it); `makeFlavorCan()` adds the scene, a RoomEnvironment for the metal, a pointer-follow group and the",
+   "usage": "Pattern: flavor-can (see PATTERNS.md). Needs three. Extends code-can (tuned).\nA drinks can built from primitives (open cylinder body wearing a canvas label, metal neck, lid, ring\npull and base), so the packaging is all code. `buildCan()` is the bare mesh (Tuned uses it);\n`makeFlavorCan()` adds the scene, a RoomEnvironment for the metal, a pointer-follow group and the\nflavour swap from Zumi: the can winds up .6 turn (.3s power2.in), swaps its label, then lands on a full\nturn with a soft elastic (1.3s elastic.out(.34,.26)) while sliding sideways and back (.5s yoyo).\nconst c = makeFlavorCan(canva",
+   "cost": "heavy",
+   "costNote": "heavy (one WebGL scene, DPR 2 / 1.5 phones)",
+   "mobile": "smaller canvas, no pointer",
+   "file": "lib/patterns/flavor-can.ts",
+   "demos": [
+    "zumi",
+    "tuned"
+   ],
+   "usedBy": [
+    "tuned",
+    "zumi"
+   ],
+   "exports": [
+    "buildCan",
+    "makeFlavorCan"
+   ],
+   "industries": [
+    "food",
+    "commerce"
+   ],
+   "moods": [
+    "playful",
+    "technical"
+   ],
+   "lines": 126
+  },
+  {
    "id": "hero-frame-converge",
    "kind": "embedded",
    "role": "signature",
@@ -9121,6 +9241,37 @@
     "playful"
    ],
    "lines": 63
+  },
+  {
+   "id": "hero-sticker-wheel",
+   "kind": "module",
+   "role": "signature",
+   "group": "Backgrounds and heroes",
+   "desc": "Flat illustration scenes on the rim of a 450vw circle (640vw on phones), one viewport-sized step every 45deg; changing flavour turns the wheel one step (15deg power2.in, then elastic.out(.34,.26) 1.2s) so the old scene swings out and the new one swings in, while the background colour fades (.3s after .3s); idle loops run only on the step on screen; scroll pushes the left and right halves up and out",
+   "summary": "Needs gsap. A giant circle (450vw on desktop, 640vw on phones) that carries one viewport-sized \"step\" of illustrations every 45 degrees around its rim; only the step at the top is on screen. Changing flavour turns the whole wheel one step: it eases 15 degrees toward the next step (.4s power2.in) and then lands on",
+   "usage": "Pattern: sticker-wheel (see PATTERNS.md). Needs gsap.\nA giant circle (450vw on desktop, 640vw on phones) that carries one viewport-sized \"step\" of\nillustrations every 45 degrees around its rim; only the step at the top is on screen. Changing flavour\nturns the whole wheel one step: it eases 15 degrees toward the next step (.4s power2.in) and then lands on\nit with a loose elastic (1.2s elastic.out(.34,.26)), so the old scene swings out to one side while the new\none swings in from the other. The step on screen gets `is-on` (use it to run idle loops only there).\nMarkup: <div class=\"wheel\"><div cla",
+   "cost": "light",
+   "costNote": "light (SVG transforms)",
+   "mobile": "same, scene scaled to width",
+   "file": "lib/patterns/sticker-wheel.ts",
+   "demos": [
+    "zumi"
+   ],
+   "usedBy": [
+    "zumi"
+   ],
+   "exports": [
+    "stickerWheel"
+   ],
+   "industries": [
+    "food",
+    "commerce"
+   ],
+   "moods": [
+    "playful",
+    "bold"
+   ],
+   "lines": 48
   },
   {
    "id": "hero-stylized-hand",
@@ -10526,6 +10677,37 @@
    "industries": [],
    "moods": [],
    "lines": 0
+  },
+  {
+   "id": "text-rainbow-letters",
+   "kind": "module",
+   "role": "type",
+   "group": "Text",
+   "desc": "Letters pop from scale .8 with elastic.out(2,.5) (.6s, .07s stagger) and flash through a palette every 70ms before settling on the ink; works on HTML spans and SVG tspans (curved textPath titles), on load, on scroll or on demand",
+   "summary": "Needs gsap (+ ScrollTrigger for `scroll`). Each letter pops from scale .8 with a springy elastic.out(2,.5) (.6s, .07s stagger) and, as it pops, flashes through a palette every 70ms before settling on the ink colour, so a word \"lights up\" left to right like a sign. Works on HTML spans and on SVG <tspan>s (uses fill for SVG, color for HTML).",
+   "usage": "Pattern: rainbow-letters (see PATTERNS.md). Needs gsap (+ ScrollTrigger for `scroll`).\nEach letter pops from scale .8 with a springy elastic.out(2,.5) (.6s, .07s stagger) and, as it pops,\nflashes through a palette every 70ms before settling on the ink colour, so a word \"lights up\" left to\nright like a sign. Works on HTML spans and on SVG <tspan>s (uses fill for SVG, color for HTML).\nconst r = rainbowLetters(el, { colors: [\"#f15b40\", \"#88c1f8\", ...], ink: \"#0e0e0e\", scroll: { start: \"top 70%\" } });\nr.play(); r.destroy();\n`split(el)` wraps the text of an element in <span class=\"rl\"> letters (kee",
+   "cost": "light",
+   "costNote": "light",
+   "mobile": "same",
+   "file": "lib/patterns/rainbow-letters.ts",
+   "demos": [
+    "zumi"
+   ],
+   "usedBy": [
+    "zumi"
+   ],
+   "exports": [
+    "split",
+    "rainbowLetters"
+   ],
+   "industries": [
+    "food",
+    "local"
+   ],
+   "moods": [
+    "playful"
+   ],
+   "lines": 67
   },
   {
    "id": "text-role-rotator",

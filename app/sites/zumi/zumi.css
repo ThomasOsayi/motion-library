@@ -1,0 +1,438 @@
+/* Zumi Mate: design replica of manayerbamate.com. Everything is scoped under .zumi */
+.zumi {
+  --ink: #0e0e0e;
+  --cream: #fef7e6;
+  --navy: #2b3d73;
+  --orange: #f15b40;
+  --red: #e72f63;
+  --pink: #f6b1cf;
+  --blue: #88c1f8;
+  --yellow: #ffd372;
+  --green: #acd084;
+  --gutter: clamp(20px, 2.7vw, 52px);
+  --sans: var(--zm-sans-f), "Helvetica Neue", Arial, sans-serif;
+  --logo: var(--zm-logo-f), "Arial Black", sans-serif;
+  --btn: clamp(20px, 1.32vw, 25px);
+  --pill: clamp(18px, 1.72vw, 33px);
+  --banner: 26px;
+  position: relative;
+  min-height: 100vh;
+  background: var(--cream);
+  color: var(--ink);
+  font-family: var(--sans);
+  font-weight: 400;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: clip;
+}
+.zumi *, .zumi *::before, .zumi *::after { box-sizing: border-box; }
+.zumi a { color: inherit; text-decoration: none; }
+.zumi button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; }
+.zumi img { display: block; max-width: 100%; }
+.zumi ul { list-style: none; margin: 0; padding: 0; }
+.zumi h2, .zumi h3, .zumi p { margin: 0; }
+.zumi .zm-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+
+/* ---------- buttons ---------- */
+@keyframes zmBounce { 0%, 100% { transform: translateZ(0) scale(1); } 40% { transform: translateZ(0) scale(1.05); } 80% { transform: translateZ(0) scale(0.96); } }
+@keyframes zmBounce2 { 0%, 100% { transform: translateZ(0) scale(1); } 40% { transform: translateZ(0) scale(1.03); } 80% { transform: translateZ(0) scale(0.97); } }
+.zumi .zm-btn, .zumi .zm-round, .zumi .zm-arrow { display: inline-flex; flex: none; }
+.zumi .zm-el {
+  display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+  width: 100%; height: 100%; background: #fff; border-radius: inherit;
+  animation-duration: 0.3s; animation-timing-function: ease;
+}
+.zumi .zm-btn:hover .zm-el, .zumi .zm-round:hover .zm-el, .zumi .zm-arrow:hover .zm-el { animation-name: zmBounce; }
+.zumi .zm-btn { height: calc(var(--btn) * 2.54); border-radius: 2em; font-size: var(--btn); line-height: 1; }
+.zumi .zm-btn .zm-el { padding: 0 1em; white-space: nowrap; }
+.zumi .zm-btn-dark .zm-el { background: var(--ink); color: #fff; }
+.zumi .zm-chev { width: 12px; height: 8px; }
+.zumi .zm-round { width: clamp(50px, 3.3vw, 63px); height: clamp(50px, 3.3vw, 63px); border-radius: 100%; font-size: var(--btn); }
+.zumi .zm-round svg { width: 46%; height: 46%; }
+.zumi .zm-arrow { width: clamp(55px, 4.92vw, 94px); height: clamp(55px, 4.92vw, 94px); border-radius: 100%; }
+.zumi .zm-arrow svg { width: 38%; height: 38%; }
+.zumi .zm-flip svg { transform: scaleX(-1); }
+
+/* pressable pill: a dark copy sits .15em below, the face drops onto it on hover */
+.zumi .zm-press, .zumi .zm-pill { position: relative; display: inline-block; font-size: var(--pill); line-height: 2.8; white-space: nowrap; z-index: 0; }
+.zumi .zm-press > span, .zumi .zm-pill-face {
+  position: relative; display: block; padding: 0 1.3em; border-radius: 2em;
+  background: var(--p); border: 1px solid var(--e); color: #fff; transition: transform 0.1s;
+}
+.zumi .zm-press::after, .zumi .zm-pill::after {
+  content: ""; position: absolute; inset: 0; border-radius: 2em; background: var(--e); transform: translateY(0.15em); z-index: -1;
+}
+.zumi .zm-press:hover > span, .zumi .zm-pill:hover .zm-pill-face { transform: translateY(0.15em); }
+.zumi .zm-press[style*="#ffd372"] > span { color: var(--ink); }
+.zumi .zm-press-round { width: clamp(55px, 3.96vw, 76px); height: clamp(55px, 3.96vw, 76px); line-height: 0; }
+.zumi .zm-press-round::after { border-radius: 100%; }
+.zumi .zm-press-round > span { width: 100%; height: 100%; padding: 0; border-radius: 100%; display: flex; align-items: center; justify-content: center; color: var(--ink); }
+.zumi .zm-press-round svg { width: 44%; height: 44%; }
+.zumi .zm-press-round[style*="#f15b40"] > span { color: #fff; }
+
+/* ---------- loader ---------- */
+.zumi .zm-loader { position: fixed; inset: 0; z-index: 40; background: var(--cream); display: flex; align-items: center; justify-content: center; overflow: hidden; cursor: pointer; }
+.zumi .zm-loader.is-gone { pointer-events: none; }
+.zumi .zm-loader-txt { position: relative; text-align: center; font-weight: 300; text-transform: uppercase; font-size: clamp(64px, 13vw, 260px); line-height: 0.86; }
+.zumi .zm-loader-line { position: relative; z-index: 1; }
+.zumi .zm-loader-line .rl { display: inline-block; color: var(--cream); }
+.zumi .zm-loader-side { position: absolute; left: -9%; right: -9%; top: 34%; display: flex; justify-content: space-between; font-size: clamp(13px, 1.1vw, 20px); line-height: 1; font-weight: 400; }
+.zumi .zm-loader-side span { opacity: 0; visibility: hidden; transform: translateY(60px); }
+.zumi .zm-loader-stars { position: absolute; inset: 0; }
+.zumi .zm-loader-stars svg { position: absolute; left: 0; top: 0; width: 24px; height: 24px; opacity: 0; }
+.zumi .zm-blobs { position: absolute; inset: 0; z-index: 2; pointer-events: none; }
+.zumi .zm-blob { position: absolute; width: 130vmax; height: 130vmax; margin: -65vmax 0 0 -65vmax; border-radius: 100%; background: var(--zm-bg); transform: scale(0); }
+
+/* ---------- overlay, banner, header ---------- */
+.zumi .zm-overlay { position: fixed; inset: 0; z-index: 5; opacity: 0; visibility: hidden; pointer-events: none; transition: background 0.4s; }
+.zumi .zm-overlay[data-c="yellow"] { background: var(--yellow); }
+.zumi .zm-overlay[data-c="blue"] { background: var(--blue); }
+.zumi .zm-bandeau {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 12; display: block; width: 100%;
+  background: var(--navy); color: #fff; text-transform: uppercase; text-align: center;
+  font-size: clamp(12px, 1.05vw, 18px); line-height: 1; padding: 0.5em var(--gutter) 0.4em;
+}
+.zumi .zm-bandeau i { position: absolute; right: var(--gutter); top: 50%; transform: translateY(-50%); width: clamp(12px, 1.05vw, 18px); height: clamp(12px, 1.05vw, 18px); display: flex; }
+.zumi .zm-bandeau i svg { width: 100%; height: 100%; }
+.zumi .zm-head {
+  position: fixed; left: 0; right: 0; top: 0; z-index: 10; display: flex; justify-content: space-between; align-items: flex-start;
+  padding: 30px var(--gutter) 0; pointer-events: none;
+}
+.zumi .zm-head.has-banner { top: var(--banner); }
+.zumi .zm-head > * { pointer-events: auto; }
+.zumi .zm-brand { display: block; margin-top: 4px; }
+.zumi .zm-logo { display: block; font-family: var(--logo); font-size: clamp(42px, 3.95vw, 76px); line-height: 0.8; letter-spacing: -0.02em; color: #fff; transition: color 0.2s ease-in-out 0.2s; padding-bottom: 0.08em; }
+.zumi .zm-head.is-dark .zm-logo, .zumi.panel-on .zm-logo, .zumi.mmenu-on .zm-logo { color: var(--ink); }
+.zumi .zm-nav { display: flex; align-items: center; gap: 10px; }
+.zumi .zm-burger { display: none; }
+.zumi .zm-burger .zm-el { flex-direction: column; gap: 7px; transition: background 0.3s; }
+.zumi .zm-burger i { display: block; width: 46%; height: 1.6px; background: var(--ink); transition: transform 0.4s cubic-bezier(.65, 0, .35, 1), background 0.3s; }
+.zumi .zm-burger.is-open .zm-el { background: var(--ink); }
+.zumi .zm-burger.is-open i { background: #fff; }
+.zumi .zm-burger.is-open i:first-child { transform: translateY(4.3px) rotate(45deg); }
+.zumi .zm-burger.is-open i:last-child { transform: translateY(-4.3px) rotate(-45deg); }
+.zumi.panel-on .zm-nav .zm-el, .zumi.mmenu-on .zm-nav .zm-round:not(.zm-burger) .zm-el { background: #f1f1f1; }
+
+/* desktop sub menus */
+.zumi .zm-submenu {
+  position: fixed; top: 5px; left: 5px; width: calc(100vw - 10px); z-index: 9; border-radius: 25px; overflow: hidden;
+  padding: calc(5px + clamp(95px, 6.6vw, 110px) + var(--banner)) calc(var(--gutter) - 5px) var(--gutter);
+  visibility: hidden; opacity: 0;
+}
+.zumi .zm-submenu-bg { position: absolute; inset: 0; background: #fff; transform: scaleY(0); transform-origin: 0 0; z-index: -1; }
+.zumi .zm-items-wrap { display: none; }
+.zumi .zm-items-wrap.is-on { display: block; }
+.zumi .zm-items { display: flex; gap: var(--gutter); }
+.zumi .zm-items li { width: calc((100% - 4 * var(--gutter)) / 5); visibility: hidden; opacity: 0; }
+.zumi .zm-items-4 li { width: calc((100% - 3 * var(--gutter)) / 4); }
+.zumi .zm-tile-link { display: block; }
+.zumi .zm-tile-link:hover .zm-tile, .zumi .zm-tile-link:hover .zm-tile-t { animation: zmBounce2 0.3s ease; }
+.zumi .zm-tile { position: relative; display: flex; align-items: center; justify-content: center; width: 100%; aspect-ratio: 1.2; outline: 1px solid var(--ink); margin: 0 0 10px; overflow: hidden; }
+.zumi .zm-tile img { height: 86%; width: auto; object-fit: contain; }
+.zumi .zm-tile svg { width: 70%; height: 80%; }
+.zumi .zm-tile-t { display: block; font-size: clamp(16px, 1.32vw, 25px); }
+.zumi .zm-mix { display: flex; align-items: flex-end; justify-content: center; height: 86%; }
+.zumi .zm-mix img { height: 100%; width: auto; margin: 0 -9%; }
+.zumi .zm-items-cta { display: flex; justify-content: center; margin-top: var(--gutter); }
+
+/* phone menu */
+.zumi .zm-mmenu { display: none; }
+
+/* ---------- hero ---------- */
+.zumi .zm-hero { position: relative; background: var(--zm-bg); transition: background-color 0.3s 0.3s; overflow: hidden; }
+.zumi .zm-hero-part1 { position: relative; height: 400vh; }
+.zumi .zm-wheel {
+  position: fixed; top: 0; left: calc(50% - 225vw); width: 450vw; height: 450vw; border-radius: 100%;
+  transform: rotate(-135deg); z-index: 1; pointer-events: none;
+}
+.zumi .zm-step { position: absolute; inset: 0; transform: rotate(calc(var(--i) * 45deg)); display: flex; justify-content: center; }
+.zumi .zm-step-child { position: relative; width: 100vw; height: 100vh; flex: none; display: flex; }
+.zumi .zm-half { position: relative; width: 50%; height: 100%; }
+.zumi .zm-intro { position: absolute; inset: 0; display: flex; align-items: center; }
+.zumi .zm-intro svg { display: block; width: 100%; height: auto; overflow: visible; }
+.zumi .zm-step:nth-child(4) .zm-intro-l { transform: translate(-100%) rotate(-40deg); transform-origin: 0 100%; }
+.zumi .zm-step:nth-child(4) .zm-intro-r { transform: translate(100%) rotate(40deg); transform-origin: 100% 100%; }
+
+/* idle loops only on the step that is on screen */
+@keyframes zmSw { from { transform: rotate(-4deg); } to { transform: rotate(5deg); } }
+@keyframes zmBob { from { transform: translateY(-6px) rotate(-1.5deg); } to { transform: translateY(7px) rotate(1.5deg); } }
+@keyframes zmSpin { to { transform: rotate(360deg); } }
+@keyframes zmPulse { 0%, 100% { transform: scale(1) rotate(0); } 50% { transform: scale(1.07) rotate(8deg); } }
+@keyframes zmTw { 0%, 100% { transform: scale(1); opacity: 1; } 50% { transform: scale(0.5); opacity: 0.6; } }
+@keyframes zmDrift { from { transform: translateX(-10px); } to { transform: translateX(12px); } }
+@keyframes zmWave { from { transform: rotate(-8deg); } to { transform: rotate(10deg); } }
+@keyframes zmBlink { 0%, 92%, 100% { transform: scaleY(1); } 96% { transform: scaleY(0.1); } }
+.zumi .zm-step svg [class^="zm-"] { transform-box: fill-box; transform-origin: 50% 50%; }
+.zumi .zm-step .zm-sw { transform-origin: 50% 100%; }
+.zumi .zm-step .zm-wave { transform-origin: 0% 100%; }
+.zumi .zm-step.is-on .zm-sw { animation: zmSw 2.4s ease-in-out infinite alternate; }
+.zumi .zm-step.is-on .zm-bob { animation: zmBob 1.9s ease-in-out infinite alternate; }
+.zumi .zm-step.is-on .zm-spin { animation: zmSpin 26s linear infinite; }
+.zumi .zm-step.is-on .zm-pulse { animation: zmPulse 2.8s ease-in-out infinite; }
+.zumi .zm-step.is-on .zm-tw { animation: zmTw 1.6s ease-in-out infinite; }
+.zumi .zm-step.is-on .zm-drift { animation: zmDrift 3s ease-in-out infinite alternate; }
+.zumi .zm-step.is-on .zm-drift-2 { animation-duration: 4.2s; animation-direction: alternate-reverse; }
+.zumi .zm-step.is-on .zm-wave { animation: zmWave 0.7s ease-in-out infinite alternate; }
+.zumi .zm-step.is-on .zm-blink { animation: zmBlink 3.4s infinite; }
+
+.zumi .zm-canvas {
+  --e: 650px;
+  position: fixed; bottom: 0; left: 50%; width: var(--e); margin-left: calc(var(--e) / -2); height: 100%;
+  z-index: 3; pointer-events: none; display: flex; align-items: center;
+}
+.zumi .zm-canvas canvas { display: block; width: var(--e); height: var(--e); }
+.zumi.no-gl .zm-canvas { display: none; }
+.zumi.hero-off .zm-wheel, .zumi.hero-off .zm-canvas, .zumi.hero-off .zm-switch { display: none; }
+
+.zumi .zm-switch {
+  position: fixed; bottom: 0; left: 50%; transform: translateX(-50%); z-index: 3;
+  width: 45.94vw; padding: 0 0 30px; display: flex; justify-content: space-between; align-items: flex-end;
+}
+.zumi .zm-pills { display: flex; }
+.zumi .zm-pill:not(.is-on) { display: none; }
+.zumi .zm-pill-face { overflow: hidden; }
+.zumi .zm-ghost { visibility: hidden; }
+.zumi .zm-pill-label { position: absolute; left: 50%; top: 0; transform: translateX(-50%); }
+
+/* ---------- cream wheel section ---------- */
+.zumi .zm-marge { position: relative; z-index: 2; margin-top: -100vh; }
+.zumi .zm-cercle { position: relative; height: 100vh; background: var(--cream); }
+.zumi .zm-arc { position: absolute; left: 0; bottom: calc(100% - 1px); width: 100%; height: 6.13vw; transform: scaleY(0); transform-origin: 50% 100%; }
+.zumi .zm-cwheel { position: absolute; top: 0; left: calc(50% - 225vw); width: 450vw; height: 450vw; border-radius: 100%; }
+.zumi .zm-slot { position: absolute; inset: 0; display: flex; justify-content: center; }
+.zumi .zm-face { width: 100vw; height: 100vh; flex: none; display: flex; align-items: center; justify-content: center; position: relative; }
+.zumi .zm-face-text { text-align: center; }
+.zumi .zm-face-text h2 { font-weight: 300; font-size: clamp(34px, 5.62vw, 108px); line-height: 0.98; text-transform: uppercase; }
+.zumi .zm-face-text p { font-size: clamp(16px, 1.72vw, 33px); margin-top: 1.9em; }
+.zumi .zm-card { width: clamp(336px, 29.3vw, 562px); text-align: center; }
+.zumi .zm-card-top {
+  background: var(--zm-deep); color: #fff; text-transform: uppercase; font-weight: 300;
+  font-size: clamp(20px, 1.98vw, 38px); line-height: 2.8; border-radius: 0.75em; transition: background-color 0.3s;
+}
+.zumi .zm-card-body { position: relative; background: #fff; aspect-ratio: 0.95; border-radius: 0.9em; font-size: clamp(20px, 1.98vw, 38px); }
+.zumi .zm-card-body p { width: 75%; margin: 0 auto; padding: 24px 0 0; font-size: clamp(15px, 1.31vw, 25px); line-height: 1.25; }
+.zumi .zm-card-body svg { position: absolute; left: 50%; top: 58%; width: 12vw; height: 12vw; transform: translate(-50%, -50%); overflow: visible; }
+.zumi .zm-card-body svg * { transition: stroke 0.3s, fill 0.3s; }
+@keyframes zmIcSpin { to { transform: rotate(360deg); } }
+@keyframes zmIcWave { from { transform: translateY(-6px); } to { transform: translateY(6px); } }
+.zumi .zm-ic-spin { transform-box: fill-box; transform-origin: 50% 50%; animation: zmIcSpin 9s linear infinite; }
+.zumi .zm-ic-wave, .zumi .zm-ic-sway { animation: zmIcWave 1.4s ease-in-out infinite alternate; }
+.zumi .zm-face-best { flex-direction: column; }
+.zumi .zm-best-svg { width: 95vw; height: auto; overflow: visible; }
+.zumi .zm-best-svg text, .zumi .zm-sub-svg text { font-family: var(--sans); font-weight: 300; text-transform: uppercase; fill: var(--ink); }
+.zumi .zm-best-svg text { font-size: 112px; }
+.zumi .zm-bubbles { position: absolute; left: 1vw; top: 52%; width: 98vw; height: 24.4vw; transform: translate(20%, -50%); pointer-events: none; }
+.zumi .zm-bubbles i { position: absolute; border: 2px solid var(--ink); border-radius: 50%; }
+
+/* ---------- photo pair ---------- */
+.zumi .zm-duo { position: relative; z-index: 3; height: 100vh; overflow: hidden; border-top: 1px solid var(--ink); border-bottom: 1px solid var(--ink); background: var(--cream); }
+.zumi .zm-duo::before { content: ""; position: absolute; top: 0; left: 50%; width: 1px; height: 100%; background: var(--ink); z-index: 2; }
+.zumi .zm-par { position: absolute; top: 0; left: 0; width: 100%; height: calc(100% + 100px); transform: translateY(-100px); display: flex; }
+.zumi .zm-par img { width: 50%; height: 100%; object-fit: cover; }
+
+/* ---------- flavours title ---------- */
+.zumi .zm-flav { position: relative; z-index: 3; background: var(--cream); padding: 0 0 0; }
+.zumi .zm-flav-in { position: relative; }
+.zumi .zm-flav-title { font-weight: 300; font-size: 18.6vw; line-height: 1; text-align: center; text-transform: uppercase; letter-spacing: -0.01em; color: var(--cream); white-space: nowrap; }
+.zumi .zm-flav-title .rl { display: inline-block; }
+.zumi .zm-stars { position: absolute; inset: 0; pointer-events: none; }
+.zumi .zm-stars span { position: absolute; width: 24px; height: 24px; }
+.zumi .zm-stars svg { width: 100%; height: 100%; }
+.zumi .zm-small { margin: -2.3vw 0 0 var(--gutter); width: 24.3vw; min-width: 230px; text-transform: uppercase; font-size: clamp(12px, 1.05vw, 18px); line-height: 1.1; position: relative; }
+
+/* ---------- product loop ---------- */
+.zumi .zm-products { position: relative; z-index: 3; background: var(--cream); }
+.zumi .zm-prod-top { position: relative; height: 150px; display: flex; align-items: flex-end; justify-content: space-between; padding: 0 var(--gutter) 0; }
+.zumi .zm-prod-top .zm-btn { height: 50px; font-size: clamp(13px, 1.05vw, 20px); }
+.zumi .zm-prod-top h3 { position: absolute; left: 50%; bottom: 0; transform: translateX(-50%); font-weight: 400; font-size: clamp(16px, 1.72vw, 33px); line-height: 2.34; white-space: nowrap; }
+.zumi .zm-slider { position: relative; margin-top: 35px; overflow: hidden; border-top: 1px solid var(--ink); border-bottom: 1px solid var(--ink); }
+.zumi .zm-track { display: flex; will-change: transform; }
+.zumi .zm-prod { position: relative; flex: 0 0 calc(100% / 3); height: 45.5vw; max-height: 870px; min-height: 360px; display: flex; flex-direction: column; align-items: center; border-right: 1px solid var(--ink); overflow: hidden; }
+.zumi .zm-prod-name { position: relative; z-index: 2; margin-top: 0.4em; font-weight: 300; text-transform: uppercase; font-size: clamp(20px, 2.35vw, 45px); line-height: 1; text-align: center; padding: 0 1em; }
+.zumi .zm-prod::before { content: ""; position: absolute; inset: 55% 0 0; background: linear-gradient(rgba(255,255,255,0), rgba(255,255,255,.28)); }
+.zumi .zm-prod-img { position: absolute; inset: 14% 0 7%; display: flex; justify-content: center; }
+.zumi .zm-prod-img::after { content: ""; position: absolute; left: 50%; bottom: -1.5%; width: 34%; height: 5%; transform: translateX(-50%); border-radius: 50%; background: rgba(0,0,0,.18); filter: blur(6px); z-index: -1; }
+.zumi .zm-prod-img img { height: 100%; width: auto; object-fit: contain; transition: transform 0.6s cubic-bezier(.65, 0, .09, 1.38); }
+.zumi .zm-prod:hover .zm-prod-img img { transform: scale(1.04) rotate(-3deg); }
+.zumi .zm-prod-img .zm-mix { height: 100%; }
+.zumi .zm-prod-price { position: absolute; left: calc(var(--gutter) / 2); bottom: calc(var(--gutter) / 2); font-size: 14px; }
+.zumi .zm-prod-go {
+  position: absolute; right: calc(var(--gutter) / 2); bottom: calc(var(--gutter) / 2); z-index: 3; background: #fff; border-radius: 2em;
+  padding: 0 1em; line-height: 2.5; font-size: clamp(14px, 1.15vw, 20px); opacity: 0; visibility: hidden; transform: translateY(50%);
+  transition: 0.3s cubic-bezier(.65, 0, .09, 1.38);
+}
+.zumi .zm-prod:hover .zm-prod-go { opacity: 1; visibility: visible; transform: translateY(0); transition-delay: 0.07s; }
+.zumi .zm-prod-nav.zm-desk { position: absolute; left: var(--gutter); right: var(--gutter); top: 50%; transform: translateY(-50%); display: flex; justify-content: space-between; pointer-events: none; z-index: 4; }
+.zumi .zm-prod-nav button { pointer-events: auto; }
+.zumi .zm-prod-nav.zm-desk .zm-arrow { width: clamp(50px, 4.45vw, 86px); height: clamp(50px, 4.45vw, 86px); }
+.zumi .zm-mob { display: none; }
+
+/* ---------- subscribe ---------- */
+.zumi .zm-subscribe { position: relative; z-index: 3; background: var(--cream); padding-bottom: 14vw; }
+.zumi .zm-sub-svg { display: block; width: 95%; height: auto; overflow: visible; }
+.zumi .zm-sub-m { display: none; }
+.zumi .zm-sub-svg text { font-size: 132px; }
+.zumi .zm-badge { position: absolute; top: 29vw; left: 70.5%; width: 15.6vw; aspect-ratio: 1; display: flex; align-items: center; justify-content: center; }
+.zumi .zm-badge svg { position: absolute; inset: 0; width: 100%; height: 100%; animation: zmSpin 30s linear infinite; }
+.zumi .zm-badge p { position: relative; text-transform: uppercase; transform: translate(-7%, 5%) rotate(17deg); font-size: 1.6vw; line-height: 1; text-align: center; display: flex; flex-direction: column; }
+.zumi .zm-sub-copy { width: 29.8vw; min-width: 300px; margin: 0 auto; text-align: center; font-size: clamp(18px, 1.98vw, 38px); line-height: 1.2; }
+.zumi .zm-sub-cta { display: flex; justify-content: center; margin: 40px 0 0; }
+.zumi .zm-rocket-wrap { position: absolute; left: 10vw; bottom: 0vw; width: 22vw; z-index: 1; }
+.zumi .zm-rocket { width: 100%; height: auto; display: block; overflow: visible; }
+@keyframes zmRocket { from { transform: translate(-4px, 4px) rotate(-1deg); } to { transform: translate(5px, -6px) rotate(1.5deg); } }
+.zumi .zm-rocket-body { animation: zmRocket 0.9s ease-in-out infinite alternate; transform-box: fill-box; }
+.zumi .zm-sub-note { position: absolute; left: 50%; bottom: 7vw; transform: translateX(-50%); width: 19vw; min-width: 220px; text-align: center; font-size: clamp(12px, 0.94vw, 18px); line-height: 1.3; }
+
+/* ---------- insta ---------- */
+.zumi .zm-insta { position: relative; z-index: 3; margin-top: -6vw; }
+.zumi .zm-insta-in { position: relative; background: var(--yellow); padding: 6vw 0 0; min-height: 72.9vw; }
+.zumi .zm-bulge { position: absolute; left: 0; width: 100%; height: 6.13vw; transform: scaleY(0); transform-origin: 50% 100%; }
+.zumi .zm-bulge-top { bottom: calc(100% - 1px); }
+.zumi .zm-ip { position: absolute; object-fit: cover; border-radius: 25px; }
+.zumi .zm-ip0 { left: 5vw; top: 15%; width: 21.9vw; height: 21.9vw; min-width: 160px; min-height: 160px; transform: rotate(10deg) translateY(50%); }
+.zumi .zm-ip1 { right: 4vw; top: 0; width: 26.5vw; height: 26.5vw; min-width: 200px; min-height: 200px; transform: rotate(-15deg) translateY(30%); }
+.zumi .zm-ip2 { left: 30vw; bottom: -14%; width: 18.9vw; height: 18.9vw; min-width: 200px; min-height: 200px; z-index: 1; transform: translate(30%, 60%); }
+.zumi .zm-ip3 { right: 2.7vw; bottom: 10%; width: 19.8vw; height: 19.8vw; min-width: 160px; min-height: 160px; transform: rotate(15deg) translate(-50%, 100%); }
+.zumi .zm-insta-txt { position: relative; z-index: 2; width: 62vw; margin: 0 auto; padding: 22vw 0 0; text-align: center; display: flex; flex-direction: column; align-items: center; }
+.zumi .zm-handle { font-size: clamp(16px, 1.32vw, 25px); }
+.zumi .zm-insta-txt h2 { margin: 1.6em 0 1.1em; font-weight: 300; font-size: clamp(34px, 5.2vw, 100px); line-height: 0.95; text-transform: uppercase; }
+
+/* ---------- footer + runner ---------- */
+.zumi .zm-foot { position: relative; z-index: 3; height: 100vh; min-height: 640px; background: var(--cream); }
+.zumi .zm-bulge-foot { bottom: calc(100% - 1px); }
+.zumi .zm-foot-soc { position: absolute; top: 26px; left: var(--gutter); z-index: 3; display: flex; gap: 10px; }
+.zumi .zm-socials { display: flex; gap: 10px; }
+.zumi .zm-stage { position: absolute; inset: 0; overflow: hidden; --ground: 22vh; touch-action: manipulation; }
+.zumi .zm-clouds { position: absolute; left: 0; top: 4vh; width: 3200px; height: 40vh; }
+.zumi .zm-clouds span { position: absolute; width: 192px; }
+.zumi .zm-lcloud { width: 100%; height: auto; display: block; }
+@keyframes zmCloud { from { transform: translateX(0); } to { transform: translateX(-1600px); } }
+.zumi .zm-stage:not(.is-playing) .zm-clouds { animation: zmCloud 60s linear infinite; }
+.zumi .zm-land { position: absolute; left: 0; bottom: calc(var(--ground) - 70px); width: 3660px; height: 120px; }
+.zumi .zm-walker-wrap { position: absolute; left: 50%; bottom: calc(var(--ground) - 16px); width: 36vw; max-width: 640px; margin-left: calc(min(36vw, 640px) / -2); z-index: 2; pointer-events: none; }
+.zumi .zm-walker { display: block; width: 100%; height: auto; overflow: visible; }
+.zumi .zm-walker .zm-leg { transform-box: fill-box; transform-origin: 50% 0; }
+@keyframes zmLegA { from { transform: rotate(-22deg); } to { transform: rotate(22deg); } }
+@keyframes zmIdle { from { transform: translateY(0); } to { transform: translateY(-8px); } }
+.zumi .zm-walker-body { animation: zmIdle 1.2s ease-in-out infinite alternate; transform-box: fill-box; }
+.zumi .zm-stage.is-walk .zm-leg-a { animation: zmLegA 0.34s ease-in-out infinite alternate; }
+.zumi .zm-stage.is-walk .zm-leg-b { animation: zmLegA 0.34s ease-in-out infinite alternate-reverse; }
+.zumi .zm-stage.is-walk .zm-walker-body { animation-duration: 0.17s; }
+.zumi .zm-stage.is-jump .zm-leg-a { animation: none; transform: rotate(-35deg); }
+.zumi .zm-stage.is-jump .zm-leg-b { animation: none; transform: rotate(30deg); }
+.zumi .zm-stage.is-sad .zm-face-sad { opacity: 1; }
+.zumi .zm-stage.is-sad .zm-walker-body { animation: none; transform: rotate(-8deg) translateY(10px); }
+.zumi .zm-stage.is-happy .zm-walker-body { animation: zmBounce 0.3s ease 2; }
+.zumi .zm-item { position: absolute; left: 0; width: clamp(40px, 4.4vw, 70px); z-index: 1; will-change: transform; }
+.zumi .zm-item svg { display: block; width: 100%; height: auto; }
+.zumi .zm-item.is-got { opacity: 0; transition: opacity 0.2s; }
+.zumi .zm-foot-word { position: absolute; left: 0; right: 0; top: 28vh; transform: translateY(-50%); text-align: center; font-weight: 300; text-transform: uppercase; font-size: clamp(65px, 16.2vw, 317px); line-height: 0.85; visibility: hidden; z-index: 1; pointer-events: none; }
+.zumi .zm-foot-word.is-on { visibility: visible; }
+.zumi .zm-foot-word .rl { display: inline-block; }
+.zumi .zm-land-back { bottom: calc(var(--ground) + 22vh); height: 90px; }
+.zumi .zm-play { position: absolute; left: 50%; bottom: calc(var(--ground) + 6vh); transform: translateX(-50%); z-index: 3; font-size: clamp(16px, 1.56vw, 30px); }
+.zumi .zm-stage.is-playing .zm-play { opacity: 0; pointer-events: none; transition: opacity 0.3s; }
+.zumi .zm-mob-i { display: none; }
+.zumi .zm-play b { font-weight: 400; }
+.zumi .zm-foot-bot { position: absolute; left: var(--gutter); right: var(--gutter); bottom: 35px; display: flex; justify-content: space-between; font-size: clamp(13px, 1.05vw, 18px); z-index: 3; }
+.zumi .zm-foot-bot ul { display: flex; gap: 2.6vw; }
+.zumi .zm-footnote { position: absolute; left: 0; right: 0; bottom: 10px; text-align: center; font-size: 11px; opacity: 0.6; z-index: 3; }
+
+/* ---------- phones ---------- */
+@media (max-width: 900px) {
+  .zumi .zm-off-mob { display: none; }
+  .zumi .zm-burger { display: inline-flex; }
+  .zumi .zm-submenu { display: none; }
+  .zumi .zm-mmenu { display: block; position: fixed; top: 5px; left: 5px; right: 5px; z-index: 9; border-radius: 25px; overflow: hidden; visibility: hidden; pointer-events: none; }
+  .zumi.mmenu-on .zm-mmenu { visibility: visible; pointer-events: auto; }
+  .zumi .zm-mmenu-bg { position: absolute; inset: 0; background: #fff; transform: scaleY(0); transform-origin: 0 0; }
+  .zumi .zm-mmenu-in { position: relative; padding: calc(var(--banner) + 85px) 15px 20px; opacity: 0; visibility: hidden; }
+  .zumi .zm-mmenu-in li { border-bottom: 1px solid #ddd; }
+  .zumi .zm-mmenu-in li > a, .zumi .zm-mmenu-in li > button { display: flex; justify-content: space-between; align-items: center; width: 100%; font-size: 20px; line-height: 2.4; text-align: left; }
+  .zumi .zm-mmenu-in li b { font-weight: 300; font-size: 28px; line-height: 1; }
+  .zumi .zm-acc-in { display: grid; grid-template-rows: 0fr; transition: grid-template-rows 0.4s; }
+  .zumi .zm-acc.is-open .zm-acc-in { grid-template-rows: 1fr; }
+  .zumi .zm-acc-in > div { overflow: hidden; }
+  .zumi .zm-acc-in a { display: block; padding-left: 14px; font-size: 17px; line-height: 2.2; }
+  .zumi .zm-mmenu-foot { display: flex; justify-content: space-between; align-items: center; margin-top: 46px; font-size: 14px; }
+  .zumi .zm-mmenu-foot .zm-press-round { width: 52px; height: 52px; font-size: 18px; }
+}
+@media (max-width: 600px) {
+  .zumi { --banner: 34px; }
+  .zumi .zm-bandeau { padding: 0.35em 44px 0.3em; line-height: 1.15; }
+  .zumi .zm-head { padding-top: 30px; }
+  .zumi .zm-logo { font-size: 42px; }
+  .zumi .zm-hero-part1 { height: 100svh; min-height: 560px; }
+  .zumi .zm-wheel { position: absolute; left: calc(50% - 320vw); width: 640vw; height: 640vw; }
+  .zumi .zm-step-child { height: 100svh; min-height: 560px; }
+  .zumi .zm-canvas { position: absolute; }
+  .zumi .zm-switch { position: absolute; width: calc(100% - 2 * var(--gutter)); padding-bottom: 30px; align-items: center; }
+  .zumi .zm-marge { margin-top: 0; }
+  .zumi .zm-cercle { height: auto; padding: 40px 0 60px; }
+  .zumi .zm-arc { height: 6.13vw; }
+  .zumi .zm-cwheel { position: relative; left: auto; width: 100%; height: auto; border-radius: 0; }
+  .zumi .zm-slot { position: relative; }
+  .zumi .zm-slot + .zm-slot { margin-top: calc(-2 * var(--gutter)); }
+  .zumi .zm-face { height: auto; padding: 40px 0; }
+  .zumi .zm-face-text { padding: 40px var(--gutter) 60px; }
+  .zumi .zm-face-text h2 { font-size: 34px; }
+  .zumi .zm-face-text p { font-size: 17px; margin-top: 1.4em; }
+  .zumi .zm-card { width: calc(100% - 4 * var(--gutter)); min-width: 0; }
+  .zumi .zm-card-top { font-size: 20px; }
+  .zumi .zm-card-body { aspect-ratio: auto; height: 260px; }
+  .zumi .zm-card-body p { width: 100%; padding: 24px 24px 0; }
+  .zumi .zm-card-body svg { width: 120px; height: 120px; top: 64%; }
+  .zumi .zm-face-best { padding: 20px 0 0; }
+  .zumi .zm-bubbles { display: none; }
+  .zumi .zm-duo { height: 68.5vw; }
+  .zumi .zm-flav { padding-top: 6vw; }
+  .zumi .zm-flav-title { font-size: 19.5vw; }
+  .zumi .zm-small { margin: 10px var(--gutter) 0; width: auto; min-width: 0; font-size: 12px; }
+  .zumi .zm-prod-top { height: auto; padding-top: 60px; flex-wrap: wrap; justify-content: space-between; align-items: center; }
+  .zumi .zm-prod-top h3 { position: static; transform: none; width: 100%; text-align: center; order: -1; margin-bottom: 20px; font-size: 17px; }
+  .zumi .zm-prod-top .zm-btn { order: 2; height: 44px; font-size: 13px; }
+  .zumi .zm-mob { display: flex; gap: 10px; }
+  .zumi .zm-desk { display: none !important; }
+  .zumi .zm-prod-nav .zm-arrow { width: 44px; height: 44px; }
+  .zumi .zm-slider { margin-top: 25px; }
+  .zumi .zm-prod { flex-basis: 50%; height: 70vw; min-height: 0; }
+  .zumi .zm-prod-name { font-size: 15px; }
+  .zumi .zm-prod-price { font-size: 11px; }
+  .zumi .zm-subscribe { padding: 40px 0 56vw; }
+  .zumi .zm-sub-d { display: none; }
+  .zumi .zm-sub-m { display: block; width: 100%; }
+  .zumi .zm-sub-m text { font-size: 50px; }
+  .zumi .zm-badge { display: none; }
+  .zumi .zm-sub-copy { width: auto; min-width: 0; margin: 20px var(--gutter) 0; font-size: 17px; }
+  .zumi .zm-rocket-wrap { left: 0; width: 56vw; bottom: 12vw; }
+  .zumi .zm-sub-note { bottom: 5vw; width: 60vw; font-size: 12px; }
+  .zumi .zm-insta-in { min-height: 0; padding-bottom: 70vw; }
+  .zumi .zm-insta-txt { width: auto; margin: 0 var(--gutter); padding-top: 50vw; }
+  .zumi .zm-insta-txt h2 { font-size: 34px; margin: 0.8em 0; }
+  .zumi .zm-ip0 { left: 0; top: 12%; width: 40vw; height: 40vw; min-width: 0; min-height: 0; }
+  .zumi .zm-ip1 { right: var(--gutter); width: 44vw; height: 44vw; min-width: 0; min-height: 0; }
+  .zumi .zm-ip2 { bottom: -6%; left: 10vw; width: 44vw; height: 44vw; min-width: 0; min-height: 0; }
+  .zumi .zm-ip3 { right: calc(-1 * var(--gutter)); width: 36vw; height: 36vw; min-width: 0; min-height: 0; }
+  .zumi .zm-foot { height: 100svh; min-height: 600px; }
+  .zumi .zm-stage { --ground: 30vh; }
+  .zumi .zm-clouds { width: 1600px; }
+  .zumi .zm-clouds span { width: 120px; }
+  .zumi .zm-land { width: 1830px; }
+  .zumi .zm-walker-wrap { width: 70vw; margin-left: -35vw; max-width: none; }
+  .zumi .zm-foot-soc { top: 96px; }
+  .zumi .zm-step .zm-left svg { width: 140%; margin-left: -15%; flex: none; }
+  .zumi .zm-step .zm-right svg { width: 140%; margin-left: -25%; flex: none; }
+  .zumi .zm-foot-bot { flex-direction: column-reverse; align-items: flex-end; gap: 14px; bottom: 30px; font-size: 13px; }
+  .zumi .zm-foot-bot ul { flex-direction: column; align-items: flex-end; gap: 4px; }
+  .zumi .zm-play { bottom: calc(var(--ground) - 100px); }
+  .zumi .zm-land-back { bottom: calc(var(--ground) + 26vh); }
+  .zumi .zm-desk-i { display: none; }
+  .zumi .zm-mob-i { display: inline; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .zumi *, .zumi *::before, .zumi *::after { animation: none !important; transition: none !important; }
+  .zumi .zm-step:nth-child(4) .zm-intro-l, .zumi .zm-step:nth-child(4) .zm-intro-r { transform: none; }
+  .zumi .zm-loader { display: none; }
+  .zumi .zm-flav-title, .zumi .zm-loader-line .rl { color: var(--ink); }
+  .zumi .zm-arc, .zumi .zm-bulge { transform: none; }
+}

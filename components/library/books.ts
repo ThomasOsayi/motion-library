@@ -112,6 +112,7 @@ const WING_OF: Record<string, WingId> = {
   calloway: "local",
   ostrander: "culture",
   kernwell: "shop",
+  zumi: "food",
 };
 
 export function wingOf(slug: string, category: string): WingId {
@@ -259,6 +260,7 @@ const SPINES: Record<string, Spine> = {
   calloway: { bg: "#231f20", ink: "#fffcee", font: "serif", band: "#44713a" },
   ostrander: { bg: "#fecd8c", ink: "#001317", font: "sans", band: "#001317" },
   kernwell: { bg: "#ededed", ink: "#000000", font: "sans", band: "#ff2f00" },
+  zumi: { bg: "#acd084", ink: "#0e0e0e", font: "display", band: "#195e1c" },
 };
 
 export function spineOf(slug: string): Spine {

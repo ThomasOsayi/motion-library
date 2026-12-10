@@ -1,5 +1,6 @@
 // A drinks can in three.js with a label painted on a canvas, so the brand art is all code.
 import * as THREE from "three";
+import { buildCan } from "@/lib/patterns/flavor-can";
 
 function label(name: [string, string], c: string, c2: string) {
   const cv = document.createElement("canvas"); cv.width = 1024; cv.height = 512;
@@ -35,16 +36,10 @@ export function can(canvas: HTMLCanvasElement, flavors: { short: string[]; c: st
   const rim = new THREE.DirectionalLight(0xffeedd, 2); rim.position.set(-5, 2, -3); scene.add(rim);
 
   const textures = flavors.map((f) => label(f.short as [string, string], f.c, f.c2));
-  const body = new THREE.MeshStandardMaterial({ map: textures[0], metalness: 0.35, roughness: 0.32 });
-  const metal = new THREE.MeshStandardMaterial({ color: 0xd9d9d9, metalness: 1, roughness: 0.25 });
-  const group = new THREE.Group();
-  const H = 3.2, R = 0.82;
-  const side = new THREE.Mesh(new THREE.CylinderGeometry(R, R, H, 64, 1, true), body); group.add(side);
-  const top = new THREE.Mesh(new THREE.CylinderGeometry(R * 0.86, R, 0.2, 64), metal); top.position.y = H / 2 + 0.1; group.add(top);
-  const lid = new THREE.Mesh(new THREE.CylinderGeometry(R * 0.82, R * 0.82, 0.04, 64), metal); lid.position.y = H / 2 + 0.2; group.add(lid);
-  const tab = new THREE.Mesh(new THREE.TorusGeometry(0.16, 0.035, 8, 24), metal); tab.rotation.x = Math.PI / 2; tab.position.set(0, H / 2 + 0.23, 0.2); group.add(tab);
-  const bot = new THREE.Mesh(new THREE.CylinderGeometry(R, R * 0.86, 0.18, 64), metal); bot.position.y = -H / 2 - 0.09; group.add(bot);
-  side.rotation.y = -Math.PI / 2;
+  // the can mesh lives in lib/patterns/flavor-can.ts (buildCan), shared with Zumi
+  const built = buildCan({ height: 3.2, radius: 0.82, map: textures[0] });
+  const body = built.body;
+  const group = built.group;
   scene.add(group);
 
   const state = { x: 0, y: 0, rotY: 0, rotZ: 0, scale: 1, flavor: 0 };
@@ -65,5 +60,5 @@ export function can(canvas: HTMLCanvasElement, flavors: { short: string[]; c: st
     renderer.render(scene, camera);
   };
   loop();
-  return { state, destroy: () => { cancelAnimationFrame(raf); removeEventListener("resize", resize); renderer.dispose(); textures.forEach((x) => x.dispose()); } };
+  return { state, destroy: () => { cancelAnimationFrame(raf); removeEventListener("resize", resize); renderer.dispose(); built.dispose(); textures.forEach((x) => x.dispose()); } };
 }
