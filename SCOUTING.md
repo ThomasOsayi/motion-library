@@ -395,3 +395,21 @@ Claimed up front so parallel runs skip them.
 | ombiastudio.com | Awwwards Site of the Day | 4 | 4 | 5 | 5 | added (oriel) | Hand-built sculptural ceramics studio: one-screen grid with giant vertical wordmark columns framing a single figure, figure index strip. Fills the maker / artist studio gap. |
 | arraisballet.com | Awwwards honoree | 4 | 4 | 4 | 5 | added (calloway) | Ballet and Pilates school: full-bleed dance hero, serif display, programs grid with line drawings, faculty, season popup. Fills the dance school / kids classes gap. |
 | rcarecords.com | Awwwards Site of the Day | 4 | 3 | 5 | 4 | added (halyard) | Record label: disc-to-film hero intro, outline wordmark, repeating condensed section bands, draggable merch rail, artist roster whose centred name swaps the backdrop, click-to-start decade timeline, loud green join band. Fills the music / label / venue gap; the roster and timeline suit venues, festivals, agencies and any brand with a history. |
+
+## 2026-12-10 (scheduled daily run, 3 picks)
+
+awwwards.com still returned 502 to headless Chromium, but a stored copy of the Sites of the Year list (page 1, 2017 to 2025) was readable
+through the fetch tool. Earlier runs had only worked through the 2024 and 2025 winners, so this run went back through the older Sites of the Year,
+opened each live in headless Chromium at 1280x800 (and 390x844 for the picks) and took the three with the most client reuse that the catalog lacks:
+a visitor-facing museum, a digital product store and a playful drink DTC with a flavour switcher. Claimed up front so parallel runs skip them.
+
+| Site | Award | C | R | N | P | Decision | Why |
+|---|---|---|---|---|---|---|---|
+| franshalsmuseum.nl/en | Site of the Year 2018 | 4 | 5 | 4 | 5 | queued (ostrander, building) | Art museum visitor site: ticket CTA in the header, video hero with rounded bottom, highlight and family activity carousels of rounded cards, sections in warm tinted colour fields. Fills the practical museum / gallery / attraction gap (Halvorsen is a scrolly story, not a visitor site). |
+| pangrampangram.com | Site of the Year 2021 | 4 | 4 | 5 | 5 | queued (kernwell, building) | Type foundry store: stacked rounded feature cards for new releases, card and list view of the catalogue, specimen "Aa" tiles, brands strip, fonts-in-use carousel, giant footer index. Fills the digital goods / creator store gap. |
+| en.manayerbamate.com | Site of the Year 2023 | 5 | 4 | 3 | 4 | queued (zumi, building) | Yerba mate drink: sticker-scene hero where the can spins and tilts with scroll, flavour switcher with arrows and a pill label, playful DTC shop. Fills the playful drink DTC with flavour switcher gap; the can overlaps Tuned, the switcher and sticker scene do not. |
+| kodeclubs.com | Site of the Year 2020 | 5 | 1 | 4 | 2 | rejected | Behind an Enter gate it is a 3D game tour of a sports club with a guide character; nothing a client site would reuse. |
+| matruecannabis.com | Site of the Year 2019 | ? | 3 | ? | 2 | rejected | Age gate over every capture; the awarded site has since become a plain CBD store. |
+| koox.co.uk | Site of the Year 2018 | 2 | 3 | 1 | 5 | rejected | Now a plain Shopify juice store; the awarded site is gone. |
+| chungiyoo.com, prometheusfuels.com | Site of the Year 2021 | ? | ? | ? | 1 | rejected | Server error and 502 from here. |
+| lusion.co, noomoagency.com, synchronized.studio, activetheory.net, staratlas.com, kprverse.com | Site of the Year 2018 to 2023 | 5 | 1 | 2 | 2 | rejected | Agency reels and web3 WebGL experiences; Floe and Bonebox already cover that ground. |
