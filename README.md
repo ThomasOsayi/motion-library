@@ -167,6 +167,7 @@ public/<slug>/thumb.jpg      Index thumbnail (also the book cover)
 | 129 | Halyard Records | rcarecords.com | Next.js, GSAP ScrollTrigger, Lenis, SVG |
 | 130 | Calloway Ballet | arraisballet.com | Next.js, GSAP, Lenis, SVG |
 | 131 | Ostrander Museum | franshalsmuseum.nl | Next.js, GSAP, CSS scroll-snap |
+| 132 | Kernwell Type Foundry | pangrampangram.com | Next.js, Lenis, SVG, Web Animations API |
 
 ## Testing tools
 

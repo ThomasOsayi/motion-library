@@ -2443,4 +2443,23 @@ export const REPLICAS: Replica[] = [
     thumb: "/ostrander/thumb.jpg",
     added: "2026-12-10",
   },
+  {
+    slug: "kernwell",
+    name: "Kernwell Type Foundry",
+    reference: "https://pangrampangram.com/",
+    category: "Commerce / Type foundry and digital goods store",
+    stack: ["Next.js", "Lenis", "SVG", "Web Animations API"],
+    techniques: [
+      "Stacked full-width rounded feature cards for new releases (1178:485, then 34:11) with generated illustrated grounds and a photo: the picture drifts inside its frame from translateY(-19%) to 4% of a 140% tall layer as the card crosses the screen; hover lifts the black overlay a step (.5 to .6) and scales the picture 1.02 (.6s cubic-bezier(.33,1,.68,1))",
+      "Specimen cards (8:11, 20px radius): on hover the card turns black (.5s ease-out-quint), the giant 'Aa' leaves upward 3% and fades while a pangram in the family's face fades up from 4% and a white 'Check it out' bar rises from 30% after .2s; 'New' / 'Early access' / 'Update' pills hang off the corner",
+      "Card view / List view toggle: wide list rows with title, pill, tagline, styles and an outline button over an alphabet line at 12.5cqi that swaps to a pangram on hover (.1s fades, 50ms apart)",
+      "Button labels skew up and out (translateY(-50%) skewY(10deg), .2s cubic-bezier(.5,1.8,.62,1)) and come back in from below 140ms later while the colours swap",
+      "Header: the real one sits at the top, a frosted copy (60% grey, blur 20px) drops in 200px after it scrolls away (.2s ease-out-cubic from translateY(-20%)), leaves in .1s; header items fade up 1rem in order on load (.75s ease-out-quint, .1s apart)",
+      "Burger opens a black panel that unrolls from the top (grid-template-rows 0fr to 1fr, .36s cubic-bezier(.32,.08,.24,1)) over a 10px blur; items drop from -.5rem at 80ms + group x 45ms + item x 25ms; full-screen sheet on phones",
+      "Centred peeking carousels (67vw 16:9 cards, 1.2 per view at 5:4 on phones): autoplay every 5s with a 1s glide, endless loop, drag and flick, bullets",
+      "Studio wordmark strip marquee (30s linear), black statement card, microsite banner, 2 x 2 promo cards, a 63-name family index footer in three columns with newsletter field",
+    ],
+    thumb: "/kernwell/thumb.jpg",
+    added: "2026-12-10",
+  },
 ];

@@ -111,6 +111,7 @@ const WING_OF: Record<string, WingId> = {
   halyard: "culture",
   calloway: "local",
   ostrander: "culture",
+  kernwell: "shop",
 };
 
 export function wingOf(slug: string, category: string): WingId {
@@ -257,6 +258,7 @@ const SPINES: Record<string, Spine> = {
   halyard: { bg: "#000000", ink: "#ffffff", font: "cond", band: "#4cff64" },
   calloway: { bg: "#231f20", ink: "#fffcee", font: "serif", band: "#44713a" },
   ostrander: { bg: "#fecd8c", ink: "#001317", font: "sans", band: "#001317" },
+  kernwell: { bg: "#ededed", ink: "#000000", font: "sans", band: "#ff2f00" },
 };
 
 export function spineOf(slug: string): Spine {

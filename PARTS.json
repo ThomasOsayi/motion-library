@@ -1,6 +1,6 @@
 {
  "generated": "2026-12-10",
- "count": 389,
+ "count": 396,
  "parts": [
   {
    "id": "arc-footer",
@@ -1229,6 +1229,37 @@
    "lines": 0
   },
   {
+   "id": "nav-clone-header",
+   "kind": "module",
+   "role": "chrome",
+   "group": "Navigation and chrome",
+   "desc": "Real header scrolls away at the top; a frosted copy (60% grey, blur 20px, tighter padding) drops in fixed 200px later (.2s ease-out-cubic from translateY(-20%)) and leaves in .1s ease-in-cubic; plain scroll listener so it works with Lenis on phones",
+   "summary": "No dependencies. Two headers: the real one sits in the page flow at the top (transparent, scrolls away), and a frosted copy (60% grey + backdrop blur 20px, tighter padding) drops in fixed once the real one is a set distance out of view, and leaves again on the way back up. The copy enters fast and soft (.2s ease-out-cubic from",
+   "usage": "Pattern: clone-header (see PATTERNS.md). No dependencies.\nTwo headers: the real one sits in the page flow at the top (transparent, scrolls away), and a frosted\ncopy (60% grey + backdrop blur 20px, tighter padding) drops in fixed once the real one is a set distance\nout of view, and leaves again on the way back up. The copy enters fast and soft (.2s ease-out-cubic from\ntranslateY(-20%) and opacity 0) and leaves faster (.1s ease-in-cubic): those transitions live in CSS on\nthe `is-on` class, this module only decides when. A plain scroll listener (not ScrollTrigger) so it keeps\nfiring on phones wit",
+   "cost": "light",
+   "costNote": "light",
+   "mobile": "same",
+   "file": "lib/patterns/clone-header.ts",
+   "demos": [
+    "kernwell"
+   ],
+   "usedBy": [
+    "kernwell"
+   ],
+   "exports": [
+    "cloneHeader"
+   ],
+   "industries": [
+    "local",
+    "commerce"
+   ],
+   "moods": [
+    "calm",
+    "editorial"
+   ],
+   "lines": 40
+  },
+  {
    "id": "nav-curtain-menu",
    "kind": "module",
    "role": "chrome",
@@ -1260,6 +1291,37 @@
     "luxe"
    ],
    "lines": 146
+  },
+  {
+   "id": "nav-drop-panel",
+   "kind": "module",
+   "role": "chrome",
+   "group": "Navigation and chrome",
+   "desc": "Burger unrolls a black panel from the top (grid-template-rows 0fr to 1fr, .36s cubic-bezier(.32,.08,.24,1)) over a 10px backdrop blur; four columns of links drop in from -.5rem with group and item staggers (80ms + g x 45ms + i x 25ms, max 280ms); closes faster (.22s); Escape, backdrop and focus handled",
+   "summary": "No dependencies. A full-width black menu panel that unrolls from the top edge by animating grid-template-rows 0fr to 1fr (.36s cubic-bezier(.32,.08,.24,1)), while the page behind blurs (backdrop-filter 10px, fading in) and the menu items drop in from -.5rem in a cascade: delay = 80ms + min(group * 45ms + item * 25ms, 280ms),",
+   "usage": "Pattern: drop-menu (see PATTERNS.md). No dependencies.\nA full-width black menu panel that unrolls from the top edge by animating grid-template-rows 0fr to 1fr\n(.36s cubic-bezier(.32,.08,.24,1)), while the page behind blurs (backdrop-filter 10px, fading in) and the\nmenu items drop in from -.5rem in a cascade: delay = 80ms + min(group * 45ms + item * 25ms, 280ms),\n.28s each. Closing rolls it back up faster (.22s ease-in-cubic, items fade in .12s with no stagger).\nOn phones the panel is 100dvh tall, so the same motion reads as a full-screen sheet.\nThis module toggles classes, writes the stagger d",
+   "cost": "light",
+   "costNote": "light",
+   "mobile": "100dvh full-screen sheet, two columns",
+   "file": "lib/patterns/drop-menu.ts",
+   "demos": [
+    "kernwell"
+   ],
+   "usedBy": [
+    "kernwell"
+   ],
+   "exports": [
+    "dropMenu"
+   ],
+   "industries": [
+    "food",
+    "commerce",
+    "culture"
+   ],
+   "moods": [
+    "technical"
+   ],
+   "lines": 88
   },
   {
    "id": "nav-fade-menu",
@@ -3135,6 +3197,65 @@
    "lines": 60
   },
   {
+   "id": "ui-skew-label",
+   "kind": "module",
+   "role": "chrome",
+   "group": "Navigation and chrome",
+   "desc": "Button label leaves upward with a 10deg skew and fades (.2s), then comes straight back in from below 140ms later on a bumpy overshoot curve while the colours swap in CSS",
+   "summary": "No dependencies (Web Animations API). Button hover where the label leaves upward with a skew and comes straight back in from below, like a type-foundry store button: out to translateY(-50%) skewY(10deg) while fading (.2s), then in from translateY(50%) skewY(10deg) to rest, starting 70% of the way through the exit. Both legs use a bumpy",
+   "usage": "Pattern: skew-label (see PATTERNS.md). No dependencies (Web Animations API).\nButton hover where the label leaves upward with a skew and comes straight back in from below, like a\ntype-foundry store button: out to translateY(-50%) skewY(10deg) while fading (.2s), then in from\ntranslateY(50%) skewY(10deg) to rest, starting 70% of the way through the exit. Both legs use a bumpy\novershoot curve, so the word lands with a tiny wobble. Colour changes stay in CSS (:hover).\nconst kill = skewLabel(root.querySelectorAll(\"[data-skew]\"), { duration: 200 });\nMarkup: <a data-skew class=\"btn\"><span>Explore fon",
+   "cost": "light",
+   "costNote": "light (WAAPI, 2 animations per hover)",
+   "mobile": "off (fine pointers only)",
+   "file": "lib/patterns/skew-label.ts",
+   "demos": [
+    "kernwell"
+   ],
+   "usedBy": [
+    "kernwell"
+   ],
+   "exports": [
+    "skewLabel"
+   ],
+   "industries": [
+    "commerce",
+    "luxury"
+   ],
+   "moods": [
+    "playful",
+    "luxe"
+   ],
+   "lines": 50
+  },
+  {
+   "id": "ui-specimen-card",
+   "kind": "embedded",
+   "role": "chrome",
+   "group": "Navigation and chrome",
+   "desc": "Type specimen card (8:11, grey, 20px radius) with a giant 'Aa' in the family's face; hover turns it black, lifts the Aa away 3% while a pangram fades up and a white 'Check it out' bar rises after .2s; status pills hang off the top-right corner; list-view twin swaps an alphabet line for a pangram",
+   "summary": "Type specimen card (8:11, grey, 20px radius) with a giant 'Aa' in the family's face; hover turns it black, lifts the Aa away 3% while a pangram fades up and a white 'Check it out' bar rises after .2s; status pills hang off the top-right corner; list-view twin swaps an alphabet line for a pangram",
+   "usage": "",
+   "cost": "light",
+   "costNote": "light (CSS only)",
+   "mobile": "4:3 cards, no hover",
+   "file": "app/sites/kernwell/kernwell.css",
+   "demos": [
+    "kernwell"
+   ],
+   "usedBy": [
+    "kernwell"
+   ],
+   "exports": [],
+   "industries": [
+    "food",
+    "commerce"
+   ],
+   "moods": [
+    "bold"
+   ],
+   "lines": 0
+  },
+  {
    "id": "ui-swing-label",
    "kind": "module",
    "role": "chrome",
@@ -3246,6 +3367,33 @@
     "calm"
    ],
    "lines": 51
+  },
+  {
+   "id": "ui-view-toggle",
+   "kind": "embedded",
+   "role": "chrome",
+   "group": "Navigation and chrome",
+   "desc": "Card view / List view tabs above a product grid: grid icon and lines icon, active tab in the accent colour, swaps the grid for wide rows that keep the same data",
+   "summary": "Card view / List view tabs above a product grid: grid icon and lines icon, active tab in the accent colour, swaps the grid for wide rows that keep the same data",
+   "usage": "",
+   "cost": "light",
+   "costNote": "light",
+   "mobile": "tabs hidden, cards stack",
+   "file": "components/sites/kernwell/Site.tsx",
+   "demos": [
+    "kernwell"
+   ],
+   "usedBy": [
+    "kernwell"
+   ],
+   "exports": [],
+   "industries": [
+    "commerce"
+   ],
+   "moods": [
+    "technical"
+   ],
+   "lines": 0
   },
   {
    "id": "util-svg-texture",
@@ -5566,6 +5714,65 @@
    "industries": [],
    "moods": [],
    "lines": 0
+  },
+  {
+   "id": "scroll-parallax-frame",
+   "kind": "module",
+   "role": "section",
+   "group": "Scroll sections",
+   "desc": "Rounded card frames whose picture (a 140% tall layer) drifts from translateY(-19%) to 4% as the card crosses the screen, progress = (vh - top) / (vh + height); pairs with a hover that lifts the dark overlay .1 and scales the picture 1.02 (.6s ease-out-cubic)",
+   "summary": "No dependencies. Rounded card frames whose picture drifts inside them while the card crosses the viewport. The media is taller than the frame (140% on desktop, 125% on phones, set in CSS) and slides from translateY(start%) to translateY(end%) of its own height as progress runs 0 to 1, where progress = (vh - top) / (vh + height):",
+   "usage": "Pattern: parallax-frame (see PATTERNS.md). No dependencies.\nRounded card frames whose picture drifts inside them while the card crosses the viewport. The media is\ntaller than the frame (140% on desktop, 125% on phones, set in CSS) and slides from translateY(start%) to\ntranslateY(end%) of its own height as progress runs 0 to 1, where progress = (vh - top) / (vh + height):\n0 when the frame's top touches the bottom of the screen, 1 when its bottom leaves the top.\nPair with a CSS hover: overlay opacity up a step and media scale 1.02 (.6s cubic-bezier(.33,1,.68,1)).\nconst kill = parallaxFrame([...r",
+   "cost": "light",
+   "costNote": "light (one transform per card per frame)",
+   "mobile": "same, layer 125% tall",
+   "file": "lib/patterns/parallax-frame.ts",
+   "demos": [
+    "kernwell"
+   ],
+   "usedBy": [
+    "kernwell"
+   ],
+   "exports": [
+    "parallaxFrame"
+   ],
+   "industries": [
+    "commerce"
+   ],
+   "moods": [
+    "editorial",
+    "technical"
+   ],
+   "lines": 49
+  },
+  {
+   "id": "scroll-peek-carousel",
+   "kind": "module",
+   "role": "section",
+   "group": "Scroll sections",
+   "desc": "Centred endless card carousel: active card in the middle, neighbours peeking at both edges (67vw 16:9; 1.2 per view at 5:4 on phones); 5s autoplay with a 1s glide, drag and flick, bullets, is-active on every copy of the current card",
+   "summary": "No dependencies. Centred, endless card carousel: the active card sits in the middle with the neighbours peeking in at both edges (desktop cards ~67vw at 16:9; phones ~1.2 cards per view at 5:4). Autoplays every 5s with a slow 1s glide, can be dragged or flicked with mouse or touch (vertical page scroll still works on touch, the grab",
+   "usage": "Pattern: peek-carousel (see PATTERNS.md). No dependencies.\nCentred, endless card carousel: the active card sits in the middle with the neighbours peeking in at both\nedges (desktop cards ~67vw at 16:9; phones ~1.2 cards per view at 5:4). Autoplays every 5s with a slow 1s\nglide, can be dragged or flicked with mouse or touch (vertical page scroll still works on touch, the grab\ncursor shows on fine pointers), and has clickable bullets. The set is cloned once on each side so the loop\nnever shows a seam; after each glide the track jumps back into the middle copy without a transition.\nEvery copy of t",
+   "cost": "light",
+   "costNote": "light",
+   "mobile": "1.2 cards per view, touch swipe",
+   "file": "lib/patterns/peek-carousel.ts",
+   "demos": [
+    "kernwell"
+   ],
+   "usedBy": [
+    "kernwell"
+   ],
+   "exports": [
+    "peekCarousel"
+   ],
+   "industries": [
+    "commerce"
+   ],
+   "moods": [
+    "calm"
+   ],
+   "lines": 171
   },
   {
    "id": "scroll-phone-coverflow",
