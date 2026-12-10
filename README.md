@@ -200,6 +200,7 @@ public/<slug>/thumb.jpg      Index thumbnail (also the book cover)
 - GLSL `patch` is a reserved word under WebGL2. When an engine renders into linear targets with custom shaders, turn three's
   ColorManagement off while it runs and restore it on unmount.
 - Some references scroll a custom element, not the window (lamalama); scroll that element or use the wheel when capturing.
+- Stopping `npx next start` by the npx PID leaves the `next-server` child running on the port, serving a stale build (400s for new chunks). Kill that child by its own PID as well.
 - Verify on real hardware (Windows laptop, Edge, touchpad) at 1910x1035 as well as headless at
   1280x800 and 390px. Log values at fine scroll steps; screenshots alone miss jumps.
 

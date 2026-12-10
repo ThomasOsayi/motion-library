@@ -12,7 +12,7 @@ jeton.com (kova), flowfest.co.uk (brightside), oflyn.fr (umbra), bertani.net (vo
 siena.film (arden), santionispirits.com (vellara), floema.com (lindgren), getty.edu/tracingart (halvorsen),
 shopify.com/editions/winter2026 (relay), cartier-waw-0225.dev.60fps.fr (orrery), landonorris.com (castell), scoutmotors.com (ridgeback), ponpon-mania.com (moko),
 mindmarket.com (thinkwell), why.zero.university (nullpoint), animejs.com (kinetica), phamilypharma.com (apotheka),
-osmo.supply (toolshed), lamalama.com (bonebox), kelvinzero.com (frostline), ottografie.nl (ellingsen), aebeleinteriors.com (ostra), ohlesfleurs.com (wildstem), bernicebakery.com (dulcie), oharchitecture.com.au (kerrow), theicecreamfarm.co.uk (merrydown), ombiastudio.com (oriel), rcarecords.com (halyard), arraisballet.com (calloway).
+osmo.supply (toolshed), lamalama.com (bonebox), kelvinzero.com (frostline), ottografie.nl (ellingsen), aebeleinteriors.com (ostra), ohlesfleurs.com (wildstem), bernicebakery.com (dulcie), oharchitecture.com.au (kerrow), theicecreamfarm.co.uk (merrydown), ombiastudio.com (oriel), rcarecords.com (halyard), arraisballet.com (calloway), franshalsmuseum.nl (ostrander), pangrampangram.com (kernwell), manayerbamate.com (zumi).
 
 ## 2026-12-03
 
@@ -405,9 +405,9 @@ a visitor-facing museum, a digital product store and a playful drink DTC with a 
 
 | Site | Award | C | R | N | P | Decision | Why |
 |---|---|---|---|---|---|---|---|
-| franshalsmuseum.nl/en | Site of the Year 2018 | 4 | 5 | 4 | 5 | queued (ostrander, building) | Art museum visitor site: ticket CTA in the header, video hero with rounded bottom, highlight and family activity carousels of rounded cards, sections in warm tinted colour fields. Fills the practical museum / gallery / attraction gap (Halvorsen is a scrolly story, not a visitor site). |
-| pangrampangram.com | Site of the Year 2021 | 4 | 4 | 5 | 5 | queued (kernwell, building) | Type foundry store: stacked rounded feature cards for new releases, card and list view of the catalogue, specimen "Aa" tiles, brands strip, fonts-in-use carousel, giant footer index. Fills the digital goods / creator store gap. |
-| en.manayerbamate.com | Site of the Year 2023 | 5 | 4 | 3 | 4 | queued (zumi, building) | Yerba mate drink: sticker-scene hero where the can spins and tilts with scroll, flavour switcher with arrows and a pill label, playful DTC shop. Fills the playful drink DTC with flavour switcher gap; the can overlaps Tuned, the switcher and sticker scene do not. |
+| franshalsmuseum.nl/en | Site of the Year 2018 | 4 | 5 | 4 | 5 | added (ostrander) | Art museum visitor site: ticket CTA in the header, video hero with rounded bottom, highlight and family activity carousels of rounded cards, sections in warm tinted colour fields. Fills the practical museum / gallery / attraction gap (Halvorsen is a scrolly story, not a visitor site). |
+| pangrampangram.com | Site of the Year 2021 | 4 | 4 | 5 | 5 | added (kernwell) | Type foundry store: stacked rounded feature cards for new releases, card and list view of the catalogue, specimen "Aa" tiles, brands strip, fonts-in-use carousel, giant footer index. Fills the digital goods / creator store gap. |
+| en.manayerbamate.com | Site of the Year 2023 | 5 | 4 | 3 | 4 | added (zumi) | Yerba mate drink: sticker-scene hero where the can spins and tilts with scroll, flavour switcher with arrows and a pill label, playful DTC shop. Fills the playful drink DTC with flavour switcher gap; the can overlaps Tuned, the switcher and sticker scene do not. |
 | kodeclubs.com | Site of the Year 2020 | 5 | 1 | 4 | 2 | rejected | Behind an Enter gate it is a 3D game tour of a sports club with a guide character; nothing a client site would reuse. |
 | matruecannabis.com | Site of the Year 2019 | ? | 3 | ? | 2 | rejected | Age gate over every capture; the awarded site has since become a plain CBD store. |
 | koox.co.uk | Site of the Year 2018 | 2 | 3 | 1 | 5 | rejected | Now a plain Shopify juice store; the awarded site is gone. |
