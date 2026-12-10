@@ -1,6 +1,6 @@
 {
- "generated": "2026-12-09",
- "count": 384,
+ "generated": "2026-12-10",
+ "count": 389,
  "parts": [
   {
    "id": "arc-footer",
@@ -178,6 +178,32 @@
    "file": "components/library/Shelf.tsx",
    "demos": [],
    "usedBy": [],
+   "exports": [],
+   "industries": [
+    "food",
+    "culture"
+   ],
+   "moods": [],
+   "lines": 0
+  },
+  {
+   "id": "boxed-logo-header",
+   "kind": "embedded",
+   "role": "chrome",
+   "group": "Navigation and chrome",
+   "desc": "Header that sits on the hero and scrolls away with it: white ticket-plaque logo (notches top and bottom), uppercase nav with a 2px underline growing from the left (.2s), search, an outlined NL / EN toggle, peach \"Order tickets\" and a two-line burger labelled MENU; hero 66svh with 36px rounded bottom and a round pause button",
+   "summary": "Header that sits on the hero and scrolls away with it: white ticket-plaque logo (notches top and bottom), uppercase nav with a 2px underline growing from the left (.2s), search, an outlined NL / EN toggle, peach \"Order tickets\" and a two-line burger labelled MENU; hero 66svh with 36px rounded bottom and a round pause button",
+   "usage": "",
+   "cost": "light",
+   "costNote": "light",
+   "mobile": "logo, language and burger only",
+   "file": "components/sites/ostrander/Site.tsx",
+   "demos": [
+    "ostrander"
+   ],
+   "usedBy": [
+    "ostrander"
+   ],
    "exports": [],
    "industries": [
     "food",
@@ -1236,6 +1262,36 @@
    "lines": 146
   },
   {
+   "id": "nav-fade-menu",
+   "kind": "module",
+   "role": "chrome",
+   "group": "Navigation and chrome",
+   "desc": "Full-screen ink menu that fades in (opacity .4s cubic-bezier(.4,0,.2,1)) over a 40% backdrop, with its own header row (logo, search, language, tickets, X); big uppercase links beside a peach-outlined \"Directly to\" box, address and hours bottom left; Escape, focus return and scroll lock",
+   "summary": "No dependencies. Full-screen menu panel that fades in over a 40% black backdrop (both opacity .4s cubic-bezier(.4,0,.2,1)), the calm Tailwind/Radix style used by museum and institution sites. The site header keeps its logo and actions above the panel, the burger swaps to an X. Escape and the close button shut it, focus moves to the",
+   "usage": "Pattern: fade-menu (see PATTERNS.md). No dependencies.\nFull-screen menu panel that fades in over a 40% black backdrop (both opacity .4s cubic-bezier(.4,0,.2,1)),\nthe calm Tailwind/Radix style used by museum and institution sites. The site header keeps its logo and\nactions above the panel, the burger swaps to an X. Escape and the close button shut it, focus moves to the\nfirst link on open and back to the opener on close, and page scroll is locked while it is open.\nconst menu = fadeMenu(panel, { openers: [burger], close: \".x\", backdrop: bg, onToggle: (open) => ... });\nmenu.open(); menu.close(); ",
+   "cost": "light",
+   "costNote": "light",
+   "mobile": "stacked links, box, full-width tickets, search row",
+   "file": "lib/patterns/fade-menu.ts",
+   "demos": [
+    "ostrander"
+   ],
+   "usedBy": [
+    "ostrander"
+   ],
+   "exports": [
+    "fadeMenu"
+   ],
+   "industries": [
+    "food",
+    "culture"
+   ],
+   "moods": [
+    "calm"
+   ],
+   "lines": 77
+  },
+  {
    "id": "nav-fullscreen",
    "kind": "embedded",
    "role": "chrome",
@@ -1510,6 +1566,36 @@
     "luxe"
    ],
    "lines": 70
+  },
+  {
+   "id": "notice-bar",
+   "kind": "module",
+   "role": "chrome",
+   "group": "Navigation and chrome",
+   "desc": "Dismissible notice above the header (booking advice, closures): the X collapses its height and fades it (.2s) so the page slides up, remembered for the session",
+   "summary": "No dependencies. Dismissible full-width notice above the header (\"book online in advance\", closures, strikes). The close button collapses the bar's height and fades it (.2s cubic-bezier(.4,0,.2,1)) so the page slides up, and remembers the dismissal for the session under `remember` (no storage when false). Respects reduced motion.",
+   "usage": "Pattern: notice-bar (see PATTERNS.md). No dependencies.\nDismissible full-width notice above the header (\"book online in advance\", closures, strikes). The close\nbutton collapses the bar's height and fades it (.2s cubic-bezier(.4,0,.2,1)) so the page slides up, and\nremembers the dismissal for the session under `remember` (no storage when false). Respects reduced motion.\nconst kill = noticeBar(bar, { close: \".x\", remember: \"museum-notice-2026\" });",
+   "cost": "light",
+   "costNote": "light",
+   "mobile": "wraps to three lines",
+   "file": "lib/patterns/notice-bar.ts",
+   "demos": [
+    "ostrander"
+   ],
+   "usedBy": [
+    "ostrander"
+   ],
+   "exports": [
+    "noticeBar"
+   ],
+   "industries": [
+    "food",
+    "local",
+    "commerce",
+    "culture"
+   ],
+   "moods": [],
+   "lines": 34
   },
   {
    "id": "photo-cloud",
@@ -3726,6 +3812,36 @@
     "calm"
    ],
    "lines": 0
+  },
+  {
+   "id": "arrow-rail",
+   "kind": "module",
+   "role": "section",
+   "group": "Scroll sections",
+   "desc": "Native card rail: overflow-x with scroll-snap, list padded to the page gutter so cards line up with the column and peek past the right edge; Prev / Next arrows scroll one card (width + gap, smooth) and go to .35 opacity at the ends; optional mouse drag; pair with a slow 1.05 hover zoom (1s cubic-bezier(.42,0,0,1)) inside 36px rounded cards",
+   "summary": "No dependencies. Native horizontal card rail (overflow-x: auto + scroll-snap) with Prev / Next arrow buttons, like museum and venue \"highlights\" carousels. Touch and trackpads scroll it natively; the arrows scroll by one card (card width + gap, or `step` cards) with smooth behaviour, and each arrow gets `disabled` (style it",
+   "usage": "Pattern: arrow-rail (see PATTERNS.md). No dependencies.\nNative horizontal card rail (overflow-x: auto + scroll-snap) with Prev / Next arrow buttons, like\nmuseum and venue \"highlights\" carousels. Touch and trackpads scroll it natively; the arrows scroll by one\ncard (card width + gap, or `step` cards) with smooth behaviour, and each arrow gets `disabled` (style it\nat opacity .35) when the rail sits at that end. Optional mouse drag for desktop mice.\nThe track should be the scrolling element; its first child list holds the cards. Give the list\npadding-inline equal to the page gutter so the first c",
+   "cost": "light",
+   "costNote": "light (native scroll)",
+   "mobile": "swipe, 320px cards, arrows stay",
+   "file": "lib/patterns/arrow-rail.ts",
+   "demos": [
+    "ostrander"
+   ],
+   "usedBy": [
+    "ostrander"
+   ],
+   "exports": [
+    "arrowRail"
+   ],
+   "industries": [
+    "food",
+    "culture"
+   ],
+   "moods": [
+    "calm"
+   ],
+   "lines": 102
   },
   {
    "id": "band-reveal",
@@ -6685,6 +6801,33 @@
     "culture"
    ],
    "moods": [],
+   "lines": 0
+  },
+  {
+   "id": "warm-field-sections",
+   "kind": "embedded",
+   "role": "section",
+   "group": "Scroll sections",
+   "desc": "Institution home in flat colour fields: peach page, an ink panel overlapping a rounded painting (12-col grid, image cols 1-8, panel 7-12), card rails, then a full-bleed ink band and a sage band each holding one 1120x600 captioned banner with a matching button; blocks fade in once (.75s ease-out)",
+   "summary": "Institution home in flat colour fields: peach page, an ink panel overlapping a rounded painting (12-col grid, image cols 1-8, panel 7-12), card rails, then a full-bleed ink band and a sage band each holding one 1120x600 captioned banner with a matching button; blocks fade in once (.75s ease-out)",
+   "usage": "",
+   "cost": "light",
+   "costNote": "light",
+   "mobile": "stacked, panel overlaps the image bottom",
+   "file": "components/sites/ostrander/Site.tsx",
+   "demos": [
+    "ostrander"
+   ],
+   "usedBy": [
+    "ostrander"
+   ],
+   "exports": [],
+   "industries": [
+    "culture"
+   ],
+   "moods": [
+    "technical"
+   ],
    "lines": 0
   },
   {
@@ -10054,10 +10197,12 @@
    "mobile": "same",
    "file": "lib/patterns/enter-preset.ts",
    "demos": [
-    "calloway"
+    "calloway",
+    "ostrander"
    ],
    "usedBy": [
-    "calloway"
+    "calloway",
+    "ostrander"
    ],
    "exports": [
     "enterPreset"
