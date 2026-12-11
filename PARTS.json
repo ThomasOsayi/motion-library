@@ -1,6 +1,6 @@
 {
- "generated": "2026-12-10",
- "count": 402,
+ "generated": "2026-12-11",
+ "count": 412,
  "parts": [
   {
    "id": "arc-footer",
@@ -239,6 +239,32 @@
    "lines": 0
   },
   {
+   "id": "btn-fill-wipe",
+   "kind": "embedded",
+   "role": "chrome",
+   "group": "Navigation and chrome",
+   "desc": "Button with two background gradients: on hover the solid fill shrinks out to the right while the label turns the fill colour (background-size .45s cubic-bezier(.785,.135,.15,.86), background-position step-end), grows back from the left on leave",
+   "summary": "Button with two background gradients: on hover the solid fill shrinks out to the right while the label turns the fill colour (background-size .45s cubic-bezier(.785,.135,.15,.86), background-position step-end), grows back from the left on leave",
+   "usage": "",
+   "cost": "light",
+   "costNote": "light",
+   "mobile": "no hover, solid",
+   "file": ".ms-btn",
+   "demos": [
+    "morsel"
+   ],
+   "usedBy": [
+    "morsel"
+   ],
+   "exports": [],
+   "industries": [
+    "food",
+    "commerce"
+   ],
+   "moods": [],
+   "lines": 0
+  },
+  {
    "id": "call-bar",
    "kind": "module",
    "role": "chrome",
@@ -315,6 +341,33 @@
    "lines": 0
   },
   {
+   "id": "card-cover-cta",
+   "kind": "embedded",
+   "role": "chrome",
+   "group": "Navigation and chrome",
+   "desc": "Framed cover card (1px wine border, dark foot gradient): on hover the photo scales to 1.2 over 1.5s, a translucent red wash fades in and title then caption scale to 1.1 in sequence (1s, .333s apart)",
+   "summary": "Framed cover card (1px wine border, dark foot gradient): on hover the photo scales to 1.2 over 1.5s, a translucent red wash fades in and title then caption scale to 1.1 in sequence (1s, .333s apart)",
+   "usage": "",
+   "cost": "light",
+   "costNote": "light (CSS only)",
+   "mobile": "stacked 280px cards, no hover",
+   "file": "app/sites/lanterna/lanterna.css",
+   "demos": [
+    "lanterna"
+   ],
+   "usedBy": [
+    "lanterna"
+   ],
+   "exports": [],
+   "industries": [
+    "food",
+    "hospitality",
+    "culture"
+   ],
+   "moods": [],
+   "lines": 0
+  },
+  {
    "id": "card-glass-service",
    "kind": "module",
    "role": "chrome",
@@ -343,6 +396,33 @@
     "calm"
    ],
    "lines": 81
+  },
+  {
+   "id": "card-hover-swap",
+   "kind": "embedded",
+   "role": "chrome",
+   "group": "Navigation and chrome",
+   "desc": "Product card whose drawn or cut-out packshot crossfades to a lifestyle photo on hover (.3s), with a quick-add bag button by the price and rail arrows that only show while hovering the rail",
+   "summary": "Product card whose drawn or cut-out packshot crossfades to a lifestyle photo on hover (.3s), with a quick-add bag button by the price and rail arrows that only show while hovering the rail",
+   "usage": "",
+   "cost": "light",
+   "costNote": "light",
+   "mobile": "packshot only, rail swipes",
+   "file": ".ms-card",
+   "demos": [
+    "morsel"
+   ],
+   "usedBy": [
+    "morsel"
+   ],
+   "exports": [],
+   "industries": [
+    "commerce"
+   ],
+   "moods": [
+    "technical"
+   ],
+   "lines": 0
   },
   {
    "id": "card-rise-contact",
@@ -391,6 +471,32 @@
    ],
    "exports": [],
    "industries": [
+    "commerce"
+   ],
+   "moods": [],
+   "lines": 0
+  },
+  {
+   "id": "cart-drawer-gift",
+   "kind": "embedded",
+   "role": "chrome",
+   "group": "Navigation and chrome",
+   "desc": "Right cart drawer (.6s cubic-bezier(.75,0,.175,1)) over a 40% scrim on ui-cart-store: free-shipping progress bar, steppers, remove, greeting-card add-on with a note field, totals and checkout; opens after every add",
+   "summary": "Right cart drawer (.6s cubic-bezier(.75,0,.175,1)) over a 40% scrim on ui-cart-store: free-shipping progress bar, steppers, remove, greeting-card add-on with a note field, totals and checkout; opens after every add",
+   "usage": "",
+   "cost": "light",
+   "costNote": "light",
+   "mobile": "full width minus 40px",
+   "file": "CartDrawer",
+   "demos": [
+    "morsel"
+   ],
+   "usedBy": [
+    "morsel"
+   ],
+   "exports": [],
+   "industries": [
+    "food",
     "commerce"
    ],
    "moods": [],
@@ -663,6 +769,35 @@
    "lines": 0
   },
   {
+   "id": "draw-countdown",
+   "kind": "module",
+   "role": "chrome",
+   "group": "Navigation and chrome",
+   "desc": "Days, hours, minutes and seconds to the end of the month (or any deadline) in a given time zone; each changed digit ticks up 4px; for prize draws, sale ends, shipping cutoffs",
+   "summary": "No dependencies. Days / hours / minutes / seconds to the end of the current month (a monthly prize draw, a sale end, a shipping cutoff) in a given time zone. Each changed cell gets a short tick class so CSS can nudge it (translateY(-4px), opacity .4 -> 1 over .35s); respect reduced motion in CSS.",
+   "usage": "Pattern: draw-countdown (see PATTERNS.md). No dependencies.\nDays / hours / minutes / seconds to the end of the current month (a monthly prize draw, a sale end,\na shipping cutoff) in a given time zone. Each changed cell gets a short tick class so CSS can nudge\nit (translateY(-4px), opacity .4 -> 1 over .35s); respect reduced motion in CSS.\nconst stop = drawCountdown(root, { zone: \"Europe/Copenhagen\" });\nmarkup: <b data-u=\"d\"></b> <b data-u=\"h\"></b> <b data-u=\"m\"></b> <b data-u=\"s\"></b>\nor pass `to` (a Date) for a fixed deadline.",
+   "cost": "light",
+   "costNote": "light",
+   "mobile": "same",
+   "file": "lib/patterns/draw-countdown.ts",
+   "demos": [
+    "morsel"
+   ],
+   "usedBy": [
+    "morsel"
+   ],
+   "exports": [
+    "monthEnd",
+    "drawCountdown"
+   ],
+   "industries": [
+    "commerce",
+    "culture"
+   ],
+   "moods": [],
+   "lines": 51
+  },
+  {
    "id": "drift-rows",
    "kind": "embedded",
    "role": "chrome",
@@ -848,6 +983,38 @@
     "bold"
    ],
    "lines": 203
+  },
+  {
+   "id": "gift-box-picker",
+   "kind": "module",
+   "role": "chrome",
+   "group": "Navigation and chrome",
+   "desc": "Variant chooser for one product section: pressable tiles (thumb, name, price, 2px inset ring when pressed) drive one key; packshot (.5s) and giant condensed background words (.6s) crossfade, copy and buy box swap, quantity resets and the CTA carries the live total, a ?box= param preselects, and any list elsewhere (flavours in this box) can follow the same key; on phones the words sit over the packshot stage",
+   "summary": "React only. A product-variant chooser for one section: a grid of pressable \"pick\" tiles (thumb, name, price) drives one active key. Everything keyed to it swaps at once, mostly from CSS: - the section gets data-active=\"<key>\"",
+   "usage": "Pattern: gift-box-picker (see PATTERNS.md). React only.\nA product-variant chooser for one section: a grid of pressable \"pick\" tiles (thumb, name, price) drives\none active key. Everything keyed to it swaps at once, mostly from CSS:\n- the section gets data-active=\"<key>\"\n- layers tagged data-key fade (packshot .5s, giant background words .6s) via [data-on]\n- copy and buy boxes for other keys are display:none\n- anything else on the page can follow with the same key (a \"flavours in this box\" list)\nThe quantity stepper resets to 1 on every switch and the CTA label carries the live total.\nA `?box=<k",
+   "cost": "light",
+   "costNote": "light",
+   "mobile": "2-column tile grid under the packshot, words over the stage",
+   "file": "lib/patterns/gift-box-picker.ts",
+   "demos": [
+    "morsel"
+   ],
+   "usedBy": [
+    "morsel"
+   ],
+   "exports": [
+    "useBoxPicker",
+    "placeStageWords"
+   ],
+   "industries": [
+    "food",
+    "commerce"
+   ],
+   "moods": [
+    "bold",
+    "technical"
+   ],
+   "lines": 76
   },
   {
    "id": "glass-side-rail",
@@ -1114,6 +1281,32 @@
    "moods": [
     "bold"
    ],
+   "lines": 0
+  },
+  {
+   "id": "mega-hover-panel",
+   "kind": "embedded",
+   "role": "chrome",
+   "group": "Navigation and chrome",
+   "desc": "Split header whose left items open a full-width white mega panel on hover or focus: link columns (heading plus faded links) and a square promo photo that zooms; nav labels grow a 2px underline from the left; the panel keeps the hide-on-scroll header visible while open",
+   "summary": "Split header whose left items open a full-width white mega panel on hover or focus: link columns (heading plus faded links) and a square promo photo that zooms; nav labels grow a 2px underline from the left; the panel keeps the hide-on-scroll header visible while open",
+   "usage": "",
+   "cost": "light",
+   "costNote": "light",
+   "mobile": "left drawer with sliding sub panels",
+   "file": "Header",
+   "demos": [
+    "morsel"
+   ],
+   "usedBy": [
+    "morsel"
+   ],
+   "exports": [],
+   "industries": [
+    "food",
+    "commerce"
+   ],
+   "moods": [],
    "lines": 0
   },
   {
@@ -1475,10 +1668,12 @@
    "mobile": "same, with a burger",
    "file": "lib/patterns/hide-header.ts",
    "demos": [
-    "calloway"
+    "calloway",
+    "morsel"
    ],
    "usedBy": [
-    "calloway"
+    "calloway",
+    "morsel"
    ],
    "exports": [
     "hideHeader"
@@ -1628,6 +1823,36 @@
     "luxe"
    ],
    "lines": 70
+  },
+  {
+   "id": "nav-strip-menu",
+   "kind": "module",
+   "role": "chrome",
+   "group": "Navigation and chrome",
+   "desc": "One nav item drops a full-width strip of equal columns under the header (big serif links with a short dash, hovered column filled with the accent); hover or focus opens, 160ms grace on leave, Escape and focus-out close, tap toggles on touch",
+   "summary": "No deps. A nav item that drops a full-width strip of equal columns under the header (like a small mega menu): opens on hover or keyboard focus, stays open while the pointer is on the item or the strip, closes after a short grace delay, on Escape, or when focus leaves. Each column is a big link with a short",
+   "usage": "Pattern: strip-menu (see PATTERNS.md). No deps.\nA nav item that drops a full-width strip of equal columns under the header (like a small mega menu):\nopens on hover or keyboard focus, stays open while the pointer is on the item or the strip, closes\nafter a short grace delay, on Escape, or when focus leaves. Each column is a big link with a short\ndash under its label; the CSS fills the hovered column with the accent colour.\n<li data-strip><a data-strip-trigger aria-expanded=\"false\">Contact</a><div data-strip-panel hidden>...</div></li>\nconst kill = stripMenu(li, { delay: 150 });  // toggles .is-",
+   "cost": "light",
+   "costNote": "light",
+   "mobile": "burger list instead",
+   "file": "lib/patterns/strip-menu.ts",
+   "demos": [
+    "lanterna"
+   ],
+   "usedBy": [
+    "lanterna"
+   ],
+   "exports": [
+    "stripMenu"
+   ],
+   "industries": [
+    "food",
+    "hospitality"
+   ],
+   "moods": [
+    "editorial"
+   ],
+   "lines": 43
   },
   {
    "id": "notice-bar",
@@ -2682,11 +2907,13 @@
    "demos": [
     "mirabel",
     "umbra",
+    "morsel",
     "dulcie"
    ],
    "usedBy": [
     "dulcie",
     "mirabel",
+    "morsel",
     "umbra"
    ],
    "exports": [
@@ -7277,6 +7504,35 @@
    "lines": 127
   },
   {
+   "id": "bg-ember-field",
+   "kind": "module",
+   "role": "signature",
+   "group": "Backgrounds and heroes",
+   "desc": "Drifting sparks on a 2D canvas over a dark section: short slanted streaks rise, sway, flicker and fade, near ones brighter with a soft halo, optional warm glow at the bottom edge; scaled by area, only on screen, one still frame for reduced motion",
+   "summary": "No deps. Drifting sparks on a 2D canvas laid over a dark section, like the glowing flecks over a stage fire: short streaks that rise on a slanted wind, sway, flicker and fade; near ones are bigger, brighter and slightly soft. A warm glow can sit at the bottom edge. Light: capped DPR, capped count, runs only",
+   "usage": "Pattern: ember-field (see PATTERNS.md). No deps.\nDrifting sparks on a 2D canvas laid over a dark section, like the glowing flecks over a stage fire:\nshort streaks that rise on a slanted wind, sway, flicker and fade; near ones are bigger, brighter\nand slightly soft. A warm glow can sit at the bottom edge. Light: capped DPR, capped count, runs only\nwhile the section is on screen and the tab is visible; `still` paints one frame (reduced motion).\nconst kill = emberField(canvas, { count: 70, wind: -0.35, glow: \"rgba(150,20,10,.35)\" });",
+   "cost": "medium",
+   "costNote": "light (Canvas 2D, capped DPR)",
+   "mobile": "same, fewer sparks",
+   "file": "lib/patterns/ember-field.ts",
+   "demos": [
+    "lanterna"
+   ],
+   "usedBy": [
+    "lanterna"
+   ],
+   "exports": [
+    "emberField"
+   ],
+   "industries": [
+    "local"
+   ],
+   "moods": [
+    "calm"
+   ],
+   "lines": 104
+  },
+  {
    "id": "bg-foam-wipe",
    "kind": "module",
    "role": "signature",
@@ -7392,6 +7648,33 @@
     "luxe"
    ],
    "lines": 84
+  },
+  {
+   "id": "bg-horizon-silhouettes",
+   "kind": "module",
+   "role": "signature",
+   "group": "Backgrounds and heroes",
+   "desc": "A troupe of original SVG performer silhouettes (stilt walker, drummer, leaper, masked staff bearer, beast, juggler, flag bearer) on a ragged ground line in front of a red horizon glow; scales with width, no images",
+   "summary": "No deps, pure SVG, server-renderable. A troupe of original performer silhouettes (stilt walker, drummer, leaper, masked staff bearer, crouching beast, juggler, flag bearer, small pointer) standing on a ragged ground line in front of a red horizon glow that fades up into the section colour. Use it as the bottom edge of a footer or",
+   "usage": "Pattern: horizon-silhouettes (see PATTERNS.md). No deps, pure SVG, server-renderable.\nA troupe of original performer silhouettes (stilt walker, drummer, leaper, masked staff bearer,\ncrouching beast, juggler, flag bearer, small pointer) standing on a ragged ground line in front of\na red horizon glow that fades up into the section colour. Use it as the bottom edge of a footer or\nCTA band: it scales with width (preserveAspectRatio slice on the ground) and needs no images.\n<HorizonSilhouettes glow=\"#e3141c\" ground=\"#000\" sky=\"#231414\" order={[0,1,2,3,4,5,6,7]} />",
+   "cost": "light",
+   "costNote": "light (static SVG)",
+   "mobile": "fixed 564px strip centred",
+   "file": "lib/patterns/horizon-silhouettes.tsx",
+   "demos": [
+    "lanterna"
+   ],
+   "usedBy": [
+    "lanterna"
+   ],
+   "exports": [
+    "HorizonSilhouettes"
+   ],
+   "industries": [
+    "culture"
+   ],
+   "moods": [],
+   "lines": 98
   },
   {
    "id": "bg-ink-develop",
@@ -8405,9 +8688,11 @@
    "mobile": "same; still for reduced motion",
    "file": "lib/patterns/cinema-canvas.ts",
    "demos": [
-    "ridgeback"
+    "ridgeback",
+    "lanterna"
    ],
    "usedBy": [
+    "lanterna",
     "ridgeback"
    ],
    "exports": [
@@ -9638,10 +9923,12 @@
    "file": "lib/patterns/pointer-parallax.ts",
    "demos": [
     "relay",
-    "apotheka"
+    "apotheka",
+    "lanterna"
    ],
    "usedBy": [
     "apotheka",
+    "lanterna",
     "relay"
    ],
    "exports": [
