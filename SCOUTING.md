@@ -424,7 +424,7 @@ and entertainment producer, and a gift-led confectionery shop with a box picker.
 | Site | Award | C | R | N | P | Decision | Why |
 |---|---|---|---|---|---|---|---|
 | mendo.nl | Site of the Year 2017 | 4 | 5 | 4 | 5 | queued (quire) | Art book publisher and shop: tinted product panel hero with add to cart, staggered editorial collage of tiles on a grey field, peeking product rail, newsletter line field. Fills the bookshop / publisher / gallery shop gap. |
-| dragone.com | Site of the Year 2014 | 4 | 4 | 4 | 5 | queued (lanterna) | Live show and entertainment producer: dark oxblood page, italic serif hero title over a cast photo, framed show cards, red circle monogram, news cards, silhouette horizon footer. Fills the theatre / live show / events company gap. |
+| dragone.com | Site of the Year 2014 | 4 | 4 | 4 | 5 | added (lanterna) | Live show and entertainment producer: dark oxblood page, italic serif hero title over a cast photo, framed show cards, red circle monogram, news cards, silhouette horizon footer. Fills the theatre / live show / events company gap. |
 | simplychocolate.dk | Site of the Year 2017 | 4 | 5 | 3 | 4 | queued (morsel) | Chocolate gift shop: condensed caps, product hero split, a gift box picker whose flavour list swaps with the chosen box, protein bar rail, review strip, countdown newsletter footer. The box picker and buy panel suit any DTC shop; Kakaw covers artisan chocolate but not this shop flow. |
 | curvy.dk/beagle/site | Site of the Year 2015 | 3 | 3 | 2 | 4 | rejected | Full-page slide scroller for a proposal tool; dated, and Meetwell and Margin cover SaaS better. |
 | nixon.com | Site of the Year 2015 | 2 | 3 | 1 | 4 | rejected | Now an ordinary Shopify store with popups; the awarded build is gone. |

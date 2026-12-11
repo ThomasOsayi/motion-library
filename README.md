@@ -169,6 +169,7 @@ public/<slug>/thumb.jpg      Index thumbnail (also the book cover)
 | 131 | Ostrander Museum | franshalsmuseum.nl | Next.js, GSAP, CSS scroll-snap |
 | 132 | Kernwell Type Foundry | pangrampangram.com | Next.js, Lenis, SVG, Web Animations API |
 | 133 | Zumi Mate | manayerbamate.com | Next.js, Three.js, GSAP ScrollTrigger, Lenis, SVG |
+| 134 | Lanterna | dragone.com | Next.js, Canvas 2D, SVG, CSS transitions |
 
 ## Testing tools
 

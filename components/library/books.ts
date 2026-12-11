@@ -113,6 +113,7 @@ const WING_OF: Record<string, WingId> = {
   ostrander: "culture",
   kernwell: "shop",
   zumi: "food",
+  lanterna: "culture",
 };
 
 export function wingOf(slug: string, category: string): WingId {
@@ -261,6 +262,7 @@ const SPINES: Record<string, Spine> = {
   ostrander: { bg: "#fecd8c", ink: "#001317", font: "sans", band: "#001317" },
   kernwell: { bg: "#ededed", ink: "#000000", font: "sans", band: "#ff2f00" },
   zumi: { bg: "#acd084", ink: "#0e0e0e", font: "display", band: "#195e1c" },
+  lanterna: { bg: "#231414", ink: "#ffffff", font: "serif", band: "#ec2028" },
 };
 
 export function spineOf(slug: string): Spine {
