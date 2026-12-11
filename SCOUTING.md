@@ -413,3 +413,22 @@ a visitor-facing museum, a digital product store and a playful drink DTC with a 
 | koox.co.uk | Site of the Year 2018 | 2 | 3 | 1 | 5 | rejected | Now a plain Shopify juice store; the awarded site is gone. |
 | chungiyoo.com, prometheusfuels.com | Site of the Year 2021 | ? | ? | ? | 1 | rejected | Server error and 502 from here. |
 | lusion.co, noomoagency.com, synchronized.studio, activetheory.net, staratlas.com, kprverse.com | Site of the Year 2018 to 2023 | 5 | 1 | 2 | 2 | rejected | Agency reels and web3 WebGL experiences; Floe and Bonebox already cover that ground. |
+
+## 2026-12-11 (scheduled daily run, 3 picks)
+
+The Sites of the Year list (pages 1 and 2, 2011 to 2025) was readable through the fetch tool as a stored copy. Earlier runs had used
+up most of page 1, so this run opened every unused winner from both pages live in headless Chromium (1280x800, then 390x844 for the
+shortlist) and took the three with the most client reuse that the catalog lacks: an independent publisher and bookshop, a live show
+and entertainment producer, and a gift-led confectionery shop with a box picker. Claimed up front so parallel runs skip them.
+
+| Site | Award | C | R | N | P | Decision | Why |
+|---|---|---|---|---|---|---|---|
+| mendo.nl | Site of the Year 2017 | 4 | 5 | 4 | 5 | queued (quire) | Art book publisher and shop: tinted product panel hero with add to cart, staggered editorial collage of tiles on a grey field, peeking product rail, newsletter line field. Fills the bookshop / publisher / gallery shop gap. |
+| dragone.com | Site of the Year 2014 | 4 | 4 | 4 | 5 | queued (lanterna) | Live show and entertainment producer: dark oxblood page, italic serif hero title over a cast photo, framed show cards, red circle monogram, news cards, silhouette horizon footer. Fills the theatre / live show / events company gap. |
+| simplychocolate.dk | Site of the Year 2017 | 4 | 5 | 3 | 4 | queued (morsel) | Chocolate gift shop: condensed caps, product hero split, a gift box picker whose flavour list swaps with the chosen box, protein bar rail, review strip, countdown newsletter footer. The box picker and buy panel suit any DTC shop; Kakaw covers artisan chocolate but not this shop flow. |
+| curvy.dk/beagle/site | Site of the Year 2015 | 3 | 3 | 2 | 4 | rejected | Full-page slide scroller for a proposal tool; dated, and Meetwell and Margin cover SaaS better. |
+| nixon.com | Site of the Year 2015 | 2 | 3 | 1 | 4 | rejected | Now an ordinary Shopify store with popups; the awarded build is gone. |
+| kikk.be/2016 | Site of the Year 2016 | ? | ? | ? | 1 | rejected | The 2016 festival site now returns a 404 page. |
+| insidethehead.co, theothersideoftruth.com, getty.edu/persepolis, 2019.makemepulse.com, cornrevolution.resn.global, umamiland.withgoogle.com | Site of the Year 2017 to 2022 | 4 | 1 | 2 | 2 | rejected | Single-story WebGL or narrative experiences behind loaders and intros; little a client site would reuse (Halvorsen covers the Getty story format). |
+| species-in-pieces.com, eiger-extreme.mammut.com, darknetflix.io, fwa.thecoolclub.co | Site of the Year 2015 to 2020 | ? | ? | ? | 1 | rejected | 502 or 500 from here. |
+| protest.eu, aquest.it | Site of the Year 2014, 2016 | ? | ? | ? | 1 | rejected | Cloudflare challenge (403) from here. |
