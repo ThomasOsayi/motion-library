@@ -16,9 +16,9 @@ export const CONTACT_MENU = [
 ];
 
 export const HERO = {
-  before: "Light the",
-  inner: "m",
-  after: "Up",
+  before: "Gather ",
+  inner: "a",
+  after: "round",
   img: "1508807526345-15e9b5f4eaff", // ensemble on a dark stage
 };
 

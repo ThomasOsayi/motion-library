@@ -115,7 +115,7 @@ export default function Site() {
         <section className="ln-hero">
           <div className="ln-hero-bg" style={{ backgroundImage: `url(${U(HERO.img, 1800, 1100)})` }} aria-hidden />
           <h1 className="ln-hero-title">
-            {HERO.before}<span className="ln-red">(</span>{HERO.inner}<span className="ln-red">)</span> {HERO.after}
+            {HERO.before}<span className="ln-red">(</span>{HERO.inner}<span className="ln-red">)</span>{HERO.after}
           </h1>
           <div className="ln-shows" id="shows">
             {SHOWS.map((s) => (
