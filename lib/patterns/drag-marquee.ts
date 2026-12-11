@@ -12,6 +12,8 @@ export type DragMarqueeOpts = {
   pauseOnHover?: boolean;
   friction?: number;     // 0..1 fling decay per frame at 60fps
   itemSelector?: string; // what counts as a card for hover pause (default: direct children)
+  drag?: boolean;        // false = drift and hover-pause only, no grab or fling (default true)
+  onlyInView?: boolean;  // pause the loop while the track is off screen (default false)
 };
 
 export function dragMarquee(track: HTMLElement, o: DragMarqueeOpts = {}) {
@@ -31,8 +33,12 @@ export function dragMarquee(track: HTMLElement, o: DragMarqueeOpts = {}) {
   measure();
   let x = 0, v = 0, hovered = false, dragging = false, lastX = 0, lastT = 0, startX = 0, startY = 0, axis: "x" | "y" | null = null, raf = 0, prev = performance.now();
   const wrap = () => { if (setW > 0) { x %= setW; if (x > 0) x -= setW; } };
+  let inView = true;
+  const io = o.onlyInView ? new IntersectionObserver(([en]) => { inView = en.isIntersecting; }) : null;
+  io?.observe(track);
   const loop = (t: number) => {
     const dt = Math.min(0.05, (t - prev) / 1000); prev = t;
+    if (!inView) { raf = requestAnimationFrame(loop); return; }
     if (!dragging) {
       if (Math.abs(v) > 0.5) { x += v * dt; v *= Math.pow(friction, dt * 60); }
       else if (!(hovered && o.pauseOnHover !== false)) x -= speed * dt;
@@ -47,6 +53,7 @@ export function dragMarquee(track: HTMLElement, o: DragMarqueeOpts = {}) {
   const over = (e: Event) => { hovered = isItem(e); };
   const leave = () => { hovered = false; };
   const down = (e: PointerEvent) => {
+    if (o.drag === false) return;
     dragging = true; axis = e.pointerType === "mouse" ? "x" : null; v = 0;
     startX = lastX = e.clientX; startY = e.clientY; lastT = performance.now();
     if (axis === "x") { track.setPointerCapture(e.pointerId); track.style.cursor = "grabbing"; e.preventDefault(); }
@@ -65,7 +72,7 @@ export function dragMarquee(track: HTMLElement, o: DragMarqueeOpts = {}) {
   };
   const up = () => { if (!dragging) return; dragging = false; track.style.cursor = ""; if (performance.now() - lastT > 80) v = 0; };
   const click = (e: MouseEvent) => { if (Math.abs(lastX - startX) > 6) { e.preventDefault(); e.stopPropagation(); } };
-  track.style.touchAction = "pan-y";
+  if (o.drag !== false) track.style.touchAction = "pan-y";
   track.addEventListener("pointerover", over); track.addEventListener("pointerleave", leave);
   track.addEventListener("pointerdown", down); track.addEventListener("pointermove", move);
   track.addEventListener("pointerup", up); track.addEventListener("pointercancel", up);
@@ -75,7 +82,7 @@ export function dragMarquee(track: HTMLElement, o: DragMarqueeOpts = {}) {
   const resize = () => { if (innerWidth !== w) { w = innerWidth; measure(); } };
   addEventListener("resize", resize);
   return () => {
-    cancelAnimationFrame(raf); removeEventListener("resize", resize);
+    cancelAnimationFrame(raf); removeEventListener("resize", resize); io?.disconnect();
     track.removeEventListener("pointerover", over); track.removeEventListener("pointerleave", leave);
     track.removeEventListener("pointerdown", down); track.removeEventListener("pointermove", move);
     track.removeEventListener("pointerup", up); track.removeEventListener("pointercancel", up);

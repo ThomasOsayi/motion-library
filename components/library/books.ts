@@ -115,6 +115,7 @@ const WING_OF: Record<string, WingId> = {
   zumi: "food",
   lanterna: "culture",
   morsel: "food",
+  quire: "shop",
 };
 
 export function wingOf(slug: string, category: string): WingId {
@@ -265,6 +266,7 @@ const SPINES: Record<string, Spine> = {
   zumi: { bg: "#acd084", ink: "#0e0e0e", font: "display", band: "#195e1c" },
   lanterna: { bg: "#231414", ink: "#ffffff", font: "serif", band: "#ec2028" },
   morsel: { bg: "#36241a", ink: "#f7f1e8", font: "cond", band: "#e8508f" },
+  quire: { bg: "#ffffff", ink: "#000000", font: "sans", band: "#d9b5a7" },
 };
 
 export function spineOf(slug: string): Spine {

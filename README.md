@@ -171,6 +171,7 @@ public/<slug>/thumb.jpg      Index thumbnail (also the book cover)
 | 133 | Zumi Mate | manayerbamate.com | Next.js, Three.js, GSAP ScrollTrigger, Lenis, SVG |
 | 134 | Lanterna | dragone.com | Next.js, Canvas 2D, SVG, CSS transitions |
 | 135 | Morsel Chocolate | simplychocolate.dk | Next.js, SVG, CSS transitions |
+| 136 | Quire Editions | mendo.nl | Next.js, CSS keyframes, IntersectionObserver |
 
 ## Testing tools
 

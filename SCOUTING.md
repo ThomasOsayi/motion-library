@@ -4,7 +4,7 @@ Every site reviewed for the library, so later runs never repeat work. Scores are
 **C** craft, **R** reusability, **N** novelty against the catalog, **P** practicality (runs on a normal laptop and phones).
 Decision is one of: added, queued, rejected.
 
-Already in the library (never re-pick): dontboardme.com (zoomies), simplychocolate.dk (morsel), bennettandclive.com (harlow), kozowood.com (larchmere), forgeautomotive.co.uk (atelier), content.software (margin),
+Already in the library (never re-pick): simplychocolate.dk (morsel), mendo.nl (quire), dontboardme.com (zoomies), bennettandclive.com (harlow), kozowood.com (larchmere), forgeautomotive.co.uk (atelier), content.software (margin),
 igloo.inc (floe), vandanar.design (osayi), firstchair.app (homeroom), terminal-industries.com (dockline),
 brand.dropbox.com (kiteframe), era-residence.com (velaro), aventuradentalarts.com (calder), penelope-care.com (mirabel),
 grabandgo.pt (nook), phive.pt (forma), triplettapizza.com (brava), kuemmerlein.de (halberg), overlake.org (alder),
@@ -423,7 +423,7 @@ and entertainment producer, and a gift-led confectionery shop with a box picker.
 
 | Site | Award | C | R | N | P | Decision | Why |
 |---|---|---|---|---|---|---|---|
-| mendo.nl | Site of the Year 2017 | 4 | 5 | 4 | 5 | queued (quire) | Art book publisher and shop: tinted product panel hero with add to cart, staggered editorial collage of tiles on a grey field, peeking product rail, newsletter line field. Fills the bookshop / publisher / gallery shop gap. |
+| mendo.nl | Site of the Year 2017 | 4 | 5 | 4 | 5 | added (quire) | Art book publisher and shop: tinted product panel hero with add to cart, staggered editorial collage of tiles on a grey field, peeking product rail, newsletter line field. Fills the bookshop / publisher / gallery shop gap. |
 | dragone.com | Site of the Year 2014 | 4 | 4 | 4 | 5 | added (lanterna) | Live show and entertainment producer: dark oxblood page, italic serif hero title over a cast photo, framed show cards, red circle monogram, news cards, silhouette horizon footer. Fills the theatre / live show / events company gap. |
 | simplychocolate.dk | Site of the Year 2017 | 4 | 5 | 3 | 4 | added (morsel) | Chocolate gift shop: condensed caps, product hero split, a gift box picker whose flavour list swaps with the chosen box, protein bar rail, review strip, countdown newsletter footer. The box picker and buy panel suit any DTC shop; Kakaw covers artisan chocolate but not this shop flow. |
 | curvy.dk/beagle/site | Site of the Year 2015 | 3 | 3 | 2 | 4 | rejected | Full-page slide scroller for a proposal tool; dated, and Meetwell and Margin cover SaaS better. |
