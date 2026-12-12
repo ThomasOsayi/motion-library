@@ -443,7 +443,7 @@ Claimed up front so parallel runs skip them; scores and notes are filled in as e
 
 | Site | Award | C | R | N | P | Decision | Why |
 |---|---|---|---|---|---|---|---|
-| iglucraft.com | E-commerce Site of the Year, Users' Choice 2018 | 4 | 4 | 5 | 4 | queued (in progress today) | Handcrafted saunas and cabins: full-bleed forest video hero, wide spaced serif caps, three tall image panels, product lines. Fills the outdoor living / cabin / sauna maker gap. |
+| iglucraft.com | E-commerce Site of the Year, Users' Choice 2018 | 4 | 4 | 5 | 4 | added (kelo) | Handcrafted saunas and cabins: full-bleed forest video hero that gains page gutters on scroll, wide spaced serif caps, overscanned split-section parallax, three tall image panels that rise in and draw their border on hover. Fills the outdoor living / cabin / sauna maker gap. |
 | daylightcomputer.com | Awwwards E-commerce Honors | 4 | 5 | 5 | 4 | added (lumen) | Single hardware product launch: product on grass hero, glass pill nav with addon, 3D-character statement, sticky horizontal run under dappled window light, lights-out amber tablet, testimonial wall (as labelled samples). Fills the gadget / product launch gap. |
 | coutumes.com | Awwwards E-commerce Honors | 4 | 4 | 4 | 5 | added (argent) | Men's silver and gold jewellery shop: split photo hero with giant condensed yellow headline, hover subnavs with an image sidebar, product cards with hover arrows and a quick panel, collection tiles with counts, reassurance row, grain-yellow newsletter footer. Fills the menswear / accessories shop gap. |
 | matruecannabis.com (MA) | E-commerce Site of the Year 2019 | ? | 3 | ? | 2 | rejected | Already rejected 2026-12-10; age gate and the awarded build is gone. |

@@ -174,6 +174,7 @@ public/<slug>/thumb.jpg      Index thumbnail (also the book cover)
 | 136 | Quire Editions | mendo.nl | Next.js, CSS keyframes, IntersectionObserver |
 | 137 | Lumen Folio | daylightcomputer.com | Next.js, GSAP ScrollTrigger, Lenis, Canvas 2D, SVG |
 | 138 | Holloway | coutumes.com | Next.js, CSS transitions, scroll-snap |
+| 139 | Kelowood Saunas | iglucraft.com | Next.js, CSS keyframes, IntersectionObserver |
 
 ## Testing tools
 
