@@ -444,7 +444,7 @@ Claimed up front so parallel runs skip them; scores and notes are filled in as e
 | Site | Award | C | R | N | P | Decision | Why |
 |---|---|---|---|---|---|---|---|
 | iglucraft.com | E-commerce Site of the Year, Users' Choice 2018 | 4 | 4 | 5 | 4 | queued (in progress today) | Handcrafted saunas and cabins: full-bleed forest video hero, wide spaced serif caps, three tall image panels, product lines. Fills the outdoor living / cabin / sauna maker gap. |
-| daylightcomputer.com | Awwwards E-commerce Honors | 4 | 5 | 5 | 4 | queued (in progress today) | Single hardware product launch: product on grass hero, sticky order pill, explainer tiles, reviews, FAQ. Fills the gadget / product launch gap. |
+| daylightcomputer.com | Awwwards E-commerce Honors | 4 | 5 | 5 | 4 | added (lumen) | Single hardware product launch: product on grass hero, glass pill nav with addon, 3D-character statement, sticky horizontal run under dappled window light, lights-out amber tablet, testimonial wall (as labelled samples). Fills the gadget / product launch gap. |
 | coutumes.com | Awwwards E-commerce Honors | 4 | 4 | 4 | 5 | queued (in progress today) | Men's silver and gold jewellery shop: split photo hero with giant condensed yellow headline, collection tiles with counts, reassurance row, yellow newsletter footer. Fills the menswear / accessories shop gap. |
 | matruecannabis.com (MA) | E-commerce Site of the Year 2019 | ? | 3 | ? | 2 | rejected | Already rejected 2026-12-10; age gate and the awarded build is gone. |
 | deplacemaison.com | E-commerce Site of the Year nominee 2019 | ? | ? | ? | 1 | rejected | 502 from here. |
