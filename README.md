@@ -173,6 +173,7 @@ public/<slug>/thumb.jpg      Index thumbnail (also the book cover)
 | 135 | Morsel Chocolate | simplychocolate.dk | Next.js, SVG, CSS transitions |
 | 136 | Quire Editions | mendo.nl | Next.js, CSS keyframes, IntersectionObserver |
 | 137 | Lumen Folio | daylightcomputer.com | Next.js, GSAP ScrollTrigger, Lenis, Canvas 2D, SVG |
+| 138 | Holloway | coutumes.com | Next.js, CSS transitions, scroll-snap |
 
 ## Testing tools
 

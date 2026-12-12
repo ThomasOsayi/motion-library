@@ -117,6 +117,7 @@ const WING_OF: Record<string, WingId> = {
   morsel: "food",
   quire: "shop",
   lumen: "shop",
+  argent: "lux",
 };
 
 export function wingOf(slug: string, category: string): WingId {
@@ -269,6 +270,7 @@ const SPINES: Record<string, Spine> = {
   morsel: { bg: "#36241a", ink: "#f7f1e8", font: "cond", band: "#e8508f" },
   quire: { bg: "#ffffff", ink: "#000000", font: "sans", band: "#d9b5a7" },
   lumen: { bg: "#faf5f2", ink: "#17190f", font: "serif", band: "#ff9d00" },
+  argent: { bg: "#f9af26", ink: "#000000", font: "cond", band: "#ede9df" },
 };
 
 export function spineOf(slug: string): Spine {
