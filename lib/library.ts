@@ -2651,4 +2651,21 @@ export const REPLICAS: Replica[] = [
     thumb: "/lightwell/thumb.jpg",
     added: "2026-12-13",
   },
+  {
+    slug: "tovalind",
+    name: "Tova Lind",
+    reference: "https://alitwotimes.com/",
+    category: "Portfolio / Commercials director",
+    stack: ["Next.js", "Lenis", "CSS transitions", "IntersectionObserver"],
+    techniques: [
+      "Showreel hero: a 20.4vw lowercase name (line-height 16.3vw, -0.07em) right-aligned on warm paper (#fcf6f4) over an animated film grain layer (generated noise tile, steps(6) jitter), email, a 3.3vw 'Directors Reel 2026' stack and a handle with a spinning drawn asterisk; type in vw off a 1440 design, its own scale under 580px",
+      "Film collage (grid-film-collage): 22 tiles in 16 rows on a 12-column grid with .625vw gaps, 16:9 and 4:3 tiles at 4 to 7 columns placed off-centre so pairs interlock; each tile rises 6vw and unscales from 1.12 as it enters (1.4s cubic-bezier(.19,1,.22,1)), and on hover its brand and film title lines slide up out of masks (.6s, 60ms apart) while the still slowly pushes in to stand in for the looping clip",
+      "Contact block: a 14vw 'Say hello', a 4.17vw caps line and a producer roster accordion (4.86vw rows, hairline rules, an underline that wipes across on hover and stays on the open row, a ↙ arrow that turns to ↗ when open)",
+      "Tone switch (page-tone-switch): Bio and Contact are pages of the same route; content fades and drops 20px, the background and ink tween (.9s) from paper to ink or grey and the shared name glides from right to left aligned (1.1s cubic-bezier(.77,0,.18,1)) before the next page rises in",
+      "Bio: graded portrait behind the name, an intro with underlined links, social links bottom right, a bobbing scroll arrow, a staggered timeline of stills with captions and years alternating sides, a caps press quote and an odometer (odometer) whose digits roll into a sample view count",
+      "Nav with mix-blend-mode: difference so it reads on paper, ink and footage; underline wipes everywhere (.4s ease-out); reduced motion keeps the grain, asterisk and reveals still",
+    ],
+    thumb: "/tovalind/thumb.jpg",
+    added: "2026-12-13",
+  },
 ];
