@@ -176,6 +176,7 @@ public/<slug>/thumb.jpg      Index thumbnail (also the book cover)
 | 138 | Holloway | coutumes.com | Next.js, CSS transitions, scroll-snap |
 | 139 | Kelowood Saunas | iglucraft.com | Next.js, CSS keyframes, IntersectionObserver |
 | 140 | Hooray | superlist.craftedbygc.com | Next.js, Three.js, GSAP ScrollTrigger, Lenis |
+| 141 | Lightwell | powerhouse-company.com | Next.js, GSAP, CSS transforms, Pointer Events |
 
 ## Testing tools
 

@@ -2632,4 +2632,23 @@ export const REPLICAS: Replica[] = [
     thumb: "/hooray/thumb.jpg",
     added: "2026-12-13",
   },
+  {
+    slug: "lightwell",
+    name: "Lightwell",
+    reference: "https://www.powerhouse-company.com/",
+    category: "Architecture / Practice portfolio",
+    stack: ["Next.js", "GSAP", "CSS transforms", "Pointer Events"],
+    techniques: [
+      "Zoom wall (hero-zoom-wall): an endless wall of 36 project photos on a 9 x 4 repeating grid (alternate columns dropped half a tile) around a fixed spaced wordmark; every tile is wrapped to the copy nearest the screen centre each frame, so dragging pans forever in any direction with inertia (velocity x .92 per frame), the wheel zooms (down out, up in, zoom x exp(-deltaY x .0016), clamped .95 to 3.4) and two fingers pinch",
+      "Fly-in intro: tiles start scattered up to 30% of the viewport away at 35 to 75% size and expo-out into the grid over 1.4s with up to .3s random delay, while the whole wall eases from zoom .85 to its resting 2.1",
+      "Tile to project (wall-tile-expand): a click (under 6px of movement) fades every other tile (.35s) and grows the picked photo from its rect to the full viewport (1.1s expo.inOut, .25s delay), then hands over to the project page without a seam",
+      "Project page: full-bleed hero with the name and a 6.2vw humanist title over the photo, intro copy in the right half, Key info / Team / Collaborators tabs over a four-column fact grid, a large image with caption, sticky story headings beside tall images, a big pull quote, a three-up gallery with 1 of 3 counter and a next-project row; all sample content",
+      "Close ring (nav-progress-close): a round close button whose ring draws with the project page's scroll progress (stroke-dashoffset), X turns 90deg on hover, Escape closes",
+      "White pill nav centred at the top with hairline dividers and underline wipes (.45s cubic-bezier(.215,.61,.355,1)); on phones a round menu button opens a full white menu of 30px items",
+      "Projects index: statement in the humanist face, Filter (by type) and Search (expanding field) row, five-column square grid with 20px captions where hovering one tile dims the rest",
+      "Sample cookie bar with Decline / Allow; keyboard: arrows pan the wall and plus / minus zoom; reduced motion skips the intro, easing and inertia and opens projects without the flight",
+    ],
+    thumb: "/lightwell/thumb.jpg",
+    added: "2026-12-13",
+  },
 ];
