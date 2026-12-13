@@ -468,7 +468,7 @@ Claimed up front so parallel runs skip them; scores and notes are filled in as e
 
 | Site | Award | C | R | N | P | Decision | Why |
 |---|---|---|---|---|---|---|---|
-| superlist.craftedbygc.com | Site of the Month Apr 2021 | 4 | 4 | 4 | 4 | queued | App launch and waitlist: coral hero with a cluster of 3D objects, dark manifesto with a sticky heading and one object per point, diagonal wipe into the team section. Claimed today. |
+| superlist.craftedbygc.com | Site of the Month Apr 2021 | 4 | 4 | 4 | 4 | added (hooray) | App launch and waitlist: coral disc loader, still life of 3D desk objects, dark manifesto with a sticky heading and one 3D arrangement per point, -12deg seams, founders roster with cut portraits, post box press row, megaphone jobs list, big red button footer. Fills the app waitlist / pre-launch gap. |
 | powerhouse-company.com | Site of the Month Apr 2020 | 5 | 4 | 5 | 3 | queued | Architecture practice: the home page is a wall of project photos that zooms in on the wordmark and drifts with the wheel. Claimed today. |
 | alitwotimes.com | Site of the Month Aug 2020 | 4 | 4 | 3 | 5 | queued | Commercials director: giant name on warm paper, scattered wall of looping film tiles with titles, producer roster by country. Claimed today. |
 | webvrgame.dunkirkmovie.com, letsplay.ouigo.com, middle-earth.thehobbit.com, because-recollection.com, cavalierchallenge.com, falter.madebywild.com | Site of the Year 2014 to 2017 | ? | ? | ? | 1 | rejected | 502 from here. |
