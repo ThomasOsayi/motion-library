@@ -455,3 +455,32 @@ Claimed up front so parallel runs skip them; scores and notes are filled in as e
 | cancanfurnishings.com | E-commerce Honors | 3 | 3 | 2 | 4 | rejected | Furniture store; Homeroom and Kerrow cover it. |
 | giellygreen.co.uk | E-commerce Honors | 4 | 4 | 2 | 4 | queued | Luxury hair salon with product shop and artist grid; strong, but hair salons are well covered (Maren, Kestrel). Revisit for a salon-plus-shop client. |
 | belleoaks.org | E-commerce Honors | 2 | 2 | 1 | 3 | rejected | Domain now redirects to an apartment listing site. |
+
+## 2026-12-13 (scheduled daily run, 3 picks)
+
+Every winner on both pages of the Sites of the Year list is now in the library or recorded here. The 2011 to 2017 winners not logged before
+were opened live: most return 502 from here or are single-story experiences. So this run paged back through Sites of the Month (the monthly
+winners that make up each year's Site of the Year nominees, pages 1, 3 and 4, 2016 to 2026; page 2 could not be fetched) and opened every
+unused candidate live in headless Chromium at 1280x800. Picks fill gaps: an app launch and waitlist page with 3D objects (the catalog has
+SaaS pages but no coral, object-driven waitlist), an architecture practice whose home page is a zooming wall of project photos (no image-wall
+hero yet), and a commercials director's showreel with a scattered video wall and producer roster (film production / director gap).
+Claimed up front so parallel runs skip them; scores and notes are filled in as each replica ships.
+
+| Site | Award | C | R | N | P | Decision | Why |
+|---|---|---|---|---|---|---|---|
+| superlist.craftedbygc.com | Site of the Month Apr 2021 | 4 | 4 | 4 | 4 | queued | App launch and waitlist: coral hero with a cluster of 3D objects, dark manifesto with a sticky heading and one object per point, diagonal wipe into the team section. Claimed today. |
+| powerhouse-company.com | Site of the Month Apr 2020 | 5 | 4 | 5 | 3 | queued | Architecture practice: the home page is a wall of project photos that zooms in on the wordmark and drifts with the wheel. Claimed today. |
+| alitwotimes.com | Site of the Month Aug 2020 | 4 | 4 | 3 | 5 | queued | Commercials director: giant name on warm paper, scattered wall of looping film tiles with titles, producer roster by country. Claimed today. |
+| webvrgame.dunkirkmovie.com, letsplay.ouigo.com, middle-earth.thehobbit.com, because-recollection.com, cavalierchallenge.com, falter.madebywild.com | Site of the Year 2014 to 2017 | ? | ? | ? | 1 | rejected | 502 from here. |
+| paperplanes.world, 24hoursofhappy.com, slaveryfootprint.org, blacknegative.com, messenger.abeto.co | Site of the Year 2011 to 2025 | 4 | 1 | 2 | 2 | rejected | Single-idea experiences (a paper plane toy, a music video, a quiz, a Flash-era portfolio, a WebGL game); nothing a client page reuses. |
+| bbqcultures.com | Site of the Year 2015 | 1 | 1 | 1 | 1 | rejected | Domain is now an empty WordPress install. |
+| opalcamera.com/opal-tadpole | Site of the Year 2024 | 3 | 3 | 2 | 4 | rejected | Redirects to the plain op.al store; the awarded page is gone. Lumen Folio covers the hardware launch. |
+| delassus.com | Site of the Month Jun 2020 | ? | 4 | ? | 1 | rejected | Produce group; the WebGL page renders blank headless and asks to rotate the device at desktop width. |
+| editorialnew.com | Site of the Month Oct 2019 | 5 | 2 | 4 | 3 | rejected | Type specimen as a tilting magazine; strong but Kernwell covers foundries. Revisit for a publication client. |
+| dogstudio.co | Site of the Month Apr 2019 | 4 | 2 | 2 | 3 | rejected | Agency built around its own 3D dog model; the rest is a plain dark agency page. |
+| aristidebenoist.com, taotajima.jp, robinmastromarino.com | Site of the Month 2017 to 2021 | 4 | 2 | 2 | 4 | rejected | Personal portfolios (strip slider, minimal reel, illustrated slider); portfolios are well covered (Thomas Osayi, Mara Ellingsen, Lindgren). |
+| alanmenken.com | Site of the Month May 2020 | 3 | 2 | 2 | 3 | rejected | Sound-on gate that did not get past Enter headless; composer site, little reuse. |
+| designcanada.com | Site of the Month Apr 2018 | 3 | 2 | 2 | 4 | rejected | Documentary film page behind a watch-now modal; Arden covers film. |
+| gleechat.com | Site of the Month Aug 2017 | 2 | 2 | 1 | 4 | rejected | Now a one-screen app download page. |
+| madeleinedalla.com, couroazul.com, grids03.obys.agency, residente.com | Site of the Month 2016 to 2026 | ? | ? | ? | 1 | rejected | Cloudflare / verification wall, 429, or domain for sale from here. |
+| canals-amsterdam.com, everest.agency, oatthegoat.co.nz, nvg8.io, beyond-beauty.co | Site of the Month 2018 to 2025 | ? | ? | ? | 1 | rejected | Tunnel error, 502, 525 or 401 from here. |
