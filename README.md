@@ -178,6 +178,7 @@ public/<slug>/thumb.jpg      Index thumbnail (also the book cover)
 | 140 | Hooray | superlist.craftedbygc.com | Next.js, Three.js, GSAP ScrollTrigger, Lenis |
 | 141 | Lightwell | powerhouse-company.com | Next.js, GSAP, CSS transforms, Pointer Events |
 | 142 | Tova Lind | alitwotimes.com | Next.js, Lenis, CSS transitions, IntersectionObserver |
+| 143 | Dogear Book Club | aardvarkbookclub.com | Next.js, GSAP ScrollTrigger, Lenis, CSS 3D, SVG |
 
 ## Testing tools
 

@@ -1,6 +1,6 @@
 {
- "generated": "2026-12-11",
- "count": 412,
+ "generated": "2026-12-14",
+ "count": 444,
  "parts": [
   {
    "id": "arc-footer",
@@ -423,6 +423,36 @@
     "technical"
    ],
    "lines": 0
+  },
+  {
+   "id": "card-quick-panel",
+   "kind": "module",
+   "role": "chrome",
+   "group": "Navigation and chrome",
+   "desc": "Product card whose picture is a scroll-snap slider (packshot then worn shots): on hover two chevron arrows fade in (.15s) and a white quick panel rises 6px and fades (.2s) with material swatches, price and sizes that add straight to the bag; arrows step and wrap, the mouse can drag the frames, touch gets 2px dash dots",
+   "summary": "No dependencies. Shop product card whose picture is a small scroll-snap slider (packshot, then worn shots). On fine pointers, hovering the picture fades in two chevron arrows (.15s) and slides a white quick panel up 6px (.2s) with the materials as swatches, the sizes and the price; the arrows step the slider one frame (smooth scroll, instant",
+   "usage": "Pattern: card-quick-panel (see PATTERNS.md). No dependencies.\nShop product card whose picture is a small scroll-snap slider (packshot, then worn shots). On fine pointers,\nhovering the picture fades in two chevron arrows (.15s) and slides a white quick panel up 6px (.2s) with the\nmaterials as swatches, the sizes and the price; the arrows step the slider one frame (smooth scroll, instant\nunder reduced motion) and wrap around; the mouse can also drag the track (snap is paused while dragging and\nsettles on the nearest frame). Touch keeps a native swipe and 2px dash dots that follow the frame.\ncons",
+   "cost": "light",
+   "costNote": "light",
+   "mobile": "swipe with dots, no panel",
+   "file": "lib/patterns/quick-card.ts",
+   "demos": [
+    "argent"
+   ],
+   "usedBy": [
+    "argent"
+   ],
+   "exports": [
+    "quickCard"
+   ],
+   "industries": [
+    "commerce",
+    "luxury"
+   ],
+   "moods": [
+    "technical"
+   ],
+   "lines": 71
   },
   {
    "id": "card-rise-contact",
@@ -1656,6 +1686,35 @@
    "lines": 99
   },
   {
+   "id": "nav-half-subnav",
+   "kind": "module",
+   "role": "chrome",
+   "group": "Navigation and chrome",
+   "desc": "Header items open panels under the header after a 200ms hover intent (click opens at once, plain items marked as leave targets close it): a half-width white panel slides in 56px from the left and fades (.15s, cubic-bezier(.4,0,.1,1) in, (.7,0,.7,1) out) over a 50% black backdrop with a 5px blur; a 240px sidebar picture swaps to each hovered item's photo; the transparent header turns white while open; the same engine runs a search bar that drops 56px and closes when the backdrop is hovered; Escape, backdrop and leaving the panel close it, scroll locked",
+   "summary": "No dependencies. Shop header whose items open panels that hang under the header: hovering a trigger opens its panel after a short intent delay (200ms, cancelled if the pointer leaves first), clicking opens at once (or toggles), and hovering a plain nav item marked as a \"leave\" target closes whatever is open. Inside a panel, hovering an item",
+   "usage": "Pattern: nav-half-subnav (see PATTERNS.md). No dependencies.\nShop header whose items open panels that hang under the header: hovering a trigger opens its panel after a\nshort intent delay (200ms, cancelled if the pointer leaves first), clicking opens at once (or toggles), and\nhovering a plain nav item marked as a \"leave\" target closes whatever is open. Inside a panel, hovering an item\nthat carries data-image swaps the sidebar picture and restores it on leave. Escape, the dim backdrop and leaving\nthe panel close it; only one panel is open at a time; page scroll is locked (with scrollbar compensa",
+   "cost": "light",
+   "costNote": "light",
+   "mobile": "full-width panels opened from the burger sheet, header swaps to a back button",
+   "file": "lib/patterns/hover-subnav.ts",
+   "demos": [
+    "argent"
+   ],
+   "usedBy": [
+    "argent"
+   ],
+   "exports": [
+    "hoverSubnav"
+   ],
+   "industries": [
+    "food",
+    "local",
+    "commerce"
+   ],
+   "moods": [],
+   "lines": 149
+  },
+  {
    "id": "nav-hide-header",
    "kind": "module",
    "role": "chrome",
@@ -1764,6 +1823,56 @@
    "lines": 0
   },
   {
+   "id": "nav-notify-pill",
+   "kind": "module",
+   "role": "chrome",
+   "group": "Navigation and chrome",
+   "desc": "Dark gradient \"Get notified\" pill with a glossy red ball that shrinks to the ball once the page scrolls (width .6s cubic-bezier(.77,0,.18,1)) and opens a right-hand sign-up panel over a 40% overlay (translateX .8s, contents fade in after .3s); Escape and overlay close it, focus moves into the field",
+   "summary": "No dependencies. A header pill (\"Get notified\") that shrinks to a round button once the page has scrolled, and opens a side panel with a sign-up form. It only writes two data attributes on the root and leaves the motion to CSS: [data-shrink=true] after scrollY > threshold (pill width eases to its height, label fades)",
+   "usage": "Pattern: notify-pill (see PATTERNS.md). No dependencies.\nA header pill (\"Get notified\") that shrinks to a round button once the page has scrolled, and opens a side panel with a\nsign-up form. It only writes two data attributes on the root and leaves the motion to CSS:\n[data-shrink=true]      after scrollY > threshold (pill width eases to its height, label fades)\n[data-aside-open=true]  panel slides in from the right (translateX .8s cubic-bezier(.77,0,.18,1)), overlay fades in\nEscape, the overlay and the pill itself close it; focus moves into the panel input on open and back to the pill on close",
+   "cost": "light",
+   "costNote": "light (two data attributes, CSS does the motion)",
+   "mobile": "full-width panel",
+   "file": "lib/patterns/notify-pill.ts",
+   "demos": [
+    "hooray"
+   ],
+   "usedBy": [
+    "hooray"
+   ],
+   "exports": [
+    "notifyPill"
+   ],
+   "industries": [],
+   "moods": [
+    "technical"
+   ],
+   "lines": 43
+  },
+  {
+   "id": "nav-progress-close",
+   "kind": "embedded",
+   "role": "chrome",
+   "group": "Navigation and chrome",
+   "desc": "Round close button for an overlay page whose ring draws with the page scroll progress (SVG stroke-dashoffset = 119.4 x (1 - progress)); the X turns 90deg on hover, Escape closes",
+   "summary": "Round close button for an overlay page whose ring draws with the page scroll progress (SVG stroke-dashoffset = 119.4 x (1 - progress)); the X turns 90deg on hover, Escape closes",
+   "usage": "",
+   "cost": "light",
+   "costNote": "light",
+   "mobile": "same, 16px from the corner",
+   "file": "components/sites/lightwell/Site.tsx",
+   "demos": [
+    "lightwell"
+   ],
+   "usedBy": [
+    "lightwell"
+   ],
+   "exports": [],
+   "industries": [],
+   "moods": [],
+   "lines": 0
+  },
+  {
    "id": "nav-sheet-menu",
    "kind": "module",
    "role": "chrome",
@@ -1853,6 +1962,36 @@
     "editorial"
    ],
    "lines": 43
+  },
+  {
+   "id": "nav-tone-switch",
+   "kind": "module",
+   "role": "chrome",
+   "group": "Navigation and chrome",
+   "desc": "Pages of one route that flip the site tone (paper, ink, grey) while a shared wordmark glides to its place on the next page: content fades and drops 20px, the root data-page swaps so CSS tweens colours (.9s) and the wordmark (1.1s cubic-bezier(.77,0,.18,1)), scroll resets while hidden, new content rises in",
+   "summary": "No dependencies. Page-to-page change inside one route where the site's tone flips (paper to ink to grey) and a shared wordmark glides to its place on the next page instead of the page simply cutting: 1. content fades and drops 20px (.45s), 2. the root's data-page changes, so CSS tweens the background and ink colours",
+   "usage": "Pattern: tone-switch (see PATTERNS.md). No dependencies.\nPage-to-page change inside one route where the site's tone flips (paper to ink to grey) and a shared wordmark glides to\nits place on the next page instead of the page simply cutting:\n1. content fades and drops 20px (.45s), 2. the root's data-page changes, so CSS tweens the background and ink colours\n(.9s) and the wordmark's translateX between its per-page positions (1.1s cubic-bezier(.77,0,.18,1)),\n3. the window jumps to the top while hidden, 4. new content rises back in (.6s).\nIt only sequences classes; colours and positions live in CSS",
+   "cost": "light",
+   "costNote": "light",
+   "mobile": "same, wordmark moves vertically instead",
+   "file": "lib/patterns/tone-switch.ts",
+   "demos": [
+    "tovalind"
+   ],
+   "usedBy": [
+    "tovalind"
+   ],
+   "exports": [
+    "toneSwitch"
+   ],
+   "industries": [
+    "culture"
+   ],
+   "moods": [
+    "bold",
+    "technical"
+   ],
+   "lines": 32
   },
   {
    "id": "notice-bar",
@@ -2908,12 +3047,16 @@
     "mirabel",
     "umbra",
     "morsel",
-    "dulcie"
+    "argent",
+    "dulcie",
+    "quire"
    ],
    "usedBy": [
+    "argent",
     "dulcie",
     "mirabel",
     "morsel",
+    "quire",
     "umbra"
    ],
    "exports": [
@@ -3102,6 +3245,36 @@
    "lines": 49
   },
   {
+   "id": "ui-jelly-button",
+   "kind": "module",
+   "role": "chrome",
+   "group": "Navigation and chrome",
+   "desc": "Pill and two-part (label box + arrow box) buttons that wobble like jelly: the background dips with individual scale (.955 x .925, .15s) while transform springs it back (.35s bounce), the label and icon boxes tilt opposite ways (4deg / -18deg) and every letter runs one squash wave (55% down, scaleY .3, 17deg, then elastic.out(1,.4), .725s, .225s spread)",
+   "summary": "Needs gsap. A pill or tab button that wobbles like jelly on hover, two layers working together: 1. CSS: the background squashes (individual `scale` .955 x .925 over .15s) while its `transform` scales it back up (1/.955, 1/.925 over .35s after .15s on a bounce curve), so it dips and springs back to exactly its size.",
+   "usage": "Pattern: ui-jelly-button (see PATTERNS.md). Needs gsap.\nA pill or tab button that wobbles like jelly on hover, two layers working together:\n1. CSS: the background squashes (individual `scale` .955 x .925 over .15s) while its `transform` scales it back up\n(1/.955, 1/.925 over .35s after .15s on a bounce curve), so it dips and springs back to exactly its size.\nThe text block and an optional icon box tilt the other way the same way (rotate 4deg / -18deg, then back).\n2. JS (this module): every letter of the label runs one keyframed wave: 20% down 55% squashed to .3 high and\ntilted 17deg (power2.in",
+   "cost": "light",
+   "costNote": "light",
+   "mobile": "static (fine pointers only)",
+   "file": "lib/patterns/jelly-button.ts",
+   "demos": [
+    "dogear"
+   ],
+   "usedBy": [
+    "dogear"
+   ],
+   "exports": [
+    "jellyButtons"
+   ],
+   "industries": [
+    "food",
+    "commerce"
+   ],
+   "moods": [
+    "playful"
+   ],
+   "lines": 75
+  },
+  {
    "id": "ui-jump-game",
    "kind": "module",
    "role": "chrome",
@@ -3182,6 +3355,33 @@
    ],
    "moods": [],
    "lines": 0
+  },
+  {
+   "id": "ui-momentum-hover",
+   "kind": "module",
+   "role": "chrome",
+   "group": "Navigation and chrome",
+   "desc": "Stickers or labels knocked by the pointer: entering throws the target with the pointer velocity (x 25, clamp 1080 px/s) and spins it by the torque of where it was hit (clamp 60 deg/s), then a damped spring brings it home; GSAP InertiaPlugin feel with no plugin",
+   "summary": "No dependencies. Stickers, labels or badges that get knocked by the pointer: when the mouse enters an element its target is thrown with the pointer's velocity (x/y = velocity x 25, clamped to +-1080 px/s) and spun by the torque of where it was hit (offset from the centre crossed with the velocity, / lever length x 15, clamped to +-60 deg/s), then a damped spring",
+   "usage": "Pattern: ui-momentum-hover (see PATTERNS.md). No dependencies.\nStickers, labels or badges that get knocked by the pointer: when the mouse enters an element its target is thrown\nwith the pointer's velocity (x/y = velocity x 25, clamped to +-1080 px/s) and spun by the torque of where it was hit\n(offset from the centre crossed with the velocity, / lever length x 15, clamped to +-60 deg/s), then a damped spring\npulls it home. A slow brush barely moves it, a fast swipe flings it and it wobbles back. Same feel as GSAP's\nInertiaPlugin with end: 0 and resistance 160, written as a tiny spring so it nee",
+   "cost": "light",
+   "costNote": "light (rAF only while moving)",
+   "mobile": "off",
+   "file": "lib/patterns/momentum-hover.ts",
+   "demos": [
+    "dogear"
+   ],
+   "usedBy": [
+    "dogear"
+   ],
+   "exports": [
+    "momentumHover"
+   ],
+   "industries": [],
+   "moods": [
+    "playful"
+   ],
+   "lines": 80
   },
   {
    "id": "ui-morph-pill",
@@ -3450,6 +3650,34 @@
    "lines": 0
   },
   {
+   "id": "ui-shift-gallery",
+   "kind": "module",
+   "role": "chrome",
+   "group": "Navigation and chrome",
+   "desc": "One-up product gallery dragged or stepped with arrow keys: the row slides .49s cubic-bezier(.42,0,.1,.89) while each neighbour's picture is offset 3 columns the other way and eases back as it arrives, 4% veil on inactive frames; hand phones a CSS scroll-snap strip",
+   "summary": "No dependencies. A product gallery that shows one picture at a time in a clipped frame and is dragged (mouse, pen or touch) or stepped with the arrow keys. The row of items slides .49s cubic-bezier(.42,0,.1,.89); inside each item the picture is offset by a few columns in the opposite direction (before-active +shift, after-active -shift) and",
+   "usage": "Pattern: shift-gallery (see PATTERNS.md). No dependencies.\nA product gallery that shows one picture at a time in a clipped frame and is dragged (mouse, pen or touch)\nor stepped with the arrow keys. The row of items slides .49s cubic-bezier(.42,0,.1,.89); inside each item the\npicture is offset by a few columns in the opposite direction (before-active +shift, after-active -shift) and\neases back to 0 as it becomes active, so the incoming picture seems to slide in slower than its frame.\nInactive items carry a faint dark veil (CSS: .is-active::after opacity 0).\nUnder `mobileBelow` it does nothing: ",
+   "cost": "light",
+   "costNote": "light",
+   "mobile": "scroll-snap strip with peeks",
+   "file": "lib/patterns/shift-gallery.ts",
+   "demos": [
+    "quire"
+   ],
+   "usedBy": [
+    "quire"
+   ],
+   "exports": [
+    "shiftGallery"
+   ],
+   "industries": [
+    "commerce",
+    "culture"
+   ],
+   "moods": [],
+   "lines": 87
+  },
+  {
    "id": "ui-shrink-panel",
    "kind": "module",
    "role": "chrome",
@@ -3479,6 +3707,38 @@
     "luxe"
    ],
    "lines": 60
+  },
+  {
+   "id": "ui-side-drawer",
+   "kind": "module",
+   "role": "chrome",
+   "group": "Navigation and chrome",
+   "desc": "Menu (left) and cart or search (right) drawers over one shared overlay: panel transform .5s ease-in-out, overlay to rgba(0,0,0,.3) in .3s linear; one open at a time, Escape / overlay / [data-drawer-close] close, focus in and back, scroll lock",
+   "summary": "No dependencies. Shop-theme side panels (menu from the left, cart or search from the right) over one shared dim overlay: the panel slides in with transform .5s ease-in-out, the overlay fades to rgba(0,0,0,.3) over .3s linear. Only one panel is open at a time; Escape, the overlay and any [data-drawer-close] inside close it; focus moves",
+   "usage": "Pattern: side-drawer (see PATTERNS.md). No dependencies.\nShop-theme side panels (menu from the left, cart or search from the right) over one shared dim overlay:\nthe panel slides in with transform .5s ease-in-out, the overlay fades to rgba(0,0,0,.3) over .3s linear.\nOnly one panel is open at a time; Escape, the overlay and any [data-drawer-close] inside close it; focus moves\nto the panel's close button and back to the opener; page scroll is locked while open.\nconst drawers = sideDrawers({ overlay, panels: { menu: menuEl, cart: cartEl } });\ndrawers.open(\"cart\", openerButton); drawers.close(); dr",
+   "cost": "light",
+   "costNote": "light",
+   "mobile": "full-width panels",
+   "file": "lib/patterns/side-drawer.ts",
+   "demos": [
+    "quire",
+    "argent"
+   ],
+   "usedBy": [
+    "argent",
+    "quire"
+   ],
+   "exports": [
+    "sideDrawers"
+   ],
+   "industries": [
+    "food",
+    "commerce"
+   ],
+   "moods": [
+    "technical"
+   ],
+   "lines": 44
   },
   {
    "id": "ui-skew-label",
@@ -4382,6 +4642,33 @@
    "lines": 0
   },
   {
+   "id": "card-portion-fan",
+   "kind": "module",
+   "role": "section",
+   "group": "Scroll sections",
+   "desc": "Loose hand of overlapping crooked cards (random +-5% offset, +-7.5deg): the container is cut into one slice per card and the card under the pointer straightens and lifts to 1.075 while the other cards' content slides away (xPercent 45 / distance), all elastic.out(1,.75) .85s; cards rise in from +150% with .088s stagger",
+   "summary": "Needs gsap (+ ScrollTrigger for the entrance). A loose hand of overlapping, slightly crooked cards (random +-5% offsets and +-7.5deg tilt each). The container's width is cut into one slice per card: whichever slice the pointer is over, that card straightens, scales to 1.075 and the content of every other card slides away from it (xPercent 45 / distance, so near cards move most), all on",
+   "usage": "Pattern: card-portion-fan (see PATTERNS.md). Needs gsap (+ ScrollTrigger for the entrance).\nA loose hand of overlapping, slightly crooked cards (random +-5% offsets and +-7.5deg tilt each). The container's\nwidth is cut into one slice per card: whichever slice the pointer is over, that card straightens, scales to 1.075 and\nthe content of every other card slides away from it (xPercent 45 / distance, so near cards move most), all on\nelastic.out(1,.75) over .85s. The card it leaves goes crooked again with a fresh random tilt (+-10deg).\nEntrance: cards rise from +150% with a stagger of .088s (1.05s",
+   "cost": "light",
+   "costNote": "light",
+   "mobile": "horizontal snap rail",
+   "file": "lib/patterns/portion-fan.ts",
+   "demos": [
+    "dogear"
+   ],
+   "usedBy": [
+    "dogear"
+   ],
+   "exports": [
+    "portionFan"
+   ],
+   "industries": [],
+   "moods": [
+    "playful"
+   ],
+   "lines": 73
+  },
+  {
    "id": "carousel-letter-handoff",
    "kind": "module",
    "role": "section",
@@ -4898,6 +5185,35 @@
     "food"
    ],
    "moods": [],
+   "lines": 0
+  },
+  {
+   "id": "grid-film-collage",
+   "kind": "embedded",
+   "role": "section",
+   "group": "Scroll sections",
+   "desc": "Showreel collage: 16:9 and 4:3 tiles of 4 to 7 columns on a 12-column grid, placed off-centre so pairs interlock row by row; tiles rise 6vw and unscale from 1.12 on entry, and on hover a brand and film title slide up out of masks while the clip (or a still pushing in) plays",
+   "summary": "Showreel collage: 16:9 and 4:3 tiles of 4 to 7 columns on a 12-column grid, placed off-centre so pairs interlock row by row; tiles rise 6vw and unscale from 1.12 on entry, and on hover a brand and film title slide up out of masks while the clip (or a still pushing in) plays",
+   "usage": "",
+   "cost": "light",
+   "costNote": "light (CSS + one IntersectionObserver)",
+   "mobile": "single column, titles always shown over a soft gradient",
+   "file": "components/sites/tovalind/Site.tsx",
+   "demos": [
+    "tovalind"
+   ],
+   "usedBy": [
+    "tovalind"
+   ],
+   "exports": [],
+   "industries": [
+    "commerce"
+   ],
+   "moods": [
+    "editorial",
+    "technical",
+    "luxe"
+   ],
    "lines": 0
   },
   {
@@ -5589,6 +5905,33 @@
    "lines": 0
   },
   {
+   "id": "scroll-box-open",
+   "kind": "embedded",
+   "role": "section",
+   "group": "Scroll sections",
+   "desc": "Sticky 3-screen scrub of a CSS 3D mailer box (printed faces, inner faces, stacked books): it rises in, the lid swings 118deg on its back hinge while the box turns square, then the camera pushes into the lid's printed inside; a handwritten note springs in at 30 to 60% and the closing title and buttons pop at 81%",
+   "summary": "Sticky 3-screen scrub of a CSS 3D mailer box (printed faces, inner faces, stacked books): it rises in, the lid swings 118deg on its back hinge while the box turns square, then the camera pushes into the lid's printed inside; a handwritten note springs in at 30 to 60% and the closing title and buttons pop at 81%",
+   "usage": "",
+   "cost": "medium",
+   "costNote": "medium (about 16 3D faces)",
+   "mobile": "smaller box, same scrub",
+   "file": "components/sites/dogear/art.tsx",
+   "demos": [
+    "dogear"
+   ],
+   "usedBy": [
+    "dogear"
+   ],
+   "exports": [],
+   "industries": [
+    "commerce"
+   ],
+   "moods": [
+    "playful"
+   ],
+   "lines": 0
+  },
+  {
    "id": "scroll-card-parade",
    "kind": "module",
    "role": "section",
@@ -5676,11 +6019,38 @@
    "lines": 99
   },
   {
+   "id": "scroll-diagonal-seams",
+   "kind": "embedded",
+   "role": "section",
+   "group": "Scroll sections",
+   "desc": "Every section carries its own colour up over the one before as a 30vh band rotated -12deg from its right edge, so dark and light sections meet on a slope instead of a straight line; plain CSS",
+   "summary": "Every section carries its own colour up over the one before as a 30vh band rotated -12deg from its right edge, so dark and light sections meet on a slope instead of a straight line; plain CSS",
+   "usage": "",
+   "cost": "light",
+   "costNote": "light",
+   "mobile": "off under 1024px (straight edges)",
+   "file": "app/sites/hooray/hooray.css",
+   "demos": [
+    "hooray"
+   ],
+   "usedBy": [
+    "hooray"
+   ],
+   "exports": [],
+   "industries": [
+    "commerce"
+   ],
+   "moods": [
+    "bold"
+   ],
+   "lines": 0
+  },
+  {
    "id": "scroll-drag-marquee",
    "kind": "module",
    "role": "section",
    "group": "Scroll sections",
-   "desc": "Endless photo strip that drifts, stops while the pointer rests on a card, can be dragged and flung (vertical page scroll still works); pauseOnHover: false keeps a shop rail drifting at 70px/s like a record-label merch row",
+   "desc": "Endless photo strip that drifts, stops while the pointer rests on a card, can be dragged and flung (vertical page scroll still works); drag: false keeps it drift-and-pause only and onlyInView sleeps it off screen (quire); pauseOnHover: false keeps a shop rail drifting at 70px/s like a record-label merch row",
    "summary": "No dependencies. An endless row of cards that drifts sideways on its own, stops while the pointer rests on a card, and can be grabbed and flung with mouse or touch (vertical page scroll still works on touch). Children are cloned until the row is at least twice the viewport wide, then the offset wraps",
    "usage": "Pattern: drag-marquee (see PATTERNS.md). No dependencies.\nAn endless row of cards that drifts sideways on its own, stops while the pointer rests on a card,\nand can be grabbed and flung with mouse or touch (vertical page scroll still works on touch).\nChildren are cloned until the row is at least twice the viewport wide, then the offset wraps\nseamlessly every \"set\" width. Only one transform is written per frame.\nconst kill = dragMarquee(track, { speed: 60, pauseOnHover: true });   // speed in px per second\nMarkup: <div class=\"viewport\" style=\"overflow:hidden\"><div class=\"track\" style=\"display:fl",
    "cost": "light",
@@ -5691,13 +6061,17 @@
     "alder",
     "halyard",
     "avelar",
-    "mareka"
+    "kelo",
+    "mareka",
+    "quire"
    ],
    "usedBy": [
     "alder",
     "avelar",
     "halyard",
-    "mareka"
+    "kelo",
+    "mareka",
+    "quire"
    ],
    "exports": [
     "dragMarquee"
@@ -5707,7 +6081,7 @@
     "commerce"
    ],
    "moods": [],
-   "lines": 86
+   "lines": 93
   },
   {
    "id": "scroll-drum-slider",
@@ -5733,6 +6107,36 @@
    "industries": [],
    "moods": [],
    "lines": 63
+  },
+  {
+   "id": "scroll-factor-parallax",
+   "kind": "module",
+   "role": "section",
+   "group": "Scroll sections",
+   "desc": "Speed-factor parallax from shop themes: with a parent, y = (parent.top - (innerHeight - parent.height) / 2) x factor (0 when centred, halved under 600px, mirror only moves after centre); without one, counted from the element entering the bottom of the screen; minWidth turns it off on small screens",
+   "summary": "No dependencies. The classic speed-factor parallax of editorial shop themes, one passive scroll listener and one rAF: - with a parent: y = (parent.top - (innerHeight - parent.height) / 2) * factor, i.e. 0 when the parent is centred on screen; halved under 600px; `mirror` clamps negative values to 0 (the element only starts to move once",
+   "usage": "Pattern: factor-parallax (see PATTERNS.md). No dependencies.\nThe classic speed-factor parallax of editorial shop themes, one passive scroll listener and one rAF:\n- with a parent: y = (parent.top - (innerHeight - parent.height) / 2) * factor, i.e. 0 when the parent is centred\non screen; halved under 600px; `mirror` clamps negative values to 0 (the element only starts to move once\nits parent has passed the centre, used for the big hero image)\n- without a parent: y = ((scrollY + innerHeight) - pageTop) * factor / -2, i.e. counted from the moment the\nelement's top reaches the bottom of the screen\n",
+   "cost": "light",
+   "costNote": "light (one rAF, transforms only)",
+   "mobile": "halved or off",
+   "file": "lib/patterns/factor-parallax.ts",
+   "demos": [
+    "quire"
+   ],
+   "usedBy": [
+    "quire"
+   ],
+   "exports": [
+    "factorParallax"
+   ],
+   "industries": [
+    "commerce"
+   ],
+   "moods": [
+    "editorial",
+    "technical"
+   ],
+   "lines": 58
   },
   {
    "id": "scroll-fan-deck",
@@ -5921,6 +6325,35 @@
    "lines": 59
   },
   {
+   "id": "scroll-lazy-wipe",
+   "kind": "module",
+   "role": "section",
+   "group": "Scroll sections",
+   "desc": "Picture entrance: a 1s linear keyframe opens a slanted wedge from the left (clip-path polygon 0 to 20%/5% at 30% to full) while the image slides 20px right; plain .15s fade under 600px",
+   "summary": "No dependencies. Shop-theme image entrance: when a picture first comes near the screen its <img> plays a 1s linear keyframe in which a slanted wedge opens from the left edge (clip-path polygon 0 -> 20%/5% at 30% -> full) while the picture slides 20px to the right; under 600px it is a plain .15s fade. CSS keyframes (never a GSAP tween of",
+   "usage": "Pattern: lazy-wipe (see PATTERNS.md). No dependencies.\nShop-theme image entrance: when a picture first comes near the screen its <img> plays a 1s linear keyframe\nin which a slanted wedge opens from the left edge (clip-path polygon 0 -> 20%/5% at 30% -> full) while the\npicture slides 20px to the right; under 600px it is a plain .15s fade. CSS keyframes (never a GSAP tween of\nclip-path strings), so it costs nothing after it ends.\nconst kill = lazyWipe(root.querySelectorAll(\"[data-wipe]\"));     // adds .is-in once\nCSS (scope it under your root class):\n[data-wipe] img { opacity: 0; transform: tran",
+   "cost": "light",
+   "costNote": "light (CSS keyframes)",
+   "mobile": "fade",
+   "file": "lib/patterns/lazy-wipe.ts",
+   "demos": [
+    "quire"
+   ],
+   "usedBy": [
+    "quire"
+   ],
+   "exports": [
+    "lazyWipe"
+   ],
+   "industries": [
+    "commerce"
+   ],
+   "moods": [
+    "technical"
+   ],
+   "lines": 26
+  },
+  {
    "id": "scroll-location-track",
    "kind": "embedded",
    "role": "section",
@@ -5945,6 +6378,33 @@
    ],
    "moods": [],
    "lines": 0
+  },
+  {
+   "id": "scroll-morph-objects",
+   "kind": "module",
+   "role": "section",
+   "group": "Scroll sections",
+   "desc": "Sticky 3D object beside a column of manifesto points: blocks, a sphere and coins ease between one named state per point (position, rotation, scale and colour lerped with 1 - exp(-dt x speed)), so the object splits, swaps colour or scatters into a ring as each point crosses 62% of the screen",
+   "summary": "Needs three. One small three.js scene whose meshes glide between named \"states\" as a story advances: each state gives every mesh a position, rotation, scale and colour, and the scene eases toward the active state each frame value += (target - value) * (1 - exp(-dt * speed))",
+   "usage": "Pattern: morph-objects (see PATTERNS.md). Needs three.\nOne small three.js scene whose meshes glide between named \"states\" as a story advances: each state gives every mesh a\nposition, rotation, scale and colour, and the scene eases toward the active state each frame\nvalue += (target - value) * (1 - exp(-dt * speed))\nso switching state mid-flight never jumps. Pair it with a sticky column of copy and call setState(i) when point i crosses\nthe middle of the screen. Renders only while the canvas is on screen; with reduced motion it snaps and draws one frame.\nconst m = morphObjects(canvas, meshes, st",
+   "cost": "heavy",
+   "costNote": "medium (one WebGL canvas, renders only on screen)",
+   "mobile": "stacked: object sticky under the title, copy panels scroll over it",
+   "file": "lib/patterns/morph-objects.ts",
+   "demos": [
+    "hooray"
+   ],
+   "usedBy": [
+    "hooray"
+   ],
+   "exports": [
+    "morphObjects"
+   ],
+   "industries": [
+    "commerce"
+   ],
+   "moods": [],
+   "lines": 89
   },
   {
    "id": "scroll-mosaic-assemble",
@@ -5977,6 +6437,36 @@
     "technical"
    ],
    "lines": 133
+  },
+  {
+   "id": "scroll-overscan-parallax",
+   "kind": "module",
+   "role": "section",
+   "group": "Scroll sections",
+   "desc": "Split-section image parallax: the layer is stretched speed x 10 px above and below its overflow box and moves by up to that much as the box crosses the screen, renormalised from where it was first seen so nothing jumps on load; negative speed for a counter-moving detail image; desktop only",
+   "summary": "No dependencies. Split-section image parallax with an overscanned layer. The layer is absolutely positioned inside an overflow: hidden media box and stretched `speed * 10` px above and below it, then moved by up to that much as the box crosses the screen:",
+   "usage": "Pattern: overscan-parallax (see PATTERNS.md). No dependencies.\nSplit-section image parallax with an overscanned layer. The layer is absolutely positioned inside an\noverflow: hidden media box and stretched `speed * 10` px above and below it, then moved by up to that\nmuch as the box crosses the screen:\nu = clamp((innerHeight - box.top) / (innerHeight + box.height), 0, 1)   // 0 entering, 1 leaving\nd = 2u - 1                                                               // -1 .. 1\nThe first d seen while the box is on screen becomes the rest position c (so a box that loads mid-screen\ndoes not jump",
+   "cost": "light",
+   "costNote": "light (transforms only, one rAF)",
+   "mobile": "off (static crop)",
+   "file": "lib/patterns/overscan-parallax.ts",
+   "demos": [
+    "kelo"
+   ],
+   "usedBy": [
+    "kelo"
+   ],
+   "exports": [
+    "overscanParallax"
+   ],
+   "industries": [
+    "local",
+    "commerce"
+   ],
+   "moods": [
+    "editorial"
+   ],
+   "lines": 59
   },
   {
    "id": "scroll-pair-merge",
@@ -6196,6 +6686,81 @@
    ],
    "moods": [],
    "lines": 49
+  },
+  {
+   "id": "scroll-rise-panels",
+   "kind": "module",
+   "role": "section",
+   "group": "Scroll sections",
+   "desc": "Row of full-height link panels where every panel after the first trails below and rises into place as the row scrolls in (translateY = max(0, progress - lead)%), pairs with a 2.5s hover zoom and a 1px frame that draws itself corner to corner (CSS keyframes in app/sites/kelo/kelo.css \"image links\")",
+   "summary": "No dependencies. A row of full-height link panels where every panel but the first trails behind and rises into place as the row scrolls in, so the row assembles from left to right: i = clamp((row.bottom - innerHeight) * 100 / row.height, 0, 100) // 100 = row bottom a full row below the fold",
+   "usage": "Pattern: rise-panels (see PATTERNS.md). No dependencies.\nA row of full-height link panels where every panel but the first trails behind and rises into place as\nthe row scrolls in, so the row assembles from left to right:\ni = clamp((row.bottom - innerHeight) * 100 / row.height, 0, 100)      // 100 = row bottom a full row below the fold\npanel k (k >= 1): translateY(max(0, i - lead[k]) %)                     // lead gives a panel a head start\nWith the default lead [0, 25, 0] the middle panel settles first after the first, the last one last.\nOff under 1024px or with reduced motion, and a panel hol",
+   "cost": "light",
+   "costNote": "light",
+   "mobile": "stacked 16:9 cards, no rise",
+   "file": "lib/patterns/rise-panels.ts",
+   "demos": [
+    "kelo"
+   ],
+   "usedBy": [
+    "kelo"
+   ],
+   "exports": [
+    "risePanels"
+   ],
+   "industries": [
+    "software"
+   ],
+   "moods": [],
+   "lines": 41
+  },
+  {
+   "id": "scroll-roster-accordion",
+   "kind": "embedded",
+   "role": "section",
+   "group": "Scroll sections",
+   "desc": "Producer or office roster as an accordion: 4.86vw rows on hairline rules, an underline that wipes across on hover and stays on the open row, a ↙ arrow that turns to ↗, details fade in under the label column; on a contact page every row is open",
+   "summary": "Producer or office roster as an accordion: 4.86vw rows on hairline rules, an underline that wipes across on hover and stays on the open row, a ↙ arrow that turns to ↗, details fade in under the label column; on a contact page every row is open",
+   "usage": "",
+   "cost": "light",
+   "costNote": "light",
+   "mobile": "19vw rows, full width",
+   "file": "components/sites/tovalind/Site.tsx",
+   "demos": [
+    "tovalind"
+   ],
+   "usedBy": [
+    "tovalind"
+   ],
+   "exports": [],
+   "industries": [
+    "hospitality"
+   ],
+   "moods": [],
+   "lines": 0
+  },
+  {
+   "id": "scroll-roster-swap",
+   "kind": "embedded",
+   "role": "section",
+   "group": "Scroll sections",
+   "desc": "Founder or team roster: a list of names (hover, focus or tap) swaps a triangle-cut portrait (fade plus scale from .94 and -4deg, .8s) and a bio in place, the active name grows 1.25x and a coral underline draws from the left (.8s cubic-bezier(.77,0,.18,1)); a horizontal name scroller on phones",
+   "summary": "Founder or team roster: a list of names (hover, focus or tap) swaps a triangle-cut portrait (fade plus scale from .94 and -4deg, .8s) and a bio in place, the active name grows 1.25x and a coral underline draws from the left (.8s cubic-bezier(.77,0,.18,1)); a horizontal name scroller on phones",
+   "usage": "",
+   "cost": "light",
+   "costNote": "light",
+   "mobile": "names scroll sideways above the bio",
+   "file": "components/sites/hooray/Site.tsx",
+   "demos": [
+    "hooray"
+   ],
+   "usedBy": [
+    "hooray"
+   ],
+   "exports": [],
+   "industries": [],
+   "moods": [],
+   "lines": 0
   },
   {
    "id": "scroll-scatter-gather",
@@ -6524,6 +7089,37 @@
    "industries": [],
    "moods": [],
    "lines": 0
+  },
+  {
+   "id": "scroll-sticky-track",
+   "kind": "module",
+   "role": "section",
+   "group": "Scroll sections",
+   "desc": "Horizontal run inside a CSS sticky viewport with no pin spacer: panels declare widths in vw, the wrapper gets (sum + gaps) vh, the track moves (width - viewport) x progress; empty 100vw end panels let neighbouring sticky sections overlap it with negative margins; onProgress and panelProgress drive tints",
+   "summary": "No dependencies (works with or without Lenis). A horizontal run of panels inside a CSS sticky viewport, the cheap way: no pin spacer, no ScrollTrigger. Every panel declares its width in vw (data-w=\"100\"); the wrapper gets a height of (sum of widths + gap x (panels - 1)) vh, so one vh of scroll moves one vw sideways on average, and each frame the track is",
+   "usage": "Pattern: sticky-track (see PATTERNS.md). No dependencies (works with or without Lenis).\nA horizontal run of panels inside a CSS sticky viewport, the cheap way: no pin spacer, no ScrollTrigger.\nEvery panel declares its width in vw (data-w=\"100\"); the wrapper gets a height of (sum of widths +\ngap x (panels - 1)) vh, so one vh of scroll moves one vw sideways on average, and each frame the track is\ntranslated by (track width - viewport) x progress, where progress = -wrapper.top / (wrapper.height - vh).\nEmpty 100vw panels at the ends let neighbouring sticky sections overlap it (negative margins) so",
+   "cost": "light",
+   "costNote": "light (one transform per frame)",
+   "mobile": "off: panels stack vertically",
+   "file": "lib/patterns/sticky-track.ts",
+   "demos": [
+    "lumen"
+   ],
+   "usedBy": [
+    "lumen"
+   ],
+   "exports": [
+    "stickyTrack"
+   ],
+   "industries": [
+    "local",
+    "commerce"
+   ],
+   "moods": [
+    "editorial",
+    "technical"
+   ],
+   "lines": 65
   },
   {
    "id": "scroll-swipe-stack",
@@ -7324,6 +7920,32 @@
    "lines": 0
   },
   {
+   "id": "wall-tile-expand",
+   "kind": "embedded",
+   "role": "section",
+   "group": "Scroll sections",
+   "desc": "Picked tile becomes the page: every other tile fades (.35s) and a fixed clone grows from the tile rect to the full viewport (1.1s expo.inOut), then the full-bleed project page takes over under it with no seam; reduced motion opens directly",
+   "summary": "Picked tile becomes the page: every other tile fades (.35s) and a fixed clone grows from the tile rect to the full viewport (1.1s expo.inOut), then the full-bleed project page takes over under it with no seam; reduced motion opens directly",
+   "usage": "",
+   "cost": "light",
+   "costNote": "light",
+   "mobile": "same (tap)",
+   "file": "components/sites/lightwell/Site.tsx",
+   "demos": [
+    "lightwell"
+   ],
+   "usedBy": [
+    "lightwell"
+   ],
+   "exports": [],
+   "industries": [
+    "commerce",
+    "culture"
+   ],
+   "moods": [],
+   "lines": 0
+  },
+  {
    "id": "warm-field-sections",
    "kind": "embedded",
    "role": "section",
@@ -7446,6 +8068,36 @@
     "technical"
    ],
    "lines": 290
+  },
+  {
+   "id": "bg-breathing-field",
+   "kind": "embedded",
+   "role": "signature",
+   "group": "Backgrounds and heroes",
+   "desc": "Flat colour-field blobs (SVG paths) that breathe: a same-colour stroke grows 0 to 60px (35 small) and the shape turns 2deg over 3s sine, yoyo, only while on screen; hero version opens from the bottom-right corner (ellipse 20% 0% to 150% 130%, 1.1s circ.out, tweened as numbers) under springing title words",
+   "summary": "Flat colour-field blobs (SVG paths) that breathe: a same-colour stroke grows 0 to 60px (35 small) and the shape turns 2deg over 3s sine, yoyo, only while on screen; hero version opens from the bottom-right corner (ellipse 20% 0% to 150% 130%, 1.1s circ.out, tweened as numbers) under springing title words",
+   "usage": "",
+   "cost": "light",
+   "costNote": "light",
+   "mobile": "same",
+   "file": "components/sites/dogear/Site.tsx",
+   "demos": [
+    "dogear"
+   ],
+   "usedBy": [
+    "dogear"
+   ],
+   "exports": [],
+   "industries": [
+    "food",
+    "commerce",
+    "culture"
+   ],
+   "moods": [
+    "calm",
+    "playful"
+   ],
+   "lines": 0
   },
   {
    "id": "bg-carbon",
@@ -7956,6 +8608,37 @@
     "calm"
    ],
    "lines": 91
+  },
+  {
+   "id": "bg-window-shade",
+   "kind": "module",
+   "role": "signature",
+   "group": "Backgrounds and heroes",
+   "desc": "Dappled window light: soft blind-slat and leaf shadows painted once into small blurred offscreen canvases and re-composited each frame with a slow two-sine breeze sway; a fixed canvas with mix-blend-mode: multiply over light sections (photos catch the shadows too) while the wall colour under it is tweened cream to sunset peach to amber",
+   "summary": "No dependencies (Canvas 2D). Dappled window light: soft shadows of blind slats, a window bar and a branch of leaves fall across the page and sway slowly, as if a breeze moved the tree outside. The shadow is painted once into small offscreen canvases (slats and leaves separately, blurred by drawing at low resolution and by ctx.filter",
+   "usage": "Pattern: window-shade (see PATTERNS.md). No dependencies (Canvas 2D).\nDappled window light: soft shadows of blind slats, a window bar and a branch of leaves fall across the\npage and sway slowly, as if a breeze moved the tree outside. The shadow is painted once into small\noffscreen canvases (slats and leaves separately, blurred by drawing at low resolution and by ctx.filter\nwhere supported) and each frame only re-composites them with a few pixels of sway, so it costs about as\nmuch as drawing two images. Put the canvas in a fixed full-screen layer with `mix-blend-mode: multiply`\nabove light sect",
+   "cost": "medium",
+   "costNote": "light (two small image draws per frame, half-res canvas)",
+   "mobile": "same; still frame for reduced motion",
+   "file": "lib/patterns/window-shade.ts",
+   "demos": [
+    "lumen"
+   ],
+   "usedBy": [
+    "lumen"
+   ],
+   "exports": [
+    "windowShade"
+   ],
+   "industries": [
+    "food",
+    "hospitality",
+    "commerce"
+   ],
+   "moods": [
+    "calm"
+   ],
+   "lines": 127
   },
   {
    "id": "blob-mask",
@@ -8644,6 +9327,36 @@
    "lines": 79
   },
   {
+   "id": "hero-blend-headings",
+   "kind": "module",
+   "role": "signature",
+   "group": "Backgrounds and heroes",
+   "desc": "Slide stack whose headings are pinned to the bottom left of the screen with mix-blend-mode: exclusion (white text reads black on white, negative over pictures); each plays in from 100px below or above (.35s ease-out, caption, title +.15s, button +.25s) once its slide is 60% on screen and drops out (.15s) when the next section enters; phones get inline headings",
+   "summary": "No dependencies. A stack of tall \"slides\" (image on one side) whose headings do not scroll with them: each slide's heading lives in one fixed holder pinned to the bottom left of the screen with mix-blend-mode: exclusion, so white text reads black over a white page and turns into a negative wherever an image slides underneath it.",
+   "usage": "Pattern: blend-headings (see PATTERNS.md). No dependencies.\nA stack of tall \"slides\" (image on one side) whose headings do not scroll with them: each slide's heading\nlives in one fixed holder pinned to the bottom left of the screen with mix-blend-mode: exclusion, so white\ntext reads black over a white page and turns into a negative wherever an image slides underneath it.\nWhile a slide is at least 60% on screen its heading is shown; headings play in from below when you scroll\ndown onto a slide (\"up\": translateY(100px) to 0, .35s ease-out, caption first, title +.15s, button +.25s)\nand from above",
+   "cost": "light",
+   "costNote": "light",
+   "mobile": "inline headings, no blend",
+   "file": "lib/patterns/blend-headings.ts",
+   "demos": [
+    "quire"
+   ],
+   "usedBy": [
+    "quire"
+   ],
+   "exports": [
+    "blendHeadings"
+   ],
+   "industries": [
+    "commerce",
+    "culture"
+   ],
+   "moods": [
+    "editorial"
+   ],
+   "lines": 72
+  },
+  {
    "id": "hero-card-grow",
    "kind": "module",
    "role": "signature",
@@ -8824,6 +9537,35 @@
    ],
    "moods": [],
    "lines": 220
+  },
+  {
+   "id": "hero-duo-poster",
+   "kind": "embedded",
+   "role": "signature",
+   "group": "Backgrounds and heroes",
+   "desc": "Split hero of two full-height photos (100svh minus the announcement bar) with a giant condensed headline in brand yellow sized in container units (12cqw, max 56cqw wide; 23cqw on phones where only the left photo shows), line-height .8 and text-box: trim-end cap alphabetic so the caps sit exactly on the bottom edge; the same poster title reused on a full-width collection banner",
+   "summary": "Split hero of two full-height photos (100svh minus the announcement bar) with a giant condensed headline in brand yellow sized in container units (12cqw, max 56cqw wide; 23cqw on phones where only the left photo shows), line-height .8 and text-box: trim-end cap alphabetic so the caps sit exactly on the bottom edge; the same poster title reused on a full-width collection banner",
+   "usage": "",
+   "cost": "light",
+   "costNote": "light (CSS only)",
+   "mobile": "one photo, 23cqw title",
+   "file": ".ag-hero",
+   "demos": [
+    "argent"
+   ],
+   "usedBy": [
+    "argent"
+   ],
+   "exports": [],
+   "industries": [
+    "food",
+    "commerce"
+   ],
+   "moods": [
+    "playful",
+    "bold"
+   ],
+   "lines": 0
   },
   {
    "id": "hero-facade-peel",
@@ -9120,6 +9862,35 @@
    "lines": 0
   },
   {
+   "id": "hero-inset-frame",
+   "kind": "module",
+   "role": "signature",
+   "group": "Backgrounds and heroes",
+   "desc": "Full-bleed hero whose frame gains page gutters as you scroll (inset = min(20, scrolled / 15) px per side) while the picture inside keeps its full width, so it reads as cropped by the page margins, not scaled; writes one CSS variable",
+   "summary": "No dependencies. A full-bleed hero that gains side gutters as the page scrolls away from it: the frame closes in by up to `max` px per side (1px for every `divisor` px scrolled), while the picture inside keeps its full width, so it looks cropped by the page margins rather than scaled. One passive scroll listener,",
+   "usage": "Pattern: inset-hero (see PATTERNS.md). No dependencies.\nA full-bleed hero that gains side gutters as the page scrolls away from it: the frame closes in\nby up to `max` px per side (1px for every `divisor` px scrolled), while the picture inside keeps its\nfull width, so it looks cropped by the page margins rather than scaled. One passive scroll listener,\none rAF, writes a single CSS variable.\nconst kill = insetHero(wrap, { max: 20, divisor: 15 });\nCSS (the page content has a 20px side padding):\n.hero-wrap  { margin-inline: calc(var(--hero-inset, 0px) - 20px); overflow: hidden; }\n.hero       { mar",
+   "cost": "light",
+   "costNote": "light (one variable per frame)",
+   "mobile": "same",
+   "file": "lib/patterns/inset-hero.ts",
+   "demos": [
+    "kelo"
+   ],
+   "usedBy": [
+    "kelo"
+   ],
+   "exports": [
+    "insetHero"
+   ],
+   "industries": [
+    "hospitality"
+   ],
+   "moods": [
+    "calm"
+   ],
+   "lines": 45
+  },
+  {
    "id": "hero-lathe-assembly",
    "kind": "module",
    "role": "signature",
@@ -9259,6 +10030,35 @@
    ],
    "moods": [],
    "lines": 128
+  },
+  {
+   "id": "hero-object-still-life",
+   "kind": "embedded",
+   "role": "signature",
+   "group": "Backgrounds and heroes",
+   "desc": "A loose still life of glossy black desk objects (pen, phone, keyboard, puck, speech bubble) inside a chrome rounded triangle, all three.js primitives, floating under a centred headline; follows the pointer (group tilt = pointer x 0.45) and lifts, tips and grows as the hero scrolls away while a fixed coral layer behind fades to ink",
+   "summary": "A loose still life of glossy black desk objects (pen, phone, keyboard, puck, speech bubble) inside a chrome rounded triangle, all three.js primitives, floating under a centred headline; follows the pointer (group tilt = pointer x 0.45) and lifts, tips and grows as the hero scrolls away while a fixed coral layer behind fades to ink",
+   "usage": "",
+   "cost": "heavy",
+   "costNote": "medium (one WebGL canvas, ~10 meshes)",
+   "mobile": "smaller canvas (118vw), same",
+   "file": "components/sites/hooray/scenes.ts",
+   "demos": [
+    "hooray"
+   ],
+   "usedBy": [
+    "hooray"
+   ],
+   "exports": [],
+   "industries": [
+    "commerce",
+    "software",
+    "culture"
+   ],
+   "moods": [
+    "playful"
+   ],
+   "lines": 0
   },
   {
    "id": "hero-part-extrude",
@@ -9709,6 +10509,38 @@
     "technical"
    ],
    "lines": 266
+  },
+  {
+   "id": "hero-zoom-wall",
+   "kind": "module",
+   "role": "signature",
+   "group": "Backgrounds and heroes",
+   "desc": "Endless wall of project photos on a repeating grid (alternate columns dropped half a tile) around a fixed wordmark: drag pans forever with inertia, the wheel zooms in and out (clamped), two fingers pinch, arrows and plus / minus work from the keyboard; tiles fly in scattered and shrunken on load while the wall eases to its resting zoom",
+   "summary": "No dependencies. An endless wall of photo tiles that you drag to pan and wheel (or pinch) to zoom, around a fixed wordmark. Tiles live on a repeating world grid (period X by Y); each frame every tile is wrapped to the copy nearest the screen centre, so the wall never ends in any direction:",
+   "usage": "Pattern: zoom-wall (see PATTERNS.md). No dependencies.\nAn endless wall of photo tiles that you drag to pan and wheel (or pinch) to zoom, around a fixed wordmark.\nTiles live on a repeating world grid (period X by Y); each frame every tile is wrapped to the copy nearest the\nscreen centre, so the wall never ends in any direction:\nscreen = centre + wrap(world - pan) * zoom          wrap(v) = ((v + P/2) mod P) - P/2\nzoom and pan ease toward their targets (k = 1 - exp(-dt * 9)); drag throws with inertia (velocity x .92 per frame).\nWheel down zooms out, wheel up zooms in (zoom x exp(-deltaY x .0016),",
+   "cost": "medium",
+   "costNote": "medium (36 transformed tiles, one rAF)",
+   "mobile": "same, smaller unit (0.62), touch drag and pinch",
+   "file": "lib/patterns/zoom-wall.ts",
+   "demos": [
+    "lightwell"
+   ],
+   "usedBy": [
+    "lightwell"
+   ],
+   "exports": [
+    "zoomWall"
+   ],
+   "industries": [
+    "hospitality",
+    "software",
+    "culture"
+   ],
+   "moods": [
+    "bold",
+    "technical"
+   ],
+   "lines": 139
   },
   {
    "id": "inline-chip-headline",
@@ -10830,6 +11662,38 @@
    "lines": 47
   },
   {
+   "id": "text-depth-chars",
+   "kind": "module",
+   "role": "type",
+   "group": "Text",
+   "desc": "Scroll-scrubbed 3D characters on a 0..100 storyboard timeline: chars fall in from y -10px, z 25px, rotationX 10deg (power3.out, each char takes a share of the window, stagger spread over the rest, perspective 900px), and swing away round their outer edge (rotationY 90, z -250, blur 8px, expo.in) from the outside in; data-keep inline badges survive the split",
+   "summary": "Needs gsap. Scroll-scrubbed headlines in 3D, written on a 0..100 \"percent\" timeline so a long sticky section reads like a storyboard: - splitChars(el): wraps each word in an unbreakable span and each character in span.char (data-word on",
+   "usage": "Pattern: depth-chars (see PATTERNS.md). Needs gsap.\nScroll-scrubbed headlines in 3D, written on a 0..100 \"percent\" timeline so a long sticky section reads like\na storyboard:\n- splitChars(el): wraps each word in an unbreakable span and each character in span.char (data-word on\neach char, italics and other inline tags kept), inside a perspective: 900px wrapper.\n- pct(tl): pct(start, end) returns [duration, position] on a timeline whose total length is 100.\n- charsIn(tl, chars, start, end, share): chars fall into place from y -10px, z 25px, rotationX 10deg and\nopacity 0 (power3.out); each char ta",
+   "cost": "light",
+   "costNote": "light",
+   "mobile": "same",
+   "file": "lib/patterns/depth-chars.ts",
+   "demos": [
+    "lumen"
+   ],
+   "usedBy": [
+    "lumen"
+   ],
+   "exports": [
+    "splitChars",
+    "pct",
+    "charsIn",
+    "charsOut"
+   ],
+   "industries": [
+    "local"
+   ],
+   "moods": [
+    "technical"
+   ],
+   "lines": 87
+  },
+  {
    "id": "text-enter-preset",
    "kind": "module",
    "role": "type",
@@ -10941,6 +11805,62 @@
     "luxe"
    ],
    "lines": 91
+  },
+  {
+   "id": "text-odometer",
+   "kind": "module",
+   "role": "type",
+   "group": "Text",
+   "desc": "Big number whose digits roll into place like a mechanical counter on first view: each digit is a 0-9 column in a 1em mask translated to -digit em, 70ms apart, 1.6s cubic-bezier(.19,1,.22,1); the real number is in aria-label",
+   "summary": "No dependencies. A big number whose digits roll into place like a mechanical counter the first time it scrolls into view: every digit is a column of 0-9 inside a 1em-high mask, translated to -digit em with a per-column delay (right to left feels mechanical, left to right reads better; default left to right, 70ms apart) and a 1.6s cubic-bezier(.19,1,.22,1) transition.",
+   "usage": "Pattern: odometer (see PATTERNS.md). No dependencies.\nA big number whose digits roll into place like a mechanical counter the first time it scrolls into view: every digit is a\ncolumn of 0-9 inside a 1em-high mask, translated to -digit em with a per-column delay (right to left feels mechanical,\nleft to right reads better; default left to right, 70ms apart) and a 1.6s cubic-bezier(.19,1,.22,1) transition.\nThe real number sits in aria-label, the columns are aria-hidden; reduced motion shows the final digits at once.\n<span class=\"odo\" data-odo=\"48201733\"></span>\nconst kill = odometer(root, { selec",
+   "cost": "light",
+   "costNote": "light",
+   "mobile": "same",
+   "file": "lib/patterns/odometer.ts",
+   "demos": [
+    "tovalind"
+   ],
+   "usedBy": [
+    "tovalind"
+   ],
+   "exports": [
+    "odometer"
+   ],
+   "industries": [],
+   "moods": [],
+   "lines": 42
+  },
+  {
+   "id": "text-pop-list",
+   "kind": "module",
+   "role": "type",
+   "group": "Text",
+   "desc": "Centred stack of big words (genres, services): the hovered word squashes out (scale .75 x 1.25, blur) while a script version springs in (.3s bounce), neighbours part (+-2em, +-.75em, .5s), and four covers pop out at its corners with random offset and tilt (+-15% / +-12deg, elastic) and drift against the pointer; moving between words re-anchors them in .2s",
+   "summary": "No dependencies. A centred stack of big words (genres, services, cities). Hovering one: - its word swaps style: the plain version squashes out (scale .75 x 1.25, blur, fade) and a second version in another face (a script, an italic) springs in; CSS only, keyed off :hover;",
+   "usage": "Pattern: text-pop-list (see PATTERNS.md). No dependencies.\nA centred stack of big words (genres, services, cities). Hovering one:\n- its word swaps style: the plain version squashes out (scale .75 x 1.25, blur, fade) and a second version in another\nface (a script, an italic) springs in; CSS only, keyed off :hover;\n- the neighbours make room: next +2em, next-but-one +.75em, previous -2em, previous-but-one -.75em (.5s smooth); CSS only;\n- four \"holders\" (covers, photos, stickers) pop out at the corners of the hovered word, each with a fresh random\noffset and tilt (+-15% / +-12deg) on an elastic c",
+   "cost": "light",
+   "costNote": "light (CSS transitions, 4 holders)",
+   "mobile": "two holders, no script swap on touch",
+   "file": "lib/patterns/pop-list.ts",
+   "demos": [
+    "dogear"
+   ],
+   "usedBy": [
+    "dogear"
+   ],
+   "exports": [
+    "popList"
+   ],
+   "industries": [
+    "food",
+    "local",
+    "commerce"
+   ],
+   "moods": [
+    "playful"
+   ],
+   "lines": 76
   },
   {
    "id": "text-quote-tabs",

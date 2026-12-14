@@ -122,6 +122,7 @@ const WING_OF: Record<string, WingId> = {
   hooray: "soft",
   lightwell: "stay",
   tovalind: "culture",
+  dogear: "shop",
 };
 
 export function wingOf(slug: string, category: string): WingId {
@@ -279,6 +280,7 @@ const SPINES: Record<string, Spine> = {
   hooray: { bg: "#ff5043", ink: "#ffffff", font: "sans", band: "#161616" },
   lightwell: { bg: "#ffffff", ink: "#000000", font: "cond", band: "#000000" },
   tovalind: { bg: "#fcf6f4", ink: "#100f0f", font: "sans", band: "#100f0f" },
+  dogear: { bg: "#ffd24a", ink: "#000000", font: "display", band: "#ff008c" },
 };
 
 export function spineOf(slug: string): Spine {
