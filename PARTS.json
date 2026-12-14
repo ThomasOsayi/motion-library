@@ -1,6 +1,6 @@
 {
  "generated": "2026-12-14",
- "count": 448,
+ "count": 455,
  "parts": [
   {
    "id": "arc-footer",
@@ -1728,10 +1728,12 @@
    "file": "lib/patterns/hide-header.ts",
    "demos": [
     "calloway",
-    "morsel"
+    "morsel",
+    "fieldmark"
    ],
    "usedBy": [
     "calloway",
+    "fieldmark",
     "morsel"
    ],
    "exports": [
@@ -1962,6 +1964,33 @@
     "editorial"
    ],
    "lines": 43
+  },
+  {
+   "id": "nav-stripe-mega",
+   "kind": "embedded",
+   "role": "chrome",
+   "group": "Navigation and chrome",
+   "desc": "Utility bar + white main bar mega menu: three 10px lines (black, green, blue) wipe in with scaleX (.45s ease-in-out-quart, 50ms apart), a 3-column panel drops in (.6s), column dividers grow with scaleY, contents rise and a 70% overlay fades; a right-hand \"in 3D\" block fills green from below while each letter rolls up; header hides on scroll down",
+   "summary": "Utility bar + white main bar mega menu: three 10px lines (black, green, blue) wipe in with scaleX (.45s ease-in-out-quart, 50ms apart), a 3-column panel drops in (.6s), column dividers grow with scaleY, contents rise and a 70% overlay fades; a right-hand \"in 3D\" block fills green from below while each letter rolls up; header hides on scroll down",
+   "usage": "",
+   "cost": "light",
+   "costNote": "light (CSS transitions)",
+   "mobile": "grey full-screen accordion panel (grid-template-rows)",
+   "file": "components/sites/fieldmark/Site.tsx",
+   "demos": [
+    "fieldmark"
+   ],
+   "usedBy": [
+    "fieldmark"
+   ],
+   "exports": [],
+   "industries": [
+    "food",
+    "local",
+    "software"
+   ],
+   "moods": [],
+   "lines": 0
   },
   {
    "id": "nav-tone-switch",
@@ -3073,6 +3102,31 @@
     "technical"
    ],
    "lines": 68
+  },
+  {
+   "id": "ui-chamfer-roll",
+   "kind": "embedded",
+   "role": "chrome",
+   "group": "Navigation and chrome",
+   "desc": "Filled CTAs with chamfered corners (clip-path polygon, ~5px cut) whose label rolls up and out while a copy rolls in from below (.45s ease-out-cubic, 10ms per letter) and the fill darkens; paired with secondary CTAs whose round arrow disc stretches into a pill behind the label",
+   "summary": "Filled CTAs with chamfered corners (clip-path polygon, ~5px cut) whose label rolls up and out while a copy rolls in from below (.45s ease-out-cubic, 10ms per letter) and the fill darkens; paired with secondary CTAs whose round arrow disc stretches into a pill behind the label",
+   "usage": "",
+   "cost": "light",
+   "costNote": "light (CSS only)",
+   "mobile": "same",
+   "file": "components/sites/fieldmark/Site.tsx",
+   "demos": [
+    "fieldmark"
+   ],
+   "usedBy": [
+    "fieldmark"
+   ],
+   "exports": [],
+   "industries": [
+    "software"
+   ],
+   "moods": [],
+   "lines": 0
   },
   {
    "id": "ui-cookie-card",
@@ -4673,6 +4727,57 @@
    "lines": 0
   },
   {
+   "id": "card-3d-court",
+   "kind": "embedded",
+   "role": "section",
+   "group": "Scroll sections",
+   "desc": "Floating white \"explore in 3D\" card on a photo with a light CSS 3D court inside (turf with SVG markings, track, timber boards, nets, lattice goal ends with hoops) that turns every 22s and opens a full-screen drag-to-turn-and-tilt viewer; the card drifts down the photo as it passes",
+   "summary": "Floating white \"explore in 3D\" card on a photo with a light CSS 3D court inside (turf with SVG markings, track, timber boards, nets, lattice goal ends with hoops) that turns every 22s and opens a full-screen drag-to-turn-and-tilt viewer; the card drifts down the photo as it passes",
+   "usage": "",
+   "cost": "heavy",
+   "costNote": "light (about 10 CSS 3D faces, no WebGL)",
+   "mobile": "same, smaller court",
+   "file": "components/sites/fieldmark/art.tsx",
+   "demos": [
+    "fieldmark"
+   ],
+   "usedBy": [
+    "fieldmark"
+   ],
+   "exports": [],
+   "industries": [
+    "commerce",
+    "luxury"
+   ],
+   "moods": [],
+   "lines": 0
+  },
+  {
+   "id": "card-deck-throw",
+   "kind": "module",
+   "role": "section",
+   "group": "Scroll sections",
+   "desc": "Stacked deck of case-study cards: cards behind step down-left by 10px and 14 grey levels each with only their edges showing; next throws the top card to (100vw, -120vh, 20deg) on power3.inOut 1s while the deck climbs and the new top card's content fades in, prev flies the back card in from the same place",
+   "summary": "Needs gsap. A stacked deck of cards (case studies, offers, testimonials). Cards behind the top one step down and to the left by `step` px each and turn a shade greyer (rgb(255 - depth * shade)), with only their edges showing. Next throws the top card off to the upper right (x 100vw, y -120vh, rotation 20, power3.inOut 1s), the deck climbs one step and the new top",
+   "usage": "Pattern: card-deck-throw (see PATTERNS.md). Needs gsap.\nA stacked deck of cards (case studies, offers, testimonials). Cards behind the top one step down and to the left by\n`step` px each and turn a shade greyer (rgb(255 - depth * shade)), with only their edges showing. Next throws the top\ncard off to the upper right (x 100vw, y -120vh, rotation 20, power3.inOut 1s), the deck climbs one step and the new top\ncard turns white while its content fades in; the thrown card goes to the back. Prev brings the back card flying in\nfrom the same place. Content of the cards behind is hidden (their first chi",
+   "cost": "light",
+   "costNote": "light (gsap tweens on 3 to 6 cards)",
+   "mobile": "same, 8px steps",
+   "file": "lib/patterns/deck-throw.ts",
+   "demos": [
+    "fieldmark"
+   ],
+   "usedBy": [
+    "fieldmark"
+   ],
+   "exports": [
+    "deckThrow"
+   ],
+   "industries": [],
+   "moods": [],
+   "lines": 78
+  },
+  {
    "id": "card-portion-fan",
    "kind": "module",
    "role": "section",
@@ -5592,6 +5697,36 @@
    ],
    "moods": [],
    "lines": 0
+  },
+  {
+   "id": "physics-ball-pit",
+   "kind": "module",
+   "role": "section",
+   "group": "Scroll sections",
+   "desc": "A pile of sprite balls (sports balls, products, stickers) drops into a canvas on first view, bounces and settles on a floor between walls, and scatters from a repulsion field around the pointer; per-kind radius, bounce, density and air drag, rows of 1..n balls, own circle physics (no matter.js), sleeps when still, pre-settled for reduced motion",
+   "summary": "No dependencies (own tiny circle physics, no matter.js). A pile of sprite balls (sports balls, products, stickers) that drops into a canvas the first time it scrolls into view, bounces and settles on the floor between two walls, and is pushed away by the pointer (a repulsion field around the cursor), so visitors can stir it. Balls are laid out in rows (row k holds k balls, like the reference's 9 rows = 36",
+   "usage": "Pattern: physics-ball-pit (see PATTERNS.md). No dependencies (own tiny circle physics, no matter.js).\nA pile of sprite balls (sports balls, products, stickers) that drops into a canvas the first time it scrolls into view,\nbounces and settles on the floor between two walls, and is pushed away by the pointer (a repulsion field around the\ncursor), so visitors can stir it. Balls are laid out in rows (row k holds k balls, like the reference's 9 rows = 36\nballs), dropped from above the canvas with a little random spin; each kind has its own radius, bounce and density.\nThe loop only runs while the ca",
+   "cost": "medium",
+   "costNote": "light-medium (one 2D canvas, up to ~40 bodies)",
+   "mobile": "6 rows (15 balls), touch pushes",
+   "file": "lib/patterns/ball-pit.ts",
+   "demos": [
+    "fieldmark"
+   ],
+   "usedBy": [
+    "fieldmark"
+   ],
+   "exports": [
+    "ballPit"
+   ],
+   "industries": [
+    "food",
+    "commerce"
+   ],
+   "moods": [
+    "playful"
+   ],
+   "lines": 151
   },
   {
    "id": "pincho-build",
@@ -7209,6 +7344,31 @@
     "playful"
    ],
    "lines": 100
+  },
+  {
+   "id": "scroll-tag-scatter",
+   "kind": "module",
+   "role": "section",
+   "group": "Scroll sections",
+   "desc": "Big value pills under a centred statement: scrubbed by scroll they rise from 40vw below fanned out (i - centre) x 10vw, land in a row tilted alternately by a random 4 to 7deg (stagger .05 from the last), then float up 10vw and spread 3vw as the section leaves; statement lines scrub up out of masks",
+   "summary": "Needs gsap + ScrollTrigger. A row of big value pills (Accessible, Durable, ...) under a centred statement. Scrubbed by scroll, the pills rise from 40vw below, fanned out sideways ((i - centre) x 10vw) and flat, and land in a row tilted alternately by a random 4 to 7 degrees (stagger .05 from the last pill, \"center bottom\" to \"center center\" of the section). Once the section passes the",
+   "usage": "Pattern: scroll-tag-scatter (see PATTERNS.md). Needs gsap + ScrollTrigger.\nA row of big value pills (Accessible, Durable, ...) under a centred statement. Scrubbed by scroll, the pills rise from\n40vw below, fanned out sideways ((i - centre) x 10vw) and flat, and land in a row tilted alternately by a random 4 to 7\ndegrees (stagger .05 from the last pill, \"center bottom\" to \"center center\" of the section). Once the section passes the\nmiddle of the screen they float up 10vw and spread again by 3vw each until it leaves. On phones (2-column grid) they rise\nstraight up row by row. Statement lines can",
+   "cost": "light",
+   "costNote": "light",
+   "mobile": "2-column grid, straight rise row by row",
+   "file": "lib/patterns/tag-scatter.ts",
+   "demos": [
+    "fieldmark"
+   ],
+   "usedBy": [
+    "fieldmark"
+   ],
+   "exports": [
+    "tagScatter"
+   ],
+   "industries": [],
+   "moods": [],
+   "lines": 52
   },
   {
    "id": "scroll-tilt-stack",
@@ -10449,6 +10609,36 @@
     "bold"
    ],
    "lines": 48
+  },
+  {
+   "id": "hero-strip-expand",
+   "kind": "module",
+   "role": "signature",
+   "group": "Backgrounds and heroes",
+   "desc": "Photo strip under a big hero title: scroll slides it until one tile sits mid-screen (power1.out, scrubbed to the intro block's bottom at 65%), then that tile leaves the row on a pinned 100vh layer and grows from its slot into a full-width in-flow frame (width, height, x, y interpolated between live rects) that then scrolls away with no seam",
+   "summary": "Needs gsap + ScrollTrigger. A horizontal strip of photo tiles under a hero. Scrolling first slides the strip sideways until one chosen tile sits in the middle of the screen (power1.out, scrubbed from \"top top\" to `slideEnd` of the intro block), then that tile leaves the strip and grows, on a pinned full-viewport layer, from its slot into a big in-flow frame further down the page",
+   "usage": "Pattern: scroll-strip-expand (see PATTERNS.md). Needs gsap + ScrollTrigger.\nA horizontal strip of photo tiles under a hero. Scrolling first slides the strip sideways until one chosen tile sits in\nthe middle of the screen (power1.out, scrubbed from \"top top\" to `slideEnd` of the intro block), then that tile leaves\nthe strip and grows, on a pinned full-viewport layer, from its slot into a big in-flow frame further down the page\n(width, height, x and y interpolated between the two live rects). When the pin ends the grown copy sits exactly on the\nin-flow frame and scrolls away with the page, so th",
+   "cost": "light",
+   "costNote": "light (one pinned layer, transforms + size)",
+   "mobile": "strip drifts 200px, the photo sits in the flow",
+   "file": "lib/patterns/strip-expand.ts",
+   "demos": [
+    "fieldmark"
+   ],
+   "usedBy": [
+    "fieldmark"
+   ],
+   "exports": [
+    "stripExpand"
+   ],
+   "industries": [
+    "local",
+    "hospitality",
+    "commerce",
+    "software"
+   ],
+   "moods": [],
+   "lines": 84
   },
   {
    "id": "hero-stylized-hand",

@@ -124,6 +124,7 @@ const WING_OF: Record<string, WingId> = {
   tovalind: "culture",
   dogear: "shop",
   cuspwell: "local",
+  fieldmark: "shop",
 };
 
 export function wingOf(slug: string, category: string): WingId {
@@ -283,6 +284,7 @@ const SPINES: Record<string, Spine> = {
   tovalind: { bg: "#fcf6f4", ink: "#100f0f", font: "sans", band: "#100f0f" },
   dogear: { bg: "#ffd24a", ink: "#000000", font: "display", band: "#ff008c" },
   cuspwell: { bg: "#001e19", ink: "#fdfcfa", font: "sans", band: "#c7e738" },
+  fieldmark: { bg: "#f2f2f2", ink: "#161616", font: "display", band: "#316143" },
 };
 
 export function spineOf(slug: string): Spine {
