@@ -179,6 +179,7 @@ public/<slug>/thumb.jpg      Index thumbnail (also the book cover)
 | 141 | Lightwell | powerhouse-company.com | Next.js, GSAP, CSS transforms, Pointer Events |
 | 142 | Tova Lind | alitwotimes.com | Next.js, Lenis, CSS transitions, IntersectionObserver |
 | 143 | Dogear Book Club | aardvarkbookclub.com | Next.js, GSAP ScrollTrigger, Lenis, CSS 3D, SVG |
+| 144 | Cuspwell | meetdandy.com | Next.js, GSAP ScrollTrigger, SVG, CSS transitions |
 
 ## Testing tools
 

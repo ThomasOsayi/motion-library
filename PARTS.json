@@ -1,6 +1,6 @@
 {
  "generated": "2026-12-14",
- "count": 444,
+ "count": 448,
  "parts": [
   {
    "id": "arc-footer",
@@ -3624,6 +3624,37 @@
    "lines": 0
   },
   {
+   "id": "ui-segment-autoplay",
+   "kind": "module",
+   "role": "chrome",
+   "group": "Navigation and chrome",
+   "desc": "Autoplay controller for slides with progress segments: the active one fills over 5s via --seg-p (thin bars, or a dot that stretches to 48px and fills), played ones stay full; pauses off screen, on hover, on hidden tabs and under reduced motion; click a segment or call go(i) from swipes or a snap row",
+   "summary": "No dependencies. Autoplay controller for a slide set with progress segments: the active segment fills over `duration` (written as --seg-p 0..1 on it, so CSS draws a bar, a stretched dot or a ring), then the next slide comes up. Played segments stay full (--seg-p 1), later ones empty. It pauses while the root is off screen, while hovered",
+   "usage": "Pattern: ui-segment-autoplay (see PATTERNS.md). No dependencies.\nAutoplay controller for a slide set with progress segments: the active segment fills over `duration`\n(written as --seg-p 0..1 on it, so CSS draws a bar, a stretched dot or a ring), then the next slide comes up.\nPlayed segments stay full (--seg-p 1), later ones empty. It pauses while the root is off screen, while hovered\n(optional), while the tab is hidden and under reduced motion (then it only steps on click).\nClicking a segment jumps to it; `go(i)` lets swipes, arrows or a scroll-snap row drive it.\nTwo looks on the reference: a ",
+   "cost": "light",
+   "costNote": "light (one rAF)",
+   "mobile": "same",
+   "file": "lib/patterns/segment-autoplay.ts",
+   "demos": [
+    "cuspwell"
+   ],
+   "usedBy": [
+    "cuspwell"
+   ],
+   "exports": [
+    "segmentAutoplay"
+   ],
+   "industries": [
+    "food",
+    "hospitality",
+    "commerce"
+   ],
+   "moods": [
+    "technical"
+   ],
+   "lines": 72
+  },
+  {
    "id": "ui-select-notes",
    "kind": "embedded",
    "role": "chrome",
@@ -6660,6 +6691,34 @@
    "lines": 51
   },
   {
+   "id": "scroll-pin-rail",
+   "kind": "module",
+   "role": "section",
+   "group": "Scroll sections",
+   "desc": "Tall product cards rise in once (y 42, .65s power2.out, .14s stagger at top 72%), then the section pins at center center and the track slides left by exactly its overflow (last card edge + padding - width), scrub 1, invalidated on resize",
+   "summary": "Needs gsap + ScrollTrigger. A row of tall product cards wider than the screen: the cards rise in once (y 42, autoAlpha 0, .65s power2.out, .14s stagger, at \"top 72%\"), then on wide screens the section pins at \"center center\" and the track slides left by exactly its overflow (last card's right edge + the track's left padding - the track's width), scrub 1, so the pin",
+   "usage": "Pattern: scroll-pin-rail (see PATTERNS.md). Needs gsap + ScrollTrigger.\nA row of tall product cards wider than the screen: the cards rise in once (y 42, autoAlpha 0, .65s power2.out,\n.14s stagger, at \"top 72%\"), then on wide screens the section pins at \"center center\" and the track slides left by\nexactly its overflow (last card's right edge + the track's left padding - the track's width), scrub 1, so the pin\nlasts as many pixels as there is to see. Below `minWidth` it does nothing beyond the rise, leaving the track to a\nnative scroll-snap row or a carousel.\nconst kill = pinRail(section, track,",
+   "cost": "light",
+   "costNote": "light",
+   "mobile": "rise only (pair with a snap row)",
+   "file": "lib/patterns/pin-rail.ts",
+   "demos": [
+    "cuspwell"
+   ],
+   "usedBy": [
+    "cuspwell"
+   ],
+   "exports": [
+    "pinRail"
+   ],
+   "industries": [
+    "commerce",
+    "software"
+   ],
+   "moods": [],
+   "lines": 58
+  },
+  {
    "id": "scroll-reveal-stack",
    "kind": "module",
    "role": "section",
@@ -8556,6 +8615,39 @@
    ],
    "moods": [],
    "lines": 80
+  },
+  {
+   "id": "bg-scroll-tint",
+   "kind": "module",
+   "role": "signature",
+   "group": "Backgrounds and heroes",
+   "desc": "A light page darkens around one section and lightens again: background interpolated through colour stops by scroll progress (top bottom to bottom top), eased by a .4s power2.out tween; [data-tint-ink] children swap between data-light and data-dark colours, onTint(dark) for the rest",
+   "summary": "Needs gsap + ScrollTrigger. A light page that darkens around one section as you pass it, then lightens again: the section's background colour is interpolated through a list of stops by scroll progress, eased toward the target with a short tween (.4s power2.out, overwrite) so wheel steps never jump. Children can follow the same value: every `[data-tint-ink]`",
+   "usage": "Pattern: bg-scroll-tint (see PATTERNS.md). Needs gsap + ScrollTrigger.\nA light page that darkens around one section as you pass it, then lightens again: the section's background colour\nis interpolated through a list of stops by scroll progress, eased toward the target with a short tween (.4s\npower2.out, overwrite) so wheel steps never jump. Children can follow the same value: every `[data-tint-ink]`\nelement interpolates its colour between its own `data-light` and `data-dark` colours, and `onTint(t)` gets the\ndarkness 0..1 for anything else (borders, gradients, video controls).\nMeasured on the ",
+   "cost": "light",
+   "costNote": "light",
+   "mobile": "same (or a fixed fallback colour)",
+   "file": "lib/patterns/scroll-tint.ts",
+   "demos": [
+    "cuspwell"
+   ],
+   "usedBy": [
+    "cuspwell"
+   ],
+   "exports": [
+    "scrollTint"
+   ],
+   "industries": [
+    "local",
+    "commerce",
+    "software",
+    "luxury"
+   ],
+   "moods": [
+    "technical",
+    "luxe"
+   ],
+   "lines": 84
   },
   {
    "id": "bg-snowfall",
@@ -11582,10 +11674,12 @@
    "mobile": "same",
    "file": "lib/patterns/count-up.ts",
    "demos": [
-    "alder"
+    "alder",
+    "cuspwell"
    ],
    "usedBy": [
-    "alder"
+    "alder",
+    "cuspwell"
    ],
    "exports": [
     "countUp"
@@ -12275,6 +12369,37 @@
    ],
    "moods": [],
    "lines": 0
+  },
+  {
+   "id": "text-word-glint",
+   "kind": "module",
+   "role": "type",
+   "group": "Text",
+   "desc": "Statement whose words light up in reading order with a highlight colour passing through each (dim, then lime over the first 30% of a word, then ink) inside a 1.6-word window; pinned (max(900, 70/word) px, scrub .6, sub-line fades in) or peak (top 85% to top 15% as a triangle, dimming again on the way out; glint only going down)",
+   "summary": "Needs gsap + ScrollTrigger. A statement whose words light up in reading order as you scroll, with a highlight colour passing through each word on the way: dim -> glint (first 30% of a word's own progress) -> full ink. A soft window `spread` words wide moves across the text, so two or three words are mid-change at any time. Scrolling back up skips the glint and fades",
+   "usage": "Pattern: text-word-glint (see PATTERNS.md). Needs gsap + ScrollTrigger.\nA statement whose words light up in reading order as you scroll, with a highlight colour passing through each word\non the way: dim -> glint (first 30% of a word's own progress) -> full ink. A soft window `spread` words wide moves\nacross the text, so two or three words are mid-change at any time. Scrolling back up skips the glint and fades\nstraight back to dim. Optionally pins the block while it plays (the length grows with the word count).\nMeasured on the reference (a dental lab statement): pin from \"center center\" (or \"to",
+   "cost": "light",
+   "costNote": "light",
+   "mobile": "same, unpinned",
+   "file": "lib/patterns/word-glint.ts",
+   "demos": [
+    "cuspwell"
+   ],
+   "usedBy": [
+    "cuspwell"
+   ],
+   "exports": [
+    "wordGlint"
+   ],
+   "industries": [
+    "local",
+    "commerce",
+    "software"
+   ],
+   "moods": [
+    "calm"
+   ],
+   "lines": 104
   },
   {
    "id": "track-tighten",
