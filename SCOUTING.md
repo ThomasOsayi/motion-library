@@ -12,7 +12,7 @@ jeton.com (kova), flowfest.co.uk (brightside), oflyn.fr (umbra), bertani.net (vo
 siena.film (arden), santionispirits.com (vellara), floema.com (lindgren), getty.edu/tracingart (halvorsen),
 shopify.com/editions/winter2026 (relay), cartier-waw-0225.dev.60fps.fr (orrery), landonorris.com (castell), scoutmotors.com (ridgeback), ponpon-mania.com (moko),
 mindmarket.com (thinkwell), why.zero.university (nullpoint), animejs.com (kinetica), phamilypharma.com (apotheka),
-osmo.supply (toolshed), lamalama.com (bonebox), kelvinzero.com (frostline), ottografie.nl (ellingsen), aebeleinteriors.com (ostra), ohlesfleurs.com (wildstem), bernicebakery.com (dulcie), oharchitecture.com.au (kerrow), theicecreamfarm.co.uk (merrydown), ombiastudio.com (oriel), rcarecords.com (halyard), arraisballet.com (calloway), franshalsmuseum.nl (ostrander), pangrampangram.com (kernwell), manayerbamate.com (zumi).
+osmo.supply (toolshed), lamalama.com (bonebox), kelvinzero.com (frostline), ottografie.nl (ellingsen), aebeleinteriors.com (ostra), ohlesfleurs.com (wildstem), bernicebakery.com (dulcie), oharchitecture.com.au (kerrow), theicecreamfarm.co.uk (merrydown), ombiastudio.com (oriel), rcarecords.com (halyard), arraisballet.com (calloway), franshalsmuseum.nl (ostrander), pangrampangram.com (kernwell), manayerbamate.com (zumi), iglucraft.com (kelo), daylightcomputer.com (lumen), coutumes.com (argent), superlist.craftedbygc.com (hooray), powerhouse-company.com (lightwell), alitwotimes.com (tovalind).
 
 ## 2026-12-03
 
@@ -484,3 +484,26 @@ Claimed up front so parallel runs skip them; scores and notes are filled in as e
 | gleechat.com | Site of the Month Aug 2017 | 2 | 2 | 1 | 4 | rejected | Now a one-screen app download page. |
 | madeleinedalla.com, couroazul.com, grids03.obys.agency, residente.com | Site of the Month 2016 to 2026 | ? | ? | ? | 1 | rejected | Cloudflare / verification wall, 429, or domain for sale from here. |
 | canals-amsterdam.com, everest.agency, oatthegoat.co.nz, nvg8.io, beyond-beauty.co | Site of the Month 2018 to 2025 | ? | ? | ? | 1 | rejected | Tunnel error, 502, 525 or 401 from here. |
+
+## 2026-12-14 (scheduled daily run, 3 picks)
+
+awwwards.com listing pages still refuse this cloud session, and every Sites of the Year and Sites of the Month winner is already in the library
+or recorded here. So this run went to the category Honors lists that feed the Sites of the Year category awards (E-commerce, Product and
+Business & Services Honors, stored copies read through the fetch tool) and opened each candidate live in headless Chromium at 1280x800.
+Picks fill gaps the catalog has none of: a subscription box / membership club, a sports facility builder (B2B maker with a configurator feel),
+and a B2B dental lab / health-tech supplier. Claimed up front so parallel runs skip them; scores and notes are filled in as each replica ships.
+
+| Site | Award | C | R | N | P | Decision | Why |
+|---|---|---|---|---|---|---|---|
+| aardvarkbookclub.com | E-commerce Honors Jul 2026, Site of the Day Aug 2026 | 4 | 5 | 5 | 4 | queued (building) | Book subscription club: loud colour fields, 3D book hero, tilted book card rail, sticker step cards. Fills the subscription box / membership club gap. |
+| agorespace.com | Business & Services Honors Dec 2024 | 4 | 4 | 5 | 4 | queued (building) | Multisport court builder: huge black extended caps with line-drawn athletes, photo strip, 3D court viewer card, B2B lead flow. Fills the sports facility / B2B maker gap. |
+| meetdandy.com | Product Honors Nov 2025 | 4 | 4 | 4 | 5 | queued (building) | AI dental lab for practices: dark photo hero with email capture, product card rail, lime CTAs, pricing and case studies. Fills the B2B lab / health supplier gap. |
+| brewdistrict24.com | Product Honors Oct 2023, Site of the Day | ? | 4 | ? | 2 | rejected | Brewery (a gap), but its age gate could not be passed from this unattended run. Revisit with Thomas present. |
+| polene-paris.com | E-commerce Honors Nov 2024 | 4 | 3 | 2 | 4 | rejected | Quiet luxury leather store behind region and cookie modals; Argent and Mirabel cover the shop flow. |
+| liveaevi.com | E-commerce Honors Jun 2025 | 3 | 4 | 2 | 5 | rejected | Standard skincare Shopify store; Mirabel covers it. |
+| zetr.com.au | E-commerce Honors Jul 2024 | 4 | 2 | 3 | 4 | rejected | Dark product reel for electrical fittings; narrow reuse, Lumen covers product launches. |
+| spylt.com | E-commerce Honors Feb 2025 | 3 | 3 | 2 | 5 | rejected | Now a countdown teaser page; Zumi and Tuned cover drink DTC. |
+| tryboredcow.com | E-commerce Honors Apr 2024 | 1 | 1 | 1 | 1 | rejected | Domain is now a casino listing. |
+| mdebeauty.com | E-commerce Honors Sep 2026 | ? | ? | ? | 1 | rejected | Password-protected store. |
+| serotoninn.com | E-commerce Honors Jul 2026 | ? | ? | ? | 1 | rejected | Security check (429) from here. |
+| lightweight.info, crescentesicily.com, hopaal.com | Product / E-commerce Honors | ? | ? | ? | 1 | rejected | Stuck on a black loader, 502, or tunnel failure from here. |
