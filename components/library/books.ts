@@ -126,6 +126,7 @@ const WING_OF: Record<string, WingId> = {
   cuspwell: "local",
   fieldmark: "shop",
   sevenmile: "shop",
+  emberroad: "stay",
 };
 
 export function wingOf(slug: string, category: string): WingId {
@@ -287,6 +288,7 @@ const SPINES: Record<string, Spine> = {
   cuspwell: { bg: "#001e19", ink: "#fdfcfa", font: "sans", band: "#c7e738" },
   fieldmark: { bg: "#f2f2f2", ink: "#161616", font: "display", band: "#316143" },
   sevenmile: { bg: "#030d07", ink: "#ffffff", font: "serif", band: "#e5e5e5" },
+  emberroad: { bg: "#2c2623", ink: "#f4f3ef", font: "serif", band: "#b5866f" },
 };
 
 export function spineOf(slug: string): Spine {
