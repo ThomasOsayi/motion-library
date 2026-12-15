@@ -43,7 +43,7 @@ void main(){
   float r = hash(g);
   float w = smoothstep(r * 0.78, r * 0.78 + 0.22, uMix);       // each cell flips at its own moment
   vec3 col = pic(c, w);
-  col *= 1.0 + 1.4 * w * (1.0 - w) * 4.0 * step(0.001, uMix) * step(uMix, 0.999); // flash mid-flip
+  col *= 1.0 + 0.4 * w * (1.0 - w) * 4.0 * step(0.001, uMix) * step(uMix, 0.999); // flash mid-flip
   col *= 0.93 + 0.07 * sin(uTime * 2.3 + r * 40.0);            // each diode breathes a little
   // each diode: a round lamp with a hot core and a soft halo
   float d = length(l - 0.5);
