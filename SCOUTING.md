@@ -519,9 +519,9 @@ Claimed up front so parallel runs skip them; scores and notes are filled in as e
 
 | Site | Award | C | R | N | P | Decision | Why |
 |---|---|---|---|---|---|---|---|
-| reddottours.com | Honorable Mention Nov 2026 (Luxury) | 4 | 4 | 4 | 4 | queued (emberroad) | Tailor-made holidays: video hero with italic serif headline, trip-type and month idea tabs over a giant serif list, destination cards, journal. Fills the travel agency / tour operator gap. |
-| davaris.gr | Honorable Mention Oct 2026 (Fashion) | 4 | 4 | 4 | 4 | queued (velmora) | Textile mill: a 3D fabric wave rising under the wordmark, centred collections heading with a floating swatch, three full-height collection columns over fabric film. Fills the manufacturer / B2B supplier gap. |
-| morrow.valerian.studio | Honorable Mention Nov 2026 (Fashion) | 4 | 4 | 3 | 5 | queued (sevenmile) | Everyday running apparel: grainy black and white hero film, editorial season lookbook collage, product row, category tiles, journal cards, closing street film. Fills the apparel brand store gap. |
+| reddottours.com | Honorable Mention Nov 2026 (Luxury) | 4 | 4 | 4 | 4 | added (emberroad) | Tailor-made holidays: video hero with italic serif headline, trip-type and month idea tabs over a giant serif list, destination cards, journal. Fills the travel agency / tour operator gap. |
+| davaris.gr | Honorable Mention Oct 2026 (Fashion) | 4 | 4 | 4 | 4 | added (velmora) | Textile mill: a 3D fabric wave rising under the wordmark, centred collections heading with a floating swatch, three full-height collection columns over fabric film. Fills the manufacturer / B2B supplier gap. |
+| morrow.valerian.studio | Honorable Mention Nov 2026 (Fashion) | 4 | 4 | 3 | 5 | added (sevenmile) | Everyday running apparel: grainy black and white hero film, editorial season lookbook collage, product row, category tiles, journal cards, closing street film. Fills the apparel brand store gap. |
 | thebemagugu.com | Fashion listing, no award shown | 3 | 3 | 2 | 4 | rejected | Designer label Shopify store; strong photography, plain layout. Morrow gives the same page type with more motion. |
 | journalist-house.com | Luxury listing, no award shown | 4 | 3 | 2 | 3 | rejected | Residential tower with a vertical side rail; Velaro and Northstead cover real estate. |
 | casa-tori.com | Luxury listing, nominee | 3 | 3 | 2 | 4 | rejected | Boutique hotel with a scattered photo collage; the stay wing is well covered. |
