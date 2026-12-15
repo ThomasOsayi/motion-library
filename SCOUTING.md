@@ -507,3 +507,25 @@ and a B2B dental lab / health-tech supplier. Claimed up front so parallel runs s
 | mdebeauty.com | E-commerce Honors Sep 2026 | ? | ? | ? | 1 | rejected | Password-protected store. |
 | serotoninn.com | E-commerce Honors Jul 2026 | ? | ? | ? | 1 | rejected | Security check (429) from here. |
 | lightweight.info, crescentesicily.com, hopaal.com | Product / E-commerce Honors | ? | ? | ? | 1 | rejected | Stuck on a black loader, 502, or tunnel failure from here. |
+
+## 2026-12-15 (scheduled daily run, 3 picks)
+
+awwwards.com listing pages still return 502 to this cloud session, and every Sites of the Year winner (hall of fame 2011 to 2023) is already in
+the library or recorded here. So this run read stored copies of the Awwwards category listings that feed this year's nominees (Food & Drink,
+Fashion and Luxury, pages 1, newest first, Oct to Nov 2026 winners) and opened each unused candidate live in headless Chromium at 1280x800.
+Picks fill gaps the catalog has none of: a tailor-made travel agency / tour operator, a B2B textile mill (manufacturer showing collections
+to trade buyers), and an apparel brand store with an editorial lookbook (only streetwear and jewellery stores so far).
+Claimed up front so parallel runs skip them; scores and notes are filled in as each replica ships.
+
+| Site | Award | C | R | N | P | Decision | Why |
+|---|---|---|---|---|---|---|---|
+| reddottours.com | Honorable Mention Nov 2026 (Luxury) | 4 | 4 | 4 | 4 | queued (emberroad) | Tailor-made holidays: video hero with italic serif headline, trip-type and month idea tabs over a giant serif list, destination cards, journal. Fills the travel agency / tour operator gap. |
+| davaris.gr | Honorable Mention Oct 2026 (Fashion) | 4 | 4 | 4 | 4 | queued (velmora) | Textile mill: a 3D fabric wave rising under the wordmark, centred collections heading with a floating swatch, three full-height collection columns over fabric film. Fills the manufacturer / B2B supplier gap. |
+| morrow.valerian.studio | Honorable Mention Nov 2026 (Fashion) | 4 | 4 | 3 | 5 | queued (sevenmile) | Everyday running apparel: grainy black and white hero film, editorial season lookbook collage, product row, category tiles, journal cards, closing street film. Fills the apparel brand store gap. |
+| thebemagugu.com | Fashion listing, no award shown | 3 | 3 | 2 | 4 | rejected | Designer label Shopify store; strong photography, plain layout. Morrow gives the same page type with more motion. |
+| journalist-house.com | Luxury listing, no award shown | 4 | 3 | 2 | 3 | rejected | Residential tower with a vertical side rail; Velaro and Northstead cover real estate. |
+| casa-tori.com | Luxury listing, nominee | 3 | 3 | 2 | 4 | rejected | Boutique hotel with a scattered photo collage; the stay wing is well covered. |
+| atticusfinchclothing.com.au | Honorable Mention Nov 2026 (Fashion) | 2 | 3 | 1 | 5 | rejected | Plain Shopify multi-brand store. |
+| pragenhatlen.com | Site of the Day Nov 2026 | 4 | 2 | 2 | 3 | rejected | Watch brand for a crypto audience; Maison Orrery covers watches. |
+| clairamor.com, drshabri.com, odishon.com | Luxury listing, no award shown | 3 | 2 | 2 | 4 | rejected | Jewellery store (Liora Vale covers it), cosmetic dentist (Verity, Calder cover it), one-screen speaker brand. |
+| selvafragrances.com | Fashion listing | ? | ? | ? | 1 | rejected | 502 from here. |
