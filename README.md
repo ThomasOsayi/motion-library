@@ -181,6 +181,7 @@ public/<slug>/thumb.jpg      Index thumbnail (also the book cover)
 | 143 | Dogear Book Club | aardvarkbookclub.com | Next.js, GSAP ScrollTrigger, Lenis, CSS 3D, SVG |
 | 144 | Cuspwell | meetdandy.com | Next.js, GSAP ScrollTrigger, SVG, CSS transitions |
 | 145 | Fieldmark | agorespace.com | Next.js, GSAP ScrollTrigger, Lenis, CSS 3D, Canvas 2D, SVG |
+| 146 | Sevenmile | morrow.valerian.studio | Next.js, Lenis, Web Animations API, IntersectionObserver |
 
 ## Testing tools
 
