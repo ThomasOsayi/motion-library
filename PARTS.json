@@ -1,6 +1,6 @@
 {
- "generated": "2026-12-06",
- "count": 342,
+ "generated": "2026-12-15",
+ "count": 343,
  "parts": [
   {
    "id": "arc-footer",
@@ -6271,6 +6271,32 @@
     "editorial"
    ],
    "lines": 157
+  },
+  {
+   "id": "bg-led-wall",
+   "kind": "module",
+   "role": "signature",
+   "group": "Backgrounds and heroes",
+   "desc": "LED video wall: any picture drawn as glowing diodes whose size is a live number, so scroll can take it from a dozen abstract lamps to a sharp image; cells flip to the next picture in random order, the cursor is a lens onto the sharp picture, ticker mode scrolls a painted strip",
+   "summary": "Pattern: bg-led-wall. No dependencies (raw WebGL1, one full-screen quad). A giant LED video wall. Any image is shown as a grid of glowing cells: round dots when the cells are small, round lamps with a hot core and a faint red / green / blue split when they are large, the way a stadium screen looks from the front row. The cell size is a live number, so \"resolution\" can be driven by scroll: start as",
+   "usage": "Pattern: bg-led-wall. No dependencies (raw WebGL1, one full-screen quad).\nA giant LED video wall. Any image is shown as a grid of glowing cells: round dots when the cells are\nsmall, round lamps with a hot core and a faint red / green / blue split when they are large, the way\na stadium screen looks from the front row. The cell size is a live number, so \"resolution\" can be driven by scroll: start as\na dozen abstract dots of colour and shrink the cells until the picture is sharp. Extras:\n- images swap cell by cell in random order, each cell flashing as it flips\n- a lens (the cursor) that shows th",
+   "cost": "heavy",
+   "costNote": "medium GPU (one full-screen quad, DPR 1.5, draws only while changing)",
+   "mobile": "same shader, lens off on touch; reduced motion gets a still image",
+   "file": "lib/patterns/led-wall.ts",
+   "demos": [],
+   "usedBy": [],
+   "exports": [
+    "makeLedWall"
+   ],
+   "industries": [
+    "culture"
+   ],
+   "moods": [
+    "bold",
+    "technical"
+   ],
+   "lines": 180
   },
   {
    "id": "bg-liquid-trail",
