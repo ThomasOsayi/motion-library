@@ -529,3 +529,27 @@ Claimed up front so parallel runs skip them; scores and notes are filled in as e
 | pragenhatlen.com | Site of the Day Nov 2026 | 4 | 2 | 2 | 3 | rejected | Watch brand for a crypto audience; Maison Orrery covers watches. |
 | clairamor.com, drshabri.com, odishon.com | Luxury listing, no award shown | 3 | 2 | 2 | 4 | rejected | Jewellery store (Liora Vale covers it), cosmetic dentist (Verity, Calder cover it), one-screen speaker brand. |
 | selvafragrances.com | Fashion listing | ? | ? | ? | 1 | rejected | 502 from here. |
+
+## 2026-12-16 (scheduled daily run, 3 picks)
+
+The Sites of the Year listing (both pages, read through the fetch tool) is fully logged already, and awwwards.com still refuses direct
+connections from this session. So this run took the newest Site of the Day winners (Nov 15 to Dec 15 2026, the nominees for next
+Sites of the Year) from a stored copy of the listing and opened every unused candidate live in headless Chromium at 1280x800.
+Picks fill gaps the catalog has none of: a biotech / pharma manufacturer (calm glass and teal, clinical B2B), a TV production company
+(loud Western editorial with slanted panel wipes and a team roster), and a social-impact creative studio / nonprofit agency (colour-shifting
+sections, giant grotesk section words, spin-the-wheel project picker). Claimed up front so parallel runs skip them; scores and notes are
+filled in as each replica ships.
+
+| Site | Award | C | R | N | P | Decision | Why |
+|---|---|---|---|---|---|---|---|
+| polpharmabiologics.com | Site of the Day Nov 25 2026 | 5 | 4 | 5 | 4 | queued (cellara, building) | Biosimilar developer: serif headline inside a glass bubble over a teal gradient, drifting refractive spheres, a vial framed in a rounded glass lens that shrinks into a card, pale circles that wipe the page white, "We know" statement, glass helix carousel of key pillars. Fills the biotech / pharma / life sciences gap. |
+| monument.tv | Site of the Day Dec 10 2026 | 4 | 4 | 4 | 4 | queued (mesaline, building) | TV production company: huge condensed caps on red and orange, slanted photo panels that wipe across, vertical rotated headline over a canyon photo, team roster with a hover portrait, press cards, stacked Contact / Pitch / Casting bands. Fills the TV and media production gap. |
+| fineacts.co | Site of the Day Dec 13 2026 | 4 | 4 | 4 | 5 | queued (loudlykind, building) | Social-impact creative studio: page colour changes per section, giant grotesk section words, project list with a hover image, big counter with cycling labels, services list that lights up, two spinning wheels to pick a project, newsletter, giant footer wordmark. Fills the nonprofit / impact agency gap. |
+| ethiack.com | Site of the Day Dec 12 2026 | 4 | 3 | 3 | 2 | rejected | Cybersecurity SaaS; a cookie wall and then a free-check modal cover every frame headless. Pixel-grid hero is nice; revisit as a single pattern. |
+| pda.archi | Site of the Day Dec 5 2026 | 4 | 3 | 2 | 4 | rejected | Paris architecture firm; Kerrow and Lightwell cover architecture. |
+| chandebootcamp.com | Site of the Day Nov 30 2026 | 4 | 2 | 3 | 4 | rejected | Design community retreat; pixel-grid green collage is fun but Brightside covers events. |
+| laboiteaslides.fr | Site of the Day Nov 23 2026 | 3 | 2 | 2 | 3 | rejected | Presentation agency; a long purple loader headless, little reuse. |
+| premotio.com | Site of the Day Dec 7 2026 | 4 | 3 | 2 | 4 | rejected | Motion preset SaaS; plain light SaaS layout, Meetwell and Margin cover it. |
+| productionportugal.com | Site of the Day Nov 18 2026 | 3 | 3 | 2 | 3 | rejected | Film service company; one-screen video page, Tova Lind and Arden cover film. |
+| continuance.ai, 100yearsmonet.com | Site of the Day Dec 2026 | 4 | 1 | 2 | 3 | rejected | A novel's one-screen teaser and a 3D gallery exhibition; single-idea experiences. |
+| kissbranding.co.uk | Site of the Day Dec 3 2026 | ? | ? | ? | 1 | rejected | Firewall 403 from here. |
