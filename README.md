@@ -184,6 +184,7 @@ public/<slug>/thumb.jpg      Index thumbnail (also the book cover)
 | 146 | Sevenmile | morrow.valerian.studio | Next.js, Lenis, Web Animations API, IntersectionObserver |
 | 147 | Ember Road | reddottours.com | Next.js, GSAP ScrollTrigger, Lenis, CSS transitions |
 | 148 | Velmora Mills | davaris.gr | Next.js, Three.js, GSAP ScrollTrigger, SplitText, Lenis |
+| 151 | Loudly Kind | fineacts.co | Next.js, GSAP ScrollTrigger, SplitText, CustomEase, Canvas 2D text metrics |
 
 ## Testing tools
 
