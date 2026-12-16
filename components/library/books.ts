@@ -129,6 +129,7 @@ const WING_OF: Record<string, WingId> = {
   emberroad: "stay",
   velmora: "shop",
   loudlykind: "culture",
+  cellara: "local",
 };
 
 export function wingOf(slug: string, category: string): WingId {
@@ -293,6 +294,7 @@ const SPINES: Record<string, Spine> = {
   emberroad: { bg: "#2c2623", ink: "#f4f3ef", font: "serif", band: "#b5866f" },
   velmora: { bg: "#bba193", ink: "#fffdf2", font: "sans", band: "#ff9557" },
   loudlykind: { bg: "#ffb8f9", ink: "#000000", font: "sans", band: "#ffff50" },
+  cellara: { bg: "#005453", ink: "#e6efef", font: "serif", band: "#f55d5d" },
 };
 
 export function spineOf(slug: string): Spine {

@@ -1,0 +1,539 @@
+/* Cellara Biologics: replica after polpharmabiologics.com. Type scale, colours, gutters and timings follow the
+   reference's CSS and scripts. The root font size is fluid like the reference's (13 to 16px between 991 and 1440px,
+   16 to 19px above, 12 to 14px on tablets, 16px on phones), applied only while this page is mounted. Every other rule
+   is scoped under .cellara. */
+html:has(.cellara) {
+  --cl-from: 16; --cl-to: 19; --cl-vf: 14.4; --cl-vt: 18.89;
+  font-size: calc(((var(--cl-from) - var(--cl-vf) * ((var(--cl-to) - var(--cl-from)) / (var(--cl-vt) - var(--cl-vf)))) / 16) * 1rem + ((var(--cl-to) - var(--cl-from)) / (var(--cl-vt) - var(--cl-vf))) * 1vw);
+}
+@media (max-width: 1440px) { html:has(.cellara) { --cl-from: 13; --cl-to: 16; --cl-vf: 9.91; --cl-vt: 14.4; } }
+@media (max-width: 991px) { html:has(.cellara) { --cl-from: 12; --cl-to: 14; --cl-vf: 4.79; --cl-vt: 9.91; } }
+@media (max-width: 479px) { html:has(.cellara) { font-size: 16px; } }
+html:has(.cellara.is-menu-open) { overflow: hidden; }
+
+.cellara {
+  --deep: #005453;
+  --dark: #033030;
+  --mist: #e6efef;
+  --light: #c6eceb;
+  --vib: #16aba9;
+  --red: #f55d5d;
+  --black: #161517;
+  --stroke: #0000001f;
+  --inv: #fff3;
+  --g: 2rem;
+  --expo: cubic-bezier(.19, 1, .22, 1);
+  --serif: var(--cl-serif), "Times New Roman", serif;
+  --sans: var(--cl-sans), "Helvetica Neue", Arial, sans-serif;
+  --cover: max(100vw, 177.78vh);
+  position: relative;
+  background: #fff;
+  color: var(--black);
+  font-family: var(--sans);
+  font-size: 1rem;
+  line-height: 1.44;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: clip;
+}
+.cellara *, .cellara *::before, .cellara *::after { box-sizing: border-box; }
+.cellara h1, .cellara h2, .cellara h3, .cellara p, .cellara ul { margin: 0; padding: 0; list-style: none; font-weight: inherit; }
+.cellara a { color: inherit; text-decoration: none; }
+.cellara img { display: block; max-width: 100%; }
+.cellara button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; }
+.cellara [data-split] { visibility: hidden; }
+.cellara .cl-snap { position: fixed; inset: 0; background: transparent; }
+
+/* type scale */
+.cellara .cl-hl, .cellara .cl-hero__h { font-family: var(--serif); font-size: 5rem; line-height: 1; letter-spacing: -.04em; font-weight: 400; }
+.cellara .cl-hm, .cellara .cl-track__h { font-family: var(--serif); font-size: 3.75rem; line-height: 1.08; letter-spacing: -.04em; font-weight: 400; }
+.cellara .cl-hs, .cellara .cl-track__wh, .cellara .cl-wk__p, .cellara .cl-kp__h, .cellara .cl-wk__title, .cellara .cl-wk__goal-title { font-family: var(--serif); font-size: 2.5rem; line-height: 1.12; letter-spacing: -.04em; font-weight: 400; }
+.cellara .cl-tm { font-size: 1.5rem; line-height: 1.24; letter-spacing: -.01em; font-weight: 500; }
+.cellara .cl-ts { font-size: 1.25rem; line-height: 1.32; font-weight: 500; }
+.cellara .cl-bl { font-size: 1.125rem; line-height: 1.44; }
+.cellara .cl-bm { font-size: 1rem; line-height: 1.44; font-weight: 500; }
+.cellara .cl-cap { font-size: .75rem; line-height: 1; letter-spacing: .01em; text-transform: uppercase; font-weight: 500; }
+.cellara .cl-o50 { opacity: .5; }
+.cellara .cl-o40 { opacity: .4; }
+.cellara .cl-mist { color: rgba(230, 239, 239, .9); }
+.cellara .cl-reddot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: var(--red); margin-right: .75rem; vertical-align: 1px; }
+
+/* buttons */
+.cellara .cl-btn {
+  display: inline-flex; align-items: center; gap: .625rem; height: 2.625rem; padding: 0 1.375rem; border-radius: 999px;
+  font-size: 1rem; font-weight: 400; white-space: nowrap; transition: background-color .3s, color .3s, border-color .3s;
+}
+.cellara .cl-btn.is-red { background: var(--red); color: #000; }
+.cellara .cl-btn.is-red:hover { background: #fff; color: #000; }
+.cellara .cl-btn.is-white { background: #fff; color: var(--deep); }
+.cellara .cl-btn.is-white:hover { background: var(--deep); color: #fff; }
+.cellara .cl-btn.is-glass { background: rgba(230, 239, 239, .12); border: 1px solid rgba(255, 255, 255, .25); color: #fff; backdrop-filter: blur(15px); -webkit-backdrop-filter: blur(15px); font-size: .875rem; }
+.cellara .cl-btn.is-glass:hover { background: #fff; color: #000; }
+.cellara .cl-dots { width: .625rem; height: .625rem; fill: var(--red); flex: none; }
+
+/* ellipse CTA: a ring with a turned squircle; the squircle squares up on hover */
+.cellara .cl-ell { position: relative; display: inline-flex; align-items: center; justify-content: center; width: 12.5rem; height: 12.5rem; border-radius: 50%; border: 1px solid var(--stroke); color: var(--deep); }
+.cellara .cl-ell__sq { position: absolute; inset: 1px; border-radius: 15%; border: 1px solid var(--stroke); transform: rotate(45deg) scale(.98); transition: transform .3s ease, background-color .3s; }
+.cellara .cl-ell:hover .cl-ell__sq { transform: rotate(90deg) scale(.98); background: rgba(22, 171, 169, .08); }
+.cellara .cl-ell__t { position: relative; display: inline-flex; align-items: center; gap: .375rem; font-size: 1.25rem; font-weight: 500; }
+.cellara .cl-ell__i { width: 1.25rem; height: 1.25rem; transition: transform .3s; }
+.cellara .cl-ell:hover .cl-ell__i { transform: translateX(.25rem); }
+.cellara .cl-ell.is-small { width: 12.5rem; height: 12.5rem; }
+.cellara .cl-ell.is-small .cl-ell__t { font-size: 1rem; font-weight: 400; }
+
+/* glass: a frosted squircle with a clear ring, and a clear circle with a lit rim */
+.cellara .cl-glass-sq, .cellara .cl-gf {
+  background-color: rgba(255, 255, 255, .1);
+  background-image: radial-gradient(circle closest-side, transparent 95.3%, rgba(255, 255, 255, .5) calc(95.3% + 1px), transparent calc(95.3% + 2px));
+  border-radius: 8.38%; border: 1px solid rgba(255, 255, 255, .28); backdrop-filter: blur(5px); -webkit-backdrop-filter: blur(5px);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .35), inset 0 -1px 0 rgba(255, 255, 255, .12);
+}
+.cellara .cl-glass-circle {
+  border-radius: 50%;
+  background-image: radial-gradient(circle closest-side, rgba(255, 255, 255, 0) 95%, rgba(255, 255, 255, .55) 97%, rgba(255, 255, 255, .15) 99%, transparent 100%),
+    radial-gradient(circle at 30% 25%, rgba(255, 255, 255, .14), transparent 55%);
+  backdrop-filter: blur(1.5px); -webkit-backdrop-filter: blur(1.5px);
+}
+.cellara .cl-gf { position: relative; display: inline-flex; align-items: center; justify-content: center; -webkit-mask: radial-gradient(circle closest-side, transparent 93.5%, #000 94.5%); mask: radial-gradient(circle closest-side, transparent 93.5%, #000 94.5%); }
+.cellara .cl-gf.is-ins { -webkit-mask: none; mask: none; }
+.cellara .cl-gf__hole { position: absolute; inset: 3%; border-radius: 50%; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .45); backdrop-filter: none; }
+
+/* shared section head with bracket rules */
+.cellara .cl-head { display: flex; flex-direction: column; gap: 5rem; color: var(--deep); }
+.cellara .cl-head__c { display: flex; flex-direction: column; align-items: center; gap: 1.5rem; text-align: center; max-width: 57rem; margin: 0 auto; }
+.cellara .cl-head .cl-ts { color: var(--black); }
+.cellara .cl-brk { display: flex; height: 1.25rem; }
+.cellara .cl-brk i { flex: 1; border-top: 1px solid var(--black); border-radius: .63rem .63rem 0 0; }
+.cellara .cl-brk.is-bottom i { border-top: 0; border-bottom: 1px solid var(--black); border-radius: 0 0 .63rem .63rem; }
+.cellara .cl-brk i + i { margin-left: -1px; }
+
+/* ---------------- loader ---------------- */
+.cellara .cl-ld { position: fixed; inset: 0; z-index: 1000; background: #fff; display: flex; align-items: center; justify-content: center; color: var(--deep); }
+.cellara .cl-ld__l, .cellara .cl-ld__r { position: absolute; z-index: 1; white-space: nowrap; font-weight: 500; font-size: 1rem; }
+.cellara .cl-ld__l { top: 2rem; left: 2rem; }
+.cellara .cl-ld__r { bottom: 2rem; right: 2rem; }
+.cellara .cl-ld__shapes { display: flex; gap: .25rem; align-items: center; }
+.cellara .cl-ld__sq { display: flex; align-items: center; justify-content: center; width: 1.875rem; height: 1.875rem; border-radius: 20%; background: var(--deep); }
+.cellara .cl-ld__sq b { width: 1.25rem; height: 1.25rem; border-radius: 50%; background: #fff; }
+.cellara .cl-ld__dot { width: 1.875rem; height: 1.875rem; border-radius: 50%; background: var(--deep); }
+
+/* ---------------- nav ---------------- */
+.cellara .cl-nav { position: fixed; inset: 0 0 auto; z-index: 50; display: flex; align-items: center; justify-content: space-between; padding: 1.5rem 2rem; color: #fff; transition: transform .6s var(--expo), opacity .4s, color .35s; }
+.cellara .cl-nav.is-hidden { transform: translateY(-120%); opacity: 0; }
+.cellara .cl-logo { display: flex; align-items: center; gap: .6rem; }
+.cellara .cl-logo__mark { width: 2.4rem; height: 1.2rem; }
+.cellara .cl-logo__txt { display: flex; flex-direction: column; font-size: .82rem; line-height: .95; font-weight: 500; letter-spacing: .01em; text-transform: uppercase; }
+.cellara .cl-nav__menu { display: flex; align-items: center; gap: .625rem; }
+.cellara .cl-nav__link, .cellara .cl-nav__ddl {
+  display: flex; align-items: center; gap: .1rem; height: 2.625rem; padding: 0 1.25rem; border-radius: 999px; font-size: .875rem;
+  background: rgba(230, 239, 239, .12); border: 1px solid transparent; backdrop-filter: blur(15px); -webkit-backdrop-filter: blur(15px);
+  transition: background-color .35s, color .35s, border-color .35s;
+}
+.cellara .cl-nav__link svg { width: 1.125rem; height: 1.125rem; transition: transform .3s; }
+.cellara .cl-nav__link:hover, .cellara .cl-nav__ddl:hover { background: rgba(230, 239, 239, .24); }
+.cellara .cl-nav__drop { position: relative; }
+.cellara .cl-nav__dd { position: absolute; top: 100%; left: 0; display: flex; flex-direction: column; gap: .625rem; padding-top: .625rem; opacity: 0; visibility: hidden; transform: translateY(-.4rem); transition: opacity .3s, transform .4s var(--expo), visibility 0s .3s; }
+.cellara .cl-nav__drop:hover .cl-nav__dd, .cellara .cl-nav__drop:focus-within .cl-nav__dd { opacity: 1; visibility: visible; transform: none; transition-delay: 0s; }
+.cellara .cl-nav__drop:hover .cl-nav__link svg { transform: rotate(180deg); }
+.cellara .cl-nav__ddl { white-space: nowrap; padding: 0 1.375rem; }
+.cellara .cl-nav__cta { display: flex; align-items: center; height: 2.625rem; padding: 0 1.3rem; border-radius: 999px; background: var(--red); color: #000; font-size: .875rem; transition: background-color .3s; }
+.cellara .cl-nav__cta:hover { background: #fff; }
+.cellara .cl-nav.is-light { color: var(--deep); }
+.cellara .cl-nav.is-light .cl-nav__link, .cellara .cl-nav.is-light .cl-nav__ddl { background: rgba(255, 255, 255, .8); border-color: rgba(0, 84, 83, .08); }
+.cellara .cl-nav.is-light .cl-nav__link:hover { background: #fff; }
+.cellara .cl-nav__burger { display: none; }
+
+/* ---------------- hero ---------------- */
+.cellara .cl-hero { position: relative; height: 100vh; height: 100svh; padding: 0 2rem; overflow: hidden; color: #fff; z-index: 1; }
+.cellara .cl-hero__bg { position: absolute; inset: -15% 0; z-index: -1; background: var(--deep); transform: scale(1.15); overflow: hidden; }
+.cellara .cl-hero__gl { position: absolute; inset: 0; }
+.cellara .cl-hero__copy { padding-top: 8.3rem; text-align: center; display: flex; flex-direction: column; align-items: center; }
+.cellara .cl-hero__h { max-width: 40rem; visibility: hidden; }
+.cellara .cl-hero__s { margin-top: 0; color: rgba(230, 239, 239, .9); font-size: 1.25rem; line-height: 1.32; font-weight: 500; visibility: hidden; }
+.cellara .cl-hero__btn-m { display: none; }
+.cellara .cl-hero__ui { opacity: 0; visibility: hidden; transition: opacity .4s; }
+.cellara .cl-hero__ui.is-gone { opacity: 0 !important; pointer-events: none; }
+.cellara .cl-hero__arrow { position: absolute; left: 50%; bottom: 2rem; width: 3.75rem; height: 3.75rem; margin-left: -1.875rem; display: flex; align-items: center; justify-content: center; border-radius: 50%; border: 1px solid rgba(255, 255, 255, .3); color: var(--deep); background: rgba(255, 255, 255, .25); backdrop-filter: blur(10px); transition: transform .3s, background-color .3s; }
+.cellara .cl-hero__arrow svg { width: 1.1rem; height: 1.1rem; }
+.cellara .cl-hero__arrow:hover { background: rgba(255, 255, 255, .1); transform: translateY(-.25rem); }
+.cellara .cl-hero__btn { position: absolute; right: 2rem; bottom: 2rem; z-index: 2; }
+.cellara .cl-hero__btn .cl-btn.is-glass { color: var(--deep); background: rgba(255, 255, 255, .35); border-color: rgba(255, 255, 255, .6); }
+.cellara .cl-hero__ov { position: absolute; inset: 0; z-index: 3; opacity: 0; pointer-events: none; background: rgba(0, 32, 32, .6); }
+
+/* ---------------- track: film inside a growing diamond ---------------- */
+.cellara .cl-scrub { position: relative; }
+.cellara .cl-track { position: relative; height: 800vh; background: var(--deep); }
+.cellara .cl-track__stage { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; color: #fff; }
+.cellara .cl-track__head { position: absolute; inset: 0 0 auto; padding: 7.5rem 2rem 0; display: flex; justify-content: center; z-index: 1; }
+.cellara .cl-track__head { flex-direction: column; align-items: center; text-align: center; gap: 1.5rem; }
+.cellara .cl-track__h { max-width: 34.5rem; }
+.cellara .cl-track__s { max-width: 30rem; color: rgba(255, 255, 255, .55); font-size: 1.25rem; line-height: 1.32; font-weight: 500; }
+.cellara .cl-track__mask { position: absolute; inset: 0; z-index: 2; background: #0a4f4e; }
+.cellara .cl-track__gl { position: absolute; inset: 0; }
+.cellara .cl-track__shade { display: none; }
+.cellara .cl-track__lens { position: absolute; z-index: 3; left: 50%; top: 50%; width: calc(var(--cover) * .336); aspect-ratio: 1; transform: translate(-50%, -50%); opacity: 0; pointer-events: none; }
+.cellara .cl-track__lens .cl-gf { width: 100%; height: 100%; }
+.cellara .cl-track__ui { position: absolute; inset: 0; z-index: 4; pointer-events: none; }
+.cellara .cl-track__stats { position: absolute; right: 2rem; top: 34%; width: 20rem; }
+.cellara .cl-track__stat { position: relative; padding: 1rem 0 1.5rem; }
+.cellara .cl-track__sep { position: absolute; left: 0; right: 0; top: 0; height: 1px; background: rgba(255, 255, 255, .2); }
+.cellara .cl-track__k { font-size: .875rem; line-height: 1.44; color: rgba(255, 255, 255, .6); }
+.cellara .cl-track__v { margin-top: .4rem; font-size: 1.5rem; line-height: 1.24; letter-spacing: -.01em; font-weight: 500; }
+.cellara .cl-track__wwd { position: absolute; left: 2rem; bottom: 2rem; width: 29.4rem; }
+.cellara .cl-track__label { margin-bottom: 1.2rem; }
+.cellara .cl-track__badge { position: absolute; right: 2rem; bottom: 2rem; padding: .3rem .6rem; border-radius: .4rem; background: rgba(255, 255, 255, .85); color: var(--black); font-size: .625rem; font-weight: 500; letter-spacing: .04em; text-transform: uppercase; }
+
+/* the riding shape (desktop only) */
+.cellara .cl-shape { position: absolute; inset: 0; border-radius: 8.4%; background: var(--mist); }
+.cellara .cl-shape::after { content: ""; position: absolute; inset: 2.2%; border-radius: 50%; background: #fff; }
+.cellara .cl-shape.is-inv { background: #fff; }
+.cellara .cl-shape.is-inv::after { background: var(--mist); }
+.cellara .cl-vec { position: absolute; left: 0; right: 0; top: 600vh; height: 200vh; z-index: 6; pointer-events: none; }
+.cellara .cl-vec__pin { position: sticky; top: 0; height: 100vh; }
+.cellara .cl-vec__shape { position: absolute; left: 50%; top: 50%; width: calc(var(--cover) * .336); aspect-ratio: 1; transform: translate(-50%, -50%); transform-origin: 50% 50%; }
+
+/* ---------------- we know ---------------- */
+.cellara .cl-wk { position: relative; z-index: 5; margin-top: -200vh; color: var(--deep); }
+.cellara .cl-wk__apla { height: 100vh; background: #fff; }
+.cellara .cl-wk__track { position: relative; height: 550vh; }
+.cellara .cl-wk__stage { position: sticky; top: 0; height: 100vh; overflow: hidden; background: #fff; }
+.cellara .cl-wk__shape { position: absolute; width: calc(var(--cover) * .675); aspect-ratio: 1; left: calc(var(--cover) * -.3418); top: 50%; margin-top: calc(var(--cover) * -.3375); }
+.cellara .cl-wk__shape.is-main { z-index: 1; }
+.cellara .cl-wk__bottles { position: absolute; inset: 0; margin: auto 10% auto auto; width: 50%; height: 50%; display: flex; align-items: center; justify-content: center; transform: rotate(-20deg); }
+.cellara .cl-wk__bottles.is-blur { filter: blur(24px); }
+.cellara .cl-wk__bottle { position: absolute; width: 35%; height: auto; transform-origin: center center; }
+.cellara .cl-wk__bg { position: absolute; left: 0; right: 0; bottom: 0; height: 0; overflow: hidden; z-index: 2; }
+.cellara .cl-wk__bg-in { position: absolute; left: 0; right: 0; bottom: 0; height: 100vh; background: var(--mist); }
+.cellara .cl-wk__bigwrap { position: absolute; inset: 0; z-index: 4; display: flex; align-items: center; justify-content: center; pointer-events: none; }
+.cellara .cl-wk__big { font-family: var(--serif); font-size: 10rem; line-height: 1.08; letter-spacing: -.04em; white-space: nowrap; }
+.cellara .cl-wk__txt { position: absolute; z-index: 4; top: 0; bottom: 0; left: 37.5%; right: 0; padding-right: 2rem; display: grid; grid-template-columns: 19.5rem 1fr; }
+.cellara .cl-wk__tw { position: relative; display: flex; align-items: center; justify-content: center; }
+.cellara .cl-wk__title { visibility: hidden; white-space: nowrap; }
+.cellara .cl-wk__goal-title { position: absolute; white-space: nowrap; }
+.cellara .cl-wk__col { position: relative; }
+.cellara .cl-wk__w1, .cellara .cl-wk__w2 { position: absolute; left: 0; right: 0; top: 50%; display: flex; flex-direction: column; align-items: flex-start; gap: 4.5rem; max-width: 31.5rem; }
+.cellara .cl-wk__w1 { margin-top: -6.5rem; }
+.cellara .cl-wk__w2 { margin-top: -2.5rem; }
+.cellara .cl-wk__note { font-size: 1rem; line-height: 1.44; font-weight: 500; margin-top: -1.6rem; }
+.cellara .cl-wk__w1 .cl-wk__note { margin-top: -1.6rem; }
+.cellara .cl-dia { width: 3.75rem; height: 3.75rem; color: var(--vib); }
+.cellara .cl-wk__mob { display: none; }
+.cellara .cl-wk__ov { position: absolute; inset: 0; z-index: 8; background: rgba(0, 26, 26, .5); opacity: 0; pointer-events: none; }
+
+/* ---------------- key pillars ---------------- */
+.cellara .cl-kp { position: relative; z-index: 6; background: #fff; padding: 10rem 2rem 0; }
+.cellara .cl-kp__track { height: 500vh; }
+.cellara .cl-kp__pin { position: sticky; top: 0; height: 100vh; padding: 7rem 0 3rem; display: flex; align-items: stretch; justify-content: space-between; gap: 1rem; }
+.cellara .cl-kp__left { position: relative; z-index: 2; width: 21.75rem; display: flex; flex-direction: column; justify-content: space-between; padding-top: 2.6rem; }
+.cellara .cl-kp__intro { display: flex; flex-direction: column; gap: 1.25rem; }
+.cellara .cl-kp__label { color: var(--deep); display: flex; align-items: center; }
+.cellara .cl-kp__copy { position: relative; min-height: 12.5rem; }
+.cellara .cl-kp__copy-item { position: absolute; inset: 0 auto auto 0; width: 100%; display: flex; flex-direction: column; gap: 1rem; background: #fff; }
+.cellara .cl-kp__h { color: var(--deep); }
+.cellara .cl-kp__b { font-size: 1rem; line-height: 1.44; font-weight: 500; opacity: .5; max-width: 21.25rem; }
+.cellara .cl-kp__steps { display: flex; flex-direction: column; gap: 1.5rem; width: 20.75rem; }
+.cellara .cl-kp__step { position: relative; display: block; padding-top: .55rem; color: rgba(0, 0, 0, .4); transition: color .3s; }
+.cellara .cl-kp__line { position: absolute; left: 0; right: 0; top: 0; height: 1px; background: rgba(0, 0, 0, .15); }
+.cellara .cl-kp__step.is-active { color: var(--deep); }
+.cellara .cl-kp__step.is-active .cl-kp__line { background: var(--deep); }
+.cellara .cl-kp__row { display: flex; align-items: center; gap: .5rem; }
+.cellara .cl-kp__arrow { width: .75rem; height: .75rem; margin-left: -1.25rem; opacity: 0; transition: margin .4s var(--expo), opacity .3s; }
+.cellara .cl-kp__step.is-active .cl-kp__arrow { margin-left: 0; opacity: 1; }
+.cellara .cl-kp__stage { position: absolute; left: 50%; top: 50%; width: min(43.4rem, 82vh); aspect-ratio: 1; transform: translate(-50%, -48%); }
+.cellara .cl-kp__ring { position: absolute; inset: 0; width: 100%; height: 100%; transform: rotate(-90deg); overflow: visible; }
+.cellara .cl-kp__ring circle { fill: none; stroke-width: .15; vector-effect: non-scaling-stroke; }
+.cellara .cl-kp__ring-t { stroke: rgba(0, 0, 0, .15); stroke-width: 1px !important; }
+.cellara .cl-kp__ring-p { stroke: var(--vib); stroke-width: 1.5px !important; }
+.cellara .cl-kp__dmask { position: absolute; inset: 0; -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect x='14.6' y='14.6' width='70.8' height='70.8' rx='8.8' fill='%23fff' transform='rotate(45 50 50)'/%3E%3C/svg%3E") center / contain no-repeat; mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect x='14.6' y='14.6' width='70.8' height='70.8' rx='8.8' fill='%23fff' transform='rotate(45 50 50)'/%3E%3C/svg%3E") center / contain no-repeat; }
+.cellara .cl-kp__pale { position: absolute; inset: 0; background: var(--mist); }
+.cellara .cl-kp__gl { position: absolute; inset: -6%; }
+.cellara .cl-kp__right { position: relative; z-index: 2; align-self: center; width: 24.6rem; aspect-ratio: 1; margin-right: -4.5rem; display: flex; align-items: center; justify-content: center; }
+.cellara .cl-kp__dia { position: absolute; width: 13.25rem; height: 13.25rem; border: 1.5px solid #000; opacity: .15; border-radius: 2.5rem; transform: rotate(45deg); }
+.cellara .cl-kp__dots { display: flex; gap: 1.25rem; align-items: center; }
+.cellara .cl-kp__dot { width: 8px; height: 8px; border-radius: 50%; background: var(--deep); opacity: .2; transition: opacity .3s, transform .3s; }
+.cellara .cl-kp__dot.is-active { opacity: 1; transform: scale(1.15); }
+
+/* ---------------- concept ---------------- */
+.cellara .cl-concept-wrap { position: relative; z-index: 6; }
+.cellara .cl-concept { position: sticky; top: 0; height: 100vh; overflow: hidden; color: #fff; background: var(--dark); }
+.cellara .cl-concept__bg { position: absolute; inset: 0 0 -20%; background: linear-gradient(var(--dark) 0%, var(--deep) 30%, #548b94 100%); }
+.cellara .cl-concept__shapes { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; }
+.cellara .cl-concept__sq { position: absolute; width: 31.25rem; height: 31.25rem; }
+.cellara .cl-concept__circle { position: absolute; width: 29.9rem; height: 29.9rem; }
+.cellara .cl-concept__copy { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1.5rem; text-align: center; padding: 0 2rem; }
+.cellara .cl-concept__copy .cl-hl { max-width: 50rem; }
+
+/* ---------------- lifecycle ---------------- */
+.cellara .cl-how { position: relative; z-index: 2; background: var(--deep); color: #fff; padding: 0 2rem 8rem; }
+.cellara .cl-how__grid { display: grid; grid-template-columns: repeat(12, 1fr); column-gap: 1.25rem; }
+.cellara .cl-how__c1 { grid-column: 1 / 5; }
+.cellara .cl-how__sticky { position: sticky; top: 0; height: 100vh; padding: 7.9rem 0 2rem; display: flex; flex-direction: column; gap: 2rem; }
+.cellara .cl-how__sticky .cl-hs { max-width: 22rem; margin-top: -1.2rem; }
+.cellara .cl-how__sticky .cl-bm { max-width: 26rem; margin-top: -1.6rem; }
+.cellara .cl-eyebrow { display: flex; align-items: center; gap: .5rem; }
+.cellara .cl-eyebrow i { width: 8px; height: 8px; border-radius: 50%; background: #fff; }
+.cellara .cl-how__visual { position: relative; width: 19.9rem; aspect-ratio: 1; margin-top: auto; border-radius: 8.33%; overflow: hidden; }
+.cellara .cl-how__penwrap { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; overflow: hidden; border-radius: 8.33%; background: radial-gradient(circle at 50% 60%, #0f6a69, #00403f); }
+.cellara .cl-how__pen { height: 78%; width: auto; }
+.cellara .cl-how__visual .cl-gf { position: absolute; inset: 0; }
+.cellara .cl-how__c2 { grid-column: 7 / 13; padding: 10rem 0 2rem; display: flex; flex-direction: column; gap: 6rem; }
+.cellara .cl-how__cat-h { display: flex; align-items: center; gap: 1.5rem; padding-top: .9rem; }
+.cellara .cl-how__num { position: relative; width: 2.38rem; height: 2.38rem; border-radius: 50%; background: var(--vib); color: var(--deep); display: inline-flex; align-items: center; justify-content: center; flex: none; }
+.cellara .cl-how__num svg { position: absolute; inset: 5%; width: 90%; height: 90%; }
+.cellara .cl-how__num b { position: relative; font-size: 1rem; font-weight: 500; color: #fff; }
+.cellara .cl-how__rows { margin-top: 2.5rem; }
+.cellara .cl-how__row { position: relative; display: grid; grid-template-columns: 3.9rem 1fr; padding: .88rem 0; }
+.cellara .cl-how__div { position: absolute; left: 0; right: 0; top: 0; height: 1.25rem; border-top: 1px solid rgba(255, 255, 255, .2); border-right: 1px solid rgba(255, 255, 255, .2); border-radius: 0 .5rem 0 0; }
+
+/* ---------------- pipeline ---------------- */
+.cellara .cl-pipe { position: relative; z-index: 6; padding: 10rem 2rem; background: linear-gradient(var(--mist), #f0f8fa 35%, #fff 50%); color: var(--deep); }
+.cellara .cl-pipe__head { display: flex; flex-direction: column; align-items: center; gap: 1.5rem; text-align: center; margin-bottom: 10rem; }
+.cellara .cl-pipe__head .cl-ts { color: var(--black); }
+.cellara .cl-pipe__th, .cellara .cl-pipe__tr { display: grid; grid-template-columns: 10.16rem 14.5rem 14.5rem 14.5rem 1fr 6.25rem; column-gap: .75rem; padding: 0 1.25rem; align-items: center; }
+.cellara .cl-pipe__th { background: var(--mist); border-radius: .63rem; padding-top: .88rem; padding-bottom: .88rem; margin-bottom: .5rem; }
+.cellara .cl-pipe__tr { position: relative; min-height: 2.9rem; padding-top: 1.8rem; padding-bottom: 1rem; color: rgba(22, 21, 23, .5); font-weight: 500; }
+.cellara .cl-pipe__border { position: absolute; left: 0; right: 0; top: 0; height: 1.25rem; border-top: 1px solid rgba(0, 0, 0, .15); }
+.cellara .cl-pipe__border.is-first { border-top-color: var(--black); border-radius: .63rem .63rem 0 0; border-left: 1px solid var(--black); border-right: 1px solid var(--black); }
+.cellara .cl-pipe__name { display: flex; align-items: center; gap: .75rem; color: var(--deep); }
+.cellara .cl-pipe__name i { width: 8px; height: 8px; border-radius: 50%; background: var(--deep); }
+.cellara .cl-pipe__ml { display: none; }
+.cellara .cl-pipe__rm { display: flex; align-items: center; gap: .6rem; color: var(--deep); white-space: nowrap; }
+.cellara .cl-pipe__rm:hover span { text-decoration: underline; }
+.cellara .cl-pipe__end { display: block; height: 1.25rem; border-bottom: 1px solid rgba(0, 0, 0, .15); border-left: 1px solid rgba(0, 0, 0, .15); border-right: 1px solid rgba(0, 0, 0, .15); border-radius: 0 0 .63rem .63rem; margin-top: -.3rem; }
+.cellara .cl-pipe__legend { margin-top: .5rem; background: rgba(22, 21, 23, .03); border-radius: .63rem; padding: .88rem 1.25rem; font-size: .875rem; line-height: 1.3; color: rgba(22, 21, 23, .6); }
+.cellara .cl-pipe__logos { margin-top: 4.5rem; display: flex; flex-direction: column; align-items: center; gap: 1.5rem; color: var(--black); }
+.cellara .cl-pipe__logo-row { display: flex; gap: .75rem; flex-wrap: wrap; justify-content: center; }
+.cellara .cl-pipe__logo { display: flex; align-items: center; justify-content: center; width: 11rem; height: 4.5rem; border-radius: .63rem; background: rgba(22, 21, 23, .03); font-family: var(--serif); font-size: 1.35rem; letter-spacing: -.02em; color: rgba(0, 84, 83, .7); }
+.cellara .cl-pipe__more { margin-top: 4.5rem; display: flex; justify-content: center; }
+
+/* ---------------- team ---------------- */
+.cellara .cl-meet { position: relative; z-index: 6; background: var(--mist); padding: 10rem 2rem; color: var(--deep); }
+.cellara .cl-meet__head { display: flex; flex-direction: column; align-items: center; gap: 1.5rem; text-align: center; max-width: 42rem; margin: 0 auto 3.6rem; }
+.cellara .cl-meet__head .cl-ts { color: var(--black); }
+.cellara .cl-meet__grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.25rem; }
+.cellara .cl-meet__card { display: flex; flex-direction: column; align-items: center; text-align: center; padding: 1rem 1rem 1.5rem; border-radius: .7rem; background: rgba(0, 84, 83, .05); min-height: 25rem; }
+.cellara .cl-meet__ph { width: 11.4rem; height: 11.4rem; border-radius: 50%; overflow: hidden; background: #fff; box-shadow: 0 0 0 .7rem rgba(255, 255, 255, .55); margin: 1.1rem 0 2.4rem; }
+.cellara .cl-meet__ph img { width: 100%; height: 100%; object-fit: cover; }
+.cellara .cl-meet__n { font-size: 1.25rem; line-height: 1.32; font-weight: 500; }
+.cellara .cl-meet__r { font-size: .875rem; color: rgba(22, 21, 23, .5); margin-top: .2rem; }
+.cellara .cl-meet__li { margin-top: auto; display: inline-flex; align-items: center; height: 2.3rem; padding: 0 1.1rem; border-radius: 999px; background: #fff; font-size: .875rem; transition: background-color .3s, color .3s; }
+.cellara .cl-meet__li:hover { background: var(--deep); color: var(--mist); }
+
+/* ---------------- insights ---------------- */
+.cellara .cl-ins { position: relative; z-index: 6; background: #fff; padding: 10rem 2rem; color: var(--deep); overflow: hidden; }
+.cellara .cl-ins__h { text-align: center; margin-bottom: 5rem; }
+.cellara .cl-ins__rail { touch-action: pan-y; cursor: grab; user-select: none; }
+.cellara .cl-ins__rail:active { cursor: grabbing; }
+.cellara .cl-ins__list { display: flex; column-gap: 1rem; will-change: transform; }
+.cellara .cl-ins__card { flex: none; width: 35.3rem; aspect-ratio: 1; border-radius: 1rem; padding: 2rem; display: flex; flex-direction: column; justify-content: space-between; border: 1px solid rgba(0, 0, 0, .1); background: #fff; }
+.cellara .cl-ins__card.is-dark { background: linear-gradient(160deg, var(--dark), var(--deep) 45%, #4b8a90); color: #fff; border-color: transparent; }
+.cellara .cl-ins__card.is-teal { background: var(--vib); color: #fff; border-color: transparent; }
+.cellara .cl-ins__date { display: flex; align-items: center; gap: .75rem; color: rgba(22, 21, 23, .5); }
+.cellara .cl-ins__card:not(.is-light) .cl-ins__date { color: rgba(255, 255, 255, .7); }
+.cellara .cl-ins__date i { width: 4px; height: 4px; border-radius: 50%; background: currentColor; }
+.cellara .cl-ins__t { margin-top: 1.25rem; font-size: 2rem; line-height: 1.16; letter-spacing: -.03em; font-weight: 500; max-width: 28rem; }
+.cellara .cl-ins__bottom { display: flex; gap: 1rem; align-items: center; }
+.cellara .cl-ins__read { position: relative; width: 11.4rem; height: 11.4rem; border-radius: 50%; background: rgba(22, 171, 169, .2); display: flex; align-items: center; justify-content: center; }
+.cellara .cl-ins__read-sq { position: absolute; inset: 1px; border-radius: 15%; background: #f2f6f6; transform: rotate(45deg) scale(.7); transition: transform .3s; }
+.cellara .cl-ins__card:hover .cl-ins__read-sq { transform: rotate(90deg) scale(.7); }
+.cellara .cl-ins__read span:last-child { position: relative; }
+.cellara .cl-ins__img { width: 11.4rem; height: 11.4rem; border-radius: 50%; overflow: hidden; opacity: .9; }
+.cellara .cl-ins__img img { width: 100%; height: 100%; object-fit: cover; }
+.cellara .cl-gf.is-ins { width: 11.85rem; height: 11.85rem; }
+.cellara .cl-ins__card.is-light .cl-gf.is-ins { background-color: rgba(198, 236, 235, .55); border-color: rgba(0, 84, 83, .08); }
+.cellara .cl-ins__card.is-light .cl-gf__hole { box-shadow: inset 0 0 0 1px rgba(0, 84, 83, .12); background: #fff; }
+.cellara .cl-ins__more { position: relative; display: inline-flex; align-items: center; gap: .35rem; font-size: 1rem; }
+.cellara .cl-ins__more svg { width: 1rem; height: 1rem; }
+.cellara .cl-ins__dots { display: none; justify-content: center; gap: .9rem; margin-top: 2rem; }
+.cellara .cl-ins__dot { width: 8px; height: 8px; border-radius: 50%; background: var(--deep); opacity: .2; }
+.cellara .cl-ins__dot.is-active { opacity: 1; }
+
+/* ---------------- join ---------------- */
+.cellara .cl-join { position: relative; z-index: 6; min-height: 100vh; background: var(--light); color: var(--deep); padding: 8.25rem 2rem 3.75rem; display: grid; grid-template-columns: 1fr 18.7rem; column-gap: 2rem; }
+.cellara .cl-join__c1 { display: flex; flex-direction: column; justify-content: space-between; }
+.cellara .cl-join__c1 .cl-hm { max-width: 44.5rem; }
+.cellara .cl-join__c1 .cl-bm { max-width: 22.5rem; margin-top: 1rem; }
+.cellara .cl-join__btn { margin-top: 2rem; }
+.cellara .cl-join__ell { align-self: flex-end; margin-right: 0; }
+.cellara .cl-join__c2 { display: flex; flex-direction: column; justify-content: space-between; padding-left: 2rem; border-left: 1px solid rgba(0, 84, 83, .15); }
+.cellara .cl-join__img { display: block; width: 100%; aspect-ratio: 4 / 3; border-radius: .75rem; overflow: hidden; }
+.cellara .cl-join__img img { width: 100%; height: 100%; object-fit: cover; }
+.cellara .cl-join__side { font-size: 1.125rem; line-height: 1.44; display: flex; flex-direction: column; gap: 1.2rem; }
+
+/* ---------------- cta ---------------- */
+.cellara .cl-cta { position: relative; z-index: 6; height: 100vh; overflow: hidden; color: #fff; background: var(--dark); }
+.cellara .cl-cta__bg { position: absolute; inset: 0; background: linear-gradient(var(--dark), var(--deep) 30%, #548b94); }
+.cellara .cl-cta__circle { position: absolute; left: 50%; width: 66rem; height: 66rem; margin-left: -33rem; border-radius: 50%; border: 1px solid rgba(255, 255, 255, .12); }
+.cellara .cl-cta__circle.is-top { top: -24rem; }
+.cellara .cl-cta__circle.is-bottom { top: 31rem; }
+.cellara .cl-cta__copy { position: relative; padding-top: 7.9rem; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 1.5rem; }
+.cellara .cl-cta__copy .cl-hl { max-width: 42rem; }
+.cellara .cl-cta__copy .cl-bl { max-width: 22.5rem; margin-top: -.4rem; }
+.cellara .cl-cta__btn { display: inline-flex; align-items: center; height: 2.625rem; padding: 0 1.375rem; border-radius: 999px; background: #fff; color: var(--deep); font-size: .875rem; font-weight: 500; transition: background-color .3s, color .3s; }
+.cellara .cl-cta__btn:hover { background: var(--red); color: #000; }
+
+/* ---------------- bottle rising out of the line ---------------- */
+.cellara .cl-bottle { position: relative; z-index: 6; height: 47rem; background: #8fa9ab; }
+.cellara .cl-bottle__line { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.cellara .cl-bottle__vial { position: absolute; left: 50%; top: -14.8rem; width: 11.8rem; margin-left: -5.9rem; z-index: 2; filter: drop-shadow(0 1.5rem 1.5rem rgba(0, 40, 40, .25)); }
+
+/* ---------------- footer ---------------- */
+.cellara .cl-foot { position: relative; z-index: 1; height: 100vh; background: var(--deep); color: #fff; overflow: hidden; }
+.cellara .cl-foot__inner { position: relative; height: 100%; padding: 3.75rem 2rem 2rem; display: grid; grid-template-columns: repeat(12, 1fr); column-gap: 1.25rem; }
+.cellara .cl-foot__c1 { grid-column: 1 / 5; display: flex; align-items: flex-end; }
+.cellara .cl-foot__shapes { position: relative; width: 27.9rem; height: 13.7rem; }
+.cellara .cl-foot__sq { position: absolute; left: 0; top: 0; width: 13.7rem; height: 13.7rem; }
+.cellara .cl-foot__circle { position: absolute; left: 1.5rem; top: .25rem; width: 13.2rem; height: 13.2rem; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .4); }
+.cellara .cl-foot__c2 { grid-column: 7 / 13; display: flex; flex-direction: column; justify-content: space-between; }
+.cellara .cl-foot__office .cl-bm { margin-top: .6rem; }
+.cellara .cl-foot__mail { display: inline-block; margin-top: .9rem; border-bottom: 1px solid rgba(255, 255, 255, .7); }
+.cellara .cl-foot__links { position: relative; margin-top: 1.8rem; padding-top: 2.75rem; display: grid; grid-template-columns: 7rem 12.4rem; column-gap: 6.8rem; }
+.cellara .cl-foot__div { position: absolute; left: 0; right: 0; top: 0; height: 1.25rem; border-top: 1px solid rgba(255, 255, 255, .2); border-radius: .63rem .63rem 0 0; }
+.cellara .cl-foot__links ul { display: flex; flex-direction: column; gap: .75rem; }
+.cellara .cl-foot__l { font-size: 1.25rem; line-height: 1.5; transition: opacity .3s; }
+.cellara .cl-foot__s { font-size: 1rem; line-height: 1.5; opacity: .5; transition: opacity .3s; }
+.cellara .cl-foot__l:hover { opacity: .6; }
+.cellara .cl-foot__s:hover { opacity: 1; }
+.cellara .cl-foot__bottom { position: relative; padding-top: 2rem; }
+.cellara .cl-foot__div.is-b { top: auto; bottom: 100%; border-top: 0; border-bottom: 1px solid #fff; border-radius: 0 0 .63rem .63rem; }
+.cellara .cl-foot__note { font-size: .75rem; line-height: 1.4; opacity: .45; max-width: 36rem; margin-bottom: 1rem; }
+.cellara .cl-foot__legal { display: flex; justify-content: space-between; gap: 1rem; }
+.cellara .cl-foot__dark { position: absolute; inset: 0; background: #000; opacity: 0; pointer-events: none; }
+
+/* ---------------- tablet and phone ---------------- */
+@media (max-width: 991px) {
+  .cellara { --g: 1.25rem; }
+  .cellara .cl-nav { padding: 1.25rem; }
+  .cellara .cl-nav__menu {
+    position: fixed; inset: 0; z-index: -1; flex-direction: column; align-items: stretch; gap: 1.3rem; padding: 6rem 1.25rem 1.25rem;
+    background: var(--deep); color: #fff; opacity: 0; visibility: hidden; transition: opacity .35s, visibility 0s .35s;
+  }
+  .cellara .cl-nav.is-menu .cl-nav__menu { opacity: 1; visibility: visible; transition-delay: 0s; }
+  .cellara .cl-nav.is-menu { color: #fff; }
+  .cellara .cl-nav__link, .cellara .cl-nav__ddl, .cellara .cl-nav.is-light .cl-nav__link, .cellara .cl-nav.is-light .cl-nav__ddl { background: none; border: 0; backdrop-filter: none; padding: 0; height: 2.25rem; font-size: 1.5rem; color: #fff; }
+  .cellara .cl-nav__link svg { display: none; }
+  .cellara .cl-nav__dd { position: static; opacity: 1; visibility: visible; transform: none; padding: 0 0 0 1rem; gap: .5rem; }
+  .cellara .cl-nav__ddl { font-size: 1.1rem; opacity: .7; }
+  .cellara .cl-nav__cta { margin-top: auto; justify-content: center; height: 2.6rem; font-size: 1rem; }
+  .cellara .cl-nav__burger { display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 3px; width: 3.75rem; height: 2.25rem; border-radius: 999px; background: var(--red); }
+  .cellara .cl-nav__burger i { width: 1.25rem; height: 1.5px; background: #000; transition: transform .3s; }
+  .cellara .cl-nav.is-menu .cl-nav__burger i:first-child { transform: translateY(2.25px) rotate(45deg); }
+  .cellara .cl-nav.is-menu .cl-nav__burger i:last-child { transform: translateY(-2.25px) rotate(-45deg); }
+
+  .cellara .cl-wk__w1, .cellara .cl-wk__w2 { gap: 2rem; }
+}
+@media (max-width: 991px) {
+  /* "we know" stacks: shape on top, text under it, no flip */
+  .cellara .cl-vec { display: none; }
+  .cellara .cl-wk { margin-top: -100vh; }
+  .cellara .cl-wk__apla { display: none; }
+  .cellara .cl-wk__track { height: 400vh; }
+  .cellara .cl-wk__stage { padding: 5rem 1.25rem 2.5rem; }
+  .cellara .cl-wk__shape { position: relative; left: auto; top: auto; margin: 0 auto; width: min(100%, 39vh); aspect-ratio: 335 / 377; height: auto; }
+  .cellara .cl-wk__shape .cl-shape::after { inset: auto; left: 2%; right: 2%; top: 50%; aspect-ratio: 1; transform: translateY(-50%); }
+  .cellara .cl-wk__shape.is-apla { position: absolute; left: 0; right: 0; top: 5rem; }
+  .cellara .cl-wk__bottles { margin: auto; width: 80%; height: 80%; transform: rotate(-20deg); }
+  .cellara .cl-wk__bottles.is-blur { filter: blur(24px); }
+  .cellara .cl-wk__bottle { width: 24%; }
+  .cellara .cl-wk__bigwrap, .cellara .cl-wk__tw { display: none; }
+  .cellara .cl-wk__txt { position: relative; left: auto; top: auto; bottom: auto; padding: 2rem 0 0; display: block; }
+  .cellara .cl-wk__col { position: relative; height: 22rem; }
+  .cellara .cl-wk__w1, .cellara .cl-wk__w2 { top: 0; margin-top: 0; max-width: none; }
+  .cellara .cl-wk__mob { display: inline; }
+  .cellara .cl-wk__p { font-size: 1.75rem; }
+}
+@media (min-width: 992px) {
+  .cellara .cl-wk__bottle:nth-child(5) { display: none; }
+}
+@media (max-width: 767px) {
+  .cellara .cl-hero__copy { text-align: left; align-items: flex-start; padding-top: 6rem; gap: 1.25rem; }
+  .cellara .cl-hero__h { max-width: 18rem; }
+  .cellara .cl-hero__btn { display: none; }
+  .cellara .cl-hero__btn-m { display: block; }
+  .cellara .cl-hero__arrow { left: 1.25rem; bottom: 1.25rem; margin: 0; }
+  .cellara .cl-hero { padding: 0 1.25rem; }
+  .cellara .cl-track__head { padding: 6rem 1.25rem 0; align-items: flex-start; text-align: left; }
+  .cellara .cl-track__s { max-width: 15rem; }
+  .cellara .cl-track__stats { left: 1.25rem; right: 1.25rem; top: 5.75rem; width: auto; }
+  .cellara .cl-track__stat { padding-bottom: 0; }
+  .cellara .cl-track__stat + .cl-track__stat { display: none; }
+  .cellara .cl-track__wwd { left: 1.25rem; right: 1.25rem; bottom: 2rem; width: auto; }
+  .cellara .cl-track__badge { display: none; }
+
+  .cellara .cl-head { gap: 3rem; }
+  .cellara .cl-kp { padding: 6rem 1.25rem 0; }
+  .cellara .cl-kp__pin { flex-direction: column; justify-content: flex-start; padding: 6rem 0 2rem; }
+  .cellara .cl-kp__stage { position: relative; left: auto; top: auto; transform: none; width: min(100%, 44vh); margin: 0 auto; }
+  .cellara .cl-kp__left { order: 2; width: 100%; padding-top: 2rem; }
+  .cellara .cl-kp__steps, .cellara .cl-kp__right { display: none; }
+  .cellara .cl-kp__copy { min-height: 11rem; }
+
+  .cellara .cl-concept__sq { width: 12.5rem; height: 12.5rem; }
+  .cellara .cl-concept__circle { width: 12rem; height: 12rem; }
+  .cellara .cl-concept__copy .cl-hl { max-width: 14.5rem; }
+
+  .cellara .cl-how { padding: 0 1.25rem 5rem; }
+  .cellara .cl-how__grid { display: flex; flex-direction: column; gap: 5rem; }
+  .cellara .cl-how__sticky { position: relative; height: auto; padding-top: 5rem; }
+  .cellara .cl-how__visual { display: none; }
+  .cellara .cl-how__c2 { padding: 0; gap: 4rem; }
+
+  .cellara .cl-pipe { padding: 6rem 1.25rem; }
+  .cellara .cl-pipe__head { margin-bottom: 4rem; }
+  .cellara .cl-pipe__th { display: none; }
+  .cellara .cl-pipe__tr { grid-template-columns: 1fr auto; row-gap: .8rem; padding: 1.75rem 0 1.25rem; }
+  .cellara .cl-pipe__tr > span:not(.cl-pipe__name) { grid-column: 1 / -1; display: flex; flex-direction: column; gap: .35rem; }
+  .cellara .cl-pipe__name { grid-column: 1; grid-row: 1; }
+  .cellara .cl-pipe__rm { grid-column: 2; grid-row: 1; }
+  .cellara .cl-pipe__rm span { display: none; }
+  .cellara .cl-pipe__ml { display: block; font-style: normal; color: rgba(22, 21, 23, .4); }
+  .cellara .cl-pipe__border.is-first { border-left: 0; border-right: 0; border-radius: 0; }
+  .cellara .cl-pipe__end { border-left: 0; border-right: 0; border-radius: 0; }
+  .cellara .cl-pipe__logo { width: 9rem; height: 3.75rem; font-size: 1.1rem; }
+
+  .cellara .cl-meet { padding: 6rem 1.25rem; }
+  .cellara .cl-meet__grid { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; gap: 1rem; margin: 0 -1.25rem; padding: 0 1.25rem; scrollbar-width: none; }
+  .cellara .cl-meet__card { flex: none; width: 100%; scroll-snap-align: center; }
+
+  .cellara .cl-ins { padding: 6rem 1.25rem; }
+  .cellara .cl-ins__h { margin-bottom: 3rem; }
+  .cellara .cl-ins__card { width: calc(100vw - 2.5rem); aspect-ratio: auto; min-height: 30rem; padding: 1.25rem; }
+  .cellara .cl-ins__t { font-size: 1.5rem; }
+  .cellara .cl-ins__read, .cellara .cl-ins__img, .cellara .cl-gf.is-ins { width: 9.2rem; height: 9.2rem; }
+  .cellara .cl-ins__dots { display: flex; }
+
+  .cellara .cl-join { display: flex; flex-direction: column; gap: 3.75rem; padding: 5rem 1.25rem; }
+  .cellara .cl-join__c1 { gap: 3rem; }
+  .cellara .cl-join__ell { align-self: center; }
+  .cellara .cl-join__c2 { padding-left: 0; border-left: 0; gap: 2rem; }
+
+  .cellara .cl-cta__circle { width: 40rem; height: 40rem; margin-left: -20rem; }
+  .cellara .cl-cta__circle.is-top { top: -20rem; }
+  .cellara .cl-cta__circle.is-bottom { top: 26rem; }
+  .cellara .cl-cta__copy { padding: 6rem 1.25rem 0; }
+
+  .cellara .cl-bottle { height: 32rem; }
+  .cellara .cl-bottle__vial { width: 8.5rem; margin-left: -4.25rem; top: -9rem; }
+
+  .cellara .cl-foot { height: auto; min-height: 100vh; }
+  .cellara .cl-foot__inner { display: flex; flex-direction: column-reverse; gap: 3rem; padding: 3.5rem 1.25rem 2rem; }
+  .cellara .cl-foot__links { grid-template-columns: 1fr; row-gap: 2.5rem; }
+  .cellara .cl-foot__legal { flex-direction: column; }
+  .cellara .cl-foot__shapes { width: 100%; height: 9rem; }
+  .cellara .cl-foot__sq { width: 9rem; height: 9rem; }
+  .cellara .cl-foot__circle { width: 8.7rem; height: 8.7rem; left: 1rem; }
+}
+@media (max-width: 479px) {
+  .cellara .cl-hl, .cellara .cl-hero__h { font-size: 2.25rem; }
+  .cellara .cl-hm, .cellara .cl-track__h { font-size: 2rem; }
+  .cellara .cl-hs, .cellara .cl-track__wh, .cellara .cl-wk__p, .cellara .cl-kp__h, .cellara .cl-wk__title, .cellara .cl-wk__goal-title { font-size: 1.75rem; }
+  .cellara .cl-tm { font-size: 1.25rem; }
+  .cellara .cl-ts, .cellara .cl-hero__s, .cellara .cl-track__s { font-size: 1.125rem; }
+  .cellara .cl-bl { font-size: 1rem; }
+  .cellara .cl-track__v { font-size: 1.25rem; }
+  .cellara .cl-ell { width: 10rem; height: 10rem; }
+  .cellara .cl-wk__col { height: 20rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cellara *, .cellara *::before, .cellara *::after { transition-duration: .01ms !important; }
+}

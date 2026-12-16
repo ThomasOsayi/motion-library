@@ -184,6 +184,7 @@ public/<slug>/thumb.jpg      Index thumbnail (also the book cover)
 | 146 | Sevenmile | morrow.valerian.studio | Next.js, Lenis, Web Animations API, IntersectionObserver |
 | 147 | Ember Road | reddottours.com | Next.js, GSAP ScrollTrigger, Lenis, CSS transitions |
 | 148 | Velmora Mills | davaris.gr | Next.js, Three.js, GSAP ScrollTrigger, SplitText, Lenis |
+| 149 | Cellara Biologics | polpharmabiologics.com | Next.js, Three.js, GSAP ScrollTrigger, SplitText, Flip, Lenis |
 | 151 | Loudly Kind | fineacts.co | Next.js, GSAP ScrollTrigger, SplitText, CustomEase, Canvas 2D text metrics |
 
 ## Testing tools
@@ -194,6 +195,8 @@ public/<slug>/thumb.jpg      Index thumbnail (also the book cover)
 - Floe: `?p=0.5` jumps to a point in the film (0 to 1, skips the intro), `?play=1` auto-plays it.
   All 3D is generated in `components/sites/floe/engine.ts`; textures are CC0 from Poly Haven.
   Headless Chromium renders it with `--use-angle=swiftshader --enable-unsafe-swiftshader`.
+
+- Cellara: `?snap=vial` (or line, hero, bubbles, helix, plus `&p=0..1`) renders one glass-lab scene full screen with `window.__snap()` returning a PNG; the stills in `public/cellara` were made this way.
 
 - Homeroom: `?guide=1` opens the guide popup right away, `?guide=0` never shows it (use it for captures).
 
