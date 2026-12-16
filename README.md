@@ -185,6 +185,7 @@ public/<slug>/thumb.jpg      Index thumbnail (also the book cover)
 | 147 | Ember Road | reddottours.com | Next.js, GSAP ScrollTrigger, Lenis, CSS transitions |
 | 148 | Velmora Mills | davaris.gr | Next.js, Three.js, GSAP ScrollTrigger, SplitText, Lenis |
 | 149 | Cellara Biologics | polpharmabiologics.com | Next.js, Three.js, GSAP ScrollTrigger, SplitText, Flip, Lenis |
+| 150 | Mesaline Television | monument.tv | Next.js, GSAP ScrollTrigger, Lenis, Canvas 2D, CSS clip-path variables |
 | 151 | Loudly Kind | fineacts.co | Next.js, GSAP ScrollTrigger, SplitText, CustomEase, Canvas 2D text metrics |
 
 ## Testing tools
