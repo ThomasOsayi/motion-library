@@ -131,6 +131,7 @@ const WING_OF: Record<string, WingId> = {
   loudlykind: "culture",
   cellara: "local",
   mesaline: "culture",
+  reelhouse: "soft",
 };
 
 export function wingOf(slug: string, category: string): WingId {
@@ -297,6 +298,7 @@ const SPINES: Record<string, Spine> = {
   loudlykind: { bg: "#ffb8f9", ink: "#000000", font: "sans", band: "#ffff50" },
   cellara: { bg: "#005453", ink: "#e6efef", font: "serif", band: "#f55d5d" },
   mesaline: { bg: "#760000", ink: "#f85e34", font: "cond", band: "#3b758b" },
+  reelhouse: { bg: "#0c0c0c", ink: "#f9f8f8", font: "cond", band: "#ff4040" },
 };
 
 export function spineOf(slug: string): Spine {
