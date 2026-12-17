@@ -12,7 +12,7 @@ jeton.com (kova), flowfest.co.uk (brightside), oflyn.fr (umbra), bertani.net (vo
 siena.film (arden), santionispirits.com (vellara), floema.com (lindgren), getty.edu/tracingart (halvorsen),
 shopify.com/editions/winter2026 (relay), cartier-waw-0225.dev.60fps.fr (orrery), landonorris.com (castell), scoutmotors.com (ridgeback), ponpon-mania.com (moko),
 mindmarket.com (thinkwell), why.zero.university (nullpoint), animejs.com (kinetica), phamilypharma.com (apotheka),
-osmo.supply (toolshed), lamalama.com (bonebox), kelvinzero.com (frostline), ottografie.nl (ellingsen), aebeleinteriors.com (ostra), ohlesfleurs.com (wildstem), bernicebakery.com (dulcie), oharchitecture.com.au (kerrow), theicecreamfarm.co.uk (merrydown), ombiastudio.com (oriel), rcarecords.com (halyard), arraisballet.com (calloway), franshalsmuseum.nl (ostrander), pangrampangram.com (kernwell), manayerbamate.com (zumi), iglucraft.com (kelo), daylightcomputer.com (lumen), coutumes.com (argent), superlist.craftedbygc.com (hooray), powerhouse-company.com (lightwell), alitwotimes.com (tovalind), aardvarkbookclub.com (dogear), agorespace.com (fieldmark), meetdandy.com (cuspwell), reddottours.com (emberroad), davaris.gr (velmora), morrow.valerian.studio (sevenmile), fineacts.co (loudlykind), polpharmabiologics.com (cellara), monument.tv (mesaline).
+osmo.supply (toolshed), lamalama.com (bonebox), kelvinzero.com (frostline), ottografie.nl (ellingsen), aebeleinteriors.com (ostra), ohlesfleurs.com (wildstem), bernicebakery.com (dulcie), oharchitecture.com.au (kerrow), theicecreamfarm.co.uk (merrydown), ombiastudio.com (oriel), rcarecords.com (halyard), arraisballet.com (calloway), franshalsmuseum.nl (ostrander), pangrampangram.com (kernwell), manayerbamate.com (zumi), iglucraft.com (kelo), daylightcomputer.com (lumen), coutumes.com (argent), superlist.craftedbygc.com (hooray), powerhouse-company.com (lightwell), alitwotimes.com (tovalind), aardvarkbookclub.com (dogear), agorespace.com (fieldmark), meetdandy.com (cuspwell), reddottours.com (emberroad), davaris.gr (velmora), morrow.valerian.studio (sevenmile), fineacts.co (loudlykind), polpharmabiologics.com (cellara), monument.tv (mesaline), sereinwealth.com (calmont), filmbot.com (reelhouse), foxvaluations.com.au (brockley).
 
 ## 2026-12-03
 
@@ -553,3 +553,24 @@ filled in as each replica ships.
 | productionportugal.com | Site of the Day Nov 18 2026 | 3 | 3 | 2 | 3 | rejected | Film service company; one-screen video page, Tova Lind and Arden cover film. |
 | continuance.ai, 100yearsmonet.com | Site of the Day Dec 2026 | 4 | 1 | 2 | 3 | rejected | A novel's one-screen teaser and a 3D gallery exhibition; single-idea experiences. |
 | kissbranding.co.uk | Site of the Day Dec 3 2026 | ? | ? | ? | 1 | rejected | Firewall 403 from here. |
+
+## 2026-12-17 (scheduled daily run, 3 picks)
+
+awwwards.com still refuses direct connections from this session (shell and fetch), and the Sites of the Year list is fully logged already. So this
+run read stored copies of the newest Awwwards nominee listings (colour-filtered listing pages, Jul to Nov 2026 winners and nominees) and opened
+every unused candidate live in headless Chromium at 1280x800 and 390x844. Picks fill gaps the catalog has none of: a wealth manager / financial
+adviser (no finance advisory, accounting or wealth site yet), a ticketing and point-of-sale platform for independent cinemas and venues (dark
+editorial SaaS with scattered photo fields), and a local property valuer (local professional services: valuers, surveyors, accountants, with a
+line-drawn illustrated hero). Claimed up front so parallel runs skip them; scores and notes are filled in as each replica ships.
+
+| Site | Award | C | R | N | P | Decision | Why |
+|---|---|---|---|---|---|---|---|
+| sereinwealth.com | Honorable Mention Nov 16 2026 | 4 | 5 | 4 | 4 | queued (calmont) | Wealth management: pill nav, full-screen landscape hero that shrinks into a card while four photo satellites arrive and ride off at their own depths, slider cards that lean to the cursor, pinned horizontal mission / philosophy / promise slides, a masked window that grows into a full-bleed sea with glass columns, brown footer with a giant wordmark. Fills the finance adviser gap. |
+| filmbot.com | Honorable Mention Sep 09 2026 | 4 | 4 | 4 | 4 | queued (reelhouse) | Ticketing for independent cinemas: hero photo inside a stepped cross mask beside a condensed caps title, mono bracket labels, scattered photo fields that drift on scroll, dark feature sections with huge condensed words, quote block, membership and promotions on light. Fills the venue / cinema / ticketing SaaS gap. |
+| foxvaluations.com.au | none shown (Awwwards listing) | 4 | 5 | 4 | 5 | queued (brockley) | Brisbane property valuer: a line-drawn living room that draws itself while a mascot settles on the sofa, request and call buttons, accreditation strip, signed-report feature, six valuation type cards, director profile, engagement cards and a dense footer. Fills the local professional services gap (valuers, surveyors, accountants). Mascot and interior are redrawn as original SVG line art. |
+| illinoisinnocenceproject.org | listing, no award shown | 3 | 3 | 3 | 5 | rejected | Legal nonprofit: bold blue 25 line graphic hero, slanted section edges, alternating photo and copy rows. Short and plain past the hero; Kindred Roots and Playfield cover charities. |
+| lofliballs.com | Honorable Mention Nov 14 2026 | 3 | 3 | 2 | 4 | rejected | Baseball training ball Shopify store with a Klaviyo ticket popup; standard store layout. |
+| bridgement.com | listing, no award shown | 3 | 3 | 2 | 4 | rejected | SME lending: stock fintech layout behind a cookie wall; Kova covers fintech. |
+| chicago.com | Honorable Mention Aug 17 2026 | ? | 3 | ? | 2 | rejected | City guide; a CEO welcome modal covers every frame headless. |
+| visitmeatopia.com | Honorable Mention Aug 18 2026 | 4 | 1 | 3 | 2 | rejected | Food festival as an illustrated 3D map world; single-idea experience, Brightside covers festivals. |
+| partakefoods.com, achillesheel.co.uk, souffletmalt.com, anveril.com | listing | ? | ? | ? | 1 | rejected | 429, or no connection from here. |
