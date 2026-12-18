@@ -190,6 +190,7 @@ public/<slug>/thumb.jpg      Index thumbnail (also the book cover)
 | 152 | Reelhouse | filmbot.com | Next.js, GSAP ScrollTrigger, SplitText, DrawSVG, Lenis, CSS 3D |
 | 153 | Brockley Valuations | foxvaluations.com.au | Next.js, GSAP, SVG stroke drawing, IntersectionObserver |
 | 154 | Calmont Wealth | sereinwealth.com | Next.js, rAF scroll engines, SVG mask, backdrop-filter |
+| 155 | Nodewell IT | weevolveit.com | Next.js, Three.js, GSAP ScrollTrigger + SplitText, Lenis, SVG filters |
 
 ## Testing tools
 
@@ -203,6 +204,8 @@ public/<slug>/thumb.jpg      Index thumbnail (also the book cover)
 - Cellara: `?snap=vial` (or line, hero, bubbles, helix, plus `&p=0..1`) renders one glass-lab scene full screen with `window.__snap()` returning a PNG; the stills in `public/cellara` were made this way.
 
 - Brockley: `?intro=1` replays the hero film (it plays once per tab), `?intro=0` lands on the finished drawing (use it for captures).
+
+- Nodewell: `?intro=0` skips the 000% loader (it plays once per tab, never on phones).
 
 - Homeroom: `?guide=1` opens the guide popup right away, `?guide=0` never shows it (use it for captures).
 
