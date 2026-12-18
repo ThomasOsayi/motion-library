@@ -574,3 +574,31 @@ line-drawn illustrated hero). Claimed up front so parallel runs skip them; score
 | chicago.com | Honorable Mention Aug 17 2026 | ? | 3 | ? | 2 | rejected | City guide; a CEO welcome modal covers every frame headless. |
 | visitmeatopia.com | Honorable Mention Aug 18 2026 | 4 | 1 | 3 | 2 | rejected | Food festival as an illustrated 3D map world; single-idea experience, Brightside covers festivals. |
 | partakefoods.com, achillesheel.co.uk, souffletmalt.com, anveril.com | listing | ? | ? | ? | 1 | rejected | 429, or no connection from here. |
+
+## 2026-12-18 (scheduled daily run, 3 picks)
+
+awwwards.com still resets direct connections from this session (shell), and the Sites of the Year listing page could not be fetched (the fetch
+tool asks for approval nobody was there to give). The Sites of the Year pool is fully logged by earlier runs, so this run read stored copies of
+four colour-filtered Awwwards nominee listings (Jul to Oct 2026 winners and nominees, found through search) and opened 18 unused candidates live in
+headless Chromium at 1280x800, four scroll steps each. Picks fill gaps the catalog has none of: a functional drinks DTC brand with a
+pinned product-formulation showcase (the food wing has no single-product spec / flavour switcher), a management and organisation consultancy
+(no consulting / coaching firm yet), and an IT managed-services partner for small businesses (no IT support / MSP site yet). Claimed up front so
+parallel runs skip them; scores and notes are filled in as each replica ships.
+
+| Site | Award | C | R | N | P | Decision | Why |
+|---|---|---|---|---|---|---|---|
+| drinkstill.nz | Honorable Mention Aug 09 2026 | 4 | 4 | 4 | 5 | queued (claimed) | Functional drink: preloader wordmark, pinned can that swaps between three formulations with big numerals, dark ingredients section with tabbed actives. |
+| to-top.ch | Honorable Mention Aug 18 2026 | 4 | 4 | 4 | 4 | queued (claimed) | Organisation consultancy: serif headline that rises over a mountain landscape, yellow rotating "where do you want to go" disc, concern cards. |
+| weevolveit.com | Honorable Mention Sep 14 2026 | 4 | 4 | 4 | 4 | queued (claimed) | IT partner for small firms: percent counter loader, ink-splash dark to light wipe, mono type, pinned five-step method with giant words. |
+| lenvalproperties.com | Honorable Mention (listing) | 4 | 3 | 2 | 3 | rejected | Luxury property developer with sand-macro film hero and render gallery; Velaro, Northstead and Half / Light cover property. |
+| apexadvocaten.nl | listing, no award shown | 3 | 3 | 2 | 5 | rejected | Dutch business law firm; Halberg Lowe and Ferrand Hale cover law. |
+| thewoodetfils.com | listing, no award shown | 3 | 3 | 3 | 3 | rejected | Forestry contractor with a low-poly 3D world; heavy and narrow. |
+| columbus-travel.com | listing, no award shown | 3 | 3 | 2 | 4 | rejected | Marine and corporate travel agency; Ember Road covers travel agencies. |
+| boonglobal.io | Honorable Mention Sep 18 2026 | 4 | 2 | 3 | 3 | rejected | Behavioural AI consultancy with dot-particle fields; agency-style, little client reuse. |
+| brikken.co | Honorable Mention Aug 12 2026 | 4 | 2 | 2 | 4 | rejected | Design studio; agency portfolios are well covered. |
+| apocalypsecoffee.com | listing, no award shown | 3 | 3 | 1 | 3 | rejected | Coffee roaster store behind two discount popups; Tuned and Avelar cover coffee. |
+| fermliving.com | Honorable Mention Aug 10 2026 | 3 | 3 | 1 | 4 | rejected | Large furniture store; standard e-commerce, Homeroom and Lindgren cover it. |
+| mobilitylab.ch | Honorable Mention Aug 21 2026 | 3 | 2 | 2 | 5 | rejected | Mobility research platform; plain grid and cards. |
+| lunchlinepartners.com | listing, no award shown | ? | ? | ? | 3 | rejected | A cookie wall and a long black loader cover every frame headless. |
+| alpeniq.ch, digitaldarts.com.au, pear.no, wholesalesuppliersaustralia.com.au | listing | 3 | 2 | 1 | 4 | rejected | Swiss digital agency, Shopify ads agency, investor-agency long scroll, wholesaler directory; nothing new. |
+| newzealanderliveryservice.co.nz | Honorable Mention Sep 22 2026 | ? | ? | ? | 1 | rejected | Screenshots time out headless. |
