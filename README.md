@@ -191,6 +191,7 @@ public/<slug>/thumb.jpg      Index thumbnail (also the book cover)
 | 153 | Brockley Valuations | foxvaluations.com.au | Next.js, GSAP, SVG stroke drawing, IntersectionObserver |
 | 154 | Calmont Wealth | sereinwealth.com | Next.js, rAF scroll engines, SVG mask, backdrop-filter |
 | 155 | Nodewell IT | weevolveit.com | Next.js, Three.js, GSAP ScrollTrigger + SplitText, Lenis, SVG filters |
+| 156 | LULL. | drinkstill.nz | Next.js, Three.js, GSAP ScrollTrigger, SplitText, Lenis |
 
 ## Testing tools
 
@@ -202,6 +203,8 @@ public/<slug>/thumb.jpg      Index thumbnail (also the book cover)
   Headless Chromium renders it with `--use-angle=swiftshader --enable-unsafe-swiftshader`.
 
 - Cellara: `?snap=vial` (or line, hero, bubbles, helix, plus `&p=0..1`) renders one glass-lab scene full screen with `window.__snap()` returning a PNG; the stills in `public/cellara` were made this way.
+
+- LULL.: the can label is painted in code (`components/sites/lull/label.ts`) and the shop / phone card cans are PNG snapshots of the same three.js stage taken at load (`makeCanStage(...).snapshot()`).
 
 - Brockley: `?intro=1` replays the hero film (it plays once per tab), `?intro=0` lands on the finished drawing (use it for captures).
 

@@ -135,6 +135,7 @@ const WING_OF: Record<string, WingId> = {
   reelhouse: "soft",
   calmont: "soft",
   nodewell: "local",
+  lull: "food",
 };
 
 export function wingOf(slug: string, category: string): WingId {
@@ -305,6 +306,7 @@ const SPINES: Record<string, Spine> = {
   brockley: { bg: "#f4f2ec", ink: "#131a24", font: "sans", band: "#b14d2b" },
   calmont: { bg: "#8b5d4d", ink: "#fdfff3", font: "serif", band: "#e0eaec" },
   nodewell: { bg: "#171717", ink: "#f0f0f8", font: "type", band: "#e4007c" },
+  lull: { bg: "#efece4", ink: "#1b1c1e", font: "display", band: "#b9d2d0" },
 };
 
 export function spineOf(slug: string): Spine {
