@@ -195,6 +195,7 @@ public/<slug>/thumb.jpg      Index thumbnail (also the book cover)
 | 157 | Cairnway | to-top.ch | Next.js, GSAP ScrollTrigger, Lenis, CSS 3D, SVG |
 | 158 | Corbel Talent | spheredigitalrecruitment.com | Next.js, Lenis, CSS transitions, SVG |
 | 159 | Hepatica Foundation | liver.ca | Next.js, CSS transitions, SVG stroke drawing |
+| 160 | Talus Mountain Guides | alpineguides.co.nz | Next.js, GSAP ScrollTrigger, SVG |
 
 ## Testing tools
 
