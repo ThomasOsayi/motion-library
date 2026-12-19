@@ -12,7 +12,7 @@ jeton.com (kova), flowfest.co.uk (brightside), oflyn.fr (umbra), bertani.net (vo
 siena.film (arden), santionispirits.com (vellara), floema.com (lindgren), getty.edu/tracingart (halvorsen),
 shopify.com/editions/winter2026 (relay), cartier-waw-0225.dev.60fps.fr (orrery), landonorris.com (castell), scoutmotors.com (ridgeback), ponpon-mania.com (moko),
 mindmarket.com (thinkwell), why.zero.university (nullpoint), animejs.com (kinetica), phamilypharma.com (apotheka),
-osmo.supply (toolshed), lamalama.com (bonebox), kelvinzero.com (frostline), ottografie.nl (ellingsen), aebeleinteriors.com (ostra), ohlesfleurs.com (wildstem), bernicebakery.com (dulcie), oharchitecture.com.au (kerrow), theicecreamfarm.co.uk (merrydown), ombiastudio.com (oriel), rcarecords.com (halyard), arraisballet.com (calloway), franshalsmuseum.nl (ostrander), pangrampangram.com (kernwell), manayerbamate.com (zumi), iglucraft.com (kelo), daylightcomputer.com (lumen), coutumes.com (argent), superlist.craftedbygc.com (hooray), powerhouse-company.com (lightwell), alitwotimes.com (tovalind), aardvarkbookclub.com (dogear), agorespace.com (fieldmark), meetdandy.com (cuspwell), reddottours.com (emberroad), davaris.gr (velmora), morrow.valerian.studio (sevenmile), fineacts.co (loudlykind), polpharmabiologics.com (cellara), monument.tv (mesaline), sereinwealth.com (calmont), filmbot.com (reelhouse), foxvaluations.com.au (brockley), weevolveit.com (nodewell), drinkstill.nz (lull), to-top.ch (cairnway).
+osmo.supply (toolshed), lamalama.com (bonebox), kelvinzero.com (frostline), ottografie.nl (ellingsen), aebeleinteriors.com (ostra), ohlesfleurs.com (wildstem), bernicebakery.com (dulcie), oharchitecture.com.au (kerrow), theicecreamfarm.co.uk (merrydown), ombiastudio.com (oriel), rcarecords.com (halyard), arraisballet.com (calloway), franshalsmuseum.nl (ostrander), pangrampangram.com (kernwell), manayerbamate.com (zumi), iglucraft.com (kelo), daylightcomputer.com (lumen), coutumes.com (argent), superlist.craftedbygc.com (hooray), powerhouse-company.com (lightwell), alitwotimes.com (tovalind), aardvarkbookclub.com (dogear), agorespace.com (fieldmark), meetdandy.com (cuspwell), reddottours.com (emberroad), davaris.gr (velmora), morrow.valerian.studio (sevenmile), fineacts.co (loudlykind), polpharmabiologics.com (cellara), monument.tv (mesaline), sereinwealth.com (calmont), filmbot.com (reelhouse), foxvaluations.com.au (brockley), weevolveit.com (nodewell), drinkstill.nz (lull), to-top.ch (cairnway), spheredigitalrecruitment.com (claimed 2026-12-19), alpineguides.co.nz (claimed 2026-12-19), liver.ca (claimed 2026-12-19).
 
 ## 2026-12-03
 
@@ -602,3 +602,26 @@ parallel runs skip them; scores and notes are filled in as each replica ships.
 | lunchlinepartners.com | listing, no award shown | ? | ? | ? | 3 | rejected | A cookie wall and a long black loader cover every frame headless. |
 | alpeniq.ch, digitaldarts.com.au, pear.no, wholesalesuppliersaustralia.com.au | listing | 3 | 2 | 1 | 4 | rejected | Swiss digital agency, Shopify ads agency, investor-agency long scroll, wholesaler directory; nothing new. |
 | newzealanderliveryservice.co.nz | Honorable Mention Sep 22 2026 | ? | ? | ? | 1 | rejected | Screenshots time out headless. |
+
+## 2026-12-19 (scheduled daily run, 3 picks)
+
+awwwards.com still answers the cloud browser with 502 and the Sites of the Year page could not be fetched (the fetch asked for an approval nobody
+was there to give). Candidates came from stored copies of four colour-filtered Awwwards nominee listings (Sep to Dec 2026 winners and nominees)
+and 12 unused sites were opened live in headless Chromium at 1280x800, five scroll steps each. Picks fill business types the catalog has none of:
+a recruitment / staffing agency, a mountain guiding and outdoor adventure operator, and a health charity / patient association. Claimed up
+front so parallel runs skip them; scores and notes are filled in as each replica ships.
+
+| Site | Award | C | R | N | P | Decision | Why |
+|---|---|---|---|---|---|---|---|
+| spheredigitalrecruitment.com | Honorable Mention Oct 09 2026 | 4 | 5 | 5 | 4 | queued (claimed) | Recruitment agency: photo-mosaic hero behind a gradient headline, placement case cards with stat tiles in a slider, hire-talent / find-a-job split CTAs. No recruitment or staffing site in the library yet. |
+| alpineguides.co.nz | Honorable Mention Sep 27 2026 | 4 | 5 | 5 | 4 | queued (claimed) | Mountain guiding company since 1966: dark editorial hero, giant counting stats, "where we guide" map, guide team. Fills the outdoor adventure / activity operator gap. |
+| liver.ca | listing (nominee) | 4 | 5 | 4 | 5 | queued (claimed) | Health charity: lime and navy palette, organic blob-cut photo frames, three-path "learn / give / research" cards, big stat band, patient story. Light, reusable for nonprofits and community clinics. |
+| ascenthelicopters.ca | listing (nominee) | 3 | 3 | 4 | 4 | rejected | Helicopter utility operator; long dark loader and a plain card grid after it. Revisit for an aviation or industrial-services client. |
+| fitlab.nl | listing (nominee) | 4 | 4 | 2 | 4 | rejected | Personal training studio with pixel type and video mosaic; Anvl, Rally and the gym replicas cover fitness. |
+| seeitalytravel.com | listing (nominee) | 4 | 3 | 2 | 5 | rejected | Luxury Italy tour operator; Ember Road covers tailor-made travel. |
+| ciaoenergy.com | Developer Award and SOTD Jul 30 2026 | 5 | 2 | 2 | 2 | rejected | Energy drink with a 3D can scroll film; LULL. and Voltbun cover drinks cans, heavy. |
+| rioproperty.co.za | Honorable Mention Aug 11 2026 | 3 | 3 | 2 | 5 | rejected | Commercial property broker; Northstead and Velaro cover property. |
+| unimaticwatches.com | Honorable Mention Sep 23 2026 | 3 | 3 | 1 | 4 | rejected | Watch e-commerce; luxury watches already covered. |
+| lajoya-foods.com | Honorable Mention Oct 17 2026 | 4 | 2 | 2 | 3 | rejected | Tinned-food brand with a giant stacked serif and tumbling tins; a single-idea page, food wing is full. |
+| krackerz.com | Honorable Mention Sep 28 2026 | 3 | 2 | 3 | 3 | rejected | Design-course waitlist with scalloped blobs; mostly a long loader headless and a single pricing block. |
+| finerfleet.com | listing (nominee) | ? | ? | ? | 2 | rejected | Single 800px screen headless; nothing to study. |
