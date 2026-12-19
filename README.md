@@ -194,6 +194,7 @@ public/<slug>/thumb.jpg      Index thumbnail (also the book cover)
 | 156 | LULL. | drinkstill.nz | Next.js, Three.js, GSAP ScrollTrigger, SplitText, Lenis |
 | 157 | Cairnway | to-top.ch | Next.js, GSAP ScrollTrigger, Lenis, CSS 3D, SVG |
 | 158 | Corbel Talent | spheredigitalrecruitment.com | Next.js, Lenis, CSS transitions, SVG |
+| 159 | Hepatica Foundation | liver.ca | Next.js, CSS transitions, SVG stroke drawing |
 
 ## Testing tools
 

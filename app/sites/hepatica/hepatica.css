@@ -1,0 +1,460 @@
+/* Hepatica Foundation (after liver.ca). Everything is scoped under .hepatica.
+   --u stands in for the reference's 62.5% root rem (10px, 8px at <= 1100px). */
+
+.hepatica {
+  --u: 10px;
+  --white: #fff; --black: #000;
+  --blue: #3a9ddc; --blue-light: #d6ecf8; --blue-lightest: #eaf5fb;
+  --green: #a3fb4b; --purple: #9a54f8; --pink: #f6d6fd; --pink-light: #fbebff;
+  --navy: #1d4365; --ink: var(--navy); --body-copy: #000; --mark-blue: #3a9ddc;
+  --bounce: 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+  --heavy: var(--hp-heavy), "Comfortaa", "Trebuchet MS", sans-serif;
+  --regular: var(--hp-regular), "Figtree", Avenir, Montserrat, sans-serif;
+  --t16: calc(var(--u) * 1.6); --t15: calc(var(--u) * 1.5);
+  --t24: calc(var(--u) * 2.4);
+  --t30: clamp(calc(var(--u) * 2.5), 4vw, calc(var(--u) * 3));
+  --t34: clamp(calc(var(--u) * 2.9), 4vw, calc(var(--u) * 3.4));
+  --t35: clamp(calc(var(--u) * 3), 4vw, calc(var(--u) * 3.5));
+  --t40: clamp(calc(var(--u) * 3.5), 4vw, calc(var(--u) * 4));
+  --t45: clamp(calc(var(--u) * 4), 4vw, calc(var(--u) * 4.5));
+  --t50: clamp(calc(var(--u) * 4.5), 4vw, calc(var(--u) * 5));
+  --t60: clamp(calc(var(--u) * 4.5), 4vw, calc(var(--u) * 6));
+  --body: calc(var(--u) * 1.8);
+  position: relative; overflow-x: clip; min-height: 100vh;
+  background: var(--white); color: var(--ink);
+  font-family: var(--regular); font-size: var(--body); line-height: 1.4; font-weight: 400;
+  -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale;
+}
+@media (max-width: 1100px) { .hepatica { --u: 8px; } }
+.hepatica *, .hepatica *::before, .hepatica *::after { box-sizing: border-box; }
+.hepatica img { display: block; max-width: 100%; }
+.hepatica a { color: inherit; text-decoration: none; }
+.hepatica button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; }
+.hepatica ul { list-style: none; margin: 0; padding: 0; }
+.hepatica p { margin: 0 0 calc(var(--u) * 2); }
+.hepatica h1, .hepatica h2, .hepatica h3, .hepatica h4 { font-family: var(--heavy); font-weight: 700; line-height: 1.1; margin: 0; overflow-wrap: break-word; letter-spacing: 0; }
+.hepatica h2 { font-size: var(--t60); }
+.hepatica .hp-vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+.hepatica .hp-purple { color: var(--purple); }
+.hepatica .hp-sample { font-size: calc(var(--u) * 1.3); opacity: 0.7; margin: calc(var(--u) * -2.6) 0 calc(var(--u) * 3); }
+.hepatica .hp-wrap { margin-inline-start: 5%; padding-inline: calc(var(--u) * 5); max-width: 2500px; }
+@media (max-width: 960px) { .hepatica .hp-wrap { margin-inline-start: 0; padding-inline: calc(var(--u) * 4); } }
+@media (max-width: 375px) { .hepatica .hp-wrap { padding-inline: calc(var(--u) * 2.5); } }
+
+/* ---------- pills, pretitles, buttons ---------- */
+.hepatica .hp-pill-before { position: relative; display: flex; align-items: center; gap: calc(var(--u) * 1.4); }
+.hepatica .hp-pill-before::before { content: ""; display: block; width: 18px; height: 15px; background: var(--blue-light); border-radius: 0 var(--u) var(--u) 0; margin-top: 2px; }
+.hepatica .hp-pretitle { display: flex; align-items: flex-start; gap: calc(var(--u) * 1.3); font-size: var(--t16); font-weight: 700; text-transform: uppercase; letter-spacing: 2.4px; color: var(--blue); }
+.hepatica .hp-pretitle em { font-style: normal; opacity: 0.75; }
+.hepatica .hp-pretitle::before { content: ""; display: block; width: 18px; min-width: 15px; height: 15px; background: var(--pink); border-radius: 0 50% 50% 0; margin-top: 2px; }
+.hepatica .hp-pretitle--purple { color: var(--purple); }
+.hepatica .hp-pretitle--purple::before { background: var(--purple); }
+
+.hepatica .hp-btn {
+  display: inline-block; position: relative; overflow: hidden; z-index: 1; padding: var(--u) calc(var(--u) * 3.5);
+  font-weight: 700; line-height: 1.4; text-align: center; border-radius: calc(var(--u) * 2.3);
+  color: var(--navy); background: var(--green); transition: all 0.5s ease;
+}
+.hepatica .hp-btn::before {
+  content: ""; position: absolute; z-index: -1; inset: 0; background: var(--green); border-radius: 30px;
+  transform: translateY(0); transition: all 0.4s cubic-bezier(0.85, 0, 0.15, 1);
+}
+.hepatica .hp-btn:hover { color: var(--green); background: var(--navy); }
+.hepatica .hp-btn:hover::before { transform: translateY(-100%); }
+.hepatica .hp-btn:focus-visible { outline: 2px solid var(--purple); outline-offset: 2px; }
+.hepatica .hp-btn--dark-bg:hover { color: var(--green); background: var(--purple); }
+.hepatica .hp-btn--reverse { color: var(--green); background: var(--navy); }
+.hepatica .hp-btn--reverse::before { background: var(--navy); }
+.hepatica .hp-btn--reverse:hover { background: var(--purple); }
+.hepatica .hp-btn--square { border-radius: 4px; padding: calc(var(--u) * 1.5) calc(var(--u) * 3); }
+.hepatica .hp-btn--square::before { border-radius: 4px; }
+
+/* ---------- lines ---------- */
+.hepatica .hp-line { position: absolute; z-index: -1; pointer-events: none; }
+.hepatica .hp-line svg { display: block; width: 100%; height: auto; overflow: visible; }
+.hepatica .hp-lines { position: absolute; left: 0; top: calc(var(--u) * -1); width: 100%; overflow-x: clip; z-index: 1; pointer-events: none; }
+.hepatica .hp-line--header { position: absolute; z-index: 0; }
+.hepatica .hp-line--desk { width: 575px; left: calc(var(--u) * -10); top: 0; }
+.hepatica .hp-line--mob { display: none; width: 105%; left: 0; }
+@media (max-width: 1100px) { .hepatica .hp-line--desk { width: 500px; } }
+@media (max-width: 960px) { .hepatica .hp-line--desk { width: 480px; } }
+@media (max-width: 800px) {
+  .hepatica .hp-lines { top: 132px; }
+  .hepatica .hp-line--desk { display: none; }
+  .hepatica .hp-line--mob { display: block; }
+}
+
+/* ---------- tile patterns ---------- */
+.hepatica .hp-pattern { position: absolute; z-index: -1; height: auto; pointer-events: none; }
+.hepatica .hp-pg { transition: opacity 1s ease; }
+.hepatica main { position: relative; z-index: 0; }
+.hepatica .hp-pattern--hero-l { width: 230px; top: 60%; left: calc(var(--u) * -1); }
+.hepatica .hp-pattern--hero-r { width: 273px; top: 71%; right: calc(var(--u) * -3.5); }
+@media (max-width: 800px) { .hepatica .hp-pattern--hero-l { top: 50%; width: 150px; } .hepatica .hp-pattern--hero-r { width: 180px; top: 62%; } }
+
+/* ---------- header ---------- */
+.hepatica .hp-header { position: fixed; top: 0; left: 0; right: 0; z-index: 999; transition: all 0.4s ease; }
+.hepatica .hp-header__bar {
+  position: relative; z-index: 999; display: flex; justify-content: space-between; align-items: center;
+  padding: calc(var(--u) * 5) calc(var(--u) * 6) calc(var(--u) * 6) calc(var(--u) * 6); transition: all 0.3s ease;
+}
+.hepatica .hp-header__logo { position: relative; z-index: 999; max-width: 125px; display: block; }
+.hepatica .hp-logo { display: flex; flex-direction: column; align-items: flex-start; gap: 6px; }
+.hepatica .hp-logo__mark { width: 62px; height: 62px; transition: all 0.4s ease; }
+.hepatica .hp-logo__label { font-family: var(--heavy); font-weight: 700; font-size: 13px; line-height: 1; white-space: nowrap; color: var(--navy); transition: all 0.2s ease; }
+.hepatica .hp-header__nav { display: flex; align-items: center; gap: calc(var(--u) * 4); }
+.hepatica .hp-header__main { display: flex; align-items: center; gap: calc(var(--u) * 3); }
+.hepatica .hp-extra { display: flex; align-items: center; gap: calc(var(--u) * 3); }
+.hepatica .hp-icon-btn { display: inline-flex; color: var(--navy); transform: translateY(1px); }
+.hepatica.is-scrolled .hp-header { background: var(--white); box-shadow: 0 0 15px rgba(0, 0, 0, 0.16); }
+.hepatica.is-scrolled .hp-header__bar { padding-block: calc(var(--u) * 2); }
+.hepatica.is-scrolled .hp-logo__mark { width: 46px; height: 46px; }
+.hepatica.is-scrolled .hp-logo__label { opacity: 0; visibility: hidden; height: 0; }
+.hepatica.is-scrolled .hp-logo { gap: 0; }
+
+/* language pill */
+.hepatica .hp-lang { display: flex; align-items: center; gap: calc(var(--u) * 1.5); text-transform: uppercase; }
+.hepatica .hp-lang__item { order: 2; }
+.hepatica .hp-lang__item a { color: var(--navy); }
+.hepatica .hp-lang__item.is-active { order: 1; display: inline-flex; align-items: center; gap: calc(var(--u) * 0.8); padding: calc(var(--u) * 1.1) calc(var(--u) * 1.5); border-radius: calc(var(--u) * 4); background: var(--navy); color: var(--white); font-size: var(--t15); transition: all 0.3s ease; }
+.hepatica .hp-lang__item.is-active a { color: var(--white); }
+
+/* burger */
+.hepatica .hp-burger { position: relative; z-index: 999; display: flex; flex-direction: column; align-items: flex-end; width: 32px; height: 20px; }
+.hepatica .hp-burger span { position: absolute; right: 0; top: 50%; display: block; width: 32px; height: 2px; background: var(--navy); transition: all var(--bounce); }
+.hepatica .hp-burger span:nth-child(1) { transform: translateY(-10px); }
+.hepatica .hp-burger span:nth-child(3) { transform: translateY(10px); }
+.hepatica .hp-burger .is-short { width: 23px; }
+.hepatica .hp-burger.is-active .is-short { opacity: 0; }
+.hepatica .hp-burger.is-active span:nth-child(1) { transform: rotate(43deg); }
+.hepatica .hp-burger.is-active span:nth-child(3) { transform: rotate(-43deg); }
+
+/* desktop main nav (only on wide screens, first three groups) */
+.hepatica .hp-nav { display: none; }
+@media (min-width: 1401px) {
+  .hepatica .hp-nav { display: block; }
+  .hepatica .hp-header__bar { padding: calc(var(--u) * 5) calc(var(--u) * 7) calc(var(--u) * 6) calc(var(--u) * 6); align-items: flex-start; }
+  .hepatica .hp-header__logo { max-width: 160px; }
+}
+.hepatica .hp-nav > ul { display: flex; gap: calc(var(--u) * 3); }
+.hepatica .hp-nav__item { position: relative; cursor: pointer; }
+.hepatica .hp-nav__item::before { content: ""; position: absolute; top: var(--u); left: 0; width: 100%; height: 40px; }
+.hepatica .hp-nav__item > a { position: relative; display: inline-flex; align-items: center; gap: 0.6rem; font-size: var(--t15); transition: all 0.2s ease; }
+.hepatica .hp-nav__item > a svg { margin-left: 8px; transition: transform 0.3s ease; }
+.hepatica .hp-nav__item.is-open > a svg { transform: rotate(180deg); }
+.hepatica .hp-nav__sub {
+  position: absolute; top: calc(var(--u) * 4.5); left: calc(var(--u) * -3); z-index: 990; width: 340px; padding: calc(var(--u) * 3);
+  background: var(--navy); border-bottom-right-radius: calc(var(--u) * 9); opacity: 0; visibility: hidden; pointer-events: none;
+  transform-origin: center top; transform: translateY(-5%); transition: all 0.3s ease;
+}
+.hepatica .hp-nav__item.is-open .hp-nav__sub { opacity: 1; visibility: visible; pointer-events: auto; transform: translateY(0); }
+.hepatica .hp-nav__sub li { border-left: 3px solid var(--blue); padding: calc(var(--u) * 0.6) 0 calc(var(--u) * 0.6) calc(var(--u) * 2); line-height: 1.3; }
+.hepatica .hp-nav__sub a { color: var(--white); font-size: var(--t15); transition: color 0.3s; }
+.hepatica .hp-nav__sub a:hover { color: var(--green); }
+
+/* search bar */
+.hepatica .hp-search {
+  position: absolute; right: 0; top: 50%; z-index: 9999; width: 98%; max-width: 1060px; padding: calc(var(--u) * 2) calc(var(--u) * 2.5);
+  background: var(--navy); border-radius: calc(var(--u) * 6) 0 0 calc(var(--u) * 6); opacity: 0; visibility: hidden; transform: translateY(-50%); transition: all 0.3s ease;
+}
+.hepatica.is-search-open .hp-search { opacity: 1; visibility: visible; }
+.hepatica .hp-search__form { display: flex; align-items: center; gap: calc(var(--u) * 4); padding-inline-end: calc(var(--u) * 10); }
+.hepatica .hp-search__group { display: flex; align-items: center; gap: calc(var(--u) * 2); width: 100%; }
+.hepatica .hp-search__term { flex: 1; margin: 0; padding: var(--u) calc(var(--u) * 2); border-radius: calc(var(--u) * 3); border: 1px solid rgba(255, 255, 255, 0.25); background: rgba(255, 255, 255, 0.1); color: var(--white); font: inherit; outline: none; }
+.hepatica .hp-search__term::placeholder { color: var(--white); }
+.hepatica .hp-search__close { color: var(--white); display: inline-flex; }
+.hepatica .hp-search .is-mob { display: none; }
+
+/* ---------- full menu ---------- */
+.hepatica .hp-full {
+  position: fixed; inset: 0; z-index: 995; height: 100vh; overflow: auto; padding-block-start: calc(var(--u) * 20);
+  background: var(--navy); color: var(--white); opacity: 0; visibility: hidden; transition: all 0.4s ease;
+}
+.hepatica.is-scrolled .hp-full { padding-block-start: calc(var(--u) * 15); }
+.hepatica.is-nav-open .hp-full { opacity: 1; visibility: visible; padding-block-end: calc(var(--u) * 4); }
+.hepatica.is-nav-open .hp-header__bar { background: var(--navy); transition: all 0.4s ease 0.5s; padding-block: calc(var(--u) * 3); }
+.hepatica.is-nav-open .hp-header { background: transparent; box-shadow: none; }
+.hepatica.is-nav-open .hp-burger span { background: var(--white); }
+.hepatica.is-nav-open .hp-logo__label, .hepatica.is-nav-open .hp-icon-btn, .hepatica.is-nav-open .hp-lang__item a { color: var(--white); }
+.hepatica.is-nav-open .hp-lang__item.is-active { background: var(--white); color: var(--navy); }
+.hepatica.is-nav-open .hp-lang__item.is-active a { color: var(--navy); }
+.hepatica .hp-extra--menu { display: none; }
+.hepatica .hp-only-mob { display: none; }
+
+.hepatica .hp-mega { display: flex; align-items: flex-start; justify-content: space-between; gap: var(--u); }
+.hepatica .hp-mega__col { flex: 50%; max-width: 1020px; }
+.hepatica .hp-mega__items { display: grid; grid-template-columns: repeat(3, 1fr); gap: calc(var(--u) * 4); }
+@media (max-width: 1400px) { .hepatica .hp-mega__items { grid-template-columns: repeat(2, 1fr); } }
+.hepatica .hp-mega__head { display: flex; align-items: center; gap: var(--u); margin-block-end: calc(var(--u) * 3); color: var(--green); font-family: var(--heavy); font-weight: 700; font-size: var(--t30); text-transform: lowercase; line-height: 1.2; text-align: left; }
+.hepatica .hp-mega__head svg { display: none; }
+.hepatica .hp-mega__sub { border-left: 3px solid var(--blue); padding-left: calc(var(--u) * 2.5); }
+.hepatica .hp-mega__sub li { padding-top: var(--u); line-height: 1.3; }
+.hepatica .hp-mega__sub li:first-child { padding-top: 0; }
+.hepatica .hp-mega__sub a { color: var(--white); font-size: var(--t16); transition: all 0.3s ease; }
+.hepatica .hp-mega__sub a:hover { color: var(--green); }
+.hepatica .hp-mega__image { position: relative; flex: 50%; max-width: 520px; }
+.hepatica .hp-mega__image img { width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 50% 0 50% 50%; }
+.hepatica .hp-mega__outline { position: absolute; top: calc(var(--u) * 4.5); left: calc(var(--u) * -3.5); width: 40%; z-index: 2; }
+
+/* ---------- hero ---------- */
+.hepatica .hp-hero { display: flex; justify-content: space-between; align-items: flex-start; gap: clamp(calc(var(--u) * 4), 4vw, calc(var(--u) * 10)); padding-block-start: calc(var(--u) * 22); margin-block-end: calc(var(--u) * 12); }
+.hepatica .hp-hero__content { width: 45%; flex-shrink: 0; margin-block-start: calc(var(--u) * 6); padding-inline-end: calc(var(--u) * 4); }
+@media (min-width: 1301px) { .hepatica .hp-hero__content { margin-block-start: calc(var(--u) * 15); } }
+@media (max-width: 1100px) { .hepatica .hp-hero__content { margin-block-start: calc(var(--u) * 8); } }
+.hepatica .hp-hero__header { margin-block-end: calc(var(--u) * 10); }
+@media (max-width: 1100px) { .hepatica .hp-hero__header { margin-block-end: calc(var(--u) * 12); } }
+.hepatica .hp-hero__title { margin: 0 0 calc(var(--u) * 4); font-size: clamp(calc(var(--u) * 5), 5vw, calc(var(--u) * 9)); text-transform: lowercase; letter-spacing: -0.01em; }
+.hepatica .hp-hero__title span { display: inline; }
+.hepatica .hp-hero__sub { max-width: 600px; padding-inline-start: calc(var(--u) * 5); border-left: 3px solid var(--pink); font-size: var(--t24); }
+.hepatica .hp-hero__sub p { margin: 0; line-height: 1.3; }
+.hepatica .hp-ann {
+  position: relative; z-index: 2; display: flex; align-items: flex-end; justify-content: space-between; gap: calc(var(--u) * 6);
+  width: calc(100vw - 5vw - var(--u) * 5 - 10px); padding: calc(var(--u) * 5) 20% calc(var(--u) * 5) calc(var(--u) * 5);
+  border-radius: calc(var(--u) * 5); background: var(--navy); color: var(--white);
+}
+@media (min-width: 1401px) { .hepatica .hp-ann { padding: calc(var(--u) * 5.5) 20% calc(var(--u) * 5.5) calc(var(--u) * 6.5); } }
+.hepatica .hp-ann__content { min-width: 180px; }
+.hepatica .hp-ann__label { margin-block-end: calc(var(--u) * 3); color: var(--pink); font-size: var(--t16); font-weight: 700; text-transform: uppercase; letter-spacing: 2.4px; }
+.hepatica .hp-ann__label::before { background: var(--pink); }
+.hepatica .hp-ann__title { margin: 0 0 calc(var(--u) * 3); font-size: var(--t40); color: var(--white); }
+.hepatica .hp-ann__text { margin: 0; }
+.hepatica .hp-ann__buttons { display: flex; flex-direction: column; gap: var(--u); flex-shrink: 0; }
+
+/* hero frames: one leaf, one round leaf and one bud from the mark, on liver.ca's 950 x 910 grid */
+.hepatica .hp-hero__media { position: relative; flex: 1; aspect-ratio: 950 / 910; min-width: 0; }
+.hepatica .hp-frame { position: absolute; overflow: hidden; isolation: isolate; }
+.hepatica .hp-frame > .hp-fade { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; }
+.hepatica .hp-media__left { left: 1.68%; top: 1.6%; width: 45.8%; height: 96.7%; border-radius: 0 100% 0 100% / 0 50% 0 50%; }
+.hepatica .hp-media__top { left: 52.8%; top: 1.46%; width: 45.5%; height: 45.6%; border-radius: 50% 0 50% 0; }
+.hepatica .hp-media__bottom { left: 52.8%; top: 52.9%; width: 45.5%; height: 45.6%; border-radius: 0 50% 50% 50%; }
+.hepatica .hp-tile { display: grid; place-items: center; }
+.hepatica .hp-tile svg { width: 46%; height: auto; }
+.hepatica .hp-tile--blue { background: var(--mark-blue); }
+.hepatica .hp-tile--green { background: var(--green); }
+.hepatica .hp-tile--purple { background: var(--purple); }
+
+/* ---------- section 2: three paths ---------- */
+.hepatica .hp-s2 { position: relative; z-index: 0; isolation: isolate; margin-block-end: calc(var(--u) * 8); }
+@media (min-width: 1401px) { .hepatica .hp-s2 { margin-block-end: calc(var(--u) * 21); } }
+.hepatica .hp-s2__wrap { position: relative; }
+.hepatica .hp-line--cards { left: 0; right: calc(var(--u) * -2); top: calc(var(--u) * -6); }
+.hepatica .hp-line--cards svg { height: 420px; }
+.hepatica .hp-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: clamp(calc(var(--u) * 3), 12vw, calc(var(--u) * 6)); max-width: 1450px; }
+.hepatica .hp-card { margin: 0 auto 0 0; }
+.hepatica .hp-card__image { aspect-ratio: 1; max-width: 300px; margin-block-end: calc(var(--u) * 8); }
+.hepatica .hp-card__image img { width: 100%; height: 100%; object-fit: cover; }
+.hepatica .hp-card--1 .hp-card__image img { border-radius: 50% 50% 50% 0; }
+.hepatica .hp-card--2 .hp-card__image img { border-radius: 0 50% 0 50%; }
+.hepatica .hp-card--3 .hp-card__image img { border-radius: 50% 50% 0 50%; }
+.hepatica .hp-card__title { display: inline-flex; align-items: flex-start; gap: calc(var(--u) * 2); margin: 0 0 calc(var(--u) * 4); color: var(--blue); font-family: var(--regular); font-size: var(--t16); font-weight: 700; text-transform: uppercase; letter-spacing: 2.4px; line-height: 1.1; }
+.hepatica .hp-card__title::before { content: ""; display: block; flex-shrink: 0; width: 18px; height: 15px; background: var(--pink); border-radius: 0 calc(var(--u) * 2) calc(var(--u) * 2) 0; margin-top: 0; }
+.hepatica .hp-card__text { max-width: 360px; margin: 0 0 calc(var(--u) * 6); font-family: var(--heavy); font-weight: 600; font-size: var(--t30); line-height: 1.1; }
+@media (min-width: 1401px) { .hepatica .hp-card__text { font-size: var(--t34); } }
+@media (max-width: 960px) { .hepatica .hp-card__image { margin-block-end: calc(var(--u) * 4); } .hepatica .hp-card__title { margin-bottom: calc(var(--u) * 2); } .hepatica .hp-card__text { margin-bottom: calc(var(--u) * 3); } }
+
+/* ---------- section 3: sample figure band ---------- */
+.hepatica .hp-s3 { position: relative; z-index: 20; background: var(--blue); }
+.hepatica .hp-s3__wrap { display: flex; align-items: flex-end; gap: clamp(calc(var(--u) * 4), 8vw, calc(var(--u) * 16)); }
+.hepatica .hp-s3__image { position: relative; flex: 0 1 470px; max-width: 55%; margin-top: calc(var(--u) * -6); }
+.hepatica .hp-s3__image img { width: 100%; aspect-ratio: 470 / 540; object-fit: cover; border-radius: 50% 50% 0 0 / 40% 40% 0 0; }
+.hepatica .hp-s3__outline { position: absolute; width: 42%; right: -8%; top: 22%; }
+.hepatica .hp-s3__content { max-width: 530px; padding-block: 10%; }
+.hepatica .hp-s3__title { margin: 0 0 calc(var(--u) * 4); color: var(--navy); }
+.hepatica .hp-s3__big { display: inline-block; }
+.hepatica .hp-s3__text { margin: 0 0 calc(var(--u) * 4); color: var(--body-copy); }
+
+/* ---------- section 4: sample story ---------- */
+.hepatica .hp-s4 { position: relative; padding-block-start: calc(var(--u) * 12); margin-block-end: calc(var(--u) * 14); }
+@media (min-width: 1401px) { .hepatica .hp-s4 { margin-block-end: calc(var(--u) * 30); padding-inline-end: calc(var(--u) * 4); } }
+.hepatica .hp-s4__wrap { position: relative; display: flex; align-items: center; justify-content: space-between; gap: clamp(calc(var(--u) * 5), 3vw, calc(var(--u) * 16)); margin-left: 16%; max-width: 1620px; padding-inline: calc(var(--u) * 4); padding-bottom: calc(var(--u) * 8); }
+.hepatica .hp-pattern--story { width: 15%; max-width: 300px; top: calc(var(--u) * -4); left: calc(-16% / 0.84 - 0px); }
+.hepatica .hp-line--story { top: calc(var(--u) * -18); right: calc(var(--u) * -2); width: 30%; z-index: 10; }
+.hepatica .hp-s4__content { flex: 50%; max-width: 500px; }
+.hepatica .hp-s4 .hp-pretitle { margin: 0 0 calc(var(--u) * 4); }
+.hepatica .hp-s4__title { max-width: 350px; margin: 0 0 calc(var(--u) * 4); }
+.hepatica .hp-s4__text { margin: 0 0 calc(var(--u) * 7); line-height: 1.6; }
+.hepatica .hp-s4__text p { margin: 0 0 calc(var(--u) * 2.5); }
+.hepatica .hp-s4__image { flex: 50%; }
+.hepatica .hp-s4__image img { width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 0 50% 50% 0; }
+
+/* ---------- newsletter ---------- */
+.hepatica .hp-news { position: relative; z-index: 1; max-width: 1770px; margin: calc(var(--u) * 20) calc(var(--u) * 4) -5% 0; padding: calc(var(--u) * 8) calc(var(--u) * 6) calc(var(--u) * 8) 0; background: var(--blue-lightest); border-radius: 0 calc(var(--u) * 25) calc(var(--u) * 25) 0; }
+@media (min-width: 1601px) { .hepatica .hp-news { padding: calc(var(--u) * 4) calc(var(--u) * 12) calc(var(--u) * 6) 0; } }
+.hepatica .hp-news__wrap { display: flex; align-items: flex-end; gap: clamp(calc(var(--u) * 4), 6vw, calc(var(--u) * 10)); }
+.hepatica .hp-news__header { max-width: 700px; margin-block-end: calc(var(--u) * 2); margin-inline-end: calc(var(--u) * 4); }
+.hepatica .hp-news .hp-pretitle { margin: 0 0 calc(var(--u) * 3); }
+.hepatica .hp-news__title { position: relative; z-index: 5; margin: 0; font-size: var(--t45); }
+.hepatica .hp-news__image { position: relative; flex-shrink: 0; width: 100%; max-width: 448px; aspect-ratio: 1; margin-left: -13%; margin-block-start: -8%; transform: translateY(-15%); }
+.hepatica .hp-news__bubble { position: absolute; left: 0; top: 0; width: 54%; aspect-ratio: 1; display: grid; place-items: center; background: var(--purple); border-radius: 50% 50% 50% 0; }
+.hepatica .hp-news__bubble svg { width: 46%; }
+.hepatica .hp-news__plus { position: absolute; left: 50%; top: 47%; width: 15%; aspect-ratio: 1; }
+.hepatica .hp-news__plus::before, .hepatica .hp-news__plus::after { content: ""; position: absolute; background: var(--green); }
+.hepatica .hp-news__plus::before { left: 42%; top: 0; width: 16%; height: 100%; }
+.hepatica .hp-news__plus::after { top: 42%; left: 0; height: 16%; width: 100%; }
+.hepatica .hp-news__image img { position: absolute; right: 0; bottom: 0; width: 46%; aspect-ratio: 1; object-fit: cover; border-radius: 50%; }
+.hepatica .hp-news__form { width: 100%; margin-block-end: calc(var(--u) * 2); }
+.hepatica .hp-news__text { max-width: 640px; }
+@media (max-width: 1400px) {
+  .hepatica .hp-news__wrap { flex-direction: column; align-items: flex-start; gap: 0; }
+  .hepatica .hp-news__header { order: 2; max-width: 600px; margin-right: 35%; }
+  .hepatica .hp-news__image { order: 1; margin: -15% 0 calc(var(--u) * -25) auto; max-width: 400px; transform: none; }
+  .hepatica .hp-news__form { order: 3; margin-right: 35%; width: auto; align-self: stretch; }
+}
+@media (max-width: 1100px) { .hepatica .hp-news__image { max-width: 300px; margin-block-end: calc(var(--u) * -20); } .hepatica .hp-news__form { margin-right: 30%; } }
+.hepatica .hp-form { display: flex; flex-wrap: wrap; align-items: stretch; gap: calc(var(--u) * 1.4); margin-top: calc(var(--u) * 3); }
+.hepatica .hp-form input:not([type="checkbox"]) { flex: 1 1 200px; margin: 0; padding: calc(var(--u) * 1.1) calc(var(--u) * 1); border: 1px solid #d3dde6; border-radius: 3px; background: var(--white); color: var(--navy); font: inherit; font-size: calc(var(--u) * 1.5); outline: none; transition: border-color 0.3s; }
+.hepatica .hp-form input:focus { border-color: var(--purple); }
+.hepatica .hp-form input::placeholder { color: var(--navy); }
+.hepatica .hp-form input.is-wide { flex-basis: 100%; }
+.hepatica .hp-form__check { flex-basis: 100%; display: flex; align-items: center; gap: var(--u); font-size: calc(var(--u) * 1.3); }
+.hepatica .hp-form__check input { width: 16px; height: 16px; accent-color: var(--navy); }
+.hepatica .hp-form__msg { flex-basis: 100%; margin: 0; font-size: calc(var(--u) * 1.5); color: var(--purple); }
+
+/* ---------- footer ---------- */
+.hepatica .hp-footer { position: relative; background: var(--navy); color: var(--white); padding: calc(var(--u) * 20) 0 calc(var(--u) * 8); }
+.hepatica .hp-mega--foot .hp-mega__image { margin-right: calc(var(--u) * -5); }
+.hepatica .hp-mega--foot .hp-mega__image img { border-radius: 50% 0 0 50%; }
+.hepatica .hp-foot2 { position: relative; padding-block-start: calc(var(--u) * 12); padding-inline-end: calc(var(--u) * 8); }
+.hepatica .hp-foot2__pattern { position: absolute; left: 0; top: calc(var(--u) * 6); width: 58%; max-width: 1350px; height: auto; opacity: 0.22; pointer-events: none; }
+.hepatica .hp-foot2__pattern path, .hepatica .hp-foot2__pattern circle { fill: var(--blue); }
+.hepatica .hp-foot2__wrap { position: relative; display: flex; align-items: flex-end; justify-content: space-between; gap: calc(var(--u) * 12); }
+.hepatica .hp-foot2__left { display: grid; grid-template-columns: 1fr 0.7fr 1fr; gap: calc(var(--u) * 6); margin-block-start: calc(var(--u) * 30); }
+@media (max-width: 1400px) { .hepatica .hp-foot2__left { grid-template-columns: repeat(2, 1fr); margin-block-start: calc(var(--u) * 20); } .hepatica .hp-foot2__social { grid-column: span 2; } }
+.hepatica .hp-access { max-width: 220px; }
+.hepatica .hp-access__title { padding-block-end: calc(var(--u) * 2); border-bottom: 3px solid rgba(255, 255, 255, 0.1); color: var(--blue); font-family: var(--regular); font-weight: 700; font-size: var(--t35); }
+.hepatica .hp-access button { display: flex; align-items: center; justify-content: space-between; gap: var(--u); width: 100%; padding-block: calc(var(--u) * 2); border-bottom: 3px solid rgba(255, 255, 255, 0.1); text-align: left; font-size: var(--t16); transition: color 0.2s; }
+.hepatica .hp-access button:hover, .hepatica .hp-access button[aria-pressed="true"] { color: var(--green); }
+.hepatica .hp-foot2__col--between { display: flex; flex-direction: column; justify-content: space-between; gap: calc(var(--u) * 4); }
+.hepatica .hp-foot__links li, .hepatica .hp-foot__meta li { margin: 0 0 var(--u); font-size: var(--t16); }
+.hepatica .hp-foot__links a:hover, .hepatica .hp-mega--foot a:hover { color: var(--green); }
+.hepatica .hp-foot__social { display: flex; align-items: center; gap: calc(var(--u) * 2.5); color: var(--blue); }
+.hepatica .hp-foot__social a { display: inline-flex; transition: transform 0.2s ease; }
+.hepatica .hp-foot__social a:hover { transform: scale(1.1); }
+.hepatica .hp-foot__contact { margin: 0 0 calc(var(--u) * 15); text-align: right; }
+@media (min-width: 1401px) { .hepatica .hp-foot__contact { margin-bottom: calc(var(--u) * 25); } }
+.hepatica .hp-foot__label { margin: 0 0 calc(var(--u) * 2); color: var(--blue); font-size: var(--t16); }
+.hepatica .hp-foot__number { margin: 0 0 calc(var(--u) * 3); font-size: var(--t30); color: var(--white); }
+.hepatica .hp-foot__logo { display: block; width: 100%; max-width: 500px; margin-left: auto; }
+.hepatica .hp-foot__logo svg { width: min(100%, 250px); height: auto; margin-left: auto; display: block; }
+.hepatica .hp-foot__note { margin: calc(var(--u) * 6) 0 0 5%; font-size: calc(var(--u) * 1.3); opacity: 0.6; max-width: 900px; }
+
+/* ---------- accessibility modes ---------- */
+.hepatica.is-large { --body: calc(var(--u) * 2.5); }
+.hepatica.is-large .hp-form input:not([type="checkbox"]) { font-size: 100%; }
+.hepatica.is-contrast {
+  --blue: var(--black); --blue-light: var(--black); --blue-lightest: var(--black); --navy: var(--black);
+  --ink: var(--white); --body-copy: var(--white); background: var(--black);
+}
+.hepatica.is-contrast h1, .hepatica.is-contrast h2, .hepatica.is-contrast h3, .hepatica.is-contrast h4,
+.hepatica.is-contrast p, .hepatica.is-contrast li, .hepatica.is-contrast a:not(.hp-btn):not(.hp-lang__item a) { color: var(--white); }
+.hepatica.is-contrast .hp-purple { color: var(--purple); }
+.hepatica.is-contrast .hp-header, .hepatica.is-contrast.is-scrolled .hp-header { background: var(--black); }
+.hepatica.is-contrast .hp-burger span { background: var(--white); }
+.hepatica.is-contrast .hp-icon-btn, .hepatica.is-contrast .hp-logo__label { color: var(--white); }
+.hepatica.is-contrast .hp-lang__item.is-active { background: var(--white); color: var(--black); }
+.hepatica.is-contrast .hp-lang__item.is-active a { color: var(--black); }
+.hepatica.is-contrast .hp-lang__item a { color: var(--white); }
+.hepatica.is-contrast .hp-btn:hover { background: var(--purple); }
+.hepatica.is-contrast .hp-btn--reverse { background: var(--green); color: var(--black); }
+.hepatica.is-contrast .hp-btn--reverse::before { background: var(--green); }
+.hepatica.is-contrast .hp-btn--reverse:hover { color: var(--green); }
+.hepatica.is-contrast .hp-card__title, .hepatica.is-contrast .hp-pretitle, .hepatica.is-contrast .hp-access__title, .hepatica.is-contrast .hp-foot__label { color: var(--white); }
+.hepatica.is-contrast img { background: #808080; }
+.hepatica.is-contrast .hp-news { border: 2px solid var(--white); border-left: 0; }
+.hepatica.is-contrast .hp-ann { border: 2px solid var(--white); }
+.hepatica.is-contrast .hp-mega__sub, .hepatica.is-contrast .hp-nav__sub li { border-left-color: var(--white); }
+.hepatica.is-contrast .hp-mega__head { color: var(--green); }
+.hepatica.is-contrast .hp-pattern { opacity: 0.35; }
+.hepatica.is-contrast .hp-form input:not([type="checkbox"]) { background: var(--white); color: var(--black); }
+.hepatica.is-contrast .hp-form input::placeholder { color: var(--black); }
+.hepatica.is-contrast .hp-foot__social { color: var(--white); }
+
+/* ---------- tablet / phone ---------- */
+@media (max-width: 1400px) { .hepatica .hp-header__logo { max-width: 125px; } }
+@media (max-width: 960px) { .hepatica .hp-search__form { padding-inline-end: calc(var(--u) * 4); } }
+@media (max-width: 800px) {
+  .hepatica .hp-header__bar { padding: calc(var(--u) * 3); }
+  .hepatica.is-scrolled .hp-header__bar { padding-block: calc(var(--u) * 2); }
+  .hepatica .hp-header__main > .hp-extra { display: none; }
+  .hepatica .hp-header__main { gap: calc(var(--u) * 3.5); }
+  .hepatica .hp-logo__mark { width: 56px; height: 56px; }
+  .hepatica .hp-full { padding-block-start: calc(var(--u) * 14); }
+  .hepatica .hp-extra--menu { display: flex; margin-block-end: calc(var(--u) * 4); }
+  .hepatica .hp-extra--menu .hp-lang { order: 1; }
+  .hepatica .hp-extra--menu .hp-btn { order: 2; }
+  .hepatica .hp-full .hp-mega__image { display: none; }
+  .hepatica .hp-full .hp-mega__col { flex: 1; }
+
+  .hepatica .hp-hero { flex-direction: column; justify-content: center; margin-block-end: calc(var(--u) * 6); padding-block-start: calc(var(--u) * 22); gap: calc(var(--u) * 5); }
+  .hepatica .hp-hero__content { display: contents; }
+  .hepatica .hp-hero__header { order: 1; margin-block: calc(var(--u) * 4) 0; padding-inline: calc(var(--u) * 3); }
+  .hepatica .hp-hero__media { order: 2; width: 100%; flex: none; }
+  .hepatica .hp-ann { order: 3; width: auto; margin-inline-end: 0; flex-direction: column; align-items: flex-start; gap: calc(var(--u) * 3); padding: calc(var(--u) * 5); }
+  .hepatica .hp-ann__title { margin-bottom: calc(var(--u) * 2); }
+  .hepatica .hp-hero__sub { padding-inline-start: calc(var(--u) * 4); }
+
+  .hepatica .hp-line--cards { top: calc(var(--u) * 30); }
+  .hepatica .hp-s3__wrap { flex-direction: column-reverse; align-items: flex-start; gap: 0; }
+  .hepatica .hp-s3__content { padding-block: calc(var(--u) * 8) calc(var(--u) * 2); }
+  .hepatica .hp-s3__image { margin-top: calc(var(--u) * 4); max-width: 88%; flex: none; width: 100%; }
+  .hepatica .hp-s3__image img { aspect-ratio: 470 / 400; }
+
+  .hepatica .hp-s4__wrap { margin-left: 4%; }
+  .hepatica .hp-news { padding: calc(var(--u) * 6) 0 calc(var(--u) * 16); border-radius: 0; max-width: 100%; margin-inline-end: 0; }
+  .hepatica .hp-footer { padding: 0 0 calc(var(--u) * 8); }
+  .hepatica .hp-mega--foot { flex-direction: column-reverse; position: relative; margin-top: calc(var(--u) * -10); }
+  .hepatica .hp-mega--foot .hp-mega__image { max-width: 80%; width: 80%; margin: 0 calc(var(--u) * -4) calc(var(--u) * 6) auto; flex: none; }
+  .hepatica .hp-foot2 { padding-inline-end: 0; }
+  .hepatica .hp-foot2__left { grid-template-columns: 1fr; }
+  .hepatica .hp-foot2__social { grid-column: span 1; }
+}
+@media (max-width: 680px) {
+  .hepatica .hp-logo__mark { width: 50px; height: 50px; }
+  .hepatica .hp-s4 { padding-block-start: calc(var(--u) * 8); }
+  .hepatica .hp-s4__wrap { flex-direction: column-reverse; max-width: 500px; margin: 0 auto; }
+  .hepatica .hp-s4__content { width: 100%; max-width: 100%; }
+  .hepatica .hp-s4 .hp-pretitle { margin-bottom: calc(var(--u) * 3); }
+  .hepatica .hp-s4__title { margin-bottom: calc(var(--u) * 2); }
+  .hepatica .hp-s4__text { margin-bottom: calc(var(--u) * 3); }
+  .hepatica .hp-s4__image { width: 100%; }
+  .hepatica .hp-pattern--story { top: calc(var(--u) * -8); left: calc(var(--u) * -8); width: 40%; }
+  .hepatica .hp-line--story { top: calc(var(--u) * -6); right: -12%; width: 45%; }
+  .hepatica .hp-news__image { margin-block-start: -25%; max-width: 250px; margin-block-end: calc(var(--u) * -12); }
+  .hepatica .hp-news__form { margin-right: 10%; }
+}
+@media (max-width: 500px) {
+  .hepatica .hp-ann { border-radius: calc(var(--u) * 2); }
+  .hepatica .hp-hero__content { margin-block-start: calc(var(--u) * 4); }
+  .hepatica .hp-search { border-radius: 0; width: 100%; top: 0; transform: none; padding: calc(var(--u) * 3) calc(var(--u) * 2); }
+  .hepatica .hp-search__form { padding-inline-end: calc(var(--u) * 2); gap: calc(var(--u) * 2); }
+  .hepatica .hp-search .is-desk { display: none; }
+  .hepatica .hp-search .is-mob { display: inline; }
+  .hepatica .hp-only-desk { display: none; }
+  .hepatica .hp-only-mob { display: block; }
+  .hepatica .hp-mega__items { grid-template-columns: 1fr; gap: calc(var(--u) * 2); }
+  .hepatica .hp-mega__head { font-size: calc(var(--u) * 2.5); margin-block-end: 0; width: 100%; }
+  .hepatica .hp-full .hp-mega__head svg { display: block; margin-left: var(--u); flex-shrink: 0; transition: transform 0.2s; }
+  .hepatica .hp-full .hp-mega__group.is-open .hp-mega__head svg { transform: rotate(180deg); }
+  .hepatica .hp-full .hp-mega__sub { max-height: 0; opacity: 0; visibility: hidden; overflow: hidden; transition: all 0.2s ease; }
+  .hepatica .hp-full .hp-mega__group.is-open .hp-mega__sub { margin-block-start: calc(var(--u) * 2); max-height: 9999px; opacity: 1; visibility: visible; }
+  .hepatica .hp-full .hp-mega__sub a { font-size: calc(var(--u) * 1.8); }
+  .hepatica .hp-mega--foot .hp-mega__head { margin-block-end: calc(var(--u) * 2.5); }
+  .hepatica .hp-mega--foot .hp-mega__image { max-width: 90%; width: 90%; }
+  .hepatica .hp-news__header { margin-right: 35%; }
+  .hepatica .hp-news__image { margin-block-start: -30%; max-width: 200px; margin-block-end: calc(var(--u) * -10); }
+  .hepatica .hp-news__form { margin-right: 0; }
+  .hepatica .hp-foot2 { padding-block-start: calc(var(--u) * 4); }
+  .hepatica .hp-foot2__pattern { position: relative; top: 0; width: 95%; margin-block-end: calc(var(--u) * 3); }
+  .hepatica .hp-foot2__wrap { flex-direction: column-reverse; align-items: flex-start; gap: calc(var(--u) * 2); }
+  .hepatica .hp-foot2__left { margin-block-start: calc(var(--u) * 5); }
+  .hepatica .hp-foot__contact { text-align: left; margin: 0; }
+  .hepatica .hp-foot__logo { margin-left: 0; }
+  .hepatica .hp-foot__logo svg { margin-left: 0; width: 70%; }
+  .hepatica .hp-foot__note { margin-left: 0; }
+}
+@media (max-width: 375px) { .hepatica .hp-news__header { margin-right: 0; } }
+
+/* ---------- reduced motion ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .hepatica *, .hepatica *::before, .hepatica *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
+}
