@@ -196,6 +196,7 @@ public/<slug>/thumb.jpg      Index thumbnail (also the book cover)
 | 158 | Corbel Talent | spheredigitalrecruitment.com | Next.js, Lenis, CSS transitions, SVG |
 | 159 | Hepatica Foundation | liver.ca | Next.js, CSS transitions, SVG stroke drawing |
 | 160 | Talus Mountain Guides | alpineguides.co.nz | Next.js, GSAP ScrollTrigger, SVG |
+| 161 | Tidewire | indisea.com | Next.js, SVG stroke drawing, requestAnimationFrame, native scroll |
 
 ## Testing tools
 

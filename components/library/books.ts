@@ -140,6 +140,7 @@ const WING_OF: Record<string, WingId> = {
   corbel: "soft",
   hepatica: "culture",
   talus: "stay",
+  tidewire: "soft",
 };
 
 export function wingOf(slug: string, category: string): WingId {
@@ -315,6 +316,7 @@ const SPINES: Record<string, Spine> = {
   corbel: { bg: "#1b1b1f", ink: "#ffffff", font: "sans", band: "#9787fa" },
   hepatica: { bg: "#1d4365", ink: "#a3fb4b", font: "display", band: "#3a9ddc" },
   talus: { bg: "#191919", ink: "#f2f2f3", font: "display", band: "#fcb124" },
+  tidewire: { bg: "#f0edea", ink: "#262626", font: "sans", band: "#3bbff7" },
 };
 
 export function spineOf(slug: string): Spine {
