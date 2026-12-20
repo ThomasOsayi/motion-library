@@ -12,7 +12,7 @@ jeton.com (kova), flowfest.co.uk (brightside), oflyn.fr (umbra), bertani.net (vo
 siena.film (arden), santionispirits.com (vellara), floema.com (lindgren), getty.edu/tracingart (halvorsen),
 shopify.com/editions/winter2026 (relay), cartier-waw-0225.dev.60fps.fr (orrery), landonorris.com (castell), scoutmotors.com (ridgeback), ponpon-mania.com (moko),
 mindmarket.com (thinkwell), why.zero.university (nullpoint), animejs.com (kinetica), phamilypharma.com (apotheka),
-osmo.supply (toolshed), lamalama.com (bonebox), kelvinzero.com (frostline), ottografie.nl (ellingsen), aebeleinteriors.com (ostra), ohlesfleurs.com (wildstem), bernicebakery.com (dulcie), oharchitecture.com.au (kerrow), theicecreamfarm.co.uk (merrydown), ombiastudio.com (oriel), rcarecords.com (halyard), arraisballet.com (calloway), franshalsmuseum.nl (ostrander), pangrampangram.com (kernwell), manayerbamate.com (zumi), iglucraft.com (kelo), daylightcomputer.com (lumen), coutumes.com (argent), superlist.craftedbygc.com (hooray), powerhouse-company.com (lightwell), alitwotimes.com (tovalind), aardvarkbookclub.com (dogear), agorespace.com (fieldmark), meetdandy.com (cuspwell), reddottours.com (emberroad), davaris.gr (velmora), morrow.valerian.studio (sevenmile), fineacts.co (loudlykind), polpharmabiologics.com (cellara), monument.tv (mesaline), sereinwealth.com (calmont), filmbot.com (reelhouse), foxvaluations.com.au (brockley), weevolveit.com (nodewell), drinkstill.nz (lull), to-top.ch (cairnway), spheredigitalrecruitment.com (corbel), alpineguides.co.nz (talus), liver.ca (hepatica).
+osmo.supply (toolshed), lamalama.com (bonebox), kelvinzero.com (frostline), ottografie.nl (ellingsen), aebeleinteriors.com (ostra), ohlesfleurs.com (wildstem), bernicebakery.com (dulcie), oharchitecture.com.au (kerrow), theicecreamfarm.co.uk (merrydown), ombiastudio.com (oriel), rcarecords.com (halyard), arraisballet.com (calloway), franshalsmuseum.nl (ostrander), pangrampangram.com (kernwell), manayerbamate.com (zumi), iglucraft.com (kelo), daylightcomputer.com (lumen), coutumes.com (argent), superlist.craftedbygc.com (hooray), powerhouse-company.com (lightwell), alitwotimes.com (tovalind), aardvarkbookclub.com (dogear), agorespace.com (fieldmark), meetdandy.com (cuspwell), reddottours.com (emberroad), davaris.gr (velmora), morrow.valerian.studio (sevenmile), fineacts.co (loudlykind), polpharmabiologics.com (cellara), monument.tv (mesaline), sereinwealth.com (calmont), filmbot.com (reelhouse), foxvaluations.com.au (brockley), weevolveit.com (nodewell), drinkstill.nz (lull), to-top.ch (cairnway), spheredigitalrecruitment.com (corbel), alpineguides.co.nz (talus), liver.ca (hepatica), basepowercompany.com (ampleaf, queued), indisea.com (tidewire, queued), assistantly.com (rightbench, queued).
 
 ## 2026-12-03
 
@@ -625,3 +625,27 @@ front so parallel runs skip them; scores and notes are filled in as each replica
 | lajoya-foods.com | Honorable Mention Oct 17 2026 | 4 | 2 | 2 | 3 | rejected | Tinned-food brand with a giant stacked serif and tumbling tins; a single-idea page, food wing is full. |
 | krackerz.com | Honorable Mention Sep 28 2026 | 3 | 2 | 3 | 3 | rejected | Design-course waitlist with scalloped blobs; mostly a long loader headless and a single pricing block. |
 | finerfleet.com | listing (nominee) | ? | ? | ? | 2 | rejected | Single 800px screen headless; nothing to study. |
+
+## 2026-12-20 (scheduled daily run, 3 picks)
+
+The Sites of the Year list (pages 1 and 2, read through stored copies) is fully logged by earlier runs, so this run read stored copies of four
+colour-filtered Awwwards nominee listings (Jan to Oct 2026 winners and nominees) and opened 12 unused candidates live in headless Chromium at
+1280x800, four scroll steps each. Picks fill gaps the catalog has none of: a home battery / energy installer (no solar, battery or home energy
+site yet), a B2B integration and engineering services firm whose page is threaded by one scroll-drawn connector tube (no pipe / connector
+line pattern yet), and a remote staffing / virtual assistant service with an interactive hiring-UI hero (chips, trait sliders, live clocks).
+Claimed up front so parallel runs skip them; scores and notes are filled in as each replica ships.
+
+| Site | Award | C | R | N | P | Decision | Why |
+|---|---|---|---|---|---|---|---|
+| basepowercompany.com/core | Honorable Mention Sep 07 2026 | 4 | 5 | 5 | 4 | queued (ampleaf) | Home battery: photo hero with a taped "Meet" label, sticky feature list with an orange progress rail beside a photo, an illustrated house scene with a grid ON / OFF toggle that changes the story, press logos, giant serif wordmark footer on green. Fills the home energy / solar / battery installer gap, reusable for home services. |
+| indisea.com | listing (nominee) | 4 | 5 | 5 | 5 | queued (tidewire) | B2B integration firm: a thick blue tube with a ring head that runs down the whole page and bends between sections, giant grotesk with marker highlights, numbered section labels, dark statement block, coloured cards, blue CTA. The scroll-drawn connector is a new reusable pattern for any process or services page. |
+| assistantly.com | Honorable Mention Apr 18 2026 | 4 | 4 | 4 | 5 | queued (rightbench) | Remote staffing service: centred hero with a drawn underline and role chips, bento of live UI cards (trait sliders, live city clocks, seniority bars, a 90-day plan track), fanned review cards, a mascot peeking over a green footer. Light, reusable for any service with a picker hero. |
+| evebcn.com | listing (nominee) | 3 | 4 | 2 | 5 | rejected | Private wine tours with WhatsApp booking; clean but mostly static, and Talus, Ember Road and Volpe cover tours and wine. |
+| alliahealth.co | listing (nominee) | 3 | 3 | 2 | 4 | rejected | Telehealth group with gradient fields and a comparison table; Mirabel, Calder and the clinic replicas cover health. |
+| kervangida.com | Honorable Mention Aug 15 2026 | 3 | 2 | 2 | 2 | rejected | Confectionery maker; a sustainability-report modal covers every frame headless. |
+| selkirk.com/pages/omni-pickleball-paddle | listing (nominee) | 3 | 3 | 2 | 3 | rejected | Paddle product page behind a cookie wall; Daylight and Kiteframe cover product launches. |
+| fmi-industries.com | Honorable Mention Sep 22 2026 | 4 | 3 | 2 | 4 | rejected | Aerospace composites maker with rocket film and a materials accordion; Tessel and Dockline cover industrial B2B. |
+| mensch.club | Honorable Mention Aug 18 2026 | 4 | 2 | 3 | 3 | rejected | Brand studio with a booting loader and a sky of glass cards; agency portfolio, little client reuse. |
+| monpaco.fr | listing (nominee) | 3 | 3 | 2 | 4 | rejected | Sewing pattern builder; plain colour-block tiles past a confetti hero. |
+| trbchemedica.com | listing (nominee) | 3 | 2 | 1 | 4 | rejected | Pharma corporate site behind a Cookiebot wall; standard corporate layout. |
+| lapl.org | listing (nominee) | ? | ? | ? | 1 | rejected | Renders a blank 800px page headless. |
