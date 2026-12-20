@@ -197,6 +197,7 @@ public/<slug>/thumb.jpg      Index thumbnail (also the book cover)
 | 159 | Hepatica Foundation | liver.ca | Next.js, CSS transitions, SVG stroke drawing |
 | 160 | Talus Mountain Guides | alpineguides.co.nz | Next.js, GSAP ScrollTrigger, SVG |
 | 161 | Tidewire | indisea.com | Next.js, SVG stroke drawing, requestAnimationFrame, native scroll |
+| 162 | Rightbench | assistantly.com | Next.js, CSS transitions, IntersectionObserver, SVG |
 
 ## Testing tools
 
@@ -214,6 +215,8 @@ public/<slug>/thumb.jpg      Index thumbnail (also the book cover)
 - Brockley: `?intro=1` replays the hero film (it plays once per tab), `?intro=0` lands on the finished drawing (use it for captures).
 
 - Nodewell: `?intro=0` skips the 000% loader (it plays once per tab, never on phones).
+
+- Rightbench: the owl mascot, bench mark and all artwork are original SVG in `components/sites/rightbench/art.tsx`; portraits are Unsplash (see `public/rightbench/CREDITS.md`).
 
 - Homeroom: `?guide=1` opens the guide popup right away, `?guide=0` never shows it (use it for captures).
 

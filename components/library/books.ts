@@ -141,6 +141,7 @@ const WING_OF: Record<string, WingId> = {
   hepatica: "culture",
   talus: "stay",
   tidewire: "soft",
+  rightbench: "soft",
 };
 
 export function wingOf(slug: string, category: string): WingId {
@@ -317,6 +318,7 @@ const SPINES: Record<string, Spine> = {
   hepatica: { bg: "#1d4365", ink: "#a3fb4b", font: "display", band: "#3a9ddc" },
   talus: { bg: "#191919", ink: "#f2f2f3", font: "display", band: "#fcb124" },
   tidewire: { bg: "#f0edea", ink: "#262626", font: "sans", band: "#3bbff7" },
+  rightbench: { bg: "#183a33", ink: "#ffffff", font: "sans", band: "#c6e79e" },
 };
 
 export function spineOf(slug: string): Spine {
