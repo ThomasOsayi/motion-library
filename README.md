@@ -198,6 +198,7 @@ public/<slug>/thumb.jpg      Index thumbnail (also the book cover)
 | 160 | Talus Mountain Guides | alpineguides.co.nz | Next.js, GSAP ScrollTrigger, SVG |
 | 161 | Tidewire | indisea.com | Next.js, SVG stroke drawing, requestAnimationFrame, native scroll |
 | 162 | Rightbench | assistantly.com | Next.js, CSS transitions, IntersectionObserver, SVG |
+| 163 | Ampleaf Power | basepowercompany.com/core | Next.js, CSS custom-property scroll film, SVG |
 
 ## Testing tools
 
@@ -217,6 +218,7 @@ public/<slug>/thumb.jpg      Index thumbnail (also the book cover)
 - Nodewell: `?intro=0` skips the 000% loader (it plays once per tab, never on phones).
 
 - Rightbench: the owl mascot, bench mark and all artwork are original SVG in `components/sites/rightbench/art.tsx`; portraits are Unsplash (see `public/rightbench/CREDITS.md`).
+- Ampleaf: press P (or Learn more) to run the guided tour; any wheel, touch or key stops it.
 
 - Homeroom: `?guide=1` opens the guide popup right away, `?guide=0` never shows it (use it for captures).
 
