@@ -1,7 +1,36 @@
 {
- "generated": "2026-12-14",
- "count": 455,
+ "generated": "2026-12-22",
+ "count": 549,
  "parts": [
+  {
+   "id": "a11y-toggles",
+   "kind": "module",
+   "role": "chrome",
+   "group": "Navigation and chrome",
+   "desc": "Footer Accessibility block with working Toggle High Contrast and Toggle Font Size: a React hook keeps both flags, remembers them per browser (localStorage in try/catch) and returns root classes; style them by swapping colour tokens (black page, white type, brand accents kept, grey image backs) and raising body copy only (18 to 25px, headings unchanged)",
+   "summary": "React only. The two accessibility switches charities and public bodies put in their footer: high contrast and larger text. The hook keeps both flags, remembers them per browser (localStorage, wrapped in try/catch so a blocked store just means \"off\") and returns class names for the site root. Style the classes yourself, ideally by",
+   "usage": "Pattern: a11y-toggles (see PATTERNS.md). React only.\nThe two accessibility switches charities and public bodies put in their footer: high contrast and larger\ntext. The hook keeps both flags, remembers them per browser (localStorage, wrapped in try/catch so a blocked\nstore just means \"off\") and returns class names for the site root. Style the classes yourself, ideally by\nswapping colour tokens: e.g. .site.is-contrast { --navy: #000; --blue: #000; --ink: #fff; background: #000 }\nand .site.is-large-text { --body-size: 25px } (liver.ca raises body copy from 18 to 25px and leaves headings).\nconst a",
+   "cost": "light",
+   "costNote": "light",
+   "mobile": "same",
+   "file": "lib/patterns/a11y-toggles.ts",
+   "demos": [
+    "hepatica"
+   ],
+   "usedBy": [
+    "hepatica"
+   ],
+   "exports": [
+    "useA11yToggles"
+   ],
+   "industries": [
+    "local",
+    "commerce",
+    "culture"
+   ],
+   "moods": [],
+   "lines": 30
+  },
   {
    "id": "arc-footer",
    "kind": "embedded",
@@ -368,6 +397,35 @@
    "lines": 0
   },
   {
+   "id": "card-frame-cycle",
+   "kind": "module",
+   "role": "chrome",
+   "group": "Navigation and chrome",
+   "desc": "Product card that flips through its extra pictures while hovered: preview images load on first hover (fine pointers only), then one frame every 650ms fades in over 150ms linear above the main picture; pair with a white 95% size picker that rises 4px (.35s cubic-bezier(.22,1,.36,1), 75ms delay on leave)",
+   "summary": "No dependencies. Product card that flips through its extra pictures while hovered, like a quick flipbook: the preview images are only loaded on the first hover (fine pointers only), and once all have loaded the card steps one frame every 650ms (each frame fades in over 150ms linear on top of the main picture). Leaving the card, hiding the tab or",
+   "usage": "Pattern: card-frame-cycle (see PATTERNS.md). No dependencies.\nProduct card that flips through its extra pictures while hovered, like a quick flipbook: the preview images are\nonly loaded on the first hover (fine pointers only), and once all have loaded the card steps one frame every\n650ms (each frame fades in over 150ms linear on top of the main picture). Leaving the card, hiding the tab or\nreduced motion drops back to the main picture.\nMarkup: a box holding the main <img> and N preview <img data-frame-src=\"...\"> with opacity 0.\nconst kill = frameCycle(card, { interval: 650 });\nCSS hook: img[da",
+   "cost": "light",
+   "costNote": "light",
+   "mobile": "main picture only, no picker",
+   "file": "lib/patterns/frame-cycle.ts",
+   "demos": [
+    "sevenmile"
+   ],
+   "usedBy": [
+    "sevenmile"
+   ],
+   "exports": [
+    "frameCycle"
+   ],
+   "industries": [
+    "commerce"
+   ],
+   "moods": [
+    "technical"
+   ],
+   "lines": 50
+  },
+  {
    "id": "card-glass-service",
    "kind": "module",
    "role": "chrome",
@@ -558,6 +616,34 @@
    "lines": 0
   },
   {
+   "id": "chapter-pill-rail",
+   "kind": "module",
+   "role": "chrome",
+   "group": "Navigation and chrome",
+   "desc": "A fixed right-edge rail of small pills, one per chapter, whose width grows by distance to the fractional current chapter and turns white inside each chapter's dark range (registered @property for a smooth ink transition)",
+   "summary": "No dependencies. One rAF-throttled scroll listener writes scroll progress into CSS custom properties, and every animation on the page is plain CSS calc() on those numbers (as on basepowercompany.com/core). Nothing is tweened in JS, so a section's whole choreography lives in its stylesheet as start / duration pairs:",
+   "usage": "Pattern: scroll-var-film (see PATTERNS.md). No dependencies.\nOne rAF-throttled scroll listener writes scroll progress into CSS custom properties, and every animation on the\npage is plain CSS calc() on those numbers (as on basepowercompany.com/core). Nothing is tweened in JS, so a\nsection's whole choreography lives in its stylesheet as start / duration pairs:\n.word { --w: clamp(0, calc((var(--p) - var(--ws)) / var(--wd)), 1); opacity: var(--w); }\nWhat it drives:\n- runway   one tall section with a sticky frame inside: root gets --p (0..1 over the runway's travel) and\ndata-hero-out once --p passe",
+   "cost": "light",
+   "costNote": "light",
+   "mobile": "thinner, no shadows",
+   "file": "lib/patterns/scroll-vars.ts",
+   "demos": [
+    "ampleaf"
+   ],
+   "usedBy": [
+    "ampleaf"
+   ],
+   "exports": [
+    "scrollVars",
+    "scrollToEl"
+   ],
+   "industries": [
+    "hospitality"
+   ],
+   "moods": [],
+   "lines": 265
+  },
+  {
    "id": "choc-drips",
    "kind": "embedded",
    "role": "chrome",
@@ -615,6 +701,34 @@
     "technical"
    ],
    "lines": 66
+  },
+  {
+   "id": "confetti-pop",
+   "kind": "module",
+   "role": "chrome",
+   "group": "Navigation and chrome",
+   "desc": "DOM confetti burst from a point: squares, dots and a few emoji fan upward, overshoot at 55% of a 1.1 to 1.9s flight then drop 140px and fade; one injected keyframe, per-piece custom properties; reduced motion skips it",
+   "summary": "No dependencies. A small DOM confetti burst from one point: squares, dots and a few emoji fly out on an upward fan, overshoot to their spot at 55% of the flight, then drop 140px and fade (cubic-bezier(.15,.7,.3,1), 1.1 to 1.9s each). Each piece gets --x / --y / --r / --d custom properties; the keyframe is injected once. Used for a mascot",
+   "usage": "Pattern: confetti-pop (see PATTERNS.md). No dependencies.\nA small DOM confetti burst from one point: squares, dots and a few emoji fly out on an upward fan,\novershoot to their spot at 55% of the flight, then drop 140px and fade (cubic-bezier(.15,.7,.3,1), 1.1 to 1.9s each).\nEach piece gets --x / --y / --r / --d custom properties; the keyframe is injected once. Used for a mascot\nreacting to a click, a \"you're done\" state or a footer character arriving.\nconst pop = confettiPop(hostEl, { count: 34, colors: [\"#C6E79E\", \"#183A33\"], emoji: [\"✨\"] });\npop();        // burst now\npop(40);      // a bigg",
+   "cost": "light",
+   "costNote": "light (30 to 40 nodes for 2.4s)",
+   "mobile": "same",
+   "file": "lib/patterns/confetti-pop.ts",
+   "demos": [
+    "rightbench"
+   ],
+   "usedBy": [
+    "rightbench"
+   ],
+   "exports": [
+    "confettiPop"
+   ],
+   "industries": [],
+   "moods": [
+    "playful",
+    "technical"
+   ],
+   "lines": 70
   },
   {
    "id": "course-card",
@@ -951,6 +1065,38 @@
    "lines": 0
   },
   {
+   "id": "footer-letter-drop",
+   "kind": "module",
+   "role": "chrome",
+   "group": "Navigation and chrome",
+   "desc": "The giant footer wordmark falls apart on first hover (1s after 60% in view on touch): each letter becomes a rotated box sized from canvas text metrics and drops with gravity, bounce and friction onto a stepped floor (left 35% on the menus, the rest to the footer bottom), stacking and toppling against the others and kicked by the pointer; touch can drag letters; own solver, no matter.js",
+   "summary": "No dependencies. A giant footer wordmark that comes apart: on the first hover (fine pointers) or 1s after it is 60% in view (touch), every letter becomes a rotated box body and drops with gravity, bounce, friction and spin. Desktop floor is stepped: letters over the left part (splitAt of the width) land on top of the footer",
+   "usage": "Pattern: footer-letter-drop (see PATTERNS.md). No dependencies.\nA giant footer wordmark that comes apart: on the first hover (fine pointers) or 1s after it is 60% in\nview (touch), every letter becomes a rotated box body and drops with gravity, bounce, friction and spin.\nDesktop floor is stepped: letters over the left part (splitAt of the width) land on top of the footer\nmenus, the rest fall past a wall down to the bottom of the footer. Phones get one floor above the menus.\nThe pointer kicks letters it moves through (its velocity plus spin from the offset); on touch a letter\ncan be grabbed and ",
+   "cost": "light",
+   "costNote": "light (10 to 15 DOM bodies, stops off screen)",
+   "mobile": "one floor above the menus",
+   "file": "lib/patterns/letter-drop.ts",
+   "demos": [
+    "loudlykind"
+   ],
+   "usedBy": [
+    "loudlykind"
+   ],
+   "exports": [
+    "letterDrop"
+   ],
+   "industries": [
+    "food",
+    "commerce",
+    "culture"
+   ],
+   "moods": [
+    "playful",
+    "bold"
+   ],
+   "lines": 232
+  },
+  {
    "id": "footer-reveal",
    "kind": "module",
    "role": "chrome",
@@ -1130,6 +1276,27 @@
    "lines": 0
   },
   {
+   "id": "guided-scroll-tour",
+   "kind": "embedded",
+   "role": "chrome",
+   "group": "Navigation and chrome",
+   "desc": "A Learn more button (or the P key) that eases the window through a list of beats (section + progress + dwell + speed) with cosine easing, yielding to any wheel, touch, pointer or key; pairs with chapter rails and sticky scrubs",
+   "summary": "A Learn more button (or the P key) that eases the window through a list of beats (section + progress + dwell + speed) with cosine easing, yielding to any wheel, touch, pointer or key; pairs with chapter rails and sticky scrubs",
+   "usage": "",
+   "cost": "light",
+   "costNote": "light",
+   "mobile": "same",
+   "file": "components/sites/ampleaf/Site.tsx",
+   "demos": [],
+   "usedBy": [],
+   "exports": [],
+   "industries": [
+    "commerce"
+   ],
+   "moods": [],
+   "lines": 0
+  },
+  {
    "id": "handwritten-note",
    "kind": "embedded",
    "role": "chrome",
@@ -1287,6 +1454,64 @@
    "lines": 88
   },
   {
+   "id": "loader-percent-phases",
+   "kind": "module",
+   "role": "chrome",
+   "group": "Navigation and chrome",
+   "desc": "Full-screen 000% counter (mono, zero-padded) over a row of phase dots and labels: runs to 92 over .42s per phase while each dot lights in turn (last one in the accent with a glow), finishes 92 to 100 when the page has loaded (or creeps to 99 and finishes on load / after 4.5s), holds .5s and fades (.6s expo.inOut); once per tab, skipped on phones",
+   "summary": "Needs gsap. Full-screen loader: a big zero-padded \"000%\" counter over a row of phase dots with labels. The counter runs to 92 over 0.42 s per phase (power2.inOut) while each phase dot lights 0.42 s after the last (the last one in the accent with a glow); then, if the page has loaded, it finishes 92 to 100 (0.35 s",
+   "usage": "Pattern: loader-percent-phases (see PATTERNS.md). Needs gsap.\nFull-screen loader: a big zero-padded \"000%\" counter over a row of phase dots with labels. The counter\nruns to 92 over 0.42 s per phase (power2.inOut) while each phase dot lights 0.42 s after the last (the\nlast one in the accent with a glow); then, if the page has loaded, it finishes 92 to 100 (0.35 s\npower2.out), holds 0.5 s and fades the overlay (0.6 s expo.inOut). If the page is still loading it\ncreeps on to 99 (4.5 s power1.out) and finishes on window load or after 4.5 s at most.\nOnce per tab (sessionStorage), skipped on phones ",
+   "cost": "light",
+   "costNote": "light",
+   "mobile": "skipped",
+   "file": "lib/patterns/percent-loader.ts",
+   "demos": [
+    "nodewell"
+   ],
+   "usedBy": [
+    "nodewell"
+   ],
+   "exports": [
+    "percentLoader"
+   ],
+   "industries": [],
+   "moods": [
+    "technical"
+   ],
+   "lines": 58
+  },
+  {
+   "id": "loader-shape-merge",
+   "kind": "module",
+   "role": "chrome",
+   "group": "Navigation and chrome",
+   "desc": "White preloader: captions in opposite corners glide to the centre line (1s expo.out) while a rounded square turns 90deg into a circle and meets a dot (1s power3.out), the square fades and the dot swells past the corners in the brand colour (.8s power4.in), loader fades .35s; returns the timeline for the hero intro",
+   "summary": "Needs gsap. White preloader: two captions sit in opposite corners (top left and bottom right) and glide to the centre line (1s expo.out) while a small rounded square and a dot wait in the middle; the square slides half the gap to the right, turns 90 degrees and rounds into a circle as the dot slides left (1s power3.out), the square fades and the dot swells",
+   "usage": "Pattern: loader-shape-merge (see PATTERNS.md). Needs gsap.\nWhite preloader: two captions sit in opposite corners (top left and bottom right) and glide to the centre line\n(1s expo.out) while a small rounded square and a dot wait in the middle; the square slides half the gap to the right,\nturns 90 degrees and rounds into a circle as the dot slides left (1s power3.out), the square fades and the dot swells\npast the screen corners (0.8s power4.in) in the brand colour, then the loader fades (0.35s). Returns the gsap timeline\nso the page can hang its hero intro on it (label \"end\").\n<div class=\"ld\"><p",
+   "cost": "light",
+   "costNote": "light",
+   "mobile": "same",
+   "file": "lib/patterns/shape-merge-loader.ts",
+   "demos": [
+    "cellara"
+   ],
+   "usedBy": [
+    "cellara"
+   ],
+   "exports": [
+    "shapeMergeLoader"
+   ],
+   "industries": [
+    "local",
+    "software"
+   ],
+   "moods": [
+    "calm",
+    "technical"
+   ],
+   "lines": 38
+  },
+  {
    "id": "logo-split-shrink",
    "kind": "embedded",
    "role": "chrome",
@@ -1337,6 +1562,61 @@
     "commerce"
    ],
    "moods": [],
+   "lines": 0
+  },
+  {
+   "id": "menu-box-grow",
+   "kind": "embedded",
+   "role": "chrome",
+   "group": "Navigation and chrome",
+   "desc": "A small white menu box of toggles (MENU lines that cross into an X, account and language carets that flip) whose panel grows to the open menu's height (.4s cubic-bezier(.72,.01,0,1)) and fades its content in after it (.4s delay); accordion sub-menus slide open while siblings dim to .5, hover dims siblings, a featured mini slider sits inside; full-screen white sheet on phones; logo flips white / ink by the section under it",
+   "summary": "A small white menu box of toggles (MENU lines that cross into an X, account and language carets that flip) whose panel grows to the open menu's height (.4s cubic-bezier(.72,.01,0,1)) and fades its content in after it (.4s delay); accordion sub-menus slide open while siblings dim to .5, hover dims siblings, a featured mini slider sits inside; full-screen white sheet on phones; logo flips white / ink by the section under it",
+   "usage": "",
+   "cost": "light",
+   "costNote": "light",
+   "mobile": "full-screen fade sheet",
+   "file": "components/sites/corbel/Header.tsx",
+   "demos": [
+    "corbel"
+   ],
+   "usedBy": [
+    "corbel"
+   ],
+   "exports": [],
+   "industries": [
+    "food",
+    "software"
+   ],
+   "moods": [],
+   "lines": 0
+  },
+  {
+   "id": "menu-fold-boxes",
+   "kind": "embedded",
+   "role": "chrome",
+   "group": "Navigation and chrome",
+   "desc": "Menu as two boxes (link panel with a line grid, photo panel) that fold open with four staggered polygon vertices (2s to 1.4s quart / quad, timeScale 1.25) over a black veil; links drop in from -100% (.075 stagger) and gain a sliding arrow and black ink on hover",
+   "summary": "Menu as two boxes (link panel with a line grid, photo panel) that fold open with four staggered polygon vertices (2s to 1.4s quart / quad, timeScale 1.25) over a black veil; links drop in from -100% (.075 stagger) and gain a sliding arrow and black ink on hover",
+   "usage": "",
+   "cost": "light",
+   "costNote": "light",
+   "mobile": "link box only",
+   "file": "components/sites/mesaline/Site.tsx",
+   "demos": [
+    "mesaline"
+   ],
+   "usedBy": [
+    "mesaline"
+   ],
+   "exports": [],
+   "industries": [
+    "food"
+   ],
+   "moods": [
+    "editorial",
+    "bold",
+    "technical"
+   ],
    "lines": 0
   },
   {
@@ -1715,6 +1995,72 @@
    "lines": 149
   },
   {
+   "id": "nav-header-morph",
+   "kind": "module",
+   "role": "chrome",
+   "group": "Navigation and chrome",
+   "desc": "Full-width transparent header that, scrubbed over the first 500px, shrinks into a floating frosted bar (viewport minus gutters, top 10px, 10px radius, rgba paper fill, 20px blur, ink text) while the wordmark letters slip right and fade one by one and a compact mark spins in from the wordmark edge",
+   "summary": "Needs gsap + ScrollTrigger. A full-width transparent header (light text over a hero) that, scrubbed over the first `distance` px of scroll, shrinks into a floating frosted bar: width to the viewport minus two gutters, top 10px, 10px radius, padding to 1em x 1.25em, a translucent paper fill with a 20px backdrop blur and dark text. At the same time the letters of the",
+   "usage": "Pattern: nav-header-morph (see PATTERNS.md). Needs gsap + ScrollTrigger.\nA full-width transparent header (light text over a hero) that, scrubbed over the first `distance` px of scroll,\nshrinks into a floating frosted bar: width to the viewport minus two gutters, top 10px, 10px radius, padding to\n1em x 1.25em, a translucent paper fill with a 20px backdrop blur and dark text. At the same time the letters of the\nwordmark slip right and fade one after another (each .18 of the scrub, spread from .05 to .85) while a compact\nmark spins in from the wordmark's left edge (rotation -180 and scale 0 to 0 ",
+   "cost": "light",
+   "costNote": "light (one scrubbed timeline)",
+   "mobile": "same, smaller wordmark",
+   "file": "lib/patterns/header-morph.ts",
+   "demos": [
+    "velmora"
+   ],
+   "usedBy": [
+    "velmora"
+   ],
+   "exports": [
+    "headerMorph"
+   ],
+   "industries": [
+    "food",
+    "local",
+    "hospitality",
+    "commerce"
+   ],
+   "moods": [
+    "calm",
+    "bold"
+   ],
+   "lines": 74
+  },
+  {
+   "id": "nav-hero-aware",
+   "kind": "module",
+   "role": "chrome",
+   "group": "Navigation and chrome",
+   "desc": "Sticky store header sharing the hero's grid cell: transparent white over the hero and out of the way as soon as scrollY > 8 there, then a frosted bar (#ffffffa6, blur 12px) that hides after 16px down and returns after 12px up (direction distance accumulates), transform .4s cubic-bezier(.22,1,.36,1); focus forces it back; plain scroll listener",
+   "summary": "No dependencies. Sticky store header that sits transparent over a full-screen hero, steps out of the way as soon as the visitor scrolls inside the hero, and comes back as a frosted bar once the hero has gone. Logic (after morrow.valerian.studio):",
+   "usage": "Pattern: nav-hero-aware (see PATTERNS.md). No dependencies.\nSticky store header that sits transparent over a full-screen hero, steps out of the way as soon as the visitor\nscrolls inside the hero, and comes back as a frosted bar once the hero has gone.\nLogic (after morrow.valerian.studio):\n- while the hero is still on screen (or the page is within 8px of the top): hidden = scrollY > 8, scrolled = false\n- past the hero: scrolled = true (frosted, dark ink); hidden once the visitor has scrolled down 16px in one direction,\nshown again after 12px up. Direction distance accumulates while the sign sta",
+   "cost": "light",
+   "costNote": "light (two data attributes, CSS does the motion)",
+   "mobile": "same, Menu / wordmark / Cart bar",
+   "file": "lib/patterns/hero-nav.ts",
+   "demos": [
+    "sevenmile"
+   ],
+   "usedBy": [
+    "sevenmile"
+   ],
+   "exports": [
+    "heroNav"
+   ],
+   "industries": [
+    "food",
+    "local",
+    "commerce",
+    "culture"
+   ],
+   "moods": [
+    "technical",
+    "luxe"
+   ],
+   "lines": 55
+  },
+  {
    "id": "nav-hide-header",
    "kind": "module",
    "role": "chrome",
@@ -1729,10 +2075,14 @@
    "demos": [
     "calloway",
     "morsel",
+    "cairnway",
+    "corbel",
     "fieldmark"
    ],
    "usedBy": [
+    "cairnway",
     "calloway",
+    "corbel",
     "fieldmark",
     "morsel"
    ],
@@ -2051,6 +2401,36 @@
    ],
    "moods": [],
    "lines": 34
+  },
+  {
+   "id": "peek-mascot",
+   "kind": "module",
+   "role": "chrome",
+   "group": "Navigation and chrome",
+   "desc": "A brand character hides inside an overflow-hidden clip on the top edge of the footer and rises out of it (.9s cubic-bezier(.3,1.35,.5,1)) when the footer comes into view; its feet land on the edge after .55s, then a confetti burst and a speech bubble arrive; each click hops, bursts and cycles the bubble line; scrolling back resets it",
+   "summary": "No dependencies (uses confetti-pop). A brand character hides behind the top edge of the footer (or any band) inside an overflow-hidden clip. When the band scrolls into view the character rises out of the clip (.9s cubic-bezier(.3,1.35,.5,1)), its feet or paws land on the edge after .55s, and 850ms later a confetti burst fires and a speech bubble",
+   "usage": "Pattern: peek-mascot (see PATTERNS.md). No dependencies (uses confetti-pop).\nA brand character hides behind the top edge of the footer (or any band) inside an overflow-hidden clip.\nWhen the band scrolls into view the character rises out of the clip (.9s cubic-bezier(.3,1.35,.5,1)),\nits feet or paws land on the edge after .55s, and 850ms later a confetti burst fires and a speech bubble\npops in with the first line. Clicking (or Enter / Space) cycles to the next line, hops, and bursts again;\nthe bubble hides after 3.4s. Scrolling back above the band resets it so it arrives again next time.\nMarkup",
+   "cost": "light",
+   "costNote": "light (CSS + one observer)",
+   "mobile": "smaller, bubble on the other side",
+   "file": "lib/patterns/peek-mascot.ts",
+   "demos": [
+    "rightbench"
+   ],
+   "usedBy": [
+    "rightbench"
+   ],
+   "exports": [
+    "peekMascot"
+   ],
+   "industries": [
+    "food",
+    "software"
+   ],
+   "moods": [
+    "playful"
+   ],
+   "lines": 59
   },
   {
    "id": "photo-cloud",
@@ -2551,6 +2931,33 @@
    ],
    "moods": [],
    "lines": 0
+  },
+  {
+   "id": "scroll-theme-flip",
+   "kind": "module",
+   "role": "chrome",
+   "group": "Navigation and chrome",
+   "desc": "Whole page flips from its dark theme to a light one once the reader is past half the scrollable height (and back), by toggling a class that redefines custom properties, with 400ms colour, background and border transitions on the themed surfaces; a plain scroll listener so it survives pins and phones",
+   "summary": "No dependencies. Flips a whole page from its dark theme to a light one once the reader is past a share of the page (default 50% of the scrollable height), and back when they return. Pair it with CSS custom properties that the class redefines and a 400ms colour / background / border transition on the themed surfaces,",
+   "usage": "Pattern: scroll-theme-flip (see PATTERNS.md). No dependencies.\nFlips a whole page from its dark theme to a light one once the reader is past a share of the page\n(default 50% of the scrollable height), and back when they return. Pair it with CSS custom properties\nthat the class redefines and a 400ms colour / background / border transition on the themed surfaces,\nso every section that paints with var(--bg) / var(--ink) changes together. A plain scroll listener\n(not a ScrollTrigger), so it keeps firing on phones and under pins.\nconst kill = scrollThemeFlip(root, { threshold: .5, cls: \"is-light\" }",
+   "cost": "light",
+   "costNote": "light",
+   "mobile": "same",
+   "file": "lib/patterns/scroll-theme-flip.ts",
+   "demos": [
+    "talus"
+   ],
+   "usedBy": [
+    "talus"
+   ],
+   "exports": [
+    "scrollThemeFlip"
+   ],
+   "industries": [],
+   "moods": [
+    "editorial"
+   ],
+   "lines": 23
   },
   {
    "id": "season-switch",
@@ -3078,7 +3485,8 @@
     "morsel",
     "argent",
     "dulcie",
-    "quire"
+    "quire",
+    "sevenmile"
    ],
    "usedBy": [
     "argent",
@@ -3086,6 +3494,7 @@
     "mirabel",
     "morsel",
     "quire",
+    "sevenmile",
     "umbra"
    ],
    "exports": [
@@ -3885,6 +4294,29 @@
    "lines": 0
   },
   {
+   "id": "ui-stamp-smiley",
+   "kind": "embedded",
+   "role": "chrome",
+   "group": "Navigation and chrome",
+   "desc": "Newsletter graphic: a perforated stamp smiley tilted 11deg that straightens and smiles wider while the email field is hovered or focused, then winks and tilts the other way once sent (stroke coordinates tweened .5s power2.out); Send shows only when the field has text",
+   "summary": "Newsletter graphic: a perforated stamp smiley tilted 11deg that straightens and smiles wider while the email field is hovered or focused, then winks and tilts the other way once sent (stroke coordinates tweened .5s power2.out); Send shows only when the field has text",
+   "usage": "",
+   "cost": "light",
+   "costNote": "light",
+   "mobile": "107px stamp under the title",
+   "file": "components/sites/loudlykind/Site.tsx",
+   "demos": [
+    "loudlykind"
+   ],
+   "usedBy": [
+    "loudlykind"
+   ],
+   "exports": [],
+   "industries": [],
+   "moods": [],
+   "lines": 0
+  },
+  {
    "id": "ui-swing-label",
    "kind": "module",
    "role": "chrome",
@@ -4337,6 +4769,37 @@
    "lines": 46
   },
   {
+   "id": "cursor-contrast-dot",
+   "kind": "module",
+   "role": "micro",
+   "group": "Cursors",
+   "desc": "18px solid dot glued to the pointer that replaces the native cursor and takes the inverse of the surface under it: it reads the paint stack (elementsFromPoint), skips anything smaller than the dot or under 50% alpha, picks charcoal on light and stone on dark (luminance > .4), turns into a white difference dot over masked elements, re-probes on scroll, shrinks to 70% while pressed",
+   "summary": "No dependencies. An 18px solid dot glued to the pointer (no lag) that replaces the native cursor everywhere inside `scope` and takes the inverse of whatever surface it sits on: it reads the paint stack under the pointer (document.elementsFromPoint), skips anything smaller than the dot or nearly transparent, and picks charcoal",
+   "usage": "Pattern: cursor-contrast-dot (see PATTERNS.md). No dependencies.\nAn 18px solid dot glued to the pointer (no lag) that replaces the native cursor everywhere inside `scope`\nand takes the inverse of whatever surface it sits on: it reads the paint stack under the pointer\n(document.elementsFromPoint), skips anything smaller than the dot or nearly transparent, and picks charcoal\non light surfaces and stone on dark ones (relative luminance > .4). Over masked elements it switches to a\nwhite dot in difference blend. Re-probed on scroll; shrinks to 70% while pressed; fades on leave / blur.\nOnly for fine",
+   "cost": "light",
+   "costNote": "light (one probe per frame on move)",
+   "mobile": "off (fine pointers only)",
+   "file": "lib/patterns/contrast-dot-cursor.ts",
+   "demos": [
+    "tidewire"
+   ],
+   "usedBy": [
+    "tidewire"
+   ],
+   "exports": [
+    "contrastDotCursor"
+   ],
+   "industries": [
+    "local",
+    "software"
+   ],
+   "moods": [
+    "editorial",
+    "technical"
+   ],
+   "lines": 79
+  },
+  {
    "id": "cursor-dot-label",
    "kind": "module",
    "role": "micro",
@@ -4368,6 +4831,33 @@
     "luxe"
    ],
    "lines": 76
+  },
+  {
+   "id": "cursor-drift-disc",
+   "kind": "module",
+   "role": "micro",
+   "group": "Cursors",
+   "desc": "Round CTA badge that drifts after the pointer across a whole hero with very heavy smoothing (lerp .02 per frame, like Webflow smoothing 98), the pointer position mapped to an x / y range in % of the disc (-80..80, -120..90), resting at 40% / 50% on leave; hover turns its label from 15 to 8deg",
+   "summary": "No dependencies. A round CTA badge that drifts after the pointer across a whole area with very heavy smoothing (like a Webflow MOUSE_MOVE interaction at smoothing 98): the pointer's position over the area maps to an x / y offset range in % of the disc's own size, approached by a per-frame lerp; it rests at `rest` (0..1) when",
+   "usage": "Pattern: drift-disc (see PATTERNS.md). No dependencies.\nA round CTA badge that drifts after the pointer across a whole area with very heavy smoothing (like a\nWebflow MOUSE_MOVE interaction at smoothing 98): the pointer's position over the area maps to an x / y\noffset range in % of the disc's own size, approached by a per-frame lerp; it rests at `rest` (0..1) when\nthe pointer leaves. Hovering the disc turns it from `tilt` to `hoverTilt` (CSS transition on --dd-rot).\nWrite the transform yourself from --dd-x / --dd-y / --dd-rot, e.g.\ntransform: translate(var(--dd-x), var(--dd-y)) rotate(var(--dd-",
+   "cost": "light",
+   "costNote": "light (1 node, rAF only while moving)",
+   "mobile": "static (fine pointers only)",
+   "file": "lib/patterns/drift-disc.ts",
+   "demos": [
+    "cairnway"
+   ],
+   "usedBy": [
+    "cairnway"
+   ],
+   "exports": [
+    "driftDisc"
+   ],
+   "industries": [
+    "hospitality"
+   ],
+   "moods": [],
+   "lines": 54
   },
   {
    "id": "cursor-follow-tag",
@@ -4424,6 +4914,36 @@
    "lines": 0
   },
   {
+   "id": "cursor-label-disc",
+   "kind": "module",
+   "role": "micro",
+   "group": "Cursors",
+   "desc": "Solid white disc with a word (\"View\") whose corner rides the pointer through gsap.quickTo (power3), fading in (.2s) only over [data-cursor] targets and taking their label; flips to the left of the pointer near the right edge and above it in the bottom 10% (.9s power3)",
+   "summary": "Needs gsap. A solid disc with a short word (\"View\", \"Play\") that follows the pointer with gsap.quickTo (power3) and fades in (.2s) only while a [data-cursor] target is hovered, taking that target's label. Its top-left corner sits on the pointer; near the right edge it flips to the left of the pointer (xPercent -100) and in the bottom 10% of",
+   "usage": "Pattern: cursor-label-disc (see PATTERNS.md). Needs gsap.\nA solid disc with a short word (\"View\", \"Play\") that follows the pointer with gsap.quickTo (power3) and fades\nin (.2s) only while a [data-cursor] target is hovered, taking that target's label. Its top-left corner sits on\nthe pointer; near the right edge it flips to the left of the pointer (xPercent -100) and in the bottom 10% of\nthe screen it flips above (yPercent -120), each flip eased over .9s power3. Fine pointers only.\nconst kill = discCursor({ size: \"92px\", bg: \"#fff\", color: \"#5c5448\", font: \"Inter\" });",
+   "cost": "light",
+   "costNote": "light (1 node)",
+   "mobile": "off (fine pointers only)",
+   "file": "lib/patterns/disc-cursor.ts",
+   "demos": [
+    "emberroad"
+   ],
+   "usedBy": [
+    "emberroad"
+   ],
+   "exports": [
+    "discCursor"
+   ],
+   "industries": [
+    "hospitality"
+   ],
+   "moods": [
+    "editorial",
+    "technical"
+   ],
+   "lines": 56
+  },
+  {
    "id": "cursor-letter-trail",
    "kind": "embedded",
    "role": "micro",
@@ -4477,6 +4997,39 @@
     "luxe"
    ],
    "lines": 69
+  },
+  {
+   "id": "cursor-ring-label",
+   "kind": "module",
+   "role": "micro",
+   "group": "Cursors",
+   "desc": "6px difference dot glued to the pointer (.08s) plus a 36px hairline ring trailing it (.45s); grows to 56px with a half dot over links and buttons and becomes a 76px ink disc with a label (\"Drag\", \"View\") over [data-cursor-label] targets",
+   "summary": "Needs gsap. Two-part cursor: a 6px white dot glued to the pointer (quickTo .08s) and a 36px hairline ring that trails it (quickTo .45s), both mix-blend-mode difference so they read on light and dark sections. Over links and buttons the ring grows to 56px and the dot halves; over [data-cursor-label] targets the ring becomes a 76px",
+   "usage": "Pattern: ring-cursor (see PATTERNS.md). Needs gsap.\nTwo-part cursor: a 6px white dot glued to the pointer (quickTo .08s) and a 36px hairline ring that trails it\n(quickTo .45s), both mix-blend-mode difference so they read on light and dark sections. Over links and\nbuttons the ring grows to 56px and the dot halves; over [data-cursor-label] targets the ring becomes a 76px\nink disc (normal blend) showing the target's label (\"Drag\", \"View\"), and the dot disappears (.35s / .25s\npower2.out). Hides when the pointer leaves the page. Adds `has-custom-cursor` to <html> to hide the arrow.\nconst kill = rin",
+   "cost": "light",
+   "costNote": "light (2 nodes, quickTo)",
+   "mobile": "off (fine pointers only)",
+   "file": "lib/patterns/ring-cursor.ts",
+   "demos": [
+    "lull"
+   ],
+   "usedBy": [
+    "lull"
+   ],
+   "exports": [
+    "ringCursor"
+   ],
+   "industries": [
+    "food",
+    "commerce",
+    "culture"
+   ],
+   "moods": [
+    "calm",
+    "editorial",
+    "technical"
+   ],
+   "lines": 66
   },
   {
    "id": "cursor-stick-ring",
@@ -4672,6 +5225,29 @@
    "lines": 0
   },
   {
+   "id": "box-grow-film",
+   "kind": "embedded",
+   "role": "section",
+   "group": "Scroll sections",
+   "desc": "A media box in a 240svh sticky stage scales .86 to 1.03 and back on a smoothstep of min(sp / .4, (1 - sp) / .4) with a 4% inner zoom, controls pinned to its corner, a progress ring",
+   "summary": "A media box in a 240svh sticky stage scales .86 to 1.03 and back on a smoothstep of min(sp / .4, (1 - sp) / .4) with a 4% inner zoom, controls pinned to its corner, a progress ring",
+   "usage": "",
+   "cost": "light",
+   "costNote": "light",
+   "mobile": ".88 rest scale",
+   "file": "components/sites/ampleaf",
+   "demos": [],
+   "usedBy": [],
+   "exports": [],
+   "industries": [
+    "commerce"
+   ],
+   "moods": [
+    "luxe"
+   ],
+   "lines": 0
+  },
+  {
    "id": "bubble-carousel",
    "kind": "module",
    "role": "section",
@@ -4776,6 +5352,35 @@
    "industries": [],
    "moods": [],
    "lines": 78
+  },
+  {
+   "id": "card-fan-carousel",
+   "kind": "module",
+   "role": "section",
+   "group": "Scroll sections",
+   "desc": "Full-screen carousel: a huge title over three portrait cards fanned -10 / 10deg from the bottom centre on a sliding panorama layer; slides crossfade (1.5s cubic-bezier(.77,0,.175,1)), the title rides 80px out of a 20px blur, cards grow in from scale 1.3 and opacity 0 (.1s / .2s delays), the panorama slides sideways with its photo lagging 80%; 6s autoplay paused on hover and off screen, numbered pagination with a --progress rule, prev / next and arrow keys",
+   "summary": "No dependencies. Full-screen destination carousel: a huge title over a fan of three portrait cards (the first two tilted -10deg and 10deg from the bottom centre, by CSS), on top of a sliding panorama layer. Foreground slides crossfade; inside them the title rides 80px (incoming from below, outgoing upward) and",
+   "usage": "Pattern: card-fan-carousel (see PATTERNS.md). No dependencies.\nFull-screen destination carousel: a huge title over a fan of three portrait cards (the first two tilted\n-10deg and 10deg from the bottom centre, by CSS), on top of a sliding panorama layer.\nForeground slides crossfade; inside them the title rides 80px (incoming from below, outgoing upward) and\nsharpens from a 20px blur, and every card grows in from scale 1.3 and opacity 0 out of the same blur, cards\n1 and 2 delayed .1s and .2s. The background slides sideways (outgoing to -100%, incoming from 100%) while its\nphoto lags by 80% of the",
+   "cost": "light",
+   "costNote": "light (CSS transitions)",
+   "mobile": "same, pagination hidden, arrows only",
+   "file": "lib/patterns/card-fan-carousel.ts",
+   "demos": [
+    "emberroad"
+   ],
+   "usedBy": [
+    "emberroad"
+   ],
+   "exports": [
+    "cardFanCarousel"
+   ],
+   "industries": [
+    "hospitality"
+   ],
+   "moods": [
+    "bold"
+   ],
+   "lines": 160
   },
   {
    "id": "card-portion-fan",
@@ -4948,6 +5553,33 @@
    "lines": 59
   },
   {
+   "id": "colour-band-stack",
+   "kind": "module",
+   "role": "section",
+   "group": "Scroll sections",
+   "desc": "Three full-width colour bands with giant words (Contact / Pitch us / Casting); hover swaps the arrow to the other side while the word steps over, click opens a band to a second line and a button while the others fold",
+   "summary": "No deps (CSS transitions do the motion). A full-screen stack of three colour bands (Contact / Pitch us / Casting), each a giant condensed word with an arrow on alternating sides. Hover: the resting arrow slides out of its side (.35s quad-out) while a second arrow slides in from the opposite side (.3s quad-in-out) and the word steps toward it. Click: the band opens",
+   "usage": "Pattern: colour-band-stack (see PATTERNS.md). No deps (CSS transitions do the motion).\nA full-screen stack of three colour bands (Contact / Pitch us / Casting), each a giant condensed word with an\narrow on alternating sides. Hover: the resting arrow slides out of its side (.35s quad-out) while a second arrow\nslides in from the opposite side (.3s quad-in-out) and the word steps toward it. Click: the band opens\n(.5s quart-in-out) to show a second line and a button while the others fold to a sliver; clicking again, Escape\nor opening another band closes it. The module only toggles classes and meas",
+   "cost": "light",
+   "costNote": "light (CSS transitions)",
+   "mobile": "stacked bands, tap to open",
+   "file": "lib/patterns/band-stack.ts",
+   "demos": [
+    "mesaline"
+   ],
+   "usedBy": [
+    "mesaline"
+   ],
+   "exports": [
+    "bandStack"
+   ],
+   "industries": [],
+   "moods": [
+    "bold"
+   ],
+   "lines": 43
+  },
+  {
    "id": "confetti",
    "kind": "module",
    "role": "section",
@@ -5033,6 +5665,36 @@
    "lines": 0
   },
   {
+   "id": "credential-table",
+   "kind": "module",
+   "role": "section",
+   "group": "Scroll sections",
+   "desc": "Two-column credentials ledger (spaced caps label, medium value) whose hairline rules draw from the left (.8s) as rows enter and cells fade in .15s behind them, staggered min(n x 90ms, 450ms) per section; ledgerReveal() works on any [data-ledger-row] (cards, lists) with 1.2s / 3s safety nets and print support",
+   "summary": "No dependencies (IntersectionObserver + CSS transitions). A two-column ledger of credentials (label in small spaced caps, value in medium weight) whose hairline rules draw in from the left as each row enters, the cells fading in .15s behind their rule. Rows are staggered per section, not per page: row n waits min(n x 90ms, 450ms). Built after a valuer's \"registration details\" table.",
+   "usage": "Pattern: credential-table (see PATTERNS.md). No dependencies (IntersectionObserver + CSS transitions).\nA two-column ledger of credentials (label in small spaced caps, value in medium weight) whose hairline rules\ndraw in from the left as each row enters, the cells fading in .15s behind their rule. Rows are staggered per\nsection, not per page: row n waits min(n x 90ms, 450ms). Built after a valuer's \"registration details\" table.\n<CredentialTable rows={[[\"Registration\", \"Registered valuer 0000\"], ...]} line=\"#e3e0d6\" />\nconst kill = ledgerReveal(sectionEl);   // reveals every [data-ledger-row] in",
+   "cost": "light",
+   "costNote": "light (IntersectionObserver, CSS transitions)",
+   "mobile": "label stacks over value under 26rem (container query)",
+   "file": "lib/patterns/credential-table.tsx",
+   "demos": [
+    "brockley"
+   ],
+   "usedBy": [
+    "brockley"
+   ],
+   "exports": [
+    "CredentialTable",
+    "ledgerReveal"
+   ],
+   "industries": [
+    "local"
+   ],
+   "moods": [
+    "technical"
+   ],
+   "lines": 96
+  },
+  {
    "id": "cursor-gallery",
    "kind": "embedded",
    "role": "section",
@@ -5057,6 +5719,36 @@
    ],
    "moods": [],
    "lines": 0
+  },
+  {
+   "id": "curtain-split-reveal",
+   "kind": "module",
+   "role": "section",
+   "group": "Scroll sections",
+   "desc": "Image hidden behind two background-coloured halves that scaleX to 0 from the centre outwards at 40% in view while the picture settles from scale 1.03 to 1 (900ms cubic-bezier(.22,1,.36,1)); also works on a heading block",
+   "summary": "No dependencies. Images (or any block) hidden behind two background-coloured halves that part from the centre when the block is 40% in view, while the picture settles from scale 1.03 to 1 (900ms, cubic-bezier(.22,1,.36,1)). This module only adds `is-revealed` once; the look lives in CSS:",
+   "usage": "Pattern: curtain-split-reveal (see PATTERNS.md). No dependencies.\nImages (or any block) hidden behind two background-coloured halves that part from the centre when the\nblock is 40% in view, while the picture settles from scale 1.03 to 1 (900ms, cubic-bezier(.22,1,.36,1)).\nThis module only adds `is-revealed` once; the look lives in CSS:\n.x-curtain { position: relative; overflow: hidden; }\n.x-curtain::before, .x-curtain::after { content: \"\"; position: absolute; top: 0; bottom: 0; width: 50%; z-index: 2;\nbackground: var(--bg); transition: transform 900ms cubic-bezier(.22,1,.36,1); pointer-events:",
+   "cost": "light",
+   "costNote": "light (CSS transitions, one IntersectionObserver)",
+   "mobile": "same",
+   "file": "lib/patterns/curtain-split-reveal.ts",
+   "demos": [
+    "talus"
+   ],
+   "usedBy": [
+    "talus"
+   ],
+   "exports": [
+    "curtainReveal"
+   ],
+   "industries": [
+    "hospitality"
+   ],
+   "moods": [
+    "calm",
+    "editorial"
+   ],
+   "lines": 25
   },
   {
    "id": "depth-cloud",
@@ -5194,6 +5886,37 @@
    "lines": 0
   },
   {
+   "id": "drift-carousel-layers",
+   "kind": "module",
+   "role": "section",
+   "group": "Scroll sections",
+   "desc": "Endless row of glass quote cards (set rendered twice) drifting one set per 50s on the gsap ticker, stopping on hover, draggable with a 5px threshold and masked at both ends; layerTilt makes each card's layers follow the pointer by their own factor and spring back with elastic.out",
+   "summary": "Needs gsap. An endless row of cards (the set rendered twice) that drifts left at one set-width per `loop` seconds on the gsap ticker, stops while hovered, can be dragged (5px threshold, pointer capture, links and buttons stay clickable) and only ticks while on screen. `layerTilt` gives each card a layered magnetic pull: on",
+   "usage": "Pattern: drift-carousel-layers (see PATTERNS.md). Needs gsap.\nAn endless row of cards (the set rendered twice) that drifts left at one set-width per `loop` seconds on\nthe gsap ticker, stops while hovered, can be dragged (5px threshold, pointer capture, links and buttons\nstay clickable) and only ticks while on screen. `layerTilt` gives each card a layered magnetic pull: on\nmouse move every [data-layer] child follows the pointer by its own factor (0.5 s power2.out) and springs\nhome on leave (0.8 s elastic.out(1, 0.5)).\nconst kill = driftCarousel(row, { loop: 50 });\nconst kill2 = layerTilt(cardWr",
+   "cost": "light",
+   "costNote": "light",
+   "mobile": "drags, no tilt",
+   "file": "lib/patterns/drift-carousel.ts",
+   "demos": [
+    "nodewell"
+   ],
+   "usedBy": [
+    "nodewell"
+   ],
+   "exports": [
+    "driftCarousel",
+    "layerTilt"
+   ],
+   "industries": [
+    "hospitality",
+    "commerce"
+   ],
+   "moods": [
+    "playful"
+   ],
+   "lines": 64
+  },
+  {
    "id": "estate-3d",
    "kind": "embedded",
    "role": "section",
@@ -5266,6 +5989,113 @@
     "culture"
    ],
    "moods": [],
+   "lines": 0
+  },
+  {
+   "id": "fold-wipe-scenes",
+   "kind": "module",
+   "role": "section",
+   "group": "Scroll sections",
+   "desc": "Pinned scene stack: overlapping sections with a sticky 100vh wrapper clipped by a polygon of CSS-variable vertices; enter timeline (top top to top + spacing screens) tweens each vertex with its own duration, delay and ease so the edge folds as it sweeps, exit timeline scales or lifts the content, entering scene darkens the one behind; optional sceneSnap finishes a wipe when the wheel stops",
+   "summary": "Needs gsap + ScrollTrigger, optional Lenis for the snap. A page made of pinned \"scenes\": each section is taller than the screen (spacing + pin screens), overlaps the one before it with a negative margin, and holds a sticky 100vh wrapper. The wrapper is clipped by a polygon whose vertices are CSS variables (--x1, --y1 ...). An enter timeline, scrubbed from \"top top\" to",
+   "usage": "Pattern: fold-wipe-scenes (see PATTERNS.md). Needs gsap + ScrollTrigger, optional Lenis for the snap.\nA page made of pinned \"scenes\": each section is taller than the screen (spacing + pin screens), overlaps the\none before it with a negative margin, and holds a sticky 100vh wrapper. The wrapper is clipped by a polygon whose\nvertices are CSS variables (--x1, --y1 ...). An enter timeline, scrubbed from \"top top\" to\n\"top + spacing screens, bottom\", tweens each vertex with its own duration, delay and ease, so the edge folds and\nbends as it sweeps across (a staggered, crooked wipe rather than a stra",
+   "cost": "light",
+   "costNote": "light (clip-path variables, no filters)",
+   "mobile": "plain flow (keep only the hero pinned)",
+   "file": "lib/patterns/fold-wipe.ts",
+   "demos": [
+    "mesaline"
+   ],
+   "usedBy": [
+    "mesaline"
+   ],
+   "exports": [
+    "foldScene",
+    "foldVertices",
+    "sceneSnap"
+   ],
+   "industries": [
+    "local",
+    "culture"
+   ],
+   "moods": [
+    "editorial",
+    "bold"
+   ],
+   "lines": 107
+  },
+  {
+   "id": "foliage-part",
+   "kind": "module",
+   "role": "section",
+   "group": "Scroll sections",
+   "desc": "A tall section with a sticky scene closed by two foliage (or curtain) cut-outs that part to -50% / +50% across the pinned stretch (smoothing .5), keyframed extras on the same progress (a badge fades in between 40% and 74%), then a blur window as the scene leaves; exports keyframe(p, [[p, v], ...])",
+   "summary": "No dependencies. A tall section with a sticky full-screen scene closed by two foliage cut-outs (left and right) that part sideways as you scroll through it (xPercent 0 -> -50 / +50 over the section's progress), uncovering a backdrop; keyframed extras ride the same progress (a badge that fades in late, a sprig that fades and",
+   "usage": "Pattern: foliage-part (see PATTERNS.md). No dependencies.\nA tall section with a sticky full-screen scene closed by two foliage cut-outs (left and right) that part\nsideways as you scroll through it (xPercent 0 -> -50 / +50 over the section's progress), uncovering a\nbackdrop; keyframed extras ride the same progress (a badge that fades in late, a sprig that fades and\nreturns). Progress = section top at viewport top (0) to section bottom at viewport bottom (1), i.e. the pinned stretch, smoothed\nby a per-frame lerp (Webflow smoothing 50 = .5). A second, shorter window blurs the foliage as the scene",
+   "cost": "medium",
+   "costNote": "light (two transforms; blur only at the end)",
+   "mobile": "same, shorter section",
+   "file": "lib/patterns/foliage-part.ts",
+   "demos": [
+    "cairnway"
+   ],
+   "usedBy": [
+    "cairnway"
+   ],
+   "exports": [
+    "keyframe",
+    "foliagePart"
+   ],
+   "industries": [],
+   "moods": [],
+   "lines": 58
+  },
+  {
+   "id": "gather-deck",
+   "kind": "embedded",
+   "role": "section",
+   "group": "Scroll sections",
+   "desc": "Review cards fly in from offsets and rotations into a loose layout, gather into one pile (offsets to a common point measured by scroll-var-film) and leave upward while a split heading slides apart; phones get a sticky stacked deck",
+   "summary": "Review cards fly in from offsets and rotations into a loose layout, gather into one pile (offsets to a common point measured by scroll-var-film) and leave upward while a split heading slides apart; phones get a sticky stacked deck",
+   "usage": "",
+   "cost": "light",
+   "costNote": "light (translate / rotate / scale)",
+   "mobile": "sticky stack",
+   "file": "components/sites/ampleaf",
+   "demos": [],
+   "usedBy": [],
+   "exports": [],
+   "industries": [
+    "commerce"
+   ],
+   "moods": [
+    "luxe"
+   ],
+   "lines": 0
+  },
+  {
+   "id": "glass-pair-split",
+   "kind": "embedded",
+   "role": "section",
+   "group": "Scroll sections",
+   "desc": "A frosted glass squircle and a clear lit glass circle stacked in the middle of a sticky gradient screen part sideways by half of each other's width plus 2.5rem once the section reaches the top (1.5s expo.out, reversed back); the next section slides over the sticky screen",
+   "summary": "A frosted glass squircle and a clear lit glass circle stacked in the middle of a sticky gradient screen part sideways by half of each other's width plus 2.5rem once the section reaches the top (1.5s expo.out, reversed back); the next section slides over the sticky screen",
+   "usage": "",
+   "cost": "medium",
+   "costNote": "light (two transforms, one backdrop blur)",
+   "mobile": "circle drops below the squircle",
+   "file": "components/sites/cellara/Site.tsx",
+   "demos": [
+    "cellara"
+   ],
+   "usedBy": [
+    "cellara"
+   ],
+   "exports": [],
+   "industries": [],
+   "moods": [
+    "calm"
+   ],
    "lines": 0
   },
   {
@@ -5459,6 +6289,64 @@
    "lines": 0
   },
   {
+   "id": "ink-splash-wipe",
+   "kind": "module",
+   "role": "section",
+   "group": "Scroll sections",
+   "desc": "The next section's colour floods up over the end of the current one: a 100vh sheet scales up from the bottom behind feTurbulence + feDisplacementMap (220px) + a discrete alpha step, so the edge tears into blots and specks; scrubbed from the next section's top entering to 25% above the viewport, with 18% of the rise in the first 2%",
+   "summary": "Needs gsap + ScrollTrigger. The next section's colour floods up over the end of the current one with a torn, splashy edge. A 100vh layer sits on the bottom of `host`; inside it a flat colour sheet scales up from the bottom (scaleY 0 to 1, scrubbed from the moment `next` enters the viewport until its top is 25% above it)",
+   "usage": "Pattern: ink-splash-wipe (see PATTERNS.md). Needs gsap + ScrollTrigger.\nThe next section's colour floods up over the end of the current one with a torn, splashy edge.\nA 100vh layer sits on the bottom of `host`; inside it a flat colour sheet scales up from the bottom\n(scaleY 0 to 1, scrubbed from the moment `next` enters the viewport until its top is 25% above it)\nbehind an SVG filter: fractal noise displaces the sheet's edge by `scale` px, a blur softens it and a\ndiscrete alpha step cuts it back to a hard, blotchy line, so specks break off ahead of the main front.\nThe ease jumps the first 18% ",
+   "cost": "medium",
+   "costNote": "medium (one filtered layer while it runs)",
+   "mobile": "same",
+   "file": "lib/patterns/ink-wipe.ts",
+   "demos": [
+    "nodewell"
+   ],
+   "usedBy": [
+    "nodewell"
+   ],
+   "exports": [
+    "inkWipe"
+   ],
+   "industries": [
+    "culture"
+   ],
+   "moods": [
+    "bold"
+   ],
+   "lines": 61
+  },
+  {
+   "id": "lean-slider-cards",
+   "kind": "module",
+   "role": "section",
+   "group": "Scroll sections",
+   "desc": "Drag rail of cards with a .32 rubber band, fling projection caught by the nearest card and an exponential settle (tau 110ms), round prev / next buttons, a track whose marker is the visible share; the hovered card leans toward the cursor (CSS vars, perspective 900px, springy .4s) while the others step back under a veil; pictures trail the rail velocity",
+   "summary": "No dependencies. A drag rail of cards that settles on a card with an exponential glide, prev / next round buttons, a track line whose marker is the visible share of the set, and cards that lean toward the cursor while hovered. const kill = leanSlider(root, { lean: 0.8 });",
+   "usage": "Pattern: lean-slider-cards (see PATTERNS.md). No dependencies.\nA drag rail of cards that settles on a card with an exponential glide, prev / next round buttons, a track line\nwhose marker is the visible share of the set, and cards that lean toward the cursor while hovered.\nconst kill = leanSlider(root, { lean: 0.8 });\nMarkup inside root: [data-ls=\"stage\"] (overflow hidden) > [data-ls=\"rail\"] (flex row, padding = inset)\n> [data-ls=\"card\"]; optional [data-ls=\"prev\"], [data-ls=\"next\"], [data-ls=\"marker\"] and [data-ls=\"par\"]\n(pictures inside cards that trail the rail's velocity).\nCSS reads --ls-lx ",
+   "cost": "light",
+   "costNote": "light",
+   "mobile": "swipe rail, no lean",
+   "file": "lib/patterns/lean-slider.ts",
+   "demos": [
+    "calmont"
+   ],
+   "usedBy": [
+    "calmont"
+   ],
+   "exports": [
+    "leanSlider"
+   ],
+   "industries": [
+    "commerce"
+   ],
+   "moods": [
+    "playful"
+   ],
+   "lines": 166
+  },
+  {
    "id": "line-figures",
    "kind": "embedded",
    "role": "section",
@@ -5482,6 +6370,37 @@
     "calm"
    ],
    "lines": 0
+  },
+  {
+   "id": "list-rise-swap",
+   "kind": "module",
+   "role": "section",
+   "group": "Scroll sections",
+   "desc": "Text list beside one picture frame: the active item slides .9em right behind a dot that pops in after .3s and its picture rises into the frame tilted and oversized (yPercent 115, rotate 5, scale 1.1 to rest, .667s cubic-bezier(.33,0,0,1)); hover mode queues requests, scroll mode also drops pictures back out going up",
+   "summary": "Needs gsap. A text list beside one picture frame: the active item gets a dot that pops in (.3s, after .3s) while its text slides right .9em, and its picture rises into the frame from below, tilted and oversized (yPercent 115, rotate 5, scale 1.1 to 0 / 0 / 1, .667s cubic-bezier(.33,0,0,1)) over the previous one.",
+   "usage": "Pattern: list-rise-swap (see PATTERNS.md). Needs gsap.\nA text list beside one picture frame: the active item gets a dot that pops in (.3s, after .3s) while its\ntext slides right .9em, and its picture rises into the frame from below, tilted and oversized\n(yPercent 115, rotate 5, scale 1.1 to 0 / 0 / 1, .667s cubic-bezier(.33,0,0,1)) over the previous one.\nHover mode queues the latest request while a rise is running. Scroll mode (phones, or a pinned\nsection) also plays it backwards: the leaving picture drops out the same way and uncovers the one below.\nconst swap = riseSwap(images, { from: 115 }",
+   "cost": "light",
+   "costNote": "light",
+   "mobile": "the section pins for 60vh per item and steps through it",
+   "file": "lib/patterns/list-rise-swap.ts",
+   "demos": [
+    "loudlykind"
+   ],
+   "usedBy": [
+    "loudlykind"
+   ],
+   "exports": [
+    "riseSwap",
+    "charRoll"
+   ],
+   "industries": [
+    "food"
+   ],
+   "moods": [
+    "playful",
+    "technical"
+   ],
+   "lines": 77
   },
   {
    "id": "list-scale-handoff",
@@ -5563,6 +6482,62 @@
    "lines": 0
   },
   {
+   "id": "mask-diamond-grow",
+   "kind": "module",
+   "role": "section",
+   "group": "Scroll sections",
+   "desc": "Full-screen layer seen through a rounded-diamond CSS mask that starts as a small diamond peeking up from the bottom (min(max(35vw, 400px), 55vh), 35vh below 70%) and grows to 2.4 x (vw + vh), driven by a scrub; the header above it fades as it grows",
+   "summary": "No dependencies. A full-screen layer (film, canvas, photo) seen through a rounded-diamond CSS mask that starts as a small diamond peeking up from the bottom of the screen and grows past the corners until the layer is uncovered, driven by a 0..1 progress (scroll scrub). Sizes follow the viewport: start = min(max(35vw, 400px), 55vh), end = 2.4 x (vw + vh),",
+   "usage": "Pattern: mask-diamond-grow (see PATTERNS.md). No dependencies.\nA full-screen layer (film, canvas, photo) seen through a rounded-diamond CSS mask that starts as a small diamond\npeeking up from the bottom of the screen and grows past the corners until the layer is uncovered, driven by a 0..1\nprogress (scroll scrub). Sizes follow the viewport: start = min(max(35vw, 400px), 55vh), end = 2.4 x (vw + vh),\npeek = 35vh below its resting point (70% down the screen).\nconst d = diamondGrow(layer);      // sets the mask on the element\nd.set(p);                          // 0..1\nd.kill();                   ",
+   "cost": "light",
+   "costNote": "light (mask size and position per frame)",
+   "mobile": "same, power1.out",
+   "file": "lib/patterns/diamond-grow.ts",
+   "demos": [
+    "cellara"
+   ],
+   "usedBy": [
+    "cellara"
+   ],
+   "exports": [
+    "diamondGrow"
+   ],
+   "industries": [
+    "commerce"
+   ],
+   "moods": [
+    "luxe"
+   ],
+   "lines": 44
+  },
+  {
+   "id": "media-stripe-wipe",
+   "kind": "module",
+   "role": "section",
+   "group": "Scroll sections",
+   "desc": "Columns over full-bleed media where hovering column i wipes its photo in through a mask cut into one stripe per column, stripes filling one after another (.08 x k^1.6s apart, .5 to 1.1s, quart.out, reversed when moving left) while the photo settles from scale 1.08 at the leading edge",
+   "summary": "Needs gsap. Hover-driven crossfade between full-bleed media layers that sit under a row of columns (collections, categories, services). Hovering column i wipes layer i in through a CSS mask cut into one stripe per column: each stripe fills from its own left edge to its right edge (right to left when moving to a column on the left), the stripes start one",
+   "usage": "Pattern: media-stripe-wipe (see PATTERNS.md). Needs gsap.\nHover-driven crossfade between full-bleed media layers that sit under a row of columns (collections, categories,\nservices). Hovering column i wipes layer i in through a CSS mask cut into one stripe per column: each stripe fills\nfrom its own left edge to its right edge (right to left when moving to a column on the left), the stripes start one\nafter another (delay .08 x k^1.6 s) and the later ones take longer (.5 + .6 x k / (n - 1) s), all on quart.out,\nwhile the incoming media settles from scale 1.08 (origin on the leading side) to 1 ove",
+   "cost": "light",
+   "costNote": "light (mask string per frame on one layer)",
+   "mobile": "not used (stacked cards)",
+   "file": "lib/patterns/stripe-wipe.ts",
+   "demos": [
+    "velmora"
+   ],
+   "usedBy": [
+    "velmora"
+   ],
+   "exports": [
+    "stripeWipe"
+   ],
+   "industries": [
+    "local"
+   ],
+   "moods": [],
+   "lines": 91
+  },
+  {
    "id": "mini-dash-cards",
    "kind": "embedded",
    "role": "section",
@@ -5619,6 +6594,36 @@
    "lines": 113
   },
   {
+   "id": "node-diagram",
+   "kind": "module",
+   "role": "section",
+   "group": "Scroll sections",
+   "desc": "Product to hub to platforms diagram made of real DOM ring nodes in a CSS grid: the lines are measured from the live node boxes and routed orthogonally with rounded corners (a charcoal trunk into the hub, then one branch per target in its own hue), and draw in once the card passes 82% of the viewport (900ms cubic-bezier(.16,1,.3,1), 110ms apart); re-measured when the card resizes",
+   "summary": "Depends on orthoRoute from scroll-tube. A product-to-hub-to-platforms diagram built from real DOM nodes (round icon rings laid out with CSS grid): the lines are measured from the live node boxes and routed orthogonally with rounded corners, a charcoal trunk from the source into the hub, then one branch per target in its own hue. The lines draw in once the",
+   "usage": "Pattern: node-diagram (see PATTERNS.md). Depends on orthoRoute from scroll-tube.\nA product-to-hub-to-platforms diagram built from real DOM nodes (round icon rings laid out with CSS grid):\nthe lines are measured from the live node boxes and routed orthogonally with rounded corners, a charcoal\ntrunk from the source into the hub, then one branch per target in its own hue. The lines draw in once the\ncard's top passes `trigger` of the viewport (stroke-dashoffset, 900ms cubic-bezier(0.16,1,0.3,1),\n110ms apart). Re-measured whenever the card's box changes (icons decoding, resize).\nconst kill = nodeDi",
+   "cost": "light",
+   "costNote": "light",
+   "mobile": "same diagram, labels wrap",
+   "file": "lib/patterns/node-diagram.ts",
+   "demos": [
+    "tidewire"
+   ],
+   "usedBy": [
+    "tidewire"
+   ],
+   "exports": [
+    "nodeDiagram"
+   ],
+   "industries": [
+    "commerce",
+    "software"
+   ],
+   "moods": [
+    "technical"
+   ],
+   "lines": 56
+  },
+  {
    "id": "orbit-ecosystem",
    "kind": "embedded",
    "role": "section",
@@ -5642,6 +6647,34 @@
    ],
    "moods": [],
    "lines": 0
+  },
+  {
+   "id": "orbit-network",
+   "kind": "module",
+   "role": "section",
+   "group": "Scroll sections",
+   "desc": "Square \"we are everywhere\" graphic: a soft multi-colour glow, two dashed rings turning opposite ways over 60s, a globe badge wired to label pills and round photos that scale in from 0 (.8s cubic-bezier(.165,.84,.44,1), .15s apart) once it passes 85% of the viewport",
+   "summary": "",
+   "usage": "",
+   "cost": "light",
+   "costNote": "light (CSS animation, a few nodes)",
+   "mobile": "same, full width",
+   "file": "lib/patterns/orbit-network.tsx",
+   "demos": [
+    "corbel"
+   ],
+   "usedBy": [
+    "corbel"
+   ],
+   "exports": [
+    "OrbitNetwork"
+   ],
+   "industries": [],
+   "moods": [
+    "calm",
+    "technical"
+   ],
+   "lines": 76
   },
   {
    "id": "orbit-photos",
@@ -5672,6 +6705,36 @@
     "editorial"
    ],
    "lines": 81
+  },
+  {
+   "id": "phase-rail-ghost-numerals",
+   "kind": "module",
+   "role": "section",
+   "group": "Scroll sections",
+   "desc": "Pinned 500% rail: a centred intro fades and grows in and out, then a 350vw track of 70vw slides travels across; each slide has a giant 6% ghost numeral and a name sized by letter count whose letters rise at set progress thresholds (tagline and bullets follow), while the background darkens on power2.in and the ink crosses to light, fading to the page at the end; pairs with a fixed dot-to-letter progress strip",
+   "summary": "Needs gsap + ScrollTrigger + SplitText. A pinned full-screen rail (pin for `length`, scrub 1.5) that first shows a centred intro (fades and grows .95 to 1 while the rail scrolls in, holds, then fades out growing to 1.05) and then slides a track of 70vw slides from +1 screen to -2.65 screens across the last 80% of the pin. Each slide owns a giant",
+   "usage": "Pattern: phase-rail-ghost-numerals (see PATTERNS.md). Needs gsap + ScrollTrigger + SplitText.\nA pinned full-screen rail (pin for `length`, scrub 1.5) that first shows a centred intro (fades and grows\n.95 to 1 while the rail scrolls in, holds, then fades out growing to 1.05) and then slides a track of\n70vw slides from +1 screen to -2.65 screens across the last 80% of the pin. Each slide owns a giant\nghost numeral, a name split into letters, a tagline and bullets: when progress passes the slide's\nthreshold its letters rise 24px (0.8 s expo.out, 0.06 s stagger), the tagline follows at +0.15 s and",
+   "cost": "light",
+   "costNote": "light",
+   "mobile": "pinned, smaller numerals",
+   "file": "lib/patterns/phase-rail.ts",
+   "demos": [
+    "nodewell"
+   ],
+   "usedBy": [
+    "nodewell"
+   ],
+   "exports": [
+    "phaseRail"
+   ],
+   "industries": [
+    "hospitality"
+   ],
+   "moods": [
+    "bold",
+    "technical"
+   ],
+   "lines": 111
   },
   {
    "id": "phone-tilt",
@@ -5727,6 +6790,58 @@
     "playful"
    ],
    "lines": 151
+  },
+  {
+   "id": "pin-helix-pager",
+   "kind": "embedded",
+   "role": "section",
+   "group": "Scroll sections",
+   "desc": "500vh pin: a diamond-masked 3D object (glass-lab helix) turned by scroll, a progress ring around it (stroke-dashoffset), copy swapping per quarter with line rises, a step list with drawn hairlines and a sliding arrow (click scrolls to the step) and a turned outline-diamond pager with dots; stage and pager turn in from -45deg at top 85%",
+   "summary": "500vh pin: a diamond-masked 3D object (glass-lab helix) turned by scroll, a progress ring around it (stroke-dashoffset), copy swapping per quarter with line rises, a step list with drawn hairlines and a sliding arrow (click scrolls to the step) and a turned outline-diamond pager with dots; stage and pager turn in from -45deg at top 85%",
+   "usage": "",
+   "cost": "heavy",
+   "costNote": "medium (one WebGL canvas, renders on change)",
+   "mobile": "stage above copy, steps and pager hidden",
+   "file": "components/sites/cellara/Site.tsx",
+   "demos": [
+    "cellara"
+   ],
+   "usedBy": [
+    "cellara"
+   ],
+   "exports": [],
+   "industries": [],
+   "moods": [
+    "technical"
+   ],
+   "lines": 0
+  },
+  {
+   "id": "pin-steps",
+   "kind": "module",
+   "role": "section",
+   "group": "Scroll sections",
+   "desc": "Pinned full-screen showcase whose scroll progress becomes a step index (snap .25 to .55s power2.inOut, optional hysteresis); the content does not scrub, each step plays short swaps: copy out -26px / in +26px, products trading places, outline numerals and tints crossfading; go(i) scrolls to a step through Lenis",
+   "summary": "Needs gsap ScrollTrigger (registered by the caller). Pins a full-screen section for N screens and turns its scroll progress into a discrete step index, with ScrollTrigger snapping onto the steps (min .25s to max .55s, power2.inOut, .1s delay) and scrub 1 so the page settles on a step after the wheel stops. The section's own content does not scrub: each step change",
+   "usage": "Pattern: pin-steps (see PATTERNS.md). Needs gsap ScrollTrigger (registered by the caller).\nPins a full-screen section for N screens and turns its scroll progress into a discrete step index, with\nScrollTrigger snapping onto the steps (min .25s to max .55s, power2.inOut, .1s delay) and scrub 1 so the\npage settles on a step after the wheel stops. The section's own content does not scrub: each step change\nfires `onStep(i, prev)` and the caller plays short state tweens (copy out -26px in .25s power3.in, next copy\nin from +26px .45s power3.out, products and numerals crossfading). Thresholds can carr",
+   "cost": "light",
+   "costNote": "light",
+   "mobile": "swap to a snap card deck",
+   "file": "lib/patterns/pin-steps.ts",
+   "demos": [
+    "lull"
+   ],
+   "usedBy": [
+    "lull"
+   ],
+   "exports": [
+    "pinSteps"
+   ],
+   "industries": [
+    "commerce"
+   ],
+   "moods": [],
+   "lines": 57
   },
   {
    "id": "pincho-build",
@@ -5832,6 +6947,162 @@
    "lines": 0
   },
   {
+   "id": "progress-slider",
+   "kind": "module",
+   "role": "section",
+   "group": "Scroll sections",
+   "desc": "Flickity-style contained, left-aligned card slider: the track stops where the last card meets the edge (end positions collapse), drag with a .3 rubber band and a flick that carries one card, prev / next circles that disable at the ends, a 2px progress bar filled (index + 1) / positions over .65s; glides on a CSS transform transition",
+   "summary": "No dependencies. A left-aligned, contained card slider in the Flickity \"contain + cellAlign left\" style: the track can only travel until its last card meets the viewport edge, so the end positions collapse into one; drag (mouse or touch, with a 0.3 rubber band past the ends and a flick that carries one card), prev /",
+   "usage": "Pattern: progress-slider (see PATTERNS.md). No dependencies.\nA left-aligned, contained card slider in the Flickity \"contain + cellAlign left\" style: the track can\nonly travel until its last card meets the viewport edge, so the end positions collapse into one;\ndrag (mouse or touch, with a 0.3 rubber band past the ends and a flick that carries one card), prev /\nnext buttons that disable at the ends, and a progress bar whose fill is (index + 1) / positions wide\n(CSS: transition width .65s). The track glides with a CSS transform transition (`ease`, `duration`).\nClicks are swallowed right after a d",
+   "cost": "light",
+   "costNote": "light (one transform)",
+   "mobile": "swipe, arrows hidden on touch",
+   "file": "lib/patterns/progress-slider.ts",
+   "demos": [
+    "corbel"
+   ],
+   "usedBy": [
+    "corbel"
+   ],
+   "exports": [
+    "progressSlider"
+   ],
+   "industries": [
+    "food",
+    "hospitality",
+    "culture"
+   ],
+   "moods": [],
+   "lines": 110
+  },
+  {
+   "id": "proof-ui-cards",
+   "kind": "module",
+   "role": "section",
+   "group": "Scroll sections",
+   "desc": "Small live product-UI cards inside bento tiles that show the service working: working-style axes (two dots and a filled or hatched span per axis, sliding out from the centre on reveal), live city clocks (Intl time zones, 15s refresh), a seniority ladder that grows from scaleY .15, a 0 to 90 day milestone rail with a now pill and lime fill, a dashed receipt of what is handled, and 10-segment score bars with level pills; a tile animates when it gains pu-vis 250ms after being 35% in view",
+   "summary": "",
+   "usage": "",
+   "cost": "light",
+   "costNote": "light (CSS transitions)",
+   "mobile": "same, axes labels narrower",
+   "file": "lib/patterns/proof-ui-cards.tsx",
+   "demos": [
+    "rightbench"
+   ],
+   "usedBy": [
+    "rightbench"
+   ],
+   "exports": [
+    "useInViewClass",
+    "TraitAxes",
+    "CityClocks",
+    "SeniorityLadder",
+    "MilestoneTrack",
+    "HandledList",
+    "ScoreBars",
+    "ProofUiStyles"
+   ],
+   "industries": [
+    "local",
+    "commerce",
+    "software"
+   ],
+   "moods": [
+    "technical"
+   ],
+   "lines": 212
+  },
+  {
+   "id": "proximity-scale-column",
+   "kind": "module",
+   "role": "section",
+   "group": "Scroll sections",
+   "desc": "Pinned column of photo cards that grow as they pass the middle of their mask: every frame each card scales by distance from the centre (.5 at 55% of the viewport height, origin right top) and the stack is rebuilt so each card starts where the scaled one above ends; travel solved from first to last card centred, pin = travel x 3",
+   "summary": "Needs gsap + ScrollTrigger (registered by the caller). A pinned column of photo cards that grow as they pass the middle of their mask and shrink away from it: every frame each card is scaled by its distance from the mask's centre (minScale at `falloff` x viewport height or more, 1 at the centre), with transform-origin right top, and the cards are re-stacked so each",
+   "usage": "Pattern: proximity-scale-column (see PATTERNS.md). Needs gsap + ScrollTrigger (registered by the caller).\nA pinned column of photo cards that grow as they pass the middle of their mask and shrink away from it:\nevery frame each card is scaled by its distance from the mask's centre (minScale at `falloff` x viewport\nheight or more, 1 at the centre), with transform-origin right top, and the cards are re-stacked so each\none starts where the previous scaled card ends (stack top = sum of base height x scale). The track is\nsolved so card 0 sits centred at the start and the last card at the end, and th",
+   "cost": "light",
+   "costNote": "light (one transform + top per card)",
+   "mobile": "media pinned, 72% cards, .35 min scale, 7% start hold",
+   "file": "lib/patterns/proximity-scale-column.ts",
+   "demos": [
+    "talus"
+   ],
+   "usedBy": [
+    "talus"
+   ],
+   "exports": [
+    "proximityScaleColumn"
+   ],
+   "industries": [
+    "hospitality",
+    "culture"
+   ],
+   "moods": [],
+   "lines": 90
+  },
+  {
+   "id": "ratchet-slides",
+   "kind": "module",
+   "role": "section",
+   "group": "Scroll sections",
+   "desc": "Pinned row of 100vw slides on one track (entry hold, travel, finale span, exit hold); the resting slide is a pure function of scroll (threshold .28) and a damped spring (k 130, c 26) carries the rail there, so slow scrolling still lands whole slides; a finale callback only runs once the spring has landed on the last slide; onRail for in-slide parallax",
+   "summary": "No dependencies. A pinned row of full-screen slides on one scroll track: entry hold, horizontal travel, an optional finale span handed to the last slide, then an exit hold. In snap mode the resting slide is a pure function of the scroll position (slide N owns (N - 1 + threshold, N + threshold]) and a damped spring carries the rail to",
+   "usage": "Pattern: ratchet-slides (see PATTERNS.md). No dependencies.\nA pinned row of full-screen slides on one scroll track: entry hold, horizontal travel, an optional finale\nspan handed to the last slide, then an exit hold. In snap mode the resting slide is a pure function of the\nscroll position (slide N owns (N - 1 + threshold, N + threshold]) and a damped spring carries the rail to\nit, so a slow scroll still lands whole slides and the same position always shows the same slide.\nconst kill = ratchetSlides(section, { count: 3, entry: 10, travel: 200, exit: 10,\nfinale: { span: 300, setProgress: (p) => r",
+   "cost": "light",
+   "costNote": "light (one translate)",
+   "mobile": "same, pinned",
+   "file": "lib/patterns/ratchet-slides.ts",
+   "demos": [
+    "calmont"
+   ],
+   "usedBy": [
+    "calmont"
+   ],
+   "exports": [
+    "ratchetSlides"
+   ],
+   "industries": [
+    "local",
+    "hospitality",
+    "commerce"
+   ],
+   "moods": [
+    "calm",
+    "playful"
+   ],
+   "lines": 100
+  },
+  {
+   "id": "review-fan-wall",
+   "kind": "embedded",
+   "role": "section",
+   "group": "Scroll sections",
+   "desc": "A rounded grey-to-white panel with a logo tile and a giant two-line headline, then four review cards fanned underneath (rotated 8 / -6 / 0 / 7 deg, the middle one larger and on top): when the panel is 25% in view the headline rises 24px and the cards scale in from .82 with spring delays (.25 to .6s), then each floats 7px on its own 6 to 7.5s loop with stars popping in; hover lifts a card 8px; phones stack them in a column",
+   "summary": "A rounded grey-to-white panel with a logo tile and a giant two-line headline, then four review cards fanned underneath (rotated 8 / -6 / 0 / 7 deg, the middle one larger and on top): when the panel is 25% in view the headline rises 24px and the cards scale in from .82 with spring delays (.25 to .6s), then each floats 7px on its own 6 to 7.5s loop with stars popping in; hover lifts a card 8px; phones stack them in a column",
+   "usage": "",
+   "cost": "light",
+   "costNote": "light (CSS)",
+   "mobile": "stacked cards",
+   "file": "app/sites/rightbench/rightbench.css",
+   "demos": [
+    "rightbench"
+   ],
+   "usedBy": [
+    "rightbench"
+   ],
+   "exports": [],
+   "industries": [
+    "local",
+    "software"
+   ],
+   "moods": [
+    "playful",
+    "bold"
+   ],
+   "lines": 0
+  },
+  {
    "id": "roll-carousel",
    "kind": "embedded",
    "role": "section",
@@ -5910,6 +7181,59 @@
    "lines": 41
   },
   {
+   "id": "roster-place-portrait",
+   "kind": "module",
+   "role": "section",
+   "group": "Scroll sections",
+   "desc": "Team list beside a slot in a pinned title: the active row (nearest the slot, or picked by scroll progress via set()) clones its portrait into the slot through a five-vertex wipe from the bottom (timeScale 3) while the previous wipes out upward",
+   "summary": "Needs gsap. A roster list scrolls past a fixed \"place\" (a box inside a pinned title). Whichever row's centre is nearest the place's centre becomes active: its portrait is cloned into the place and wiped in from the bottom with a crooked five-point edge (each vertex its own duration and ease, played at timeScale 3, about .7s), while the previous",
+   "usage": "Pattern: roster-place-portrait (see PATTERNS.md). Needs gsap.\nA roster list scrolls past a fixed \"place\" (a box inside a pinned title). Whichever row's centre is nearest the\nplace's centre becomes active: its portrait is cloned into the place and wiped in from the bottom with a crooked\nfive-point edge (each vertex its own duration and ease, played at timeScale 3, about .7s), while the previous\nportrait wipes out upwards the same way and is removed. Rows get .is-active. Pair with sceneSnap points so the\nscroll settles with a row centred on the place.\nThe portrait element needs this clip-path (v",
+   "cost": "light",
+   "costNote": "light",
+   "mobile": "card rail with snap",
+   "file": "lib/patterns/roster-place.ts",
+   "demos": [
+    "mesaline"
+   ],
+   "usedBy": [
+    "mesaline"
+   ],
+   "exports": [
+    "rosterPlace"
+   ],
+   "industries": [
+    "local"
+   ],
+   "moods": [],
+   "lines": 90
+  },
+  {
+   "id": "row-fill-preview",
+   "kind": "embedded",
+   "role": "section",
+   "group": "Scroll sections",
+   "desc": "Stockist or location rows that fill with ink from the bottom (scaleY .35s ease-out), slide 12px and reveal an arrow, while a product preview follows the pointer over the list (quickTo .5s, +26 / -200px) labelled with the hovered city",
+   "summary": "Stockist or location rows that fill with ink from the bottom (scaleY .35s ease-out), slide 12px and reveal an arrow, while a product preview follows the pointer over the list (quickTo .5s, +26 / -200px) labelled with the hovered city",
+   "usage": "",
+   "cost": "light",
+   "costNote": "light (CSS + 1 floating node)",
+   "mobile": "accordion per city, no preview",
+   "file": "app/sites/lull/lull.css",
+   "demos": [
+    "lull"
+   ],
+   "usedBy": [
+    "lull"
+   ],
+   "exports": [],
+   "industries": [
+    "food",
+    "commerce"
+   ],
+   "moods": [],
+   "lines": 0
+  },
+  {
    "id": "ruled-grid",
    "kind": "embedded",
    "role": "section",
@@ -5938,6 +7262,37 @@
     "technical"
    ],
    "lines": 0
+  },
+  {
+   "id": "scatter-photo-field",
+   "kind": "module",
+   "role": "section",
+   "group": "Scroll sections",
+   "desc": "Loose field of photos on a 16-column grid at different spans, margins and bleeds; some slots drift (their picture moves from its own yPercent, e.g. 10, -15, 20, 25, to 0 with power1.out, scrubbed top bottom to bottom top) while the rest scroll with the page, so the field feels layered",
+   "summary": "Needs gsap + ScrollTrigger; Lenis recommended. A loose field of photos at different sizes placed on a 16-column grid (each one spans a few columns, some pushed down with a margin, some bleeding past the edge with a negative margin). A few of them drift at their own speed while the page scrolls: the picture inside its slot moves from `from` to `to` yPercent",
+   "usage": "Pattern: scatter-photo-field (see PATTERNS.md). Needs gsap + ScrollTrigger; Lenis recommended.\nA loose field of photos at different sizes placed on a 16-column grid (each one spans a few columns,\nsome pushed down with a margin, some bleeding past the edge with a negative margin). A few of them drift\nat their own speed while the page scrolls: the picture inside its slot moves from `from` to `to` yPercent\n(power1.out, scrubbed from \"top bottom\" to \"bottom top\" of the slot), so neighbours slide past each other.\nPhotos without a drift scroll with the page, which is what makes the field feel layere",
+   "cost": "light",
+   "costNote": "light (a few scrubbed transforms)",
+   "mobile": "drifts off at 991px and below, 6-column layout",
+   "file": "lib/patterns/scatter-field.ts",
+   "demos": [
+    "reelhouse"
+   ],
+   "usedBy": [
+    "reelhouse"
+   ],
+   "exports": [
+    "scatterField"
+   ],
+   "industries": [
+    "local",
+    "hospitality",
+    "culture"
+   ],
+   "moods": [
+    "technical"
+   ],
+   "lines": 76
   },
   {
    "id": "scrapbook",
@@ -6152,6 +7507,29 @@
     "bold"
    ],
    "lines": 43
+  },
+  {
+   "id": "scroll-centre-list",
+   "kind": "embedded",
+   "role": "section",
+   "group": "Scroll sections",
+   "desc": "Pinned services list scrubbed through a fixed centre line, one item height per scroll step: the centred line is full ink, the rest 30%, and a picture beside it rises in per step (and drops out going back)",
+   "summary": "Pinned services list scrubbed through a fixed centre line, one item height per scroll step: the centred line is full ink, the rest 30%, and a picture beside it rises in per step (and drops out going back)",
+   "usage": "",
+   "cost": "light",
+   "costNote": "light",
+   "mobile": "inline picture opens under the item at 60% of the screen",
+   "file": "components/sites/loudlykind/Site.tsx",
+   "demos": [
+    "loudlykind"
+   ],
+   "usedBy": [
+    "loudlykind"
+   ],
+   "exports": [],
+   "industries": [],
+   "moods": [],
+   "lines": 0
   },
   {
    "id": "scroll-chapter-step",
@@ -6397,6 +7775,27 @@
    "lines": 79
   },
   {
+   "id": "scroll-flip-toggle",
+   "kind": "embedded",
+   "role": "section",
+   "group": "Scroll sections",
+   "desc": "A real ON / OFF switch on an illustrated scene that the scroll flips past 58% of a sticky catch; a CSS :has() rule swaps the whole section (page colour, dot grid, day / night art, copy, press strip) and the visitor can still click it",
+   "summary": "A real ON / OFF switch on an illustrated scene that the scroll flips past 58% of a sticky catch; a CSS :has() rule swaps the whole section (page colour, dot grid, day / night art, copy, press strip) and the visitor can still click it",
+   "usage": "",
+   "cost": "light",
+   "costNote": "light (opacity and colour transitions)",
+   "mobile": "same",
+   "file": "components/sites/ampleaf",
+   "demos": [],
+   "usedBy": [],
+   "exports": [],
+   "industries": [],
+   "moods": [
+    "technical"
+   ],
+   "lines": 0
+  },
+  {
    "id": "scroll-h-track",
    "kind": "module",
    "role": "section",
@@ -6455,6 +7854,38 @@
    "industries": [],
    "moods": [],
    "lines": 0
+  },
+  {
+   "id": "scroll-io-reveal",
+   "kind": "module",
+   "role": "section",
+   "group": "Scroll sections",
+   "desc": "Quiet one-shot entrances for a group: \"rise\" (opacity 0 and 32px up, .76s) or \"clip\" (a [data-reveal-content] child wipes open with WAAPI clip-path inset from the left, or the right with data-reveal-from), cubic-bezier(.22,1,.36,1), items entering together sorted by DOM order and staggered 100ms, threshold .08, rootMargin -48px",
+   "summary": "No dependencies (Web Animations API + IntersectionObserver). Quiet one-shot entrances for a group of items, the way a calm fashion store does it: - \"rise\": opacity 0 and translate3d(0, 32px, 0) to rest, .76s - \"clip\": the item's [data-reveal-content] child wipes open with clip-path inset from the left (or from the right",
+   "usage": "Pattern: io-reveal (see PATTERNS.md). No dependencies (Web Animations API + IntersectionObserver).\nQuiet one-shot entrances for a group of items, the way a calm fashion store does it:\n- \"rise\": opacity 0 and translate3d(0, 32px, 0) to rest, .76s\n- \"clip\": the item's [data-reveal-content] child wipes open with clip-path inset from the left (or from the right\nwith data-reveal-from=\"right\"), 1s\nEasing cubic-bezier(.22,1,.36,1); items that enter together are sorted by DOM order and staggered (100ms default).\nObserver threshold .08 and rootMargin 0 0 -48px 0. Clip-path keyframes are WAAPI, not GSAP",
+   "cost": "light",
+   "costNote": "light (WAAPI, no scroll work)",
+   "mobile": "same",
+   "file": "lib/patterns/io-reveal.ts",
+   "demos": [
+    "sevenmile"
+   ],
+   "usedBy": [
+    "sevenmile"
+   ],
+   "exports": [
+    "ioReveal"
+   ],
+   "industries": [
+    "commerce",
+    "culture"
+   ],
+   "moods": [
+    "calm",
+    "editorial",
+    "technical"
+   ],
+   "lines": 51
   },
   {
    "id": "scroll-lap-palette",
@@ -7016,6 +8447,37 @@
    "lines": 56
   },
   {
+   "id": "scroll-shape-handoff",
+   "kind": "embedded",
+   "role": "section",
+   "group": "Scroll sections",
+   "desc": "A squircle with a circle inside rides up with a white sheet over a pinned film, pins and flies (translate + scale computed from the target's box) into a giant squircle cut off at the left edge of the next pinned stage, where the stage's own shape takes over; a second sheet rises as a resizing box and reveals an inverted copy",
+   "summary": "A squircle with a circle inside rides up with a white sheet over a pinned film, pins and flies (translate + scale computed from the target's box) into a giant squircle cut off at the left edge of the next pinned stage, where the stage's own shape takes over; a second sheet rises as a resizing box and reveals an inverted copy",
+   "usage": "",
+   "cost": "light",
+   "costNote": "light (one transform per frame)",
+   "mobile": "off (stacked layout)",
+   "file": "components/sites/cellara/Site.tsx",
+   "demos": [
+    "cellara"
+   ],
+   "usedBy": [
+    "cellara"
+   ],
+   "exports": [],
+   "industries": [
+    "local",
+    "commerce",
+    "luxury"
+   ],
+   "moods": [
+    "calm",
+    "bold",
+    "luxe"
+   ],
+   "lines": 0
+  },
+  {
    "id": "scroll-sketch-draw",
    "kind": "embedded",
    "role": "section",
@@ -7097,6 +8559,36 @@
    "industries": [],
    "moods": [],
    "lines": 72
+  },
+  {
+   "id": "scroll-soft-parallax",
+   "kind": "module",
+   "role": "section",
+   "group": "Scroll sections",
+   "desc": "Barely-there image parallax for tiles and full-width photos: offset = min(20, .035 x height) x (2p - 1) while the tile crosses the viewport, written as one CSS variable only while on screen; overscan the picture 4% (or a 100svh image at -14% in a 60svh box)",
+   "summary": "No dependencies. Barely-there image parallax for tiles and full-width photos: the inner layer moves by offset = min(cap, ratio x tileHeight) x intensity x (2p - 1) where p goes 0 to 1 while the tile crosses the viewport ((innerHeight - top) / (innerHeight + height)).",
+   "usage": "Pattern: soft-parallax (see PATTERNS.md). No dependencies.\nBarely-there image parallax for tiles and full-width photos: the inner layer moves by\noffset = min(cap, ratio x tileHeight) x intensity x (2p - 1)\nwhere p goes 0 to 1 while the tile crosses the viewport ((innerHeight - top) / (innerHeight + height)).\nDefaults cap 20px, ratio .035 (after morrow.valerian.studio). Make the image overscan its box (e.g. inset -4% top and\nbottom) so the edges never show. Writes one CSS variable (--parallax-offset) per frame, only while the tile is on\nscreen (IntersectionObserver with 64px margin); reduced mo",
+   "cost": "light",
+   "costNote": "light",
+   "mobile": "same",
+   "file": "lib/patterns/soft-parallax.ts",
+   "demos": [
+    "sevenmile"
+   ],
+   "usedBy": [
+    "sevenmile"
+   ],
+   "exports": [
+    "softParallax"
+   ],
+   "industries": [
+    "hospitality",
+    "commerce"
+   ],
+   "moods": [
+    "technical"
+   ],
+   "lines": 41
   },
   {
    "id": "scroll-split-services",
@@ -7316,6 +8808,34 @@
    "lines": 65
   },
   {
+   "id": "scroll-swatch-expand",
+   "kind": "module",
+   "role": "section",
+   "group": "Scroll sections",
+   "desc": "Full-screen media block that starts as a small rounded swatch card (320/1440vw at 320:213, 10px radius) right under a heading, then pins for 1.75 screens, growing to the full viewport over the first 1 / (1 + 400 / innerHeight) and holding for the rest; the clip is an inset() rebuilt from numbers, onReveal / onHide hooks for the content on top",
+   "summary": "Needs gsap + ScrollTrigger. A full-screen media block that first shows as a small rounded \"swatch\" card in the middle of the screen (by default 320/1440 of the viewport wide at a 320:213 ratio, 10px radius) and, pinned, grows into the full viewport as you scroll (scrub, linear); the pin lasts `distance` x viewport height and its last part is a hold whose share is",
+   "usage": "Pattern: scroll-swatch-expand (see PATTERNS.md). Needs gsap + ScrollTrigger.\nA full-screen media block that first shows as a small rounded \"swatch\" card in the middle of the screen (by default\n320/1440 of the viewport wide at a 320:213 ratio, 10px radius) and, pinned, grows into the full viewport as you\nscroll (scrub, linear); the pin lasts `distance` x viewport height and its last part is a hold whose share is\nhold / innerHeight against a grow of 1 (1.75 screens and 400px in the reference), then it scrolls away. The block\nis pulled up by half the empty space so the small card sits right under",
+   "cost": "light",
+   "costNote": "light (one pinned clip)",
+   "mobile": "per-card centre reveals instead",
+   "file": "lib/patterns/swatch-expand.ts",
+   "demos": [
+    "velmora"
+   ],
+   "usedBy": [
+    "velmora"
+   ],
+   "exports": [
+    "swatchExpand"
+   ],
+   "industries": [
+    "commerce",
+    "luxury"
+   ],
+   "moods": [],
+   "lines": 70
+  },
+  {
    "id": "scroll-swipe-stack",
    "kind": "module",
    "role": "section",
@@ -7411,9 +8931,11 @@
    "mobile": "same",
    "file": "lib/patterns/torn-edge.tsx",
    "demos": [
-    "relay"
+    "relay",
+    "cairnway"
    ],
    "usedBy": [
+    "cairnway",
     "relay"
    ],
    "exports": [
@@ -7426,6 +8948,61 @@
     "editorial"
    ],
    "lines": 65
+  },
+  {
+   "id": "scroll-tube",
+   "kind": "module",
+   "role": "section",
+   "group": "Scroll sections",
+   "desc": "One thick connector tube (32 / 16 / 8px by breakpoint, ring 2.5x, corners 2x) routed live down the whole page: a hollow ring in the hero, vertical runs in authored lanes (a column, the page edge, a fraction of the width) that are checked against the real ink on the page (text line boxes, images, icons) and slid sideways in half-column steps until clear, horizontal bends only in the gaps between sections or above an anchored element, ending in a ring inside the CTA block where its colour switches. Scrubbed by scroll in both directions: the tip follows a reading line at 62% of the viewport. Cards marked data-tube-under sit above it. Unlike view-line-draw (a fixed path drawn once on a timer) it is measured from the layout and scrubbed",
+   "summary": "No dependencies. One thick connector tube that runs down a whole page: it starts at a hollow ring in the hero, drops in a vertical lane, bends with rounded corners only in the gaps between sections, and ends in a second ring inside the closing CTA block, where its colour switches. The stroke is scrubbed by scroll: the drawn tip follows a",
+   "usage": "Pattern: scroll-tube (see PATTERNS.md). No dependencies.\nOne thick connector tube that runs down a whole page: it starts at a hollow ring in the hero, drops in a\nvertical lane, bends with rounded corners only in the gaps between sections, and ends in a second ring inside\nthe closing CTA block, where its colour switches. The stroke is scrubbed by scroll: the drawn tip follows a\nreading line at `lead` (0.62) of the viewport, so the tube always reaches a little past the middle of the\nscreen. The route is AUTHORED (a list of lanes, one per section or element), then measured: each lane is\nchecked a",
+   "cost": "light",
+   "costNote": "light (one stroke-dashoffset per frame, re-routed on resize and after fonts load)",
+   "mobile": "own phone route hugging the right edge, 8px weight",
+   "file": "lib/patterns/scroll-tube.ts",
+   "demos": [
+    "tidewire"
+   ],
+   "usedBy": [
+    "tidewire"
+   ],
+   "exports": [
+    "orthoRoute",
+    "inkRects",
+    "scrollTube"
+   ],
+   "industries": [
+    "software",
+    "culture"
+   ],
+   "moods": [
+    "technical"
+   ],
+   "lines": 243
+  },
+  {
+   "id": "scroll-var-film",
+   "kind": "embedded",
+   "role": "section",
+   "group": "Scroll sections",
+   "desc": "One rAF scroll listener writes progress into CSS custom properties (--p over an opening runway, --sp per [data-scrub] section, --sv, data-step, data-cued, data-flip checkbox, data-live, gather offsets, reveal class, hide-on-scroll nav, chapter rail) and every animation is a CSS calc() start / duration pair; no tweening library, choreography lives in the stylesheet",
+   "summary": "One rAF scroll listener writes progress into CSS custom properties (--p over an opening runway, --sp per [data-scrub] section, --sv, data-step, data-cued, data-flip checkbox, data-live, gather offsets, reveal class, hide-on-scroll nav, chapter rail) and every animation is a CSS calc() start / duration pair; no tweening library, choreography lives in the stylesheet",
+   "usage": "",
+   "cost": "light",
+   "costNote": "light (one listener, style writes only when values change)",
+   "mobile": "data-scrub-sm swaps runway for travel under 768 / 1024px",
+   "file": "lib/patterns/scroll-vars.ts",
+   "demos": [],
+   "usedBy": [],
+   "exports": [],
+   "industries": [
+    "commerce"
+   ],
+   "moods": [
+    "technical"
+   ],
+   "lines": 0
   },
   {
    "id": "scroll-video-rail",
@@ -7588,6 +9165,37 @@
    "lines": 0
   },
   {
+   "id": "service-photo-cards",
+   "kind": "module",
+   "role": "section",
+   "group": "Scroll sections",
+   "desc": "\"What do you need?\" index: 3-up plain photo cards (4:3, 16:9 on phones) with title, one-line description and a spaced-caps accent link with a north-east arrow; hover scales the photo 1.015 (.5s) and turns the title the accent colour; pairs with ledgerReveal so each card's bottom rule draws in and its parts fade",
+   "summary": "No dependencies. \"What do you need?\" index for a professional service: a 3-up grid of plain photo cards (4:3 photo, title, one-line description, small spaced-caps link with a north-east arrow), each card one link. Hover nudges the photo to scale 1.015 (.5s) and turns the title the accent colour; the link stays accent. Under 800px the grid",
+   "usage": "Pattern: service-photo-cards (see PATTERNS.md). No dependencies.\n\"What do you need?\" index for a professional service: a 3-up grid of plain photo cards (4:3 photo, title,\none-line description, small spaced-caps link with a north-east arrow), each card one link. Hover nudges the\nphoto to scale 1.015 (.5s) and turns the title the accent colour; the link stays accent. Under 800px the grid\nis one column and photos go 16:9. Pair with ledgerReveal() (credential-table) so each card's bottom rule\ndraws in and its parts fade in on a per-section stagger, as on the reference.\n<ServicePhotoCards items={[{",
+   "cost": "light",
+   "costNote": "light (CSS only)",
+   "mobile": "one column",
+   "file": "lib/patterns/service-photo-cards.tsx",
+   "demos": [
+    "brockley"
+   ],
+   "usedBy": [
+    "brockley"
+   ],
+   "exports": [
+    "NorthEast",
+    "ServicePhotoCards"
+   ],
+   "industries": [
+    "local",
+    "hospitality"
+   ],
+   "moods": [
+    "technical"
+   ],
+   "lines": 59
+  },
+  {
    "id": "shear-wipe",
    "kind": "module",
    "role": "section",
@@ -7617,6 +9225,33 @@
     "editorial"
    ],
    "lines": 109
+  },
+  {
+   "id": "shrink-stack",
+   "kind": "module",
+   "role": "section",
+   "group": "Scroll sections",
+   "desc": "Sticky card stack (top 100px, 100px gaps): each card is driven by the next card's in-view progress, scaling 1 -> .5 over the span and fading out by 50% with a .05 per-frame lerp, so the previous card recedes and dims as the next climbs over it; extras (a badge) fade from the same progress",
+   "summary": "No dependencies. Sticky card stack (each card `position: sticky; top: <n>px` in one column, the next one covers it): every card but the last is driven by the in-view progress of the card that follows it (0 when that card's top meets the viewport bottom, 1 when its bottom leaves the top; a sticky card keeps its live rect, as Webflow's",
+   "usage": "Pattern: shrink-stack (see PATTERNS.md). No dependencies.\nSticky card stack (each card `position: sticky; top: <n>px` in one column, the next one covers it): every\ncard but the last is driven by the in-view progress of the card that follows it (0 when that card's top\nmeets the viewport bottom, 1 when its bottom leaves the top; a sticky card keeps its live rect, as Webflow's\n\"while scrolling in view\" does), mapped to scale 1 -> `scaleTo` over the whole span and opacity 1 -> 0 by\n`fadeBy`, so a card only recedes once the next one is on its way; the values chase the\ntarget with a per-frame lerp (",
+   "cost": "light",
+   "costNote": "light (two transforms per card)",
+   "mobile": "same, shorter cards",
+   "file": "lib/patterns/shrink-stack.ts",
+   "demos": [
+    "cairnway"
+   ],
+   "usedBy": [
+    "cairnway"
+   ],
+   "exports": [
+    "shrinkStack"
+   ],
+   "industries": [
+    "local"
+   ],
+   "moods": [],
+   "lines": 48
   },
   {
    "id": "sideways-menu",
@@ -7745,6 +9380,31 @@
    "lines": 0
   },
   {
+   "id": "statement-flip-pin",
+   "kind": "embedded",
+   "role": "section",
+   "group": "Scroll sections",
+   "desc": "Pinned statement: a giant two-word heading rises in, Flip.fit shrinks it into a title column while the paragraph climbs and its words ink in; at a swap point lines drop, an outline diamond quarter-turns (back.out) and a second title and paragraph rise, while vials in the side shape straighten and fan into a row",
+   "summary": "Pinned statement: a giant two-word heading rises in, Flip.fit shrinks it into a title column while the paragraph climbs and its words ink in; at a swap point lines drop, an outline diamond quarter-turns (back.out) and a second title and paragraph rise, while vials in the side shape straighten and fan into a row",
+   "usage": "",
+   "cost": "light",
+   "costNote": "light",
+   "mobile": "stacked, words ink only",
+   "file": "components/sites/cellara/Site.tsx",
+   "demos": [
+    "cellara"
+   ],
+   "usedBy": [
+    "cellara"
+   ],
+   "exports": [],
+   "industries": [],
+   "moods": [
+    "bold"
+   ],
+   "lines": 0
+  },
+  {
    "id": "sticky-photo-steps",
    "kind": "embedded",
    "role": "section",
@@ -7796,6 +9456,31 @@
     "culture"
    ],
    "moods": [],
+   "lines": 0
+  },
+  {
+   "id": "sticky-step-rail",
+   "kind": "embedded",
+   "role": "section",
+   "group": "Scroll sections",
+   "desc": "Four feature steps on a grey rail beside a photo card in a 460svh sticky stage: orange segments fill with scroll, the active step grows and opens its body through a 0fr to 1fr grid row, photos crossfade in at .25 / .5 / .75 from scale 1.05; optional mandatory snap per step with seam and exit stops",
+   "summary": "Four feature steps on a grey rail beside a photo card in a 460svh sticky stage: orange segments fill with scroll, the active step grows and opens its body through a 0fr to 1fr grid row, photos crossfade in at .25 / .5 / .75 from scale 1.05; optional mandatory snap per step with seam and exit stops",
+   "usage": "",
+   "cost": "light",
+   "costNote": "light",
+   "mobile": "520svh, photos switch per step",
+   "file": "components/sites/ampleaf",
+   "demos": [],
+   "usedBy": [],
+   "exports": [],
+   "industries": [
+    "local",
+    "commerce",
+    "software"
+   ],
+   "moods": [
+    "technical"
+   ],
    "lines": 0
   },
   {
@@ -8139,6 +9824,62 @@
    "lines": 0
   },
   {
+   "id": "velocity-marquee",
+   "kind": "module",
+   "role": "section",
+   "group": "Scroll sections",
+   "desc": "Two rows of logo cells drift in opposite directions forever and speed up with scroll velocity (px per ms = .028 + min(.5, v x .16), v smoothed with a .12 lerp); hovering a cell dims every other cell to .3 and shows its caption",
+   "summary": "No dependencies. Two rows of logo cells (each row's content repeated twice) drift in opposite directions forever and speed up with scroll velocity: speed in px per ms = base + min(cap, v * gain), where v is the scroll speed in px per ms smoothed with a 0.12 lerp each frame (indisea.com: base .028, gain .16, cap .5). Hovering a cell dims every",
+   "usage": "Pattern: velocity-marquee (see PATTERNS.md). No dependencies.\nTwo rows of logo cells (each row's content repeated twice) drift in opposite directions forever and speed up\nwith scroll velocity: speed in px per ms = base + min(cap, v * gain), where v is the scroll speed in px per ms\nsmoothed with a 0.12 lerp each frame (indisea.com: base .028, gain .16, cap .5). Hovering a cell dims every\nother cell to .3 and shows that cell's caption (pass `dim: true` and mark captions with [data-cap]).\nconst kill = velocityMarquee([rowA, rowB], { dim: true });\nReduced motion: rows stand still.",
+   "cost": "light",
+   "costNote": "light (two transforms per frame)",
+   "mobile": "same, hover off",
+   "file": "lib/patterns/velocity-marquee.ts",
+   "demos": [
+    "tidewire"
+   ],
+   "usedBy": [
+    "tidewire"
+   ],
+   "exports": [
+    "velocityMarquee"
+   ],
+   "industries": [
+    "software",
+    "culture"
+   ],
+   "moods": [],
+   "lines": 43
+  },
+  {
+   "id": "view-line-draw",
+   "kind": "module",
+   "role": "section",
+   "group": "Scroll sections",
+   "desc": "A thick brand-colour SVG line that runs behind photos and around sections draws itself once: on load or when the section's top enters the viewport (plain scroll listener), stroke-dashoffset from the path length to 0 over 4 s ease after .5 s, or from minus the length so it grows from the far end",
+   "summary": "No dependencies. A decorative SVG line (a thick brand-colour stroke that runs behind photos and around sections) that draws itself once: on load (`onLoad: true`) or the first time the top of `section` comes into the viewport (a plain scroll listener, as on liver.ca). The stroke is hidden with stroke-dasharray / stroke-dashoffset",
+   "usage": "Pattern: view-line-draw (see PATTERNS.md). No dependencies.\nA decorative SVG line (a thick brand-colour stroke that runs behind photos and around sections) that draws\nitself once: on load (`onLoad: true`) or the first time the top of `section` comes into the viewport\n(a plain scroll listener, as on liver.ca). The stroke is hidden with stroke-dasharray / stroke-dashoffset\nequal to the path length and animated to 0 with a CSS transition; `reverse: true` starts the offset at\nminus the length so the line grows from its other end.\nconst kill = viewLineDraw(section, svg, { duration: 4000, delay: 500",
+   "cost": "light",
+   "costNote": "light (CSS transition on one stroke)",
+   "mobile": "separate phone path",
+   "file": "lib/patterns/view-line-draw.ts",
+   "demos": [
+    "hepatica"
+   ],
+   "usedBy": [
+    "hepatica"
+   ],
+   "exports": [
+    "viewLineDraw"
+   ],
+   "industries": [
+    "local",
+    "culture"
+   ],
+   "moods": [],
+   "lines": 43
+  },
+  {
    "id": "wall-tile-expand",
    "kind": "embedded",
    "role": "section",
@@ -8190,6 +9931,68 @@
     "technical"
    ],
    "lines": 0
+  },
+  {
+   "id": "wheel-spinner",
+   "kind": "module",
+   "role": "section",
+   "group": "Scroll sections",
+   "desc": "Spin-the-wheels picker: SVG discs with terms laid round the rim, one button turns every wheel 3 to 5 turns to a random term (2 to 2.5s power4.out), stopped terms go bold and a View link gets the picks as query params",
+   "summary": "Needs gsap. One or more SVG discs (viewBox 0 0 500 500) with their terms laid round the rim; one button spins every wheel at once to a new random term (3 to 5 full turns plus the offset, 2 to 2.5s power4.out). The term that stops at the indicator on the right turns bold and solid, the others sit at 30%; a \"View\" link gets the",
+   "usage": "Pattern: wheel-spinner (see PATTERNS.md). Needs gsap.\nOne or more SVG discs (viewBox 0 0 500 500) with their terms laid round the rim; one button spins every\nwheel at once to a new random term (3 to 5 full turns plus the offset, 2 to 2.5s power4.out). The term that\nstops at the indicator on the right turns bold and solid, the others sit at 30%; a \"View\" link gets the\npicks as query params. Terms read outward from the hub and break onto two lines when they hold two words.\nwheelTerms([\"Street Art\", \"Campaign\"]) -> positions for <text> (x, y, rotate, lines) at radius 225.\nconst spin = wheelSpinne",
+   "cost": "light",
+   "costNote": "light",
+   "mobile": "wheels stack with the buttons in a row between",
+   "file": "lib/patterns/wheel-spinner.ts",
+   "demos": [
+    "loudlykind"
+   ],
+   "usedBy": [
+    "loudlykind"
+   ],
+   "exports": [
+    "wheelTerms",
+    "wheelSpinner"
+   ],
+   "industries": [
+    "food",
+    "culture"
+   ],
+   "moods": [
+    "bold"
+   ],
+   "lines": 59
+  },
+  {
+   "id": "window-reveal-zoom",
+   "kind": "module",
+   "role": "section",
+   "group": "Scroll sections",
+   "desc": "A page-coloured SVG sheet with one rounded hole over a full-screen film; driven 0..1, the overlaid cards fade over 15%, the hole (a path rebuilt from numbers) grows past the screen corners between 15% and 75% (cubic in-out) while the sheet defocuses on a bell curve, the film zooms out across the span, then an end frame is revealed with staggered rises",
+   "summary": "No dependencies. A full-screen film sits behind a page-coloured SVG sheet with one rounded hole (the window). Driven by a progress value 0..1: the overlaid content fades over the first 15%, the hole grows past the screen corners from 15% to 75% (cubic in-out) while the sheet defocuses on a bell curve (sharp at rest, softest mid-pass),",
+   "usage": "Pattern: window-reveal-zoom (see PATTERNS.md). No dependencies.\nA full-screen film sits behind a page-coloured SVG sheet with one rounded hole (the window). Driven by a\nprogress value 0..1: the overlaid content fades over the first 15%, the hole grows past the screen corners\nfrom 15% to 75% (cubic in-out) while the sheet defocuses on a bell curve (sharp at rest, softest mid-pass),\nthe film zooms out across the whole span, and once the hole has cleared the screen an end frame is revealed.\nconst wr = windowReveal(stage, { blur: 24, radius: 16, zoom: [1.45, 1] });\nratchetSlides(..., { finale: { s",
+   "cost": "medium",
+   "costNote": "medium (one blurred SVG layer only while moving)",
+   "mobile": "same, smaller blur",
+   "file": "lib/patterns/window-reveal.ts",
+   "demos": [
+    "calmont"
+   ],
+   "usedBy": [
+    "calmont"
+   ],
+   "exports": [
+    "windowReveal"
+   ],
+   "industries": [
+    "local",
+    "hospitality"
+   ],
+   "moods": [
+    "calm",
+    "luxe"
+   ],
+   "lines": 103
   },
   {
    "id": "arch-grow-hero",
@@ -8835,6 +10638,35 @@
    "lines": 70
   },
   {
+   "id": "bg-tile-twinkle",
+   "kind": "module",
+   "role": "signature",
+   "group": "Backgrounds and heroes",
+   "desc": "Pale fields of small brand-shape tiles beside a hero or section: every 250 ms one to five random tiles dim to .25 and return after 1 s through a 1 s opacity fade, so the pattern quietly shimmers",
+   "summary": "No dependencies. A field of small brand-shape tiles (groups in an SVG or plain elements) that never sits still: every `interval` ms a random 1 to `max` tiles dim to `dim` opacity and come back after `hold` ms, each through a `fade` ms opacity transition (liver.ca's pale logo patterns: every 250 ms, 1 to 5 groups, .25, 1 s).",
+   "usage": "Pattern: tile-twinkle (see PATTERNS.md). No dependencies.\nA field of small brand-shape tiles (groups in an SVG or plain elements) that never sits still: every\n`interval` ms a random 1 to `max` tiles dim to `dim` opacity and come back after `hold` ms, each through a\n`fade` ms opacity transition (liver.ca's pale logo patterns: every 250 ms, 1 to 5 groups, .25, 1 s).\nconst kill = tileTwinkle(root.querySelectorAll(\".pattern-group\"), { interval: 250, max: 5, dim: 0.25, hold: 1000 });\nReduced motion: does nothing.",
+   "cost": "light",
+   "costNote": "light (opacity on SVG groups)",
+   "mobile": "smaller fields",
+   "file": "lib/patterns/tile-twinkle.ts",
+   "demos": [
+    "hepatica"
+   ],
+   "usedBy": [
+    "hepatica"
+   ],
+   "exports": [
+    "tileTwinkle"
+   ],
+   "industries": [
+    "local"
+   ],
+   "moods": [
+    "calm"
+   ],
+   "lines": 32
+  },
+  {
    "id": "bg-topo-lines",
    "kind": "module",
    "role": "signature",
@@ -8949,6 +10781,38 @@
     "bold"
    ],
    "lines": 0
+  },
+  {
+   "id": "can-stage",
+   "kind": "module",
+   "role": "signature",
+   "group": "Backgrounds and heroes",
+   "desc": "Three.js product stage for one or more procedural cans (flavor-can's buildCan) with code-painted labels, a product-shoot light rig plus RoomEnvironment, soft contact shadow discs and a plain pose object per can for gsap; renders only near the viewport and snapshot() turns any can into a PNG for cards and previews",
+   "summary": "Needs three. Builds on flavor-can's `buildCan` mesh. A small three.js product stage for one or more drinks cans: a studio light rig like a product shoot (ambient .2, key 4/6/5 at 1.4, fill -4/2/3 at .5, rim 0/4/-5 at 1.1) plus a RoomEnvironment for the metal, a soft contact shadow disc under each can, and a plain pose object per can ({ x, y, rotX, rotY, rotZ, scale,",
+   "usage": "Pattern: can-stage (see PATTERNS.md). Needs three. Builds on flavor-can's `buildCan` mesh.\nA small three.js product stage for one or more drinks cans: a studio light rig like a product shoot\n(ambient .2, key 4/6/5 at 1.4, fill -4/2/3 at .5, rim 0/4/-5 at 1.1) plus a RoomEnvironment for the metal,\na soft contact shadow disc under each can, and a plain pose object per can ({ x, y, rotX, rotY, rotZ, scale,\nopacity }) that callers tween with gsap or write every frame from `onFrame`. Renders only while the canvas is\nnear the viewport. `snapshot()` renders one can to a PNG data URL (shop cards, prev",
+   "cost": "heavy",
+   "costNote": "medium (one WebGL context per stage)",
+   "mobile": "same, smaller stages",
+   "file": "lib/patterns/can-stage.ts",
+   "demos": [
+    "lull"
+   ],
+   "usedBy": [
+    "lull"
+   ],
+   "exports": [
+    "makeCanStage"
+   ],
+   "industries": [
+    "food",
+    "commerce",
+    "culture"
+   ],
+   "moods": [
+    "calm",
+    "technical"
+   ],
+   "lines": 166
   },
   {
    "id": "card-chamfer-panel",
@@ -9067,6 +10931,66 @@
    "lines": 82
   },
   {
+   "id": "center-widen-stack",
+   "kind": "module",
+   "role": "signature",
+   "group": "Backgrounds and heroes",
+   "desc": "Pinned full-screen hero of stacked films or stills: layer 1 underneath, each later layer a box anchored at left 50% / xPercent -50 that widens from 0% to 100% out of a centre slit (resized box, media fixed at 100vw), one paused timeline (hold 1.1, open 1.8 power2.inOut, hold .7, open 1.8, hold .9) scrubbed at 1.2 over 4200px of pin",
+   "summary": "Needs gsap + ScrollTrigger (registered by the caller). A pinned full-screen hero made of stacked layers (videos or photos). Layer 1 sits underneath; every later layer is a box anchored at left 50% / xPercent -50 whose width grows from 0% to 100%, so it opens out of a vertical slit in the centre. The boxes resize (never clip-path); give each layer's media a fixed",
+   "usage": "Pattern: center-widen-stack (see PATTERNS.md). Needs gsap + ScrollTrigger (registered by the caller).\nA pinned full-screen hero made of stacked layers (videos or photos). Layer 1 sits underneath; every\nlater layer is a box anchored at left 50% / xPercent -50 whose width grows from 0% to 100%, so it opens\nout of a vertical slit in the centre. The boxes resize (never clip-path); give each layer's media a fixed\n100vw width centred inside the box so the picture does not squash:\n.layer { position: absolute; top: 0; bottom: 0; overflow: hidden; }\n.layer > img { position: absolute; top: 0; left: 50%;",
+   "cost": "light",
+   "costNote": "light (width tweens only)",
+   "mobile": "no pin, one portrait still",
+   "file": "lib/patterns/center-widen-stack.ts",
+   "demos": [
+    "talus"
+   ],
+   "usedBy": [
+    "talus"
+   ],
+   "exports": [
+    "centerWidenStack"
+   ],
+   "industries": [
+    "hospitality"
+   ],
+   "moods": [
+    "luxe"
+   ],
+   "lines": 45
+  },
+  {
+   "id": "chevron-line-grid",
+   "kind": "module",
+   "role": "signature",
+   "group": "Backgrounds and heroes",
+   "desc": "Canvas of thin leaning zigzag lines (engraved hatching) whose vertices push aside near the pointer and ease back; redraws only while moving",
+   "summary": "Canvas 2D, no deps. A field of thin vertical zigzag lines (chevrons) drawn on a canvas that fills its parent, like engraved topographic hatching. Near the pointer the vertices are pushed sideways with a smooth falloff and ease back (lerp .08), so the lines bend around the cursor. Redraws only while something is moving; DPR capped at 2;",
+   "usage": "Pattern: chevron-line-grid (see PATTERNS.md). Canvas 2D, no deps.\nA field of thin vertical zigzag lines (chevrons) drawn on a canvas that fills its parent, like engraved\ntopographic hatching. Near the pointer the vertices are pushed sideways with a smooth falloff and ease back\n(lerp .08), so the lines bend around the cursor. Redraws only while something is moving; DPR capped at 2;\nstatic on touch screens and with reduced motion.\nconst kill = chevronGrid(canvas, { color: \"rgba(206,31,26,.7)\", gap: 34, seg: 46, amp: 9 });",
+   "cost": "medium",
+   "costNote": "light (Canvas 2D, idle when still)",
+   "mobile": "static",
+   "file": "lib/patterns/chevron-grid.ts",
+   "demos": [
+    "mesaline"
+   ],
+   "usedBy": [
+    "mesaline"
+   ],
+   "exports": [
+    "chevronGrid"
+   ],
+   "industries": [
+    "food",
+    "local"
+   ],
+   "moods": [
+    "editorial",
+    "bold"
+   ],
+   "lines": 63
+  },
+  {
    "id": "code-bags",
    "kind": "embedded",
    "role": "signature",
@@ -9112,6 +11036,96 @@
    "exports": [],
    "industries": [
     "food"
+   ],
+   "moods": [],
+   "lines": 0
+  },
+  {
+   "id": "collage-shrink-satellites",
+   "kind": "module",
+   "role": "signature",
+   "group": "Backgrounds and heroes",
+   "desc": "Pinned hero: the full-screen frame shrinks into a card (width / height tween to an invisible proxy, content counter-translated so text never reflows, backdrop plane zooms 1.25 to 1) while photo satellites arrive from the edges at their own depths; after a short hold the card rides up 1:1 with the scroll and each satellite rides out at depth x fan speed; button fades in over the last 30%; exponential scroll lag (tau 70ms)",
+   "summary": "No dependencies. A pinned hero whose full-screen frame shrinks into a card while photo \"satellites\" arrive around it, then the card rides up 1:1 with the scroll and each satellite rides out at its own speed. Markup (all found inside `root` by data attribute):",
+   "usage": "Pattern: collage-shrink-satellites (see PATTERNS.md). No dependencies.\nA pinned hero whose full-screen frame shrinks into a card while photo \"satellites\" arrive around it,\nthen the card rides up 1:1 with the scroll and each satellite rides out at its own speed.\nMarkup (all found inside `root` by data attribute):\n[data-cs=\"sticky\"]  the 100vh stage (position: sticky; top: 0; overflow: hidden)\n[data-cs=\"frame\"]   the window that shrinks (absolute, left/top 50%, overflow hidden)\n[data-cs=\"lock\"]    full-screen content inside the frame, counter-translated so text never reflows\n[data-cs=\"proxy\"]   ",
+   "cost": "light",
+   "costNote": "light (transforms and two box sizes, no filters)",
+   "mobile": "pinned with a tall card, satellites hidden",
+   "file": "lib/patterns/collage-shrink.ts",
+   "demos": [
+    "calmont"
+   ],
+   "usedBy": [
+    "calmont"
+   ],
+   "exports": [
+    "collageShrink"
+   ],
+   "industries": [
+    "hospitality",
+    "luxury"
+   ],
+   "moods": [
+    "calm",
+    "technical",
+    "luxe"
+   ],
+   "lines": 177
+  },
+  {
+   "id": "cross-mask-hero",
+   "kind": "module",
+   "role": "signature",
+   "group": "Backgrounds and heroes",
+   "desc": "Hero photo seen through a stepped checkerboard of rounded windows (the top and bottom rows open one column of each pair, the middle row the other, so windows only touch at their rounded corners): an SVG overlay in the page colour made of evenodd column-group paths; intro slides the overlay in (1.3s power3.out at .2s), then each group again (later groups first, .2s apart) while the photo wipes in by widening an overflow box",
+   "summary": "Needs gsap. A photo seen through a stepped checkerboard of rounded windows, the \"plus\" mask of a ticketing hero: the photo sits under an SVG overlay painted in the page colour. The overlay is a row of column groups; each group is one evenodd path (a solid strip with rounded holes punched where the photo should show).",
+   "usage": "Pattern: cross-mask-hero (see PATTERNS.md). Needs gsap.\nA photo seen through a stepped checkerboard of rounded windows, the \"plus\" mask of a ticketing hero:\nthe photo sits under an SVG overlay painted in the page colour. The overlay is a row of column groups;\neach group is one evenodd path (a solid strip with rounded holes punched where the photo should show).\nIn the top and bottom rows the windows sit in one column of the pair, in the middle row in the other,\nso neighbouring windows only meet at their rounded corners and the painted strips pinch between them.\nconst { viewBox, paths } = crossM",
+   "cost": "light",
+   "costNote": "light (one SVG, transforms)",
+   "mobile": "photo block under the title with a narrower overlay",
+   "file": "lib/patterns/cross-mask.ts",
+   "demos": [
+    "reelhouse"
+   ],
+   "usedBy": [
+    "reelhouse"
+   ],
+   "exports": [
+    "crossMaskPaths",
+    "crossMaskIntro"
+   ],
+   "industries": [
+    "software",
+    "culture"
+   ],
+   "moods": [
+    "editorial"
+   ],
+   "lines": 145
+  },
+  {
+   "id": "cutout-layer-parallax",
+   "kind": "embedded",
+   "role": "signature",
+   "group": "Backgrounds and heroes",
+   "desc": "One landscape photo split into a base and three generated ridge cut-outs (PIL masks) that rise by different amounts (10 + 2.5^n %) as the scene wipes in and sink apart on exit",
+   "summary": "One landscape photo split into a base and three generated ridge cut-outs (PIL masks) that rise by different amounts (10 + 2.5^n %) as the scene wipes in and sink apart on exit",
+   "usage": "",
+   "cost": "light",
+   "costNote": "light (4 images, transforms)",
+   "mobile": "static stack",
+   "file": "components/sites/mesaline/Site.tsx",
+   "demos": [
+    "mesaline"
+   ],
+   "usedBy": [
+    "mesaline"
+   ],
+   "exports": [],
+   "industries": [
+    "food",
+    "local",
+    "hospitality"
    ],
    "moods": [],
    "lines": 0
@@ -9228,6 +11242,33 @@
     "technical"
    ],
    "lines": 0
+  },
+  {
+   "id": "dot-grid-ripple",
+   "kind": "module",
+   "role": "signature",
+   "group": "Backgrounds and heroes",
+   "desc": "Fixed canvas of faint 1px dots every 22px; clicks on empty page send out a ring (380 px/s, 2.2s) that pushes nearby dots outward and brightens them, up to six rings, idle when none",
+   "summary": "No dependencies. A fixed full-screen canvas of faint dots on a square grid (1px radius every 22px at 9% white). Each click on empty page (not on links, buttons, fields or [data-cursor-hover]) sends a ring out from the pointer: the ring grows 380 px/s for 2.2 s, dots within 80px of it are pushed outward along a cosine profile (up to",
+   "usage": "Pattern: dot-grid-ripple (see PATTERNS.md). No dependencies.\nA fixed full-screen canvas of faint dots on a square grid (1px radius every 22px at 9% white). Each click\non empty page (not on links, buttons, fields or [data-cursor-hover]) sends a ring out from the pointer:\nthe ring grows 380 px/s for 2.2 s, dots within 80px of it are pushed outward along a cosine profile (up to\n14px, fading with age) and brighten (+.28 alpha). Up to six rings at once; the loop stops when they end.\nconst kill = dotGridRipple(canvas, { gap: 22, color: \"255,255,255\", alpha: .09 });",
+   "cost": "light",
+   "costNote": "light (only redraws while a ring runs)",
+   "mobile": "same (tap)",
+   "file": "lib/patterns/dot-grid-ripple.ts",
+   "demos": [
+    "nodewell"
+   ],
+   "usedBy": [
+    "nodewell"
+   ],
+   "exports": [
+    "dotGridRipple"
+   ],
+   "industries": [],
+   "moods": [
+    "technical"
+   ],
+   "lines": 67
   },
   {
    "id": "dot-world-map",
@@ -9674,6 +11715,36 @@
    "lines": 180
   },
   {
+   "id": "hero-colour-swap",
+   "kind": "module",
+   "role": "signature",
+   "group": "Backgrounds and heroes",
+   "desc": "Full-height hero whose background is a stack of flat colour panels and whose last headline line is a slot of phrases: after the words rise in (.667s, .033s stagger) it holds 1s, then the next panel grows up from the bottom edge (scaleY, .9s power3.inOut) while the phrase words leave upward and the next phrase comes up; onTint gets each colour for the page background",
+   "summary": "Needs gsap + SplitText. A full-height hero whose whole background is a stack of flat colour panels and whose last headline line is a slot of phrases. After an entry reveal (every word of the static lines and the first phrase rises from 125% in .667s, .033s stagger) it holds 1s, then forever: the next colour panel grows up from the",
+   "usage": "Pattern: hero-colour-swap (see PATTERNS.md). Needs gsap + SplitText.\nA full-height hero whose whole background is a stack of flat colour panels and whose last headline line\nis a slot of phrases. After an entry reveal (every word of the static lines and the first phrase rises\nfrom 125% in .667s, .033s stagger) it holds 1s, then forever: the next colour panel grows up from the\nbottom edge (scaleY 0 to 1, .9s power3.inOut, raised above the others) while the words of the current\nphrase leave upward and the next phrase's words come up from below (.667s, .033s stagger). onTint gets\nthe new colour at",
+   "cost": "light",
+   "costNote": "light (one scaleY layer per swap)",
+   "mobile": "same, title sized to the width",
+   "file": "lib/patterns/colour-swap-hero.ts",
+   "demos": [
+    "loudlykind"
+   ],
+   "usedBy": [
+    "loudlykind"
+   ],
+   "exports": [
+    "colourSwapHero"
+   ],
+   "industries": [
+    "culture"
+   ],
+   "moods": [
+    "playful",
+    "bold"
+   ],
+   "lines": 70
+  },
+  {
    "id": "hero-defocus-backdrop",
    "kind": "module",
    "role": "signature",
@@ -9818,6 +11889,38 @@
     "bold"
    ],
    "lines": 0
+  },
+  {
+   "id": "hero-fabric-wave",
+   "kind": "module",
+   "role": "signature",
+   "group": "Backgrounds and heroes",
+   "desc": "Real-time three.js sheet of patterned cloth rolling in slow swells and rising out of the bottom of a hero: a subdivided plane displaced on the CPU by a ramp, travelling sines and value noise, sheen material, hemisphere + warm key + cool rim, canvas-generated marbled swirl print (or damask / paisley motif repeats) with a crinkle bump map, transparent over the page colour; rise(dur) and setScroll(p)",
+   "summary": "Needs three. A real-time 3D sheet of patterned cloth that rolls in slow swells and rises out of the bottom of a hero, standing in for a pre-rendered fabric film. A subdivided plane lying in XZ is displaced on the CPU every frame by layered travelling sines plus a value-noise term (normals recomputed), lit by a hemisphere light, a warm key and a cool rim,",
+   "usage": "Pattern: hero-fabric-wave (see PATTERNS.md). Needs three.\nA real-time 3D sheet of patterned cloth that rolls in slow swells and rises out of the bottom of a hero, standing in\nfor a pre-rendered fabric film. A subdivided plane lying in XZ is displaced on the CPU every frame by layered\ntravelling sines plus a value-noise term (normals recomputed), lit by a hemisphere light, a warm key and a cool rim,\nand textured with a procedural repeat drawn to a canvas (default \"marble\": domain-warped periodic noise cut into\ncolour bands with pale outlines, like a swirling print; \"damask\" and \"paisley\" draw m",
+   "cost": "heavy",
+   "costNote": "medium GPU (one mesh, ~13.6k vertices per frame on desktop)",
+   "mobile": "72 x 44 mesh, 512 texture, standard material, DPR 1; pauses off screen; still frame for reduced motion",
+   "file": "lib/patterns/fabric-wave.ts",
+   "demos": [
+    "velmora"
+   ],
+   "usedBy": [
+    "velmora"
+   ],
+   "exports": [
+    "makeFabricWave"
+   ],
+   "industries": [
+    "local",
+    "hospitality",
+    "commerce"
+   ],
+   "moods": [
+    "calm",
+    "luxe"
+   ],
+   "lines": 436
   },
   {
    "id": "hero-facade-peel",
@@ -10021,6 +12124,38 @@
     "luxe"
    ],
    "lines": 0
+  },
+  {
+   "id": "hero-glass-lab",
+   "kind": "module",
+   "role": "signature",
+   "group": "Backgrounds and heroes",
+   "desc": "Real-time three.js \"lab glass\" film scrubbed by a 0..1 progress: thin glass bubbles (fresnel shader that refracts a screen-space gradient, dark inner ring, bright rim, faint iridescent edge, no transmission pass), a lathe-built vial with liquid, label, aluminium crimp and coloured flip-off top, a glass ring, and a twisting ladder of capped tubes; scenes hero (still), bubbles (dolly through bubbles that ends on the vial in a ring), helix, vial and line (for stills); draws only when p or size changes",
+   "summary": "Needs three. A real-time \"lab glass\" scene that stands in for a pre-rendered product film: thin glass bubbles with bright rims, a dark inner ring and a faint iridescent edge (a cheap fresnel shader that refracts a screen-space gradient instead of a transmission pass, so it stays light on laptops and phones), a glass vial with liquid, label and crimp cap, and",
+   "usage": "Pattern: glass-lab (see PATTERNS.md). Needs three.\nA real-time \"lab glass\" scene that stands in for a pre-rendered product film: thin glass bubbles with bright rims,\na dark inner ring and a faint iridescent edge (a cheap fresnel shader that refracts a screen-space gradient instead\nof a transmission pass, so it stays light on laptops and phones), a glass vial with liquid, label and crimp cap, and\na twisting ladder of capped tubes. Nothing loops on its own: the host drives it with setProgress(p) (scroll scrub)\nand a frame is drawn only when p or the size changes.\nconst lab = makeGlassLab(host, {",
+   "cost": "heavy",
+   "costNote": "medium GPU (renders on change only)",
+   "mobile": "fewer bubbles, coarser meshes, DPR 1",
+   "file": "lib/patterns/glass-lab.ts",
+   "demos": [
+    "cellara"
+   ],
+   "usedBy": [
+    "cellara"
+   ],
+   "exports": [
+    "makeGlassLab"
+   ],
+   "industries": [
+    "food",
+    "local",
+    "hospitality",
+    "commerce"
+   ],
+   "moods": [
+    "luxe"
+   ],
+   "lines": 390
   },
   {
    "id": "hero-helmet-3d",
@@ -10256,6 +12391,66 @@
    "lines": 245
   },
   {
+   "id": "hero-mascot-stage",
+   "kind": "embedded",
+   "role": "signature",
+   "group": "Backgrounds and heroes",
+   "desc": "A soft gradient stage under the hero (56px grid fading out at the edges, white glow) with a brand mascot on a pulsing disc at one end, three glass sample notes (avatar, name, role, fit tag) popping in at 1.05 / 1.3 / 1.55s, and a scored profile card scaled .76 from its top right corner that overhangs the stage; the mascot tilts toward the cursor, jumps with a confetti burst the first time the stage is 40% in view, then idles",
+   "summary": "A soft gradient stage under the hero (56px grid fading out at the edges, white glow) with a brand mascot on a pulsing disc at one end, three glass sample notes (avatar, name, role, fit tag) popping in at 1.05 / 1.3 / 1.55s, and a scored profile card scaled .76 from its top right corner that overhangs the stage; the mascot tilts toward the cursor, jumps with a confetti burst the first time the stage is 40% in view, then idles",
+   "usage": "",
+   "cost": "light",
+   "costNote": "light (CSS + one observer)",
+   "mobile": "stacks: mascot, then the card, notes hidden",
+   "file": "components/sites/rightbench/Site.tsx",
+   "demos": [
+    "rightbench"
+   ],
+   "usedBy": [
+    "rightbench"
+   ],
+   "exports": [],
+   "industries": [
+    "commerce",
+    "software"
+   ],
+   "moods": [
+    "calm",
+    "playful",
+    "technical"
+   ],
+   "lines": 0
+  },
+  {
+   "id": "hero-mosaic-pan",
+   "kind": "module",
+   "role": "signature",
+   "group": "Backgrounds and heroes",
+   "desc": "Dark hero behind a photo mosaic larger than the hero (5 x 3 rounded squares, 3 x 5 on phones, under a 70% veil and top / bottom fades): the grid drifts against the pointer (pointer position x the grid overflow, lerp .05) and every 1.2s three random tiles (never the last three) fade out over .4s, take an unused photo from a pool and fade back; pauses off screen or while a menu is open",
+   "summary": "No dependencies. A dark hero behind a photo mosaic that is larger than the hero: the grid drifts against the pointer (the pointer's position over the hero, -.5..+.5, times the grid's overflow, chased by a per-frame lerp of .05), and every `every` ms `count` random tiles (never the ones swapped last time) fade out over",
+   "usage": "Pattern: mosaic-pan (see PATTERNS.md). No dependencies.\nA dark hero behind a photo mosaic that is larger than the hero: the grid drifts against the pointer\n(the pointer's position over the hero, -.5..+.5, times the grid's overflow, chased by a per-frame lerp\nof .05), and every `every` ms `count` random tiles (never the ones swapped last time) fade out over\n`fade` ms, take a photo from `pool` that is not on screen, and fade back in. Pauses while the hero is\noff screen or `paused()` returns true (an open menu). Reduced motion or coarse pointers: no pan;\nreduced motion: no swaps either.\nMarkup: a",
+   "cost": "heavy",
+   "costNote": "light (one transform, three opacity fades a second)",
+   "mobile": "swaps only, no pan",
+   "file": "lib/patterns/mosaic-pan.ts",
+   "demos": [
+    "corbel"
+   ],
+   "usedBy": [
+    "corbel"
+   ],
+   "exports": [
+    "mosaicPan"
+   ],
+   "industries": [
+    "food",
+    "culture"
+   ],
+   "moods": [
+    "technical"
+   ],
+   "lines": 97
+  },
+  {
    "id": "hero-name-stack",
    "kind": "module",
    "role": "signature",
@@ -10374,6 +12569,37 @@
    "lines": 38
   },
   {
+   "id": "hero-porthole-reveal",
+   "kind": "module",
+   "role": "signature",
+   "group": "Backgrounds and heroes",
+   "desc": "Light cover with a giant wordmark over a dark product layer seen through a circle that chases the pointer (quickTo .62s); radius = 170px x entrance + speed swell up to 130px + 9px breath, a soft ring rides it; a pinned scrub opens it to 1.2 x the screen diagonal while the cover fades and copy arrives",
+   "summary": "Needs gsap. A circular window that follows the pointer and cuts through a light cover layer to a dark product layer underneath (the dark layer is clipped with circle() written every frame, never tweened as a string). Radius = base x entrance + speed swell + breath: the pointer is chased with quickTo (.62s power2.out),",
+   "usage": "Pattern: porthole-reveal (see PATTERNS.md). Needs gsap.\nA circular window that follows the pointer and cuts through a light cover layer to a dark product layer\nunderneath (the dark layer is clipped with circle() written every frame, never tweened as a string).\nRadius = base x entrance + speed swell + breath: the pointer is chased with quickTo (.62s power2.out),\npointer speed swells the radius up to +130px (.3s power2.out) and it settles back 300ms after the pointer\nstops (1.1s power2.out); a 9px breath yoyos every 2.2s (sine.inOut). A soft ring 2.7x the base radius\nrides the window and fades a",
+   "cost": "light",
+   "costNote": "light (clip-path written per frame)",
+   "mobile": "dark layer shown without the window",
+   "file": "lib/patterns/porthole-reveal.ts",
+   "demos": [
+    "lull"
+   ],
+   "usedBy": [
+    "lull"
+   ],
+   "exports": [
+    "portholeReveal"
+   ],
+   "industries": [
+    "food",
+    "commerce"
+   ],
+   "moods": [
+    "calm",
+    "bold"
+   ],
+   "lines": 81
+  },
+  {
    "id": "hero-radial-marquee",
    "kind": "module",
    "role": "signature",
@@ -10432,6 +12658,35 @@
     "luxe"
    ],
    "lines": 196
+  },
+  {
+   "id": "hero-ridge-parallax",
+   "kind": "module",
+   "role": "signature",
+   "group": "Backgrounds and heroes",
+   "desc": "Landscape hero from stacked cut-outs of one or two photos (far plane, ridge cut out by a generated sky mask, foreground ledge along a drawn polyline): scrubbed with lag 1.2 from the scene's 50% bottom to bottom top, back layers sink further (80% / 45%) and fade while the ledge holds, a CTA disc lags and a logo strip rises, a dark overlay fades in; ridgeIntro lifts the stack from 20% out of an 8px blur on load",
+   "summary": "Needs gsap + ScrollTrigger. Landscape hero built from stacked cut-out layers (far plane, ridge cut-outs, foreground ledge, a CTA disc, a logo strip). Scrubbed (lag 1.2) from the scene's \"50% bottom\" to \"bottom top\", each layer sinks by its own yPercent (front layers more, the far plane not at all) so the ridges slide apart; a second scrub from",
+   "usage": "Pattern: ridge-parallax (see PATTERNS.md). Needs gsap + ScrollTrigger.\nLandscape hero built from stacked cut-out layers (far plane, ridge cut-outs, foreground ledge, a CTA disc,\na logo strip). Scrubbed (lag 1.2) from the scene's \"50% bottom\" to \"bottom top\", each layer sinks by its own\nyPercent (front layers more, the far plane not at all) so the ridges slide apart; a second scrub from\n\"top bottom\" to \"35% top\" fades far layers down and a dark overlay / logo strip up. `ridgeIntro` is the\npage-load rise: the whole stack comes up from 20% with an 8px blur after a delay.\nconst kill = ridgeParalla",
+   "cost": "light",
+   "costNote": "light (transforms, one filter only during the intro)",
+   "mobile": "same, layers widened to 200%",
+   "file": "lib/patterns/ridge-parallax.ts",
+   "demos": [
+    "cairnway"
+   ],
+   "usedBy": [
+    "cairnway"
+   ],
+   "exports": [
+    "ridgeParallax",
+    "ridgeIntro"
+   ],
+   "industries": [
+    "local",
+    "hospitality"
+   ],
+   "moods": [],
+   "lines": 44
   },
   {
    "id": "hero-ruled-wordmark",
@@ -10519,6 +12774,65 @@
     "luxe"
    ],
    "lines": 90
+  },
+  {
+   "id": "hero-shape-crossfade",
+   "kind": "module",
+   "role": "signature",
+   "group": "Backgrounds and heroes",
+   "desc": "Two or three photo frames cut from a brand mark's modules (CSS border-radius leaves, buds, droplets on one fixed grid) that each cycle their own stack of images forever with per-image fade in / hold / fade out timings (e.g. 1.5 / 4 / 1 s), the next image fading in as the last fades out, so the frames never change together; a colour tile carrying the logo can be one of the images",
+   "summary": "No dependencies. A stack of images inside one shaped frame (CSS border-radius or an SVG clip) that cycles forever, each image with its own timing: it fades in over `fadeIn` ms, holds for `hold` ms, then fades out over `fadeOut` ms while the next image starts fading in at the same moment (as on liver.ca's home hero, where three frames run",
+   "usage": "Pattern: shape-crossfade (see PATTERNS.md). No dependencies.\nA stack of images inside one shaped frame (CSS border-radius or an SVG clip) that cycles forever, each image\nwith its own timing: it fades in over `fadeIn` ms, holds for `hold` ms, then fades out over `fadeOut` ms while\nthe next image starts fading in at the same moment (as on liver.ca's home hero, where three frames run\nindependent cycles so they never change together). Images should sit on top of each other with opacity 0.\nconst kill = shapeCrossfade(frame.querySelectorAll(\"img\"), [\n{ fadeIn: 1500, hold: 4000, fadeOut: 1000 },\n{ fa",
+   "cost": "light",
+   "costNote": "light (opacity only)",
+   "mobile": "frames stack under the headline",
+   "file": "lib/patterns/shape-crossfade.ts",
+   "demos": [
+    "hepatica"
+   ],
+   "usedBy": [
+    "hepatica"
+   ],
+   "exports": [
+    "shapeCrossfade"
+   ],
+   "industries": [
+    "local",
+    "culture"
+   ],
+   "moods": [
+    "technical"
+   ],
+   "lines": 41
+  },
+  {
+   "id": "hero-split-panels",
+   "kind": "embedded",
+   "role": "signature",
+   "group": "Backgrounds and heroes",
+   "desc": "Title set three times (cream over the reel, flame on a maple panel, black on a flame panel) so it changes colour across two slanted polygon panels; panels split open on load (--start-p, 1.5s quart), part on scroll (mask progress) and lean with the pointer (lerp .05), title climbs and tilts -2deg",
+   "summary": "Title set three times (cream over the reel, flame on a maple panel, black on a flame panel) so it changes colour across two slanted polygon panels; panels split open on load (--start-p, 1.5s quart), part on scroll (mask progress) and lean with the pointer (lerp .05), title climbs and tilts -2deg",
+   "usage": "",
+   "cost": "light",
+   "costNote": "light (CSS clip-path variables)",
+   "mobile": "panels become a top and a bottom slab that collapse",
+   "file": "components/sites/mesaline/Site.tsx",
+   "demos": [
+    "mesaline"
+   ],
+   "usedBy": [
+    "mesaline"
+   ],
+   "exports": [],
+   "industries": [
+    "local"
+   ],
+   "moods": [
+    "playful",
+    "bold",
+    "luxe"
+   ],
+   "lines": 0
   },
   {
    "id": "hero-spotlight-beams",
@@ -10932,6 +13246,40 @@
    "lines": 0
   },
   {
+   "id": "line-draw-scene-hero",
+   "kind": "module",
+   "role": "signature",
+   "group": "Backgrounds and heroes",
+   "desc": "Hand-drawn explainer hero: an SVG illustration builds a paused gsap timeline from data attributes (data-draw=\"at dur\" strokes drawn with stroke-dashoffset, data-pop scales a sun or dot in with back.out, data-fill fades fills, data-fade groups), chained into a once-per-tab film: a mascot trots in on a leg-swing walk cycle (diagonal pairs, hip origin) and body bob, a white flash (.38s ease-in) cuts to a room that draws itself in order, the mascot hops on the sofa, turns and crossfades into a curled pose, and the headline fades up at 55% of the last clip under a paper gradient; Skip button, ?intro=1 / 0",
+   "summary": "Needs gsap. An SVG line illustration that draws itself stroke by stroke, then a character walks in and settles, the way a hand-drawn explainer film plays (built after a valuer site whose hero is three videos: the mascot runs into a house, the room draws itself, the mascot curls up on the sofa).",
+   "usage": "Pattern: line-draw-scene-hero (see PATTERNS.md). Needs gsap.\nAn SVG line illustration that draws itself stroke by stroke, then a character walks in and settles,\nthe way a hand-drawn explainer film plays (built after a valuer site whose hero is three videos:\nthe mascot runs into a house, the room draws itself, the mascot curls up on the sofa).\nMark up the art, then let lineDrawScene build a paused timeline from data attributes:\n<path data-draw=\"0.25 0.6\" ... />     stroke drawn with stroke-dashoffset from 0.25s for 0.6s\n<circle data-pop=\"2.75 0.3\" ... />    scales up from its centre (a sun, a d",
+   "cost": "light",
+   "costNote": "light (one SVG, dashoffset tweens)",
+   "mobile": "portrait viewBox with regrouped art",
+   "file": "lib/patterns/line-draw-scene.ts",
+   "demos": [
+    "brockley"
+   ],
+   "usedBy": [
+    "brockley"
+   ],
+   "exports": [
+    "lineDrawScene",
+    "walkCycle",
+    "bob",
+    "onceThisSession"
+   ],
+   "industries": [
+    "local"
+   ],
+   "moods": [
+    "playful",
+    "technical",
+    "luxe"
+   ],
+   "lines": 86
+  },
+  {
    "id": "loader-count-wipe",
    "kind": "module",
    "role": "signature",
@@ -10964,6 +13312,37 @@
     "luxe"
    ],
    "lines": 149
+  },
+  {
+   "id": "loader-fill-wordmark",
+   "kind": "module",
+   "role": "signature",
+   "group": "Backgrounds and heroes",
+   "desc": "Bone preloader: the wordmark fills left to right with real load progress (background-clip text), a 000 to 100 corner counter, spec pills popping in a loop (back.out(1.6) from an 8px blur), then the accent square drops in and the word FLIPs onto the hero headline (.9s power3.inOut) as the loader fades",
+   "summary": "Needs gsap. Preloader for a product launch: a wordmark whose letters fill left to right with the load progress (background-clip text with a hard ink / 12% ink stop), a 000 to 100 counter in the corner (each step tweened .4s + 1.2s per 100%, power2.out), and a loop of spec pills that pop in around it (.45s back.out(1.6)",
+   "usage": "Pattern: fill-loader (see PATTERNS.md). Needs gsap.\nPreloader for a product launch: a wordmark whose letters fill left to right with the load progress\n(background-clip text with a hard ink / 12% ink stop), a 000 to 100 counter in the corner (each step\ntweened .4s + 1.2s per 100%, power2.out), and a loop of spec pills that pop in around it (.45s back.out(1.6)\nfrom scale .55, y 10, +-3.5deg and an 8px blur, float up 6px, leave blurred at 1.4s; .42s apart, repeat).\nWhen the progress is full and the minimum time has passed, the accent dot drops in (.45s power2.out from\n-.6em), then after .4s the w",
+   "cost": "light",
+   "costNote": "light",
+   "mobile": "word scales up and fades",
+   "file": "lib/patterns/fill-loader.ts",
+   "demos": [
+    "lull"
+   ],
+   "usedBy": [
+    "lull"
+   ],
+   "exports": [
+    "fillLoader"
+   ],
+   "industries": [
+    "food",
+    "commerce"
+   ],
+   "moods": [
+    "playful",
+    "bold"
+   ],
+   "lines": 115
   },
   {
    "id": "loader-print-scatter",
@@ -11058,6 +13437,37 @@
    "lines": 47
   },
   {
+   "id": "particle-globe-assemble",
+   "kind": "module",
+   "role": "signature",
+   "group": "Backgrounds and heroes",
+   "desc": "three.js dotted world from a 1-bit land mask: tens of thousands of points fly in from beyond the screen edges and land on the sphere (expo out, swept west to east) while the camera dollies in and a fresnel rim glows, then great-circle arcs draw out of hub cities with light packets on their own cycles; slow spin, drag to spin and tilt, renders only on screen",
+   "summary": "Needs three. A dotted world (land points from a 1-bit equirectangular mask, white = land) that assembles from the screen edges: every point starts on a frame just outside the viewport and flies to its place on a unit sphere (expo out, 0.45 of the build each, delays swept west to east), the camera dollies in from 1.145x,",
+   "usage": "Pattern: particle-globe-assemble (see PATTERNS.md). Needs three.\nA dotted world (land points from a 1-bit equirectangular mask, white = land) that assembles from the\nscreen edges: every point starts on a frame just outside the viewport and flies to its place on a unit\nsphere (expo out, 0.45 of the build each, delays swept west to east), the camera dollies in from 1.145x,\na fresnel rim glows up, then great-circle arcs draw out of the hub(s) and carry a faint light packet on\ntheir own 12 to 30 s cycles. The globe spins slowly, can be dragged (spin with release velocity, small\ntilt that springs b",
+   "cost": "medium",
+   "costNote": "medium (one points draw)",
+   "mobile": "fewer points",
+   "file": "lib/patterns/particle-globe.ts",
+   "demos": [
+    "nodewell"
+   ],
+   "usedBy": [
+    "nodewell"
+   ],
+   "exports": [
+    "particleGlobe"
+   ],
+   "industries": [
+    "hospitality",
+    "software"
+   ],
+   "moods": [
+    "calm",
+    "technical"
+   ],
+   "lines": 350
+  },
+  {
    "id": "petals-canvas",
    "kind": "embedded",
    "role": "signature",
@@ -11130,6 +13540,39 @@
    "industries": [],
    "moods": [],
    "lines": 0
+  },
+  {
+   "id": "photo-tile-assemble",
+   "kind": "module",
+   "role": "signature",
+   "group": "Backgrounds and heroes",
+   "desc": "One photo cut into a 5 x 3 (phones 2 x 4) grid of rounded tiles that each show their slice of the same image; tiles rise 18px in two out-of-order waves, then gutters and margins close until they lock into the full-bleed photo, the uncut photo fades over the seams and a title rises bottom left; pure CSS calc() on a progress variable",
+   "summary": "No dependencies; pairs with scroll-var-film (lib/patterns/scroll-vars.ts). One photo is cut into a grid of rounded tiles (5 x 3 on wide screens, 2 x 4 on phones) that rise in one by one in two waves out of order, then the gutters and margins close until the tiles lock into the full-bleed photo, the uncut photo fades in over the seams and a title rises from the bottom left (basepowercompany.com/core).",
+   "usage": "Pattern: photo-tile-assemble (see PATTERNS.md). No dependencies; pairs with scroll-var-film (lib/patterns/scroll-vars.ts).\nOne photo is cut into a grid of rounded tiles (5 x 3 on wide screens, 2 x 4 on phones) that rise in one by one\nin two waves out of order, then the gutters and margins close until the tiles lock into the full-bleed photo,\nthe uncut photo fades in over the seams and a title rises from the bottom left (basepowercompany.com/core).\nEvery tile shows its own slice of the same <img> (the image is offset by the tile's column and row), so the\npicture reads whole at every step. All m",
+   "cost": "light",
+   "costNote": "light (opacity and transforms on 15 small layers)",
+   "mobile": "2 x 4 grid",
+   "file": "lib/patterns/photo-tiles.tsx",
+   "demos": [
+    "ampleaf"
+   ],
+   "usedBy": [
+    "ampleaf"
+   ],
+   "exports": [
+    "DEFAULT_TILE_TIMING",
+    "PhotoTiles",
+    "photoTilesCss"
+   ],
+   "industries": [
+    "hospitality",
+    "commerce"
+   ],
+   "moods": [
+    "technical",
+    "luxe"
+   ],
+   "lines": 106
   },
   {
    "id": "ruled-hero-lines",
@@ -11323,6 +13766,35 @@
    ],
    "moods": [],
    "lines": 0
+  },
+  {
+   "id": "strand-helix",
+   "kind": "module",
+   "role": "signature",
+   "group": "Backgrounds and heroes",
+   "desc": "Glossy two-strand 3D helix on one canvas that a page can carry through every scene: it comes apart into one wandering and one flat strand, rejoins rung by rung, and turns into a sinc pulse with a bead on the peak. Poses blend by scroll; capture() gives still frames for the no-motion version",
+   "summary": "Needs three. A glossy two-strand helix that travels a whole page on one fixed canvas. Every frame it blends three shapes and rebuilds two tubes on the CPU (about 7k vertices): helix, split (one strand wanders, the other stays flat) and pulse (a sinc wave, sin(x)/x, with a bead on its peak). Rungs fill in one by one from `rungs` 0 to 1.",
+   "usage": "Pattern: strand-helix (see PATTERNS.md). Needs three.\nA glossy two-strand helix that travels a whole page on one fixed canvas. Every frame it blends three shapes and\nrebuilds two tubes on the CPU (about 7k vertices): helix, split (one strand wanders, the other stays flat) and\npulse (a sinc wave, sin(x)/x, with a bead on its peak). Rungs fill in one by one from `rungs` 0 to 1.\nconst h = createStrandHelix(canvas);            // null without WebGL, so the page must read without it\nh.render(pose, seconds, pointerX, pointerY);    // pose: blend your own keyframes by scroll position\nh.capture(pose, ",
+   "cost": "heavy",
+   "costNote": "heavy (WebGL, tubes rebuilt on the CPU, about 7k vertices a frame)",
+   "mobile": "lighter tubes; place it above the text, not behind it",
+   "file": "lib/patterns/strand-helix.ts",
+   "demos": [
+    "strand-helix"
+   ],
+   "usedBy": [
+    "strand-helix"
+   ],
+   "exports": [
+    "createStrandHelix"
+   ],
+   "industries": [
+    "local",
+    "hospitality",
+    "software"
+   ],
+   "moods": [],
+   "lines": 194
   },
   {
    "id": "stripe-intro",
@@ -11577,6 +14049,73 @@
    "lines": 0
   },
   {
+   "id": "marquee-scroll-flip",
+   "kind": "module",
+   "role": "type",
+   "group": "Text",
+   "desc": "Endless band of huge type that loops sideways and reverses whenever the reader changes scroll direction, while the whole band is scrubbed 10vw each way as it passes; loop time scales with text width (speed x width / viewport, x.5 under 991px, x.25 under 479px)",
+   "summary": "Needs gsap + ScrollTrigger. An endless band of huge type that loops sideways forever and reverses its direction whenever the reader changes scroll direction, while the whole band is also scrubbed across the viewport (from +scrollShift vw to -scrollShift vw) as it passes, so it surges with the scroll. Loop length scales with the text width",
+   "usage": "Pattern: marquee-scroll-flip (see PATTERNS.md). Needs gsap + ScrollTrigger.\nAn endless band of huge type that loops sideways forever and reverses its direction whenever the reader\nchanges scroll direction, while the whole band is also scrubbed across the viewport (from +scrollShift vw\nto -scrollShift vw) as it passes, so it surges with the scroll. Loop length scales with the text width\n(duration = speed x collection width / viewport width, x .5 under 991px and x .25 under 479px).\nconst kill = flipMarquee(band, { track: \".track\", collection: \".set\", speed: 15, scrollShift: 10, copies: 2 });",
+   "cost": "light",
+   "costNote": "light",
+   "mobile": "same, slower",
+   "file": "lib/patterns/flip-marquee.ts",
+   "demos": [
+    "emberroad"
+   ],
+   "usedBy": [
+    "emberroad"
+   ],
+   "exports": [
+    "flipMarquee"
+   ],
+   "industries": [
+    "hospitality",
+    "commerce"
+   ],
+   "moods": [
+    "editorial",
+    "bold"
+   ],
+   "lines": 46
+  },
+  {
+   "id": "mono-bracket-labels",
+   "kind": "module",
+   "role": "type",
+   "group": "Text",
+   "desc": "Tiny uppercase mono labels split by square dots inside four 3px corner ticks instead of a border, plus [ bracketed ] credits; bracketPulse makes a logo's ticks creep inwards for a slide's hold time and snap back",
+   "summary": "React + optional gsap. Tiny technical labels for dark-editorial SaaS pages: uppercase mono text, items split by small square dots, held in a box marked only by four 3px corner ticks (right-angle triangles) instead of a border, plus a bracketed \"[ like this ]\" variant for captions and credits. A logo or quote mark gets the same corners and",
+   "usage": "Pattern: mono-bracket-labels (see PATTERNS.md). React + optional gsap.\nTiny technical labels for dark-editorial SaaS pages: uppercase mono text, items split by small square dots,\nheld in a box marked only by four 3px corner ticks (right-angle triangles) instead of a border, plus a\nbracketed \"[ like this ]\" variant for captions and credits. A logo or quote mark gets the same corners and\n`bracketPulse` makes them breathe: the ticks creep inwards for the whole hold time of a slide, then snap\nback (.2 s) as the next one arrives.\n<BracketLabel items={[\"Empower your team\", \"Impress your audience\"]} ",
+   "cost": "light",
+   "costNote": "light",
+   "mobile": "items spread across the width",
+   "file": "lib/patterns/bracket-frame.tsx",
+   "demos": [
+    "reelhouse"
+   ],
+   "usedBy": [
+    "reelhouse"
+   ],
+   "exports": [
+    "BracketCorners",
+    "BracketLabel",
+    "Bracketed",
+    "bracketPulse"
+   ],
+   "industries": [
+    "commerce",
+    "software",
+    "culture"
+   ],
+   "moods": [
+    "editorial",
+    "technical",
+    "luxe"
+   ],
+   "lines": 104
+  },
+  {
    "id": "outline-tail",
    "kind": "embedded",
    "role": "type",
@@ -11653,6 +14192,62 @@
     "hospitality"
    ],
    "moods": [],
+   "lines": 0
+  },
+  {
+   "id": "skew-marquee",
+   "kind": "module",
+   "role": "type",
+   "group": "Text",
+   "desc": "Two stacked name rails running opposite ways (38s / 52s, items twice per track) that skew against the scroll (-velocity / 420 deg, clamped 6deg, .9s power2.out back) and speed up to 4x with it",
+   "summary": "Needs gsap ScrollTrigger (registered by the caller). Two stacked name rails that run in opposite directions (one xPercent 0 to -50 over 38s, the other -50 to 0 over 52s, both linear and endless; each track holds its items twice) and react to scroll speed: the band skews against the scroll (-velocity / 420 deg, clamped to +-6deg) and springs back in .9s power2.out, while",
+   "usage": "Pattern: skew-marquee (see PATTERNS.md). Needs gsap ScrollTrigger (registered by the caller).\nTwo stacked name rails that run in opposite directions (one xPercent 0 to -50 over 38s, the other -50 to 0\nover 52s, both linear and endless; each track holds its items twice) and react to scroll speed: the band\nskews against the scroll (-velocity / 420 deg, clamped to +-6deg) and springs back in .9s power2.out, while\nboth rails speed up to 1 + |velocity| / 1200 (max 4x) in .4s and ease back to 1x over 1.4s after .4s.\nconst kill = skewMarquee(bandEl, [trackA, trackB], { durations: [38, 52] });\nReduced",
+   "cost": "light",
+   "costNote": "light",
+   "mobile": "same",
+   "file": "lib/patterns/skew-marquee.ts",
+   "demos": [
+    "lull"
+   ],
+   "usedBy": [
+    "lull"
+   ],
+   "exports": [
+    "skewMarquee"
+   ],
+   "industries": [],
+   "moods": [
+    "playful"
+   ],
+   "lines": 43
+  },
+  {
+   "id": "stat-char-roll",
+   "kind": "embedded",
+   "role": "type",
+   "group": "Text",
+   "desc": "A huge stat number whose characters fall out upward (.35s power2.in, .03s stagger) and the next value rolls up from below (.45s power2.out) when a label is hovered; a request mid-roll speeds it up 3x and plays the newest next",
+   "summary": "A huge stat number whose characters fall out upward (.35s power2.in, .03s stagger) and the next value rolls up from below (.45s power2.out) when a label is hovered; a request mid-roll speeds it up 3x and plays the newest next",
+   "usage": "",
+   "cost": "light",
+   "costNote": "light",
+   "mobile": "labels open the number inline and count it up once",
+   "file": "lib/patterns/list-rise-swap.ts",
+   "demos": [
+    "loudlykind"
+   ],
+   "usedBy": [
+    "loudlykind"
+   ],
+   "exports": [],
+   "industries": [
+    "local",
+    "software",
+    "culture"
+   ],
+   "moods": [
+    "bold"
+   ],
    "lines": 0
   },
   {
@@ -12116,6 +14711,38 @@
    "lines": 42
   },
   {
+   "id": "text-peek-list",
+   "kind": "module",
+   "role": "type",
+   "group": "Text",
+   "desc": "Centred stack of huge serif words (trip types, services) that dims on hover while the hovered word takes the accent and two photos peek out 25vw either side: hidden, upright and 10..20% low, they fade in, tilt to a random -10..10deg and rise to -20..10% (.5s power2.out, .1s and .3s), reversing at double speed",
+   "summary": "Needs gsap. A centred stack of huge serif words (trip types, services) where hovering one makes two photos peek out at its sides: each photo starts hidden, upright and 10 to 20% low, then fades in, tilts to a random -10..10deg and rises to a random -20..10% (.5s power2.out, .1s delay, the second .2s after the first);",
+   "usage": "Pattern: text-peek-list (see PATTERNS.md). Needs gsap.\nA centred stack of huge serif words (trip types, services) where hovering one makes two photos peek out\nat its sides: each photo starts hidden, upright and 10 to 20% low, then fades in, tilts to a random\n-10..10deg and rises to a random -20..10% (.5s power2.out, .1s delay, the second .2s after the first);\nleaving plays it backwards at double speed. Your CSS dims the other words while the list is hovered.\nFine pointers only; on touch the photos stay hidden.\nconst kill = peekList(list, { item: \".row\", left: \".pic--l\", right: \".pic--r\" });",
+   "cost": "light",
+   "costNote": "light",
+   "mobile": "photos hidden on touch, list stays",
+   "file": "lib/patterns/peek-list.ts",
+   "demos": [
+    "emberroad"
+   ],
+   "usedBy": [
+    "emberroad"
+   ],
+   "exports": [
+    "peekList"
+   ],
+   "industries": [
+    "food",
+    "hospitality",
+    "culture"
+   ],
+   "moods": [
+    "editorial",
+    "bold"
+   ],
+   "lines": 48
+  },
+  {
    "id": "text-pop-list",
    "kind": "module",
    "role": "type",
@@ -12307,6 +14934,70 @@
    "lines": 0
   },
   {
+   "id": "text-scrub-split",
+   "kind": "module",
+   "role": "type",
+   "group": "Text",
+   "desc": "Webflow-IX3-style split text scrubbed by scroll: chars or words (unbreakable words, optional masks) rise from yPercent 100 (or drop from -100) with opacity over \"top bottom\" to \"bottom 90%\", scrub .8, staggered by a total amount; loadSplit plays the same split once on load (hero headlines dropping in)",
+   "summary": "Needs gsap + ScrollTrigger. Webflow-IX3-style split text, scrubbed by scroll: the element is split into chars or words (words stay unbreakable, <br> kept, optional overflow mask per piece) and each piece rises from yPercent `from` with opacity 0 over a scroll window (default \"top bottom\" to \"bottom 90%\", scrub .8), staggered by a",
+   "usage": "Pattern: scrub-split (see PATTERNS.md). Needs gsap + ScrollTrigger.\nWebflow-IX3-style split text, scrubbed by scroll: the element is split into chars or words (words stay\nunbreakable, <br> kept, optional overflow mask per piece) and each piece rises from yPercent `from`\nwith opacity 0 over a scroll window (default \"top bottom\" to \"bottom 90%\", scrub .8), staggered by a\ntotal `amount` (or `each`) in timeline units. `loadSplit` plays the same split once on load with a delay.\nconst kill = scrubSplit(h2, { type: \"chars\", from: 100, duration: .15, amount: .1 });\nconst kill2 = loadSplit(h1, { type: ",
+   "cost": "light",
+   "costNote": "light (GSAP)",
+   "mobile": "same",
+   "file": "lib/patterns/scrub-split.ts",
+   "demos": [
+    "cairnway"
+   ],
+   "usedBy": [
+    "cairnway"
+   ],
+   "exports": [
+    "splitText",
+    "scrubSplit",
+    "loadSplit"
+   ],
+   "industries": [
+    "hospitality"
+   ],
+   "moods": [
+    "editorial"
+   ],
+   "lines": 84
+  },
+  {
+   "id": "text-shadow-roll",
+   "kind": "module",
+   "role": "type",
+   "group": "Text",
+   "desc": "Slot-machine text without cloned DOM: each char (or line) gets N stacked copies as text-shadows one line-height apart inside a clip box and moves up N lines to land on an identical copy. Hover mode (buttons): chars -8 lines, .8s expo.inOut, .013s random stagger, back at 2.25x; list mode: rows get 8 + 3 x row copies and roll from +1 to -N lines over 1.15 + .2 x row s, so a feature grid settles top-down; once mode for labels",
+   "summary": "Needs gsap + SplitText. Text that rolls like a slot machine without cloning any DOM: every char (or line) is given N stacked copies of itself as text-shadows, one line-height apart below it, inside a clip box (`clip-path: inset(0)` or overflow hidden). Moving the glyph up by N line-heights scrolls the copies through the box and lands on",
+   "usage": "Pattern: text-shadow-roll (see PATTERNS.md). Needs gsap + SplitText.\nText that rolls like a slot machine without cloning any DOM: every char (or line) is given N stacked copies\nof itself as text-shadows, one line-height apart below it, inside a clip box (`clip-path: inset(0)` or\noverflow hidden). Moving the glyph up by N line-heights scrolls the copies through the box and lands on\nan identical copy, so the text reads the same before and after.\n- rollHover(target, textEl): the hover roll of the reference's buttons. Chars move -8 lines with\nexpo.inOut over .8 s, staggered .013 s from random; lea",
+   "cost": "light",
+   "costNote": "light (transforms only)",
+   "mobile": "hover off on touch, list rolls once",
+   "file": "lib/patterns/shadow-roll.ts",
+   "demos": [
+    "reelhouse"
+   ],
+   "usedBy": [
+    "reelhouse"
+   ],
+   "exports": [
+    "rollHover",
+    "rollLines",
+    "rollOnce"
+   ],
+   "industries": [
+    "local",
+    "software"
+   ],
+   "moods": [
+    "editorial",
+    "technical"
+   ],
+   "lines": 144
+  },
+  {
    "id": "text-slice",
    "kind": "module",
    "role": "type",
@@ -12465,6 +15156,32 @@
    "lines": 76
   },
   {
+   "id": "text-swoosh-underline",
+   "kind": "embedded",
+   "role": "type",
+   "group": "Text",
+   "desc": "The last words of a headline sit in a nowrap span with a hand-drawn lime SVG swoosh under them (viewBox 320x34 stretched to 104% width, .26em tall, .3em below) that draws once with stroke-dashoffset 420 to 0 over 1.8s cubic-bezier(.65,0,.35,1) after .8s, while the hero lines rise 18px in .9s steps of .08s",
+   "summary": "The last words of a headline sit in a nowrap span with a hand-drawn lime SVG swoosh under them (viewBox 320x34 stretched to 104% width, .26em tall, .3em below) that draws once with stroke-dashoffset 420 to 0 over 1.8s cubic-bezier(.65,0,.35,1) after .8s, while the hero lines rise 18px in .9s steps of .08s",
+   "usage": "",
+   "cost": "light",
+   "costNote": "light (one CSS animation)",
+   "mobile": "same",
+   "file": "app/sites/rightbench/rightbench.css",
+   "demos": [
+    "rightbench"
+   ],
+   "usedBy": [
+    "rightbench"
+   ],
+   "exports": [],
+   "industries": [
+    "local",
+    "software"
+   ],
+   "moods": [],
+   "lines": 0
+  },
+  {
    "id": "text-tilt-lines",
    "kind": "module",
    "role": "type",
@@ -12590,6 +15307,33 @@
     "calm"
    ],
    "lines": 104
+  },
+  {
+   "id": "text-word-ink",
+   "kind": "module",
+   "role": "type",
+   "group": "Text",
+   "desc": "Paragraph whose words ink one after another from a muted to an active colour as a 0..1 progress advances (each word blends over one word of progress), optional masked lines for exits",
+   "summary": "Needs gsap (SplitText). A paragraph whose words are inked one after another from a muted colour to the active one as a 0..1 progress advances (each word blends over one word-length of progress, so the front edge is soft). Use it on a scrubbed pin or a ScrollTrigger's progress.",
+   "usage": "Pattern: text-word-ink (see PATTERNS.md). Needs gsap (SplitText).\nA paragraph whose words are inked one after another from a muted colour to the active one as a 0..1 progress\nadvances (each word blends over one word-length of progress, so the front edge is soft). Use it on a scrubbed pin\nor a ScrollTrigger's progress.\nconst ink = wordInk(el, { muted: \"#e6efef\", active: \"#005453\" });\nink.set(p);   // 0..1\nink.kill();   // reverts the split",
+   "cost": "light",
+   "costNote": "light",
+   "mobile": "same",
+   "file": "lib/patterns/word-ink.ts",
+   "demos": [
+    "cellara"
+   ],
+   "usedBy": [
+    "cellara"
+   ],
+   "exports": [
+    "wordInk"
+   ],
+   "industries": [],
+   "moods": [
+    "calm"
+   ],
+   "lines": 30
   },
   {
    "id": "track-tighten",
