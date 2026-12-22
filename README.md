@@ -201,6 +201,7 @@ public/<slug>/thumb.jpg      Index thumbnail (also the book cover)
 | 163 | Ampleaf Power | basepowercompany.com/core | Next.js, CSS custom-property scroll film, SVG |
 | 164 | Wickwell Lightworks | hueylightshop.com | Next.js, CSS transitions, Pointer Events, SVG, IntersectionObserver |
 | 165 | The Off Ramp | degroeneafslag.nl | Next.js, CSS sticky, IntersectionObserver, requestAnimationFrame springs, SVG |
+| 166 | Leeward Yacht Group | rapideyachtgroup.com | Next.js, GSAP ScrollTrigger, CSS sticky, SVG, requestAnimationFrame |
 
 ## Testing tools
 
@@ -227,6 +228,8 @@ public/<slug>/thumb.jpg      Index thumbnail (also the book cover)
 - Wickwell: the World switch is remembered per tab (sessionStorage `wickwell-world`); `?pop=0` keeps the newsletter band away (use it for captures). All drawings (room, objects, moth, hare, frames, lantern bearer) are original SVG in `components/sites/wickwell/art.tsx`; photos are Unsplash (see `public/wickwell/CREDITS.md`).
 
 - The Off Ramp: the rocket beside Fly me to the moon and every section button rain their own stickers up the screen; all stickers, the TV, mailbox and icons are original SVG / CSS in `components/sites/offramp/art.tsx`; photos are Unsplash (see `public/offramp/CREDITS.md`).
+
+- Leeward: the chart contours and map shapes are generated from seeds in `lib/patterns/chart-lines.ts`; the logo, helm and icons are original SVG; photos are Unsplash (see `public/leeward/CREDITS.md`). Listings, people, figures and reviews are labelled samples.
 
 ## Lessons (apply to every replica)
 

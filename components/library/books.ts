@@ -145,6 +145,7 @@ const WING_OF: Record<string, WingId> = {
   ampleaf: "local",
   wickwell: "shop",
   offramp: "stay",
+  leeward: "lux",
 };
 
 export function wingOf(slug: string, category: string): WingId {
@@ -325,6 +326,7 @@ const SPINES: Record<string, Spine> = {
   ampleaf: { bg: "#1e4d2b", ink: "#b2dd79", font: "sans", band: "#ed6c30" },
   wickwell: { bg: "#fffbf0", ink: "#374454", font: "serif", band: "#957673" },
   offramp: { bg: "#00a65d", ink: "#1a1a1a", font: "sans", band: "#ff8ac4" },
+  leeward: { bg: "#101115", ink: "#dcf343", font: "sans", band: "#3861db" },
 };
 
 export function spineOf(slug: string): Spine {
