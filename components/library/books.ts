@@ -143,6 +143,7 @@ const WING_OF: Record<string, WingId> = {
   tidewire: "soft",
   rightbench: "soft",
   ampleaf: "local",
+  wickwell: "shop",
 };
 
 export function wingOf(slug: string, category: string): WingId {
@@ -321,6 +322,7 @@ const SPINES: Record<string, Spine> = {
   tidewire: { bg: "#f0edea", ink: "#262626", font: "sans", band: "#3bbff7" },
   rightbench: { bg: "#183a33", ink: "#ffffff", font: "sans", band: "#c6e79e" },
   ampleaf: { bg: "#1e4d2b", ink: "#b2dd79", font: "sans", band: "#ed6c30" },
+  wickwell: { bg: "#fffbf0", ink: "#374454", font: "serif", band: "#957673" },
 };
 
 export function spineOf(slug: string): Spine {

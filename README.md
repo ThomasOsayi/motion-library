@@ -199,6 +199,7 @@ public/<slug>/thumb.jpg      Index thumbnail (also the book cover)
 | 161 | Tidewire | indisea.com | Next.js, SVG stroke drawing, requestAnimationFrame, native scroll |
 | 162 | Rightbench | assistantly.com | Next.js, CSS transitions, IntersectionObserver, SVG |
 | 163 | Ampleaf Power | basepowercompany.com/core | Next.js, CSS custom-property scroll film, SVG |
+| 164 | Wickwell Lightworks | hueylightshop.com | Next.js, CSS transitions, Pointer Events, SVG, IntersectionObserver |
 
 ## Testing tools
 
@@ -221,6 +222,8 @@ public/<slug>/thumb.jpg      Index thumbnail (also the book cover)
 - Ampleaf: press P (or Learn more) to run the guided tour; any wheel, touch or key stops it.
 
 - Homeroom: `?guide=1` opens the guide popup right away, `?guide=0` never shows it (use it for captures).
+
+- Wickwell: the World switch is remembered per tab (sessionStorage `wickwell-world`); `?pop=0` keeps the newsletter band away (use it for captures). All drawings (room, objects, moth, hare, frames, lantern bearer) are original SVG in `components/sites/wickwell/art.tsx`; photos are Unsplash (see `public/wickwell/CREDITS.md`).
 
 ## Lessons (apply to every replica)
 
