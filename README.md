@@ -200,6 +200,7 @@ public/<slug>/thumb.jpg      Index thumbnail (also the book cover)
 | 162 | Rightbench | assistantly.com | Next.js, CSS transitions, IntersectionObserver, SVG |
 | 163 | Ampleaf Power | basepowercompany.com/core | Next.js, CSS custom-property scroll film, SVG |
 | 164 | Wickwell Lightworks | hueylightshop.com | Next.js, CSS transitions, Pointer Events, SVG, IntersectionObserver |
+| 165 | The Off Ramp | degroeneafslag.nl | Next.js, CSS sticky, IntersectionObserver, requestAnimationFrame springs, SVG |
 
 ## Testing tools
 
@@ -224,6 +225,8 @@ public/<slug>/thumb.jpg      Index thumbnail (also the book cover)
 - Homeroom: `?guide=1` opens the guide popup right away, `?guide=0` never shows it (use it for captures).
 
 - Wickwell: the World switch is remembered per tab (sessionStorage `wickwell-world`); `?pop=0` keeps the newsletter band away (use it for captures). All drawings (room, objects, moth, hare, frames, lantern bearer) are original SVG in `components/sites/wickwell/art.tsx`; photos are Unsplash (see `public/wickwell/CREDITS.md`).
+
+- The Off Ramp: the rocket beside Fly me to the moon and every section button rain their own stickers up the screen; all stickers, the TV, mailbox and icons are original SVG / CSS in `components/sites/offramp/art.tsx`; photos are Unsplash (see `public/offramp/CREDITS.md`).
 
 ## Lessons (apply to every replica)
 
