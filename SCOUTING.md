@@ -649,3 +649,39 @@ Claimed up front so parallel runs skip them; scores and notes are filled in as e
 | monpaco.fr | listing (nominee) | 3 | 3 | 2 | 4 | rejected | Sewing pattern builder; plain colour-block tiles past a confetti hero. |
 | trbchemedica.com | listing (nominee) | 3 | 2 | 1 | 4 | rejected | Pharma corporate site behind a Cookiebot wall; standard corporate layout. |
 | lapl.org | listing (nominee) | ? | ? | ? | 1 | rejected | Renders a blank 800px page headless. |
+
+## 2026-12-22 (scheduled daily run, 3 picks)
+
+The Sites of the Year page still asks for an approval nobody is there to give, and its pages 1 and 2 are fully logged by earlier runs, so this run
+read stored copies of six colour-filtered Awwwards nominee listings (Jul to Nov 2026 winners and nominees) and opened 27 unused candidates live in
+headless Chromium at 1280x800 (six scroll steps each) and the three finalists at 390x844. Picks fill business types the catalog has none of:
+an artisan lighting and home goods shop with an illustrated, paper-textured storybook feel and a day / night world switch (no lighting or homeware
+maker yet, and no lights-on / lights-off theme toggle), a multi-use community venue that runs a plant-based restaurant, meeting rooms, a workshop,
+a hotel and an events agenda from one page (no multi-offer venue, and no mirrored-wordmark / boxed-label type system), and a yacht brokerage with
+pinned spec-sheet listings, coordinate labels and a fill-in-the-blanks enquiry sentence (no boat, yacht or dealership brokerage yet).
+Claimed up front so parallel runs skip them; scores and notes are filled in as each replica ships.
+
+| Site | Award | C | R | N | P | Decision | Why |
+|---|---|---|---|---|---|---|---|
+| hueylightshop.com | Honorable Mention Oct 04 2026 | 4 | 4 | 5 | 4 | queued (wickwell) | Artisan lighting shop: paper-grain cream page, hand-drawn line illustrations, EB Garamond-style serif with script accents, a "World: awake / asleep" switch, a drag-the-objects dinner-party table, a category index with superscript counts, bestseller carousel in drawn frames. Fills the lighting / homeware maker gap. |
+| degroeneafslag.nl | Honorable Mention Jul 22 2026 | 4 | 5 | 5 | 4 | queued (offramp) | Multi-use sustainable venue: a mirrored wordmark, black-boxed headline labels that build a word per section, flat green / yellow / blue / sand colour fields per offer (restaurant, rooms, workshop, agenda, news), mono speech bubbles, highlight-boxed italic serif accents. Reusable for venues, coworking, community centres, food halls. |
+| rapideyachtgroup.com | Honorable Mention Sep 10 2026 | 4 | 4 | 5 | 4 | queued (leeward) | Yacht brokerage: full-bleed sailing film hero, GPS coordinate labels, pinned listings with a spec table and a lime "view all" side rail, client journey slider, service list, a mad-lib contact sentence with inline fields. Fills the boat / yacht / dealer brokerage gap; the mad-lib form suits any lead page. |
+| reliablepaving.com | listing (nominee) | 2 | 3 | 2 | 5 | rejected | Paving contractor; a plain green template with stat row and service tiles. Ridgeline and Fernbrook cover trade contractors with more craft. |
+| renoenergie.ca | Honorable Mention Oct 30 2026 | 4 | 4 | 2 | 5 | rejected | Energy renovation contractor with an isometric cutaway house; Ampleaf already has the isometric house and home energy story. |
+| bluntumbrellas.com | Honorable Mention Oct 09 2026 | 3 | 3 | 2 | 4 | rejected | Umbrella store behind a Cookiebot wall; standard product grid and hotspot image. |
+| familyservicelincoln.org | listing (nominee) | 3 | 4 | 2 | 5 | rejected | Social services nonprofit with blob photo frames; Hepatica and Kindred Roots cover charities. |
+| eezyinn.de | Honorable Mention Oct 26 2026 | 4 | 2 | 2 | 4 | rejected | Branding agency on dark violet; agency portfolios are well covered. |
+| roveia.com | Honorable Mention Oct 11 2026 | 3 | 3 | 2 | 4 | rejected | Health marketing agency; client-name list over video and review cards, nothing new. |
+| vs-epple.de | Honorable Mention Sep 30 2026 | 3 | 3 | 2 | 5 | rejected | Contract packaging firm; clean rounded cards but mostly static. |
+| dairyfoodbg.com | listing (nominee) | 4 | 3 | 3 | 3 | rejected | Private-label dairy maker with a rendered island hero and a carton size line; video-led, Velmora covers B2B makers. Revisit for a food manufacturer. |
+| teatika.com | listing (nominee) | ? | ? | ? | 1 | rejected | Client-side application error on load. |
+| roomandpillar.com | Honorable Mention Oct 15 2026 | ? | ? | ? | 1 | rejected | Vercel security checkpoint blocks headless. |
+| klausen.com | Honorable Mention Sep 03 2026 | 4 | 2 | 2 | 3 | rejected | Car dealership reel; video-led, Atelier and Ridgeback cover automotive. |
+| henwoodcourt.co.uk | listing (nominee) | 3 | 4 | 1 | 5 | rejected | Financial planner with audience cards; Calmont covers wealth planning. |
+| belgradearbor.rs | Developer Award and SOTD Oct 17 2026 | ? | ? | ? | 1 | rejected | Stuck at a 0% loader headless. |
+| bettr.academy, performeurope.eu | Honorable Mention | 3 | 2 | 2 | 4 | rejected | Online course and an EU arts programme; plain layouts. |
+| slight-twist.co.nz | Honorable Mention Jul 14 2026 | ? | 3 | ? | 2 | rejected | Canned cocktails behind an age gate on every frame; LULL. and Voltbun cover cans. |
+| shortprintpromo.com | listing (nominee) | 3 | 2 | 3 | 4 | rejected | Custom trading card app with pixel-art footer; narrow and character-led. |
+| westmec.com.au | listing (nominee) | 3 | 4 | 2 | 5 | rejected | Mobile mechanical services; tidy mono-label template, Dockline and Nodewell cover B2B services. |
+| hoytartcenter.org, myfrida.com | listing / Honorable Mention | ? | ? | ? | 2 | rejected | Arts centre (Ostrander and Lanterna cover culture); myfrida navigated away during capture. |
+| thebranx.com, grail-app.com, crazy.studio, roofstudio.tv, hidokmeh.com | Honorable Mention / SOTD | 4 | 1 | 2 | 3 | rejected | Agencies, studios and an app; little client reuse (not opened past the listing). |
