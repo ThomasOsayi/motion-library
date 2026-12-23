@@ -202,6 +202,7 @@ public/<slug>/thumb.jpg      Index thumbnail (also the book cover)
 | 164 | Wickwell Lightworks | hueylightshop.com | Next.js, CSS transitions, Pointer Events, SVG, IntersectionObserver |
 | 165 | The Off Ramp | degroeneafslag.nl | Next.js, CSS sticky, IntersectionObserver, requestAnimationFrame springs, SVG |
 | 166 | Leeward Yacht Group | rapideyachtgroup.com | Next.js, GSAP ScrollTrigger, CSS sticky, SVG, requestAnimationFrame |
+| 167 | Fallowmere Country Club | elmridgecc.com | Next.js, GSAP ScrollTrigger, Lenis, CSS transitions, IntersectionObserver, SVG |
 
 ## Testing tools
 
@@ -230,6 +231,8 @@ public/<slug>/thumb.jpg      Index thumbnail (also the book cover)
 - The Off Ramp: the rocket beside Fly me to the moon and every section button rain their own stickers up the screen; all stickers, the TV, mailbox and icons are original SVG / CSS in `components/sites/offramp/art.tsx`; photos are Unsplash (see `public/offramp/CREDITS.md`).
 
 - Leeward: the chart contours and map shapes are generated from seeds in `lib/patterns/chart-lines.ts`; the logo, helm and icons are original SVG; photos are Unsplash (see `public/leeward/CREDITS.md`). Listings, people, figures and reviews are labelled samples.
+
+- Fallowmere: the cartouche logo, heron crest, pin flag and icons are original SVG (`components/sites/fallowmere/art.tsx`); photos are Unsplash (see `public/fallowmere/CREDITS.md`). The info bar weather is a labelled sample (`weatherBar` can go live via Open-Meteo); figures, hours and contact details are samples. Contact / Inquire links play the stripe page wipe before jumping to the footer.
 
 ## Lessons (apply to every replica)
 

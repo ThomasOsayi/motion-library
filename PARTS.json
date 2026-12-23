@@ -1,6 +1,6 @@
 {
- "generated": "2026-12-22",
- "count": 549,
+ "generated": "2026-12-23",
+ "count": 570,
  "parts": [
   {
    "id": "a11y-toggles",
@@ -888,6 +888,33 @@
    "lines": 0
   },
   {
+   "id": "docking-titles",
+   "kind": "embedded",
+   "role": "chrome",
+   "group": "Navigation and chrome",
+   "desc": "Section titles in black boxes that are position: sticky at the header height and offset by the width of the last wordmark block, so as each colour panel scrolls in its name docks beside the logo and completes it (The Off Ramp + Kitchen); CSS only, works on phones with a smaller box",
+   "summary": "Section titles in black boxes that are position: sticky at the header height and offset by the width of the last wordmark block, so as each colour panel scrolls in its name docks beside the logo and completes it (The Off Ramp + Kitchen); CSS only, works on phones with a smaller box",
+   "usage": "",
+   "cost": "light",
+   "costNote": "light (CSS)",
+   "mobile": "same, smaller",
+   "file": "app/sites/offramp/offramp.css",
+   "demos": [
+    "offramp"
+   ],
+   "usedBy": [
+    "offramp"
+   ],
+   "exports": [],
+   "industries": [
+    "food"
+   ],
+   "moods": [
+    "bold"
+   ],
+   "lines": 0
+  },
+  {
    "id": "doodle-letters",
    "kind": "embedded",
    "role": "chrome",
@@ -1191,6 +1218,36 @@
     "technical"
    ],
    "lines": 76
+  },
+  {
+   "id": "gimmick-rain",
+   "kind": "module",
+   "role": "chrome",
+   "group": "Navigation and chrome",
+   "desc": "A button that sends 60 little stickers shooting up from the bottom of the screen at random sizes, columns, delays and speeds while they wobble, cleared after 2.75s; any SVG or emoji, one theme per button",
+   "summary": "No dependencies. Click a button and a flock of little objects (rockets, carrots, pillows, any SVG or emoji markup) shoots up from the bottom of a container and out of the top, each at its own size (.4 to 1), column (0 to 100% in 10% steps), delay (0 to 1.25s) and speed (.5 to 1.5s, ease-in), while wobbling side to side (xPercent -25 to 25,",
+   "usage": "Pattern: gimmick-rain (see PATTERNS.md). No dependencies.\nClick a button and a flock of little objects (rockets, carrots, pillows, any SVG or emoji markup) shoots up\nfrom the bottom of a container and out of the top, each at its own size (.4 to 1), column (0 to 100% in 10%\nsteps), delay (0 to 1.25s) and speed (.5 to 1.5s, ease-in), while wobbling side to side (xPercent -25 to 25,\nrotate +-1..5deg, .8s yoyo). After 2.75s everything is removed; a second click while it runs is ignored.\nconst rain = gimmickRain(fixedOverlayEl);\nbutton.onclick = () => rain([rocketSvg, rocketSvg], { count: 60 });\nTh",
+   "cost": "light",
+   "costNote": "light (60 nodes for under 3s, CSS keyframes)",
+   "mobile": "same",
+   "file": "lib/patterns/gimmick-rain.ts",
+   "demos": [
+    "offramp"
+   ],
+   "usedBy": [
+    "offramp"
+   ],
+   "exports": [
+    "gimmickRain"
+   ],
+   "industries": [
+    "food",
+    "culture"
+   ],
+   "moods": [
+    "playful"
+   ],
+   "lines": 56
   },
   {
    "id": "glass-side-rail",
@@ -1536,6 +1593,32 @@
    "moods": [
     "bold"
    ],
+   "lines": 0
+  },
+  {
+   "id": "madlib-form",
+   "kind": "embedded",
+   "role": "chrome",
+   "group": "Navigation and chrome",
+   "desc": "Enquiry form written as a sentence in display type (Hello! My first name is ___, my email ___ ...) with inline underlined inputs, choice chips that turn lime, a select and a full-width send pill",
+   "summary": "Enquiry form written as a sentence in display type (Hello! My first name is ___, my email ___ ...) with inline underlined inputs, choice chips that turn lime, a select and a full-width send pill",
+   "usage": "",
+   "cost": "light",
+   "costNote": "light",
+   "mobile": "wraps naturally, inputs shrink",
+   "file": "components/sites/leeward/Site.tsx",
+   "demos": [
+    "leeward"
+   ],
+   "usedBy": [
+    "leeward"
+   ],
+   "exports": [],
+   "industries": [
+    "hospitality",
+    "culture"
+   ],
+   "moods": [],
    "lines": 0
   },
   {
@@ -2595,6 +2678,33 @@
    "lines": 62
   },
   {
+   "id": "pole-flag",
+   "kind": "module",
+   "role": "chrome",
+   "group": "Navigation and chrome",
+   "desc": "Fixed corner golf pin button: a swallow-tailed pennant on a pole in a cup, generated SVG; on hover / focus the pole grows 15 units in 420ms expo-out so the flag rises, and the button opens a dialog (newsletter, tee times)",
+   "summary": "No dependencies. A fixed corner button drawn as a golf pin: a pennant on a pole planted in a little cup. On hover or focus the pole grows taller from the cup (grow units over 420ms expo-out, back down the same way), so the flag rises above the corner; the button keeps its bottom anchor so it grows upward. Pair it with a dialog",
+   "usage": "Pattern: pole-flag (see PATTERNS.md). No dependencies.\nA fixed corner button drawn as a golf pin: a pennant on a pole planted in a little cup. On hover or focus\nthe pole grows taller from the cup (grow units over 420ms expo-out, back down the same way), so the flag\nrises above the corner; the button keeps its bottom anchor so it grows upward. Pair it with a dialog\n(newsletter, booking, tee times). The SVG is generated from numbers, colours are options.\nconst kill = poleFlag(button, { fill: \"#f3eada\", stroke: \"#213f30\", grow: 15, reduced });",
+   "cost": "light",
+   "costNote": "light (1 node, rAF only while growing)",
+   "mobile": "smaller (40px)",
+   "file": "lib/patterns/pole-flag.ts",
+   "demos": [
+    "fallowmere"
+   ],
+   "usedBy": [
+    "fallowmere"
+   ],
+   "exports": [
+    "poleFlag"
+   ],
+   "industries": [],
+   "moods": [
+    "playful"
+   ],
+   "lines": 65
+  },
+  {
    "id": "portrait-grow",
    "kind": "embedded",
    "role": "chrome",
@@ -3143,6 +3253,33 @@
    "lines": 0
   },
   {
+   "id": "spine-menu",
+   "kind": "embedded",
+   "role": "chrome",
+   "group": "Navigation and chrome",
+   "desc": "Full-screen menu that wipes down with a photo panel, a link list and a row of tall coloured spines (vertical serif titles in black boxes, arrow tabs at the foot) that lift on hover, one per offer",
+   "summary": "Full-screen menu that wipes down with a photo panel, a link list and a row of tall coloured spines (vertical serif titles in black boxes, arrow tabs at the foot) that lift on hover, one per offer",
+   "usage": "",
+   "cost": "light",
+   "costNote": "light",
+   "mobile": "spines become a short strip under the links",
+   "file": "components/sites/offramp/Site.tsx",
+   "demos": [
+    "offramp"
+   ],
+   "usedBy": [
+    "offramp"
+   ],
+   "exports": [],
+   "industries": [
+    "food"
+   ],
+   "moods": [
+    "editorial"
+   ],
+   "lines": 0
+  },
+  {
    "id": "splash-chooser",
    "kind": "module",
    "role": "chrome",
@@ -3280,6 +3417,35 @@
    ],
    "moods": [],
    "lines": 0
+  },
+  {
+   "id": "stripe-transition",
+   "kind": "module",
+   "role": "chrome",
+   "group": "Navigation and chrome",
+   "desc": "Page wipe of vertical stripes in two alternating colours whose widths grow from 5px at the left to 100px (40 on phones) at the right; each scales in from its left edge over 600ms cubic-bezier(.65,0,.35,1), 30ms apart, then scales away the same way after the jump; promise API cover() / reveal()",
+   "summary": "No dependencies. Page transition made of vertical stripes in two alternating colours. Stripe widths grow from the left edge to the right (minW to maxW px, e.g. 5 to 100, 40 on phones), each scales in from its left edge (scaleX 0 to a slight overlap, 600ms cubic-bezier(.65,0,.35,1)) with a stagger of 5% of the duration",
+   "usage": "Pattern: stripe-transition (see PATTERNS.md). No dependencies.\nPage transition made of vertical stripes in two alternating colours. Stripe widths grow from the left\nedge to the right (minW to maxW px, e.g. 5 to 100, 40 on phones), each scales in from its left edge\n(scaleX 0 to a slight overlap, 600ms cubic-bezier(.65,0,.35,1)) with a stagger of 5% of the duration\nper stripe; reveal scales them away toward their right edges in the same order. Use it around in-page\njumps or route changes:\nconst wipe = stripeTransition({ colors: [\"#0d1a0f\", \"#101d11\"] });\nawait wipe.cover(); jump(); await wipe.re",
+   "cost": "light",
+   "costNote": "light (DOM stripes, transforms)",
+   "mobile": "narrower stripes",
+   "file": "lib/patterns/stripe-transition.ts",
+   "demos": [
+    "fallowmere"
+   ],
+   "usedBy": [
+    "fallowmere"
+   ],
+   "exports": [
+    "stripeTransition"
+   ],
+   "industries": [
+    "hospitality"
+   ],
+   "moods": [
+    "editorial"
+   ],
+   "lines": 77
   },
   {
    "id": "tab-colour-shop",
@@ -3832,10 +3998,12 @@
    "mobile": "off",
    "file": "lib/patterns/momentum-hover.ts",
    "demos": [
-    "dogear"
+    "dogear",
+    "offramp"
    ],
    "usedBy": [
-    "dogear"
+    "dogear",
+    "offramp"
    ],
    "exports": [
     "momentumHover"
@@ -4581,6 +4749,36 @@
    "lines": 0
   },
   {
+   "id": "weather-bar",
+   "kind": "module",
+   "role": "chrome",
+   "group": "Navigation and chrome",
+   "desc": "Thin venue info strip: hours, temperature with a 15px condition icon and wind in km/h with a 16-point compass, from a labelled sample or live from Open-Meteo (no key, cached per tab), beside a welcome line that turns into a 28s CSS ticker under 1200px and a two-row bar on phones",
+   "summary": "No dependencies. The club / venue info strip: opening hours, current temperature with a small condition icon and wind (speed + 16-point compass), shown in a thin bar beside a welcome line. Fills from `sample` right away and, with `live: { lat, lon }`, from Open-Meteo's free current-weather endpoint (no key), cached per tab in",
+   "usage": "Pattern: weather-bar (see PATTERNS.md). No dependencies.\nThe club / venue info strip: opening hours, current temperature with a small condition icon and wind\n(speed + 16-point compass), shown in a thin bar beside a welcome line. Fills from `sample` right away and,\nwith `live: { lat, lon }`, from Open-Meteo's free current-weather endpoint (no key), cached per tab in\nsessionStorage; failures keep the sample. Mark-up hooks: [data-wb-temp], [data-wb-wind], [data-wb-icon].\nThe welcome line is a CSS marquee (two copies, translateX 0 to -50%, 28s linear) below 1200px.\nconst kill = weatherBar(bar, { s",
+   "cost": "light",
+   "costNote": "light",
+   "mobile": "two rows, ticker",
+   "file": "lib/patterns/weather-bar.ts",
+   "demos": [
+    "fallowmere"
+   ],
+   "usedBy": [
+    "fallowmere"
+   ],
+   "exports": [
+    "compass",
+    "weatherKind",
+    "weatherIcon",
+    "weatherBar"
+   ],
+   "industries": [
+    "food"
+   ],
+   "moods": [],
+   "lines": 65
+  },
+  {
    "id": "wipe-run",
    "kind": "embedded",
    "role": "chrome",
@@ -4656,6 +4854,35 @@
    "lines": 0
   },
   {
+   "id": "world-toggle",
+   "kind": "module",
+   "role": "chrome",
+   "group": "Navigation and chrome",
+   "desc": "Two-world theme switch (Awake / Dreaming, day / night, lights on / off): a hand-drawn pill with a springing thumb toggles a class on the root and body, syncs every switch (role switch, aria-checked, .is-on), notifies listeners and remembers the state per tab; the page styles the second world in plain CSS with opacity swaps",
+   "summary": "No dependencies. A two-world theme switch (for example AWAKE / DREAMING, day / night, lights on / off) that flips a class on a root element and on <body>, keeps every switch on the page in sync (role=\"switch\", aria-checked, .is-on) and tells listeners. Pages style the second world with plain CSS (`.root.is-dream ...`), so images, art and colours swap",
+   "usage": "Pattern: world-toggle (see PATTERNS.md). No dependencies.\nA two-world theme switch (for example AWAKE / DREAMING, day / night, lights on / off) that flips a class on a root\nelement and on <body>, keeps every switch on the page in sync (role=\"switch\", aria-checked, .is-on) and tells\nlisteners. Pages style the second world with plain CSS (`.root.is-dream ...`), so images, art and colours swap\nwith opacity / visibility instead of display, which never restarts load-in animations.\nconst world = worldToggle(rootEl, { className: \"is-dream\", buttons: \"[data-world-toggle]\", storageKey: \"ww-world\" });\nw",
+   "cost": "light",
+   "costNote": "light",
+   "mobile": "same (in the menu drawer)",
+   "file": "lib/patterns/world-toggle.ts",
+   "demos": [
+    "wickwell"
+   ],
+   "usedBy": [
+    "wickwell"
+   ],
+   "exports": [
+    "worldToggle"
+   ],
+   "industries": [
+    "hospitality"
+   ],
+   "moods": [
+    "playful"
+   ],
+   "lines": 68
+  },
+  {
    "id": "year-chips",
    "kind": "embedded",
    "role": "chrome",
@@ -4707,6 +4934,36 @@
     "playful"
    ],
    "lines": 0
+  },
+  {
+   "id": "companion-cursor",
+   "kind": "module",
+   "role": "micro",
+   "group": "Cursors",
+   "desc": "A small character trails the pointer (lerp .18, centred) with three poses keyed on data-pose: an idle loop, a hover pose over links and buttons and a one-shot leave pose that hands back to idle; any SVG markup with CSS animations; can be switched on only in one theme",
+   "summary": "No dependencies. A small character that trails the pointer (lerp .18 per frame, centred on it) and changes pose: an idle loop, a \"hover\" pose while over links and buttons, and a one-shot \"leave\" pose that hands back to idle when its animation ends. The character itself is any markup you pass (an SVG with CSS animations keyed on",
+   "usage": "Pattern: companion-cursor (see PATTERNS.md). No dependencies.\nA small character that trails the pointer (lerp .18 per frame, centred on it) and changes pose: an idle loop,\na \"hover\" pose while over links and buttons, and a one-shot \"leave\" pose that hands back to idle when its\nanimation ends. The character itself is any markup you pass (an SVG with CSS animations keyed on\n[data-pose=\"idle\" | \"hover\" | \"leave\"]), so it can be a mascot, a firefly or a lantern bearer. Only on fine\npointers; can be switched on and off (for example only in a \"dreaming\" world).\nconst c = companionCursor(svgMarkup, {",
+   "cost": "light",
+   "costNote": "light (1 node, rAF while moving)",
+   "mobile": "off (fine pointers only)",
+   "file": "lib/patterns/companion-cursor.ts",
+   "demos": [
+    "wickwell"
+   ],
+   "usedBy": [
+    "wickwell"
+   ],
+   "exports": [
+    "companionCursor"
+   ],
+   "industries": [
+    "commerce"
+   ],
+   "moods": [
+    "playful",
+    "technical"
+   ],
+   "lines": 78
   },
   {
    "id": "cursor-agents",
@@ -5354,6 +5611,33 @@
    "lines": 78
   },
   {
+   "id": "card-fan",
+   "kind": "module",
+   "role": "section",
+   "group": "Scroll sections",
+   "desc": "Two tilted cards (a text panel and a photo) that start stacked, shifted toward each other at -2 / +2deg, and fan out once in view to -4 / +4deg (plus a 12vw spread on tablets) over 1.25s cubic-bezier(.22,1,.36,1), the second 70ms later; transforms are per-card functions so phones can drop the panel from a vertical stack-pull onto a photo tilted 8deg",
+   "summary": "No dependencies. Two (or more) tilted cards that sit stacked on top of each other until the stage scrolls into view, then slide apart and fan out once: by default the panel starts shifted 50% right at -2deg and the photo 50% left at +2deg, and both travel to -4deg / +4deg over 1.25s cubic-bezier(.22,1,.36,1), the second",
+   "usage": "Pattern: card-fan (see PATTERNS.md). No dependencies.\nTwo (or more) tilted cards that sit stacked on top of each other until the stage scrolls into view,\nthen slide apart and fan out once: by default the panel starts shifted 50% right at -2deg and the photo\n50% left at +2deg, and both travel to -4deg / +4deg over 1.25s cubic-bezier(.22,1,.36,1), the second\ncard 70ms later. Transforms are per-card strings or functions (re-read on resize, so phones can\nuse a vertical stack-pull instead of a side shift). Reduced motion lands on the fanned state.\nconst kill = cardFan(stage, {\ncards: [panel, photo]",
+   "cost": "light",
+   "costNote": "light (CSS transitions)",
+   "mobile": "stack-pull variant",
+   "file": "lib/patterns/card-fan.ts",
+   "demos": [
+    "fallowmere"
+   ],
+   "usedBy": [
+    "fallowmere"
+   ],
+   "exports": [
+    "cardFan"
+   ],
+   "industries": [
+    "hospitality"
+   ],
+   "moods": [],
+   "lines": 50
+  },
+  {
    "id": "card-fan-carousel",
    "kind": "module",
    "role": "section",
@@ -5439,6 +5723,33 @@
     "technical"
    ],
    "lines": 247
+  },
+  {
+   "id": "chamfer-frame-cards",
+   "kind": "embedded",
+   "role": "section",
+   "group": "Scroll sections",
+   "desc": "Product cards inside drawn chamfered double frames (SVG, non-scaling strokes) with a number, caps name and italic price; the photo multiplies into a paper background through a soft radial mask and lifts on hover",
+   "summary": "Product cards inside drawn chamfered double frames (SVG, non-scaling strokes) with a number, caps name and italic price; the photo multiplies into a paper background through a soft radial mask and lifts on hover",
+   "usage": "",
+   "cost": "light",
+   "costNote": "light",
+   "mobile": "snap carousel with arrows",
+   "file": "components/sites/wickwell/art.tsx",
+   "demos": [
+    "wickwell"
+   ],
+   "usedBy": [
+    "wickwell"
+   ],
+   "exports": [],
+   "industries": [
+    "commerce"
+   ],
+   "moods": [
+    "calm"
+   ],
+   "lines": 0
   },
   {
    "id": "circle-open",
@@ -5834,6 +6145,38 @@
     "luxe"
    ],
    "lines": 0
+  },
+  {
+   "id": "drag-scatter",
+   "kind": "module",
+   "role": "section",
+   "group": "Scroll sections",
+   "desc": "Set-the-table play: loose illustrated objects over a scene that visitors drag anywhere, thrown with inertia (friction .9) and eased back inside the scene when dropped outside; pointer events with touch-action none, items laid out in % so the scene scales; picked item rises and casts a shadow",
+   "summary": "No dependencies. \"Set the table\": loose objects over an illustration that visitors can pick up and drop anywhere inside the scene, with inertia when thrown and a soft snap back inside the bounds when released outside (like interact.js draggable + inertia + restrictRect({ restriction: \"parent\", endOnly: true })). Pointer Events, so mouse, pen and",
+   "usage": "Pattern: drag-scatter (see PATTERNS.md). No dependencies.\n\"Set the table\": loose objects over an illustration that visitors can pick up and drop anywhere inside the scene,\nwith inertia when thrown and a soft snap back inside the bounds when released outside (like interact.js\ndraggable + inertia + restrictRect({ restriction: \"parent\", endOnly: true })). Pointer Events, so mouse, pen and\ntouch all work; items need `touch-action: none` (set here) so dragging does not scroll the page on phones.\nconst stop = dragScatter(sceneEl, \".item\", { friction: 0.92, onPick: (el) => ..., onDrop: (el) => ... })",
+   "cost": "light",
+   "costNote": "light (transforms only)",
+   "mobile": "works with touch; put the scene in a wide side-scrolling strip",
+   "file": "lib/patterns/drag-scatter.ts",
+   "demos": [
+    "wickwell"
+   ],
+   "usedBy": [
+    "wickwell"
+   ],
+   "exports": [
+    "dragScatter"
+   ],
+   "industries": [
+    "food",
+    "commerce",
+    "culture"
+   ],
+   "moods": [
+    "calm",
+    "playful"
+   ],
+   "lines": 103
   },
   {
    "id": "draw-lineart",
@@ -6233,6 +6576,34 @@
     "luxury"
    ],
    "moods": [],
+   "lines": 0
+  },
+  {
+   "id": "hover-index-frame",
+   "kind": "embedded",
+   "role": "section",
+   "group": "Scroll sections",
+   "desc": "Category index in large serif at 45% ink with superscript counts; the hovered row turns italic and full ink while a big room photo and a picture inside an ornate scroll frame crossfade (.6s) to that category",
+   "summary": "Category index in large serif at 45% ink with superscript counts; the hovered row turns italic and full ink while a big room photo and a picture inside an ornate scroll frame crossfade (.6s) to that category",
+   "usage": "",
+   "cost": "light",
+   "costNote": "light",
+   "mobile": "list then frame, tap to switch",
+   "file": "components/sites/wickwell/Site.tsx",
+   "demos": [
+    "wickwell"
+   ],
+   "usedBy": [
+    "wickwell"
+   ],
+   "exports": [],
+   "industries": [
+    "food",
+    "commerce"
+   ],
+   "moods": [
+    "editorial"
+   ],
    "lines": 0
   },
   {
@@ -6897,6 +7268,32 @@
    "lines": 0
   },
   {
+   "id": "pinned-listing-ruler",
+   "kind": "embedded",
+   "role": "section",
+   "group": "Scroll sections",
+   "desc": "Pinned 100vh stage over a tall body: progress chooses a listing whose photo wipes in from the right while its name lights letter by letter, with a frosted spec sheet, a lime edge rail and a tick ruler whose marker follows the scroll and whose ticks jump to a slide",
+   "summary": "Pinned 100vh stage over a tall body: progress chooses a listing whose photo wipes in from the right while its name lights letter by letter, with a frosted spec sheet, a lime edge rail and a tick ruler whose marker follows the scroll and whose ticks jump to a slide",
+   "usage": "",
+   "cost": "light",
+   "costNote": "light (one scroll handler, CSS transitions)",
+   "mobile": "photo above specs, rail becomes a bottom bar",
+   "file": "components/sites/leeward/Site.tsx",
+   "demos": [
+    "leeward"
+   ],
+   "usedBy": [
+    "leeward"
+   ],
+   "exports": [],
+   "industries": [
+    "hospitality",
+    "commerce"
+   ],
+   "moods": [],
+   "lines": 0
+  },
+  {
    "id": "plate-roll",
    "kind": "embedded",
    "role": "section",
@@ -7229,6 +7626,31 @@
    "industries": [
     "food",
     "commerce"
+   ],
+   "moods": [],
+   "lines": 0
+  },
+  {
+   "id": "row-wipe-hover",
+   "kind": "embedded",
+   "role": "section",
+   "group": "Scroll sections",
+   "desc": "Service rows on dashed rules whose hover wipes a colour layer down from the top (clip-path polygon .5s) revealing a richer row: shape cell, title with a pill, description and a photo that settles from 1.1",
+   "summary": "Service rows on dashed rules whose hover wipes a colour layer down from the top (clip-path polygon .5s) revealing a richer row: shape cell, title with a pill, description and a photo that settles from 1.1",
+   "usage": "",
+   "cost": "light",
+   "costNote": "light",
+   "mobile": "tap opens the row inline",
+   "file": "app/sites/leeward/leeward.css",
+   "demos": [
+    "leeward"
+   ],
+   "usedBy": [
+    "leeward"
+   ],
+   "exports": [],
+   "industries": [
+    "food"
    ],
    "moods": [],
    "lines": 0
@@ -10960,6 +11382,36 @@
    "lines": 45
   },
   {
+   "id": "chart-lines",
+   "kind": "module",
+   "role": "signature",
+   "group": "Backgrounds and heroes",
+   "desc": "Nautical chart decoration from a seed: dashed depth contours with small depth numbers (chartContours) and layered land / shallows map shapes in three colours (chartBlobs), as SVG strings for overlays, picture frames, bands and footers; pair with four dashed grid lines",
+   "summary": "No dependencies. Nautical chart decoration in SVG markup, generated from a seed: - chartContours(w, h, o): a few long dashed depth contours that wander across the frame with small depth numbers sitting on them (24, 32, 40...), for an overlay on photos and dark sections;",
+   "usage": "Pattern: chart-lines (see PATTERNS.md). No dependencies.\nNautical chart decoration in SVG markup, generated from a seed:\n- chartContours(w, h, o): a few long dashed depth contours that wander across the frame with small depth\nnumbers sitting on them (24, 32, 40...), for an overlay on photos and dark sections;\n- chartBlobs(w, h, o): layered \"map\" shapes (land and shallows) in three colours built from smoothed noisy\nrings, cropped by the frame, for picture frames, bands and footers;\nBoth return an <svg> string sized to w x h (viewBox 0 0 w h). Pair with four dashed vertical grid lines\n(CSS) for ",
+   "cost": "light",
+   "costNote": "light (static SVG)",
+   "mobile": "same, two grid lines",
+   "file": "lib/patterns/chart-lines.ts",
+   "demos": [
+    "leeward"
+   ],
+   "usedBy": [
+    "leeward"
+   ],
+   "exports": [
+    "chartContours",
+    "chartBlobs"
+   ],
+   "industries": [
+    "hospitality"
+   ],
+   "moods": [
+    "technical"
+   ],
+   "lines": 76
+  },
+  {
    "id": "chevron-line-grid",
    "kind": "module",
    "role": "signature",
@@ -13824,6 +14276,33 @@
    "lines": 0
   },
   {
+   "id": "vine-frame",
+   "kind": "module",
+   "role": "signature",
+   "group": "Backgrounds and heroes",
+   "desc": "Seeded SVG vines generated for any width and height that creep in from the screen edges, curl into tightening spirals and sprout almond leaves and buds; strokes use pathLength 1 so CSS draws them in with a per-stem stagger; returns markup for a fixed pointer-events none overlay",
+   "summary": "No dependencies. Hand-drawn looking vines that creep in from the edges of the screen and curl into spirals, with almond leaves and small buds, generated from a seed for any width and height. Returns SVG markup (one <svg> sized to w x h) whose strokes use pathLength=\"1\", so a CSS rule can draw them in: `.vines path{stroke-dasharray:1;stroke-dashoffset:1;",
+   "usage": "Pattern: vine-frame (see PATTERNS.md). No dependencies.\nHand-drawn looking vines that creep in from the edges of the screen and curl into spirals, with almond leaves and\nsmall buds, generated from a seed for any width and height. Returns SVG markup (one <svg> sized to w x h) whose\nstrokes use pathLength=\"1\", so a CSS rule can draw them in: `.vines path{stroke-dasharray:1;stroke-dashoffset:1;\ntransition:stroke-dashoffset 1.6s ease var(--d)}` then `.on .vines path{stroke-dashoffset:0}`. Each path carries\n--d (a stagger from its stem's start) in its style attribute. Use it as a fixed, pointer-eve",
+   "cost": "light",
+   "costNote": "light (one static SVG, no filters)",
+   "mobile": "fewer stems, wider band",
+   "file": "lib/patterns/vine-frame.ts",
+   "demos": [
+    "wickwell"
+   ],
+   "usedBy": [
+    "wickwell"
+   ],
+   "exports": [
+    "vineFrame"
+   ],
+   "industries": [
+    "culture"
+   ],
+   "moods": [],
+   "lines": 86
+  },
+  {
    "id": "wheel-slides",
    "kind": "module",
    "role": "signature",
@@ -14080,6 +14559,34 @@
    "lines": 46
   },
   {
+   "id": "mirrored-wordmark",
+   "kind": "embedded",
+   "role": "type",
+   "group": "Text",
+   "desc": "Two-row block wordmark whose first row is mirrored (scaleX(-1)) on coloured blocks, one letter cut from a texture photo in the hero version, over a plain second row; reads as a playful sign",
+   "summary": "Two-row block wordmark whose first row is mirrored (scaleX(-1)) on coloured blocks, one letter cut from a texture photo in the hero version, over a plain second row; reads as a playful sign",
+   "usage": "",
+   "cost": "light",
+   "costNote": "light",
+   "mobile": "smaller",
+   "file": "components/sites/offramp/Site.tsx",
+   "demos": [
+    "offramp"
+   ],
+   "usedBy": [
+    "offramp"
+   ],
+   "exports": [],
+   "industries": [
+    "local"
+   ],
+   "moods": [
+    "playful",
+    "bold"
+   ],
+   "lines": 0
+  },
+  {
    "id": "mono-bracket-labels",
    "kind": "module",
    "role": "type",
@@ -14222,6 +14729,34 @@
    "lines": 43
   },
   {
+   "id": "snap-marquee",
+   "kind": "module",
+   "role": "type",
+   "group": "Text",
+   "desc": "A one-word slot in a sentence that snaps up to the next word every 2s (1s expo.inOut, 1s hold) with a seamless clone at the end, each word in its own colour; a standalone module (see rotating-word-pill for the pill version)",
+   "summary": "No dependencies. A one-line slot inside a sentence that snaps from word to word (\"with a dash of [plant-based / chaos / art]\"): the track moves up one item every 2s (1s expo.inOut, then a 1s hold), and a clone of the first item at the end makes the loop seamless. Markup: <span class=\"snap\"><span class=\"snap-track\"><span>...</span>...</span></span>,",
+   "usage": "Pattern: snap-marquee (see PATTERNS.md). No dependencies.\nA one-line slot inside a sentence that snaps from word to word (\"with a dash of [plant-based / chaos / art]\"):\nthe track moves up one item every 2s (1s expo.inOut, then a 1s hold), and a clone of the first item at the end\nmakes the loop seamless. Markup: <span class=\"snap\"><span class=\"snap-track\"><span>...</span>...</span></span>,\nthe slot clips (overflow hidden, height one line). Each item can carry its own colour.\nconst stop = snapMarquee(slotEl, { hold: 1000, move: 1000 });",
+   "cost": "light",
+   "costNote": "light",
+   "mobile": "same",
+   "file": "lib/patterns/snap-marquee.ts",
+   "demos": [
+    "offramp"
+   ],
+   "usedBy": [
+    "offramp"
+   ],
+   "exports": [
+    "snapMarquee"
+   ],
+   "industries": [
+    "food",
+    "local"
+   ],
+   "moods": [],
+   "lines": 40
+  },
+  {
    "id": "stat-char-roll",
    "kind": "embedded",
    "role": "type",
@@ -14301,6 +14836,37 @@
    "lines": 0
   },
   {
+   "id": "text-blur-lines",
+   "kind": "module",
+   "role": "type",
+   "group": "Text",
+   "desc": "Caps-and-script headings rise into focus line by line: each line starts 10px blurred, 1.15rem low and transparent and settles over 1.125s power2.out, .21s apart, once the heading's top passes 92%; lines are child elements or newline splits, already-visible headings play on the next frame",
+   "summary": "Needs gsap + ScrollTrigger. Headings rise into focus line by line: every line starts hidden 10px blurred and 1.15rem low and settles (autoAlpha, filter, y) over 1.125s power2.out, .21s apart, the first time the heading's top passes 92% of the viewport. Headings already on screen at load reveal on the next frame.",
+   "usage": "Pattern: blur-lines (see PATTERNS.md). Needs gsap + ScrollTrigger.\nHeadings rise into focus line by line: every line starts hidden 10px blurred and 1.15rem low and\nsettles (autoAlpha, filter, y) over 1.125s power2.out, .21s apart, the first time the heading's top\npasses 92% of the viewport. Headings already on screen at load reveal on the next frame.\nA \"line\" is each direct child element of the target (a caps line, a script line); a child whose text\nholds newlines is split at them; a target with no children is split at its own newlines.\nThe motion layer is an inner span, so padding / negative ",
+   "cost": "light",
+   "costNote": "light (gsap, one tween per heading)",
+   "mobile": "same",
+   "file": "lib/patterns/blur-lines.ts",
+   "demos": [
+    "fallowmere"
+   ],
+   "usedBy": [
+    "fallowmere"
+   ],
+   "exports": [
+    "blurLines"
+   ],
+   "industries": [
+    "local",
+    "hospitality"
+   ],
+   "moods": [
+    "calm",
+    "editorial"
+   ],
+   "lines": 82
+  },
+  {
    "id": "text-blur-words",
    "kind": "module",
    "role": "type",
@@ -14374,10 +14940,12 @@
    "mobile": "same",
    "file": "lib/patterns/char-ink.ts",
    "demos": [
-    "halyard"
+    "halyard",
+    "leeward"
    ],
    "usedBy": [
-    "halyard"
+    "halyard",
+    "leeward"
    ],
    "exports": [
     "charInk"
@@ -14451,7 +15019,7 @@
    "kind": "module",
    "role": "type",
    "group": "Text",
-   "desc": "Stat numbers count up from zero the first time they enter view, with prefix, suffix, decimals and separators; real number stays in markup and aria-label",
+   "desc": "Stat numbers count up from zero (or from) the first time they enter view, with prefix, suffix, decimals and separators (data-sep=\"0\" for years), paired or index stagger (delayBy); real number stays in markup and aria-label",
    "summary": "Needs gsap. Stat numbers count from zero to their value the first time they scroll into view, with prefix, suffix, decimals and thousands separators; the final text is in the markup, so no-JS, reduced motion and screen readers always get the real number (aria-label is set to it).",
    "usage": "Pattern: count-up (see PATTERNS.md). Needs gsap.\nStat numbers count from zero to their value the first time they scroll into view, with prefix,\nsuffix, decimals and thousands separators; the final text is in the markup, so no-JS, reduced\nmotion and screen readers always get the real number (aria-label is set to it).\n<span data-count=\"2.1\" data-dec=\"1\" data-pre=\"$\" data-suf=\"M\">$2.1M</span>\nconst kill = countUp(root, { duration: 1.6, threshold: 0.4 });",
    "cost": "light",
@@ -14460,11 +15028,13 @@
    "file": "lib/patterns/count-up.ts",
    "demos": [
     "alder",
+    "fallowmere",
     "cuspwell"
    ],
    "usedBy": [
     "alder",
-    "cuspwell"
+    "cuspwell",
+    "fallowmere"
    ],
    "exports": [
     "countUp"
@@ -14474,8 +15044,10 @@
     "software",
     "culture"
    ],
-   "moods": [],
-   "lines": 39
+   "moods": [
+    "technical"
+   ],
+   "lines": 47
   },
   {
    "id": "text-cube-flip",
@@ -15445,6 +16017,36 @@
     "editorial"
    ],
    "lines": 0
+  },
+  {
+   "id": "wordmark-rise",
+   "kind": "module",
+   "role": "type",
+   "group": "Text",
+   "desc": "Giant text wordmark fitted edge to edge from a measurement (refits on resize and font load), optionally set letter by letter on first view: letters rise from 118% (.9s, opacity cubic-bezier(.16,1,.3,1), transform cubic-bezier(.22,1,.32,1)), 95ms apart, later words after a 565ms gap",
+   "summary": "No dependencies. A text wordmark that always spans its box edge to edge (font-size fitted from a measurement, refitted on resize and when fonts load) and, optionally, letters that rise into place the first time it nears the viewport: each letter starts 118% low and transparent and settles over .9s (opacity on",
+   "usage": "Pattern: wordmark-rise (see PATTERNS.md). No dependencies.\nA text wordmark that always spans its box edge to edge (font-size fitted from a measurement, refitted on\nresize and when fonts load) and, optionally, letters that rise into place the first time it nears the\nviewport: each letter starts 118% low and transparent and settles over .9s (opacity on\ncubic-bezier(.16,1,.3,1), transform on cubic-bezier(.22,1,.32,1)); letter i of the first word waits\ni x 95ms, later words wait wordGap + i x 95ms (565ms after word one by default), like a signature being set.\n<div class=\"mark\"><span data-wm>FALLOW",
+   "cost": "light",
+   "costNote": "light (CSS transitions)",
+   "mobile": "same (hide the hero one if needed)",
+   "file": "lib/patterns/wordmark-rise.ts",
+   "demos": [
+    "fallowmere"
+   ],
+   "usedBy": [
+    "fallowmere"
+   ],
+   "exports": [
+    "wordmarkRise"
+   ],
+   "industries": [
+    "local",
+    "hospitality"
+   ],
+   "moods": [
+    "bold"
+   ],
+   "lines": 71
   }
  ]
 }
