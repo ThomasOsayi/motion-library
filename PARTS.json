@@ -1,6 +1,6 @@
 {
  "generated": "2026-12-23",
- "count": 570,
+ "count": 575,
  "parts": [
   {
    "id": "a11y-toggles",
@@ -6394,6 +6394,35 @@
    "lines": 58
   },
   {
+   "id": "frost-window",
+   "kind": "module",
+   "role": "section",
+   "group": "Scroll sections",
+   "desc": "Full-screen photo screens that stick and stack (each slides over the last); each carries a frosted glass panel (backdrop blur 16px, pale tint, hairline border) that rides in with its screen and then sticks centred, with a clear rounded window cut out of the frost so part of the photo shows sharp; a six-segment progress rule marks the screen",
+   "summary": "No dependencies. A frosted glass panel (your CSS: backdrop-filter blur, a pale tint, a hairline border) with a clear rounded window cut out of it, so one area of the photo behind shows sharp through the frost. The cut is an SVG mask rebuilt to the panel's exact pixel size whenever it or the window",
+   "usage": "Pattern: frost-window (see PATTERNS.md). No dependencies.\nA frosted glass panel (your CSS: backdrop-filter blur, a pale tint, a hairline border) with a clear\nrounded window cut out of it, so one area of the photo behind shows sharp through the frost.\nThe cut is an SVG mask rebuilt to the panel's exact pixel size whenever it or the window\nplaceholder resizes, so corner radii never stretch. Place an empty element where the window\nshould be (anywhere inside the panel's offset parent) and pass both.\n`minWidth`: below this viewport width the mask is removed (plain frosted panel), like the reference",
+   "cost": "medium",
+   "costNote": "medium (backdrop blur per screen)",
+   "mobile": "narrow panel without the window",
+   "file": "lib/patterns/frost-window.ts",
+   "demos": [
+    "dhara"
+   ],
+   "usedBy": [
+    "dhara"
+   ],
+   "exports": [
+    "frostWindow"
+   ],
+   "industries": [
+    "food",
+    "commerce",
+    "culture"
+   ],
+   "moods": [],
+   "lines": 35
+  },
+  {
    "id": "gather-deck",
    "kind": "embedded",
    "role": "section",
@@ -7076,6 +7105,31 @@
     "editorial"
    ],
    "lines": 81
+  },
+  {
+   "id": "path-step-stack",
+   "kind": "embedded",
+   "role": "section",
+   "group": "Scroll sections",
+   "desc": "Five numbered steps in a sticky 50em column: every step is absolutely anchored to the bottom with a shorter height than the last (100%, 43.5, 37, 30.5, 24em) and an opaque background, so as photos scroll past on the right (each growing from a 10em square to full frame, image settling from 1.1, parallax +-6.25em) the titles pile up under each other while only the newest description shows; a progress rule fills, a thumbnail crossfades and a 1 / 5 counter follows",
+   "summary": "Five numbered steps in a sticky 50em column: every step is absolutely anchored to the bottom with a shorter height than the last (100%, 43.5, 37, 30.5, 24em) and an opaque background, so as photos scroll past on the right (each growing from a 10em square to full frame, image settling from 1.1, parallax +-6.25em) the titles pile up under each other while only the newest description shows; a progress rule fills, a thumbnail crossfades and a 1 / 5 counter follows",
+   "usage": "",
+   "cost": "light",
+   "costNote": "light",
+   "mobile": "plain list with dashed rules, no photos",
+   "file": "components/sites/dhara/Site.tsx",
+   "demos": [
+    "dhara"
+   ],
+   "usedBy": [
+    "dhara"
+   ],
+   "exports": [],
+   "industries": [
+    "local"
+   ],
+   "moods": [],
+   "lines": 0
   },
   {
    "id": "phase-rail-ghost-numerals",
@@ -9752,6 +9806,31 @@
    "lines": 0
   },
   {
+   "id": "smoke-statements",
+   "kind": "embedded",
+   "role": "section",
+   "group": "Scroll sections",
+   "desc": "Three 100vh statement screens over one sticky background (canvas or photo, parallax -20em): each statement fades in between 40% and 55% of its scroll progress, holds, then fades out from 65% to 80% while sinking 20em, the last one stays and sinks 30em; phones use 20 / 45 / 55 / 70%",
+   "summary": "Three 100vh statement screens over one sticky background (canvas or photo, parallax -20em): each statement fades in between 40% and 55% of its scroll progress, holds, then fades out from 65% to 80% while sinking 20em, the last one stays and sinks 30em; phones use 20 / 45 / 55 / 70%",
+   "usage": "",
+   "cost": "light",
+   "costNote": "light",
+   "mobile": "earlier fades, no parallax",
+   "file": "components/sites/dhara/Site.tsx",
+   "demos": [
+    "dhara"
+   ],
+   "usedBy": [
+    "dhara"
+   ],
+   "exports": [],
+   "industries": [
+    "hospitality"
+   ],
+   "moods": [],
+   "lines": 0
+  },
+  {
    "id": "stack-panels",
    "kind": "embedded",
    "role": "section",
@@ -11033,6 +11112,37 @@
     "luxe"
    ],
    "lines": 84
+  },
+  {
+   "id": "bg-smoke-field",
+   "kind": "module",
+   "role": "signature",
+   "group": "Backgrounds and heroes",
+   "desc": "Procedural incense smoke in one WebGL1 fragment shader: domain-warped fbm folded into thin bright wisps and soft billows over a dark base with a vignette and grain; renders at half the canvas size, animates only while on screen, still frame under reduced motion, CSS gradient fallback without WebGL; colours, density, zoom, rise and seed are options",
+   "summary": "No dependencies (raw WebGL1, one fragment shader). Procedural incense smoke for full-bleed backgrounds: domain-warped fbm folded into thin bright wisps and soft billows over a dark base, with a light vignette. It renders at a fraction of the canvas size (`scale`, default .5) and only animates while the canvas is on screen (an",
+   "usage": "Pattern: smoke-field (see PATTERNS.md). No dependencies (raw WebGL1, one fragment shader).\nProcedural incense smoke for full-bleed backgrounds: domain-warped fbm folded into thin bright\nwisps and soft billows over a dark base, with a light vignette. It renders at a fraction of the\ncanvas size (`scale`, default .5) and only animates while the canvas is on screen (an\nIntersectionObserver starts / stops the loop). `speed: 0` or reduced motion draws one still frame.\nWithout WebGL the canvas gets a CSS gradient of the same colours.\nconst smoke = makeSmokeField(canvas, { base: \"#1d140f\", smoke: \"#cd",
+   "cost": "heavy",
+   "costNote": "light-medium GPU (half res, one pass)",
+   "mobile": "same",
+   "file": "lib/patterns/smoke-field.ts",
+   "demos": [
+    "dhara"
+   ],
+   "usedBy": [
+    "dhara"
+   ],
+   "exports": [
+    "makeSmokeField"
+   ],
+   "industries": [
+    "local",
+    "luxury"
+   ],
+   "moods": [
+    "calm",
+    "luxe"
+   ],
+   "lines": 101
   },
   {
    "id": "bg-snowfall",
@@ -13316,6 +13426,32 @@
    "lines": 101
   },
   {
+   "id": "hero-stay-reveal",
+   "kind": "embedded",
+   "role": "signature",
+   "group": "Backgrounds and heroes",
+   "desc": "Full-bleed portrait hero whose content is sticky inside a 200vh wrapper clipped to a 100vh frame, so the photo stays put while the frame edge rises and the next screen (pulled up under it with margin-top -100vh) is revealed beneath; the content also drifts up 20em (scrub .8) over the first screen; load: photo fades from scale 1.05, title lines rise 50% at .15s steps, credential rows and the CTA rise 50% (power3.out) and their line icons draw in",
+   "summary": "Full-bleed portrait hero whose content is sticky inside a 200vh wrapper clipped to a 100vh frame, so the photo stays put while the frame edge rises and the next screen (pulled up under it with margin-top -100vh) is revealed beneath; the content also drifts up 20em (scrub .8) over the first screen; load: photo fades from scale 1.05, title lines rise 50% at .15s steps, credential rows and the CTA rise 50% (power3.out) and their line icons draw in",
+   "usage": "",
+   "cost": "light",
+   "costNote": "light",
+   "mobile": "not sticky, content drifts down 10em, credentials become a frosted marquee band",
+   "file": "components/sites/dhara/Site.tsx",
+   "demos": [
+    "dhara"
+   ],
+   "usedBy": [
+    "dhara"
+   ],
+   "exports": [],
+   "industries": [
+    "local",
+    "hospitality"
+   ],
+   "moods": [],
+   "lines": 0
+  },
+  {
    "id": "hero-stencil-portal",
    "kind": "module",
    "role": "signature",
@@ -15230,7 +15366,7 @@
    "kind": "module",
    "role": "type",
    "group": "Text",
-   "desc": "Headings and paragraphs split into their real visual lines (inline tags kept); each line rises from 100% in an overflow mask with a fade, staggered, once the block passes 95% of the viewport; rebuilt on resize until played; Lenis-safe plain scroll listener",
+   "desc": "Headings and paragraphs split into their real visual lines (inline tags kept); each line rises from 100% (or from) in an overflow mask (or unmasked, mask: false) with a fade, staggered (amount or each, optional delay), once the block passes 95% of the viewport; rebuilt on resize until played; Lenis-safe plain scroll listener",
    "summary": "Needs gsap. Headings and paragraphs are split into their visual lines (measured from word boxes, so it follows the real wrap); each line sits in an overflow-hidden mask and rises from 100% with a fade, staggered left to right, the first time the block's top passes `enter` of the viewport height. Lines are",
    "usage": "Pattern: text-line-rise (see PATTERNS.md). Needs gsap.\nHeadings and paragraphs are split into their visual lines (measured from word boxes, so it follows\nthe real wrap); each line sits in an overflow-hidden mask and rises from 100% with a fade, staggered\nleft to right, the first time the block's top passes `enter` of the viewport height. Lines are\nrebuilt on resize until the block has played. Uses a plain scroll listener (Lenis-safe).\nReduced motion or `disabled`: the text is left untouched.\n<h2 data-rise>Care that feels like home</h2>\nconst kill = lineRise(root, { selector: \"[data-rise]\", dur",
    "cost": "light",
@@ -15238,9 +15374,11 @@
    "mobile": "off on phones (`disabled`)",
    "file": "lib/patterns/line-rise.ts",
    "demos": [
-    "wagtail"
+    "wagtail",
+    "dhara"
    ],
    "usedBy": [
+    "dhara",
     "wagtail"
    ],
    "exports": [
@@ -15255,7 +15393,7 @@
     "editorial",
     "luxe"
    ],
-   "lines": 91
+   "lines": 95
   },
   {
    "id": "text-odometer",

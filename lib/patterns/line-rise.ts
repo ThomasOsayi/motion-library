@@ -16,6 +16,10 @@ export type LineRiseOpts = {
   /** fraction of the viewport height the block's top must pass */ enter?: number;
   /** skip the effect (e.g. on phones, like the reference) */ disabled?: boolean;
   lineClass?: string;
+  /** start offset in % of the line height (default 100) */ from?: number;
+  /** clip each line in an overflow mask (default true) */ mask?: boolean;
+  /** stagger per line in seconds (overrides `amount`) */ each?: number;
+  /** delay before the first line, seconds */ delay?: number;
 };
 
 export function lineRise(root: HTMLElement, o: LineRiseOpts = {}) {
@@ -57,16 +61,16 @@ export function lineRise(root: HTMLElement, o: LineRiseOpts = {}) {
         while (p && p !== el) { const tag = p.tagName.toLowerCase(); h = `<${tag}${p.className ? ` class="${p.className}"` : ""}>${h}</${tag}>`; p = p.parentElement; }
         return h;
       }).join(" ");
-      return `<span class="${cls}" style="display:block;overflow:hidden;padding-bottom:0.08em;margin-bottom:-0.08em"><span class="${cls}-in" style="display:block">${inner}</span></span>`;
+      return `<span class="${cls}" style="display:block;${o.mask === false ? "" : "overflow:hidden;"}padding-bottom:0.08em;margin-bottom:-0.08em"><span class="${cls}-in" style="display:block">${inner}</span></span>`;
     }).join("");
     el.innerHTML = html;
-    if (!played.has(el)) gsap.set(el.querySelectorAll(`.${cls}-in`), { yPercent: 100, opacity: 0 });
+    if (!played.has(el)) gsap.set(el.querySelectorAll(`.${cls}-in`), { yPercent: o.from ?? 100, opacity: 0 });
   };
 
   const play = (el: HTMLElement) => {
     played.add(el);
     const lines = el.querySelectorAll(`.${cls}-in`);
-    tweens.push(gsap.to(lines, { yPercent: 0, opacity: 1, duration: o.duration ?? 1.2, ease: o.ease ?? "power3.inOut", stagger: { amount: o.amount ?? 0.2 } }));
+    tweens.push(gsap.to(lines, { yPercent: 0, opacity: 1, duration: o.duration ?? 1.2, ease: o.ease ?? "power3.inOut", delay: o.delay ?? 0, stagger: o.each != null ? o.each : { amount: o.amount ?? 0.2 } }));
   };
 
   const check = () => {
