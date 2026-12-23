@@ -1,6 +1,6 @@
 {
  "generated": "2026-12-23",
- "count": 575,
+ "count": 582,
  "parts": [
   {
    "id": "a11y-toggles",
@@ -614,6 +614,32 @@
    ],
    "moods": [],
    "lines": 0
+  },
+  {
+   "id": "chapter-pill",
+   "kind": "module",
+   "role": "chrome",
+   "group": "Navigation and chrome",
+   "desc": "Floating bottom-centre report pill: a translucent capsule with a rolling \"02 / 08\" chapter counter, a white Full report pill and a round arrow that turns from north-east to north on hover; slides up after the hero, takes a dark tone over photos and rides above the footer as it arrives",
+   "summary": "React, no other dependencies. A floating bottom-centre context pill for long reports: a translucent outer capsule holding the chapter counter (\"02 / 08\", the current number rolls up when it changes), a white pill with an uppercase link (\"Full report\") and a round arrow button that turns from north-east to north on hover. It slides up from",
+   "usage": "Pattern: chapter-pill (see PATTERNS.md). React, no other dependencies.\nA floating bottom-centre context pill for long reports: a translucent outer capsule holding the chapter\ncounter (\"02 / 08\", the current number rolls up when it changes), a white pill with an uppercase link\n(\"Full report\") and a round arrow button that turns from north-east to north on hover. It slides up from\nbelow once `show` is true and takes a light or dark tone for the section underneath.\n<ChapterPill current={chapter} total={8} label=\"Full report\" href=\"/report.pdf\" show={pastHero} tone={dark ? \"dark\" : \"light\"} />",
+   "cost": "light",
+   "costNote": "light",
+   "mobile": "same",
+   "file": "lib/patterns/chapter-pill.tsx",
+   "demos": [
+    "groundwork"
+   ],
+   "usedBy": [
+    "groundwork"
+   ],
+   "exports": [
+    "CHAPTER_PILL_CSS",
+    "ChapterPill"
+   ],
+   "industries": [],
+   "moods": [],
+   "lines": 55
   },
   {
    "id": "chapter-pill-rail",
@@ -2830,6 +2856,34 @@
     "local"
    ],
    "moods": [],
+   "lines": 0
+  },
+  {
+   "id": "report-menu-panel",
+   "kind": "embedded",
+   "role": "chrome",
+   "group": "Navigation and chrome",
+   "desc": "Menu as a framed panel in the top right (4px translucent border) over a white wash: numbered report links in medium sans with grey subtitles, a black left bar on the current report, warm grey hover; plus a right chapter rail (list button, dot track with a sliding bar) that opens a chapter index",
+   "summary": "Menu as a framed panel in the top right (4px translucent border) over a white wash: numbered report links in medium sans with grey subtitles, a black left bar on the current report, warm grey hover; plus a right chapter rail (list button, dot track with a sliding bar) that opens a chapter index",
+   "usage": "",
+   "cost": "light",
+   "costNote": "light",
+   "mobile": "panel full width, rail hidden",
+   "file": "components/sites/groundwork/Site.tsx",
+   "demos": [
+    "groundwork"
+   ],
+   "usedBy": [
+    "groundwork"
+   ],
+   "exports": [],
+   "industries": [
+    "food",
+    "culture"
+   ],
+   "moods": [
+    "technical"
+   ],
    "lines": 0
   },
   {
@@ -5752,6 +5806,31 @@
    "lines": 0
   },
   {
+   "id": "cinematic-slides",
+   "kind": "embedded",
+   "role": "section",
+   "group": "Scroll sections",
+   "desc": "A tall section (0.5 + 1.5 per slide + 2 screens) with a sticky frame that grows from .5 (inner counter-scaled from 2) as it arrives; full-screen slides wipe up over each other (frame from 100%, inner from -100%) while photos drift and swell 1.2 to 1.3, each slide's figure and lines rise in and fade on their own ranges with a figure chip scrubbed per slide, and a paper mask finally grows over the shrinking frame with a short line",
+   "summary": "A tall section (0.5 + 1.5 per slide + 2 screens) with a sticky frame that grows from .5 (inner counter-scaled from 2) as it arrives; full-screen slides wipe up over each other (frame from 100%, inner from -100%) while photos drift and swell 1.2 to 1.3, each slide's figure and lines rise in and fade on their own ranges with a figure chip scrubbed per slide, and a paper mask finally grows over the shrinking frame with a short line",
+   "usage": "",
+   "cost": "medium",
+   "costNote": "medium (full-screen photos, transforms only)",
+   "mobile": "same, text centred",
+   "file": "components/sites/groundwork/motion.ts",
+   "demos": [
+    "groundwork"
+   ],
+   "usedBy": [
+    "groundwork"
+   ],
+   "exports": [],
+   "industries": [
+    "commerce"
+   ],
+   "moods": [],
+   "lines": 0
+  },
+  {
    "id": "circle-open",
    "kind": "module",
    "role": "section",
@@ -6062,6 +6141,29 @@
    "lines": 25
   },
   {
+   "id": "data-point-hold",
+   "kind": "embedded",
+   "role": "section",
+   "group": "Scroll sections",
+   "desc": "200svh section with a sticky portrait frame that widens from scaleX .75 (inner counter-scaled 4/3) as it arrives and narrows as it leaves, a figure chip drawing through the hold and the stat on alternating sides",
+   "summary": "200svh section with a sticky portrait frame that widens from scaleX .75 (inner counter-scaled 4/3) as it arrives and narrows as it leaves, a figure chip drawing through the hold and the stat on alternating sides",
+   "usage": "",
+   "cost": "light",
+   "costNote": "light",
+   "mobile": "frame full-screen with the text over it",
+   "file": "components/sites/groundwork/motion.ts",
+   "demos": [
+    "groundwork"
+   ],
+   "usedBy": [
+    "groundwork"
+   ],
+   "exports": [],
+   "industries": [],
+   "moods": [],
+   "lines": 0
+  },
+  {
    "id": "depth-cloud",
    "kind": "embedded",
    "role": "section",
@@ -6283,6 +6385,38 @@
    ],
    "moods": [],
    "lines": 0
+  },
+  {
+   "id": "figure-chips",
+   "kind": "module",
+   "role": "section",
+   "group": "Scroll sections",
+   "desc": "Line-drawn SVG data graphics driven by one scrubbed --p custom property, all in CSS: an arc that draws round a yellow percent badge with a riding dot and dashed outer ring, dashed vs solid compare boxes growing from a centre rule, radial \"x in y\" spokes, a two-row circle grid, venns (two, or three labelled), a drawn box with a dashed remainder, rising dashed columns; colours by props for photos or paper",
+   "summary": "React, no other dependencies. Small line-drawn data graphics for report pages, driven by ONE CSS custom property: set `--p` (0..1) on the chip or any ancestor (scrub it with gsap: gsap.to(el, { \"--p\": 1, scrollTrigger: { scrub: true } })) and every stroke draws, every dot and badge pops in on its own sub-range, all in CSS (no per-frame React).",
+   "usage": "Pattern: figure-chips (see PATTERNS.md). React, no other dependencies.\nSmall line-drawn data graphics for report pages, driven by ONE CSS custom property: set `--p` (0..1) on the\nchip or any ancestor (scrub it with gsap: gsap.to(el, { \"--p\": 1, scrollTrigger: { scrub: true } })) and\nevery stroke draws, every dot and badge pops in on its own sub-range, all in CSS (no per-frame React).\nKinds:\n- arc:     a ring that draws round a yellow percent badge, a dot riding its end, optional dashed outer ring\n- compare: two columns of boxes (dashed = group A, solid = group B) growing from a centre rule, ba",
+   "cost": "light",
+   "costNote": "light (CSS vars, no per-frame React)",
+   "mobile": "same",
+   "file": "lib/patterns/figure-chips.tsx",
+   "demos": [
+    "groundwork"
+   ],
+   "usedBy": [
+    "groundwork"
+   ],
+   "exports": [
+    "FIGURE_CSS",
+    "FigureChip"
+   ],
+   "industries": [
+    "hospitality",
+    "software"
+   ],
+   "moods": [
+    "playful",
+    "technical"
+   ],
+   "lines": 212
   },
   {
    "id": "flight-map",
@@ -7552,6 +7686,36 @@
     "bold"
    ],
    "lines": 0
+  },
+  {
+   "id": "ring-trail",
+   "kind": "module",
+   "role": "section",
+   "group": "Scroll sections",
+   "desc": "Pinned ring of photos and colour blocks around a centred question: seeded evenly spread angles, each item grows in from just behind its slot, the ring turns half a turn while items counter-turn to stay upright, then all fly out to twice the radius swelling to 1.4 and fading; reduced motion places them at once",
+   "summary": "Needs gsap + ScrollTrigger. A pinned ring of photos and colour blocks around a centred heading. Items are placed at seeded, evenly spaced random angles on a circle (radius .42 of the ring box); as you scroll each one grows in from a point a little behind its slot (angle - .3 rad), the whole ring turns half a turn while every item counter-turns",
+   "usage": "Pattern: ring-trail (see PATTERNS.md). Needs gsap + ScrollTrigger.\nA pinned ring of photos and colour blocks around a centred heading. Items are placed at seeded, evenly\nspaced random angles on a circle (radius .42 of the ring box); as you scroll each one grows in from a point\na little behind its slot (angle - .3 rad), the whole ring turns half a turn while every item counter-turns\nso photos stay upright, and at the end all items fly out to twice the radius, swelling to 1.4 and fading.\n<section class=\"trail\">                       <!-- the trigger; pinned for `length` -->\n<div class=\"trail-inn",
+   "cost": "light",
+   "costNote": "light (12 nodes, one scrubbed timeline)",
+   "mobile": "same, bigger items",
+   "file": "lib/patterns/ring-trail.ts",
+   "demos": [
+    "groundwork"
+   ],
+   "usedBy": [
+    "groundwork"
+   ],
+   "exports": [
+    "ringAngles",
+    "ringTrail"
+   ],
+   "industries": [
+    "local",
+    "hospitality",
+    "culture"
+   ],
+   "moods": [],
+   "lines": 96
   },
   {
    "id": "roll-carousel",
@@ -14054,6 +14218,40 @@
     "technical"
    ],
    "lines": 350
+  },
+  {
+   "id": "path-trail",
+   "kind": "module",
+   "role": "signature",
+   "group": "Backgrounds and heroes",
+   "desc": "Hero photo collage tied to an invisible SVG curve (sampled into layout px, viewBox stretched over the stage): on load each photo flies in along its slot of the curve and grows from 0 over a white multiply underlay; on scroll the stage pins without spacing, each photo slides along the curve from its nearest point while shrinking to nothing, and a second set pops out of the curve tangent and keeps drifting that way; pairs with a stacked compressed title that shrinks to .75 and fades",
+   "summary": "Needs gsap (for the helpers only). Samples an invisible SVG path into layout pixels so DOM items (photos, colour blocks) can ride it with the scroll: an item finds the nearest point of the path to where it sits, then slides along the curve from there while it shrinks and fades (scattering a hero collage), and new items can enter \"out of\" the path along its",
+   "usage": "Pattern: path-trail (see PATTERNS.md). Needs gsap (for the helpers only).\nSamples an invisible SVG path into layout pixels so DOM items (photos, colour blocks) can ride it with the\nscroll: an item finds the nearest point of the path to where it sits, then slides along the curve from there\nwhile it shrinks and fades (scattering a hero collage), and new items can enter \"out of\" the path along its\ntangent and keep drifting that way. The path's viewBox is stretched over its <svg> box, so the curve keeps its\nshape relative to the stage at any size.\n<div class=\"stage\">  <!-- position: relative -->\n<",
+   "cost": "light",
+   "costNote": "light (transforms on ~20 nodes)",
+   "mobile": "same, wider photos",
+   "file": "lib/patterns/path-trail.ts",
+   "demos": [
+    "groundwork"
+   ],
+   "usedBy": [
+    "groundwork"
+   ],
+   "exports": [
+    "pathSampler",
+    "pathSlot",
+    "rideAlong",
+    "enterAlong"
+   ],
+   "industries": [
+    "local",
+    "culture"
+   ],
+   "moods": [
+    "playful",
+    "editorial"
+   ],
+   "lines": 109
   },
   {
    "id": "petals-canvas",

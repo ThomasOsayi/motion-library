@@ -204,6 +204,7 @@ public/<slug>/thumb.jpg      Index thumbnail (also the book cover)
 | 166 | Leeward Yacht Group | rapideyachtgroup.com | Next.js, GSAP ScrollTrigger, CSS sticky, SVG, requestAnimationFrame |
 | 167 | Fallowmere Country Club | elmridgecc.com | Next.js, GSAP ScrollTrigger, Lenis, CSS transitions, IntersectionObserver, SVG |
 | 168 | Dhara Ayurveda | vaishaliayurveda.com | Next.js, GSAP ScrollTrigger, Lenis, WebGL, CSS sticky, backdrop-filter |
+| 169 | Fernhill Trust | opportunity.waltonfamilyfoundation.org | Next.js, GSAP ScrollTrigger, SplitText, Lenis, SVG |
 
 ## Testing tools
 
@@ -235,6 +236,8 @@ public/<slug>/thumb.jpg      Index thumbnail (also the book cover)
 
 - Fallowmere: the cartouche logo, heron crest, pin flag and icons are original SVG (`components/sites/fallowmere/art.tsx`); photos are Unsplash (see `public/fallowmere/CREDITS.md`). The info bar weather is a labelled sample (`weatherBar` can go live via Open-Meteo); figures, hours and contact details are samples. Contact / Inquire links play the stripe page wipe before jumping to the footer.
 - Dhara: the incense smoke is procedural (`lib/patterns/smoke-field.ts`, no photo); the monogram, line icons and arrows are original SVG; photos are Unsplash and the portrait is a stock subject (see `public/dhara/CREDITS.md`). The practice, practitioner, credentials and figures are labelled samples; the footer carries a not-medical-advice disclaimer.
+
+- Fernhill Trust (`/sites/groundwork`): `?chapter=N` (1 to 8) skips the intro and lands on a chapter, `?skip=1` only skips the intro (use either for captures). Every survey figure is invented sample data and labelled so; photos are Unsplash (see `public/groundwork/CREDITS.md`).
 
 ## Lessons (apply to every replica)
 
