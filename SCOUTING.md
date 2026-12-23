@@ -685,3 +685,28 @@ Claimed up front so parallel runs skip them; scores and notes are filled in as e
 | westmec.com.au | listing (nominee) | 3 | 4 | 2 | 5 | rejected | Mobile mechanical services; tidy mono-label template, Dockline and Nodewell cover B2B services. |
 | hoytartcenter.org, myfrida.com | listing / Honorable Mention | ? | ? | ? | 2 | rejected | Arts centre (Ostrander and Lanterna cover culture); myfrida navigated away during capture. |
 | thebranx.com, grail-app.com, crazy.studio, roofstudio.tv, hidokmeh.com | Honorable Mention / SOTD | 4 | 1 | 2 | 3 | rejected | Agencies, studios and an app; little client reuse (not opened past the listing). |
+
+## 2026-12-23 (scheduled daily run, 3 picks)
+
+The Sites of the Year list (pages 1 and 2, read through stored copies) is fully logged by earlier runs, so this run paged further back through
+stored copies of the Sites of the Day listing (Nov 22 to Dec 22 2026) and the Hotel & Restaurant category listing, and opened 12 unused candidates
+live in headless Chromium at 1280x800 (five scroll steps each) and the three finalists at 390x844. Picks fill gaps the catalog has none of: a golf
+and country club that sells membership, tee times and weddings (no golf, sports club or wedding venue yet), a solo holistic practitioner who sells
+consultations (no Ayurveda, naturopath, coach or solo practitioner site with a quiz-led funnel), and a long-form research report told as a scroll
+story with scattered photo collages and figure chapters (no impact report / annual report / data story page type). Claimed up front so parallel
+runs skip them; scores and notes are filled in as each replica ships.
+
+| Site | Award | C | R | N | P | Decision | Why |
+|---|---|---|---|---|---|---|---|
+| elmridgecc.com | listing (Hotel & Restaurant nominee) | 4 | 5 | 5 | 4 | queued | Golf and country club: a live hours / temperature / wind info bar over a welcome ticker, a framed green card layout on cream, a giant serif wordmark, tilted photo frames, course, membership and weddings sections. Fills the golf / sports club / event venue gap. |
+| vaishaliayurveda.com | listing (Hotel & Restaurant nominee) | 4 | 5 | 4 | 5 | queued | Ayurvedic practitioner: italic serif hero over a portrait, credential row, areas-of-focus cards, a numbered "path forward" list, frosted foundations panels (prakriti / six tastes) over dark food photography, smoke footer. Reusable for coaches, naturopaths, therapists and any solo practitioner. |
+| opportunity.waltonfamilyfoundation.org | Site of the Day Nov 28 2026 | 5 | 4 | 5 | 3 | queued | Foundation research report: a stacked serif title with scattered photos, numbered chapters with figure chips, a chapter counter pill and "full report" link, quote collages. Fills the impact report / annual report / data story page type. |
+| catcafe.juliaartstudio.com | listing (Hotel & Restaurant nominee) | 4 | 3 | 4 | 4 | rejected | Cat cafe with weekly programme day tabs and menu counter cards; the whole look rests on bespoke gouache illustrations that would need original illustration work. Revisit if an illustrated-brand client comes up. |
+| cafetroebel.estrela.studio | listing (Hotel & Restaurant nominee) | 4 | 3 | 2 | 5 | rejected | Natural wine bar with a giant condensed wordmark, a filterable wine list and a "play the bar" sound button; Pícaro, Chez Lune and Casa Volpe cover bars and wine. Revisit for the wine-list filter alone. |
+| baantepabkk.com | listing (Hotel & Restaurant nominee) | 4 | 3 | 2 | 4 | rejected | Fine-dining restaurant on dark maroon with photo grids and a journal rail; food wing already full of restaurants. |
+| ankrahebergement.ca | listing (Hotel & Restaurant nominee) | 4 | 4 | 2 | 4 | rejected | Nature cabins with leaf-shaped photo masks; Hepatica covers shaped frames and Kelowood, Linde and Solano cover stays. |
+| key.co | listing (Hotel & Restaurant nominee) | 3 | 3 | 2 | 4 | rejected | Vacation rentals with a category rail and a destination index; standard layout. |
+| mdscollective.com | listing (Hotel & Restaurant nominee) | 3 | 2 | 2 | 5 | rejected | Tourism marketing agency; editorial case list, agencies well covered. |
+| dwell.au | Site of the Day Dec 19 2026 | 4 | 3 | 3 | 2 | rejected | Housing fintech; a single 800px video hero with split words headless, the rest never scrolls in capture. |
+| loopsii.com | Site of the Day Dec 22 2026 | ? | ? | ? | 1 | rejected | Stuck on a lime loader in every headless frame. |
+| launch.joinautopilot.com | Site of the Day Dec 21 2026 | 4 | 2 | 3 | 2 | rejected | Fintech launch page; only the hero rendered headless, the rest stayed blank. |
