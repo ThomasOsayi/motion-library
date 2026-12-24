@@ -710,3 +710,30 @@ runs skip them; scores and notes are filled in as each replica ships.
 | dwell.au | Site of the Day Dec 19 2026 | 4 | 3 | 3 | 2 | rejected | Housing fintech; a single 800px video hero with split words headless, the rest never scrolls in capture. |
 | loopsii.com | Site of the Day Dec 22 2026 | ? | ? | ? | 1 | rejected | Stuck on a lime loader in every headless frame. |
 | launch.joinautopilot.com | Site of the Day Dec 21 2026 | 4 | 2 | 3 | 2 | rejected | Fintech launch page; only the hero rendered headless, the rest stayed blank. |
+
+## 2026-12-24 (scheduled daily run, 3 picks)
+
+The Sites of the Year page still asks for an approval nobody is there to give and its pool is fully logged by earlier runs, so this run read stored copies
+of eight colour-filtered Awwwards nominee listings (Nov 2025 to Oct 2026 winners and nominees) and opened 22 unused candidates live in headless Chromium
+at 1280x800 (five scroll steps each) and the three finalists at 390x844 end to end. Picks fill gaps the catalog has none of: a prestige collision repair
+and restoration workshop (no body shop, repairer or certified service centre yet; Atelier and Ridgeback sell cars, they do not fix them), a single
+hardware product launch built around one giant pinned product name with photos rising through it (no trailer, camper or physical product launch page
+of this shape), and a professional certification and course provider whose long pinned "you're not alone" sequence of feelings sells a career change
+(no course / certification / academy funnel yet). Claimed up front so parallel runs skip them; scores and notes are filled in as each replica ships.
+
+| Site | Award | C | R | N | P | Decision | Why |
+|---|---|---|---|---|---|---|---|
+| esrbespoke.au | Developer Award and SOTD Oct 03 2026 | 4 | 5 | 5 | 5 | queued (ardent) | Prestige collision repair and restoration workshop: dim film hero with an Unmute toggle, a certification statement, a pinned photo with a Next slider whose small preview frame grows into the next slide, a giant marques list that greys every name but the one in focus with a badge tile, a black services section with numbered rows, and a giant wordmark footer. Fills the body shop / repairer / certified service centre gap. |
+| lightshiprv.com | Developer Award and SOTD Jan 13 2026 | 5 | 4 | 5 | 4 | queued (driftway) | Electric travel trailer launch: the film hero shrinks into a card while photo satellites burst out around it, a giant pinned "This is the AE.1" with photos rising through it beside small captions, a feature card carousel, a full-bleed closer-look band, a large statement, a news slider and a newsletter panel. Fills the single hardware product launch page type. |
+| instituteofhealth.com | Honorable Mention Feb 05 2026 | 4 | 5 | 5 | 4 | queued (rootwell) | Functional medicine certification provider: a crossfading hero with a stats column, a centre-focus course module carousel where the middle card grows an overview card, a tabbed "what makes us different" with a thumbnail strip, a long pinned sequence of feelings over a red particle field, practitioner video cards, an FAQ and a red closing CTA. Fills the course / certification / academy funnel gap. |
+| myrthapools.com | Honorable Mention Dec 07 2025 | ? | 4 | ? | 1 | rejected | Pool builder; renders a blank white page in every headless frame. |
+| lulaoil.com | Honorable Mention Jul 11 2026 | ? | 3 | ? | 2 | rejected | Avocado oil shop; a timed discount popup covers every frame. |
+| balmoralrunning.com | Developer Award and SOTD Jun 19 2026 | 3 | 3 | 2 | 3 | rejected | Running apparel shop behind country and cookie modals; standard product grid, Coutumes and Argent cover apparel. |
+| houseofcorto.com | Developer Award and SOTD Dec 03 2025 | ? | ? | ? | 1 | rejected | Stuck on a single 800px screen headless. |
+| florporto.com | listing (nominee) | 4 | 3 | 3 | 4 | rejected | Restaurant with a local time readout and a day-part menu timeline (morning, afternoon); food wing is full. Revisit for the day-part timeline alone. |
+| clubathletic.co | listing (nominee) | 3 | 4 | 2 | 5 | rejected | Group training club with squads and membership tiers; tidy but static, Fitness / Gym and the coach templates cover it. |
+| residences.loamhouse.com.au | Honorable Mention Sep 24 2026 | 4 | 4 | 2 | 4 | rejected | Off-the-plan residences with a blur loader and an AI assistant panel; three real estate replicas already. Revisit for the assistant panel. |
+| byotone.com | Honorable Mention Sep 24 2026 | ? | 2 | ? | 2 | rejected | Sound-first experience stuck on its enter-with-sound gate. |
+| sharebien.com | Honorable Mention Jul 13 2026 | 4 | 2 | 2 | 4 | rejected | Influencer agency with a teal glow and a scrolling talent list; agencies are well covered. |
+| aerodynamics.nl, blastation.com, mavehealth.com, vibebevvy.com, sotz.org | Honorable Mention / listing | ? | ? | ? | 1 | rejected | Blank, black or single-screen renders headless (private jets, office furniture, a neurofeedback headset, a drink, a nonprofit). |
+| upsunday.co, maisonauge.com, driessenarchitectuur.nl, newcastleartgallery.nsw.gov.au, goshuin (aestudio.studio) | Honorable Mention | 3 | 2 | 2 | 4 | rejected | Studio, architect, gallery and app pages the catalog already covers (Kerrow, Ostrander, Lanterna, the SaaS wing). |
