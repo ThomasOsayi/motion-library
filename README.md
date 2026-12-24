@@ -206,6 +206,7 @@ public/<slug>/thumb.jpg      Index thumbnail (also the book cover)
 | 168 | Dhara Ayurveda | vaishaliayurveda.com | Next.js, GSAP ScrollTrigger, Lenis, WebGL, CSS sticky, backdrop-filter |
 | 169 | Fernhill Trust | opportunity.waltonfamilyfoundation.org | Next.js, GSAP ScrollTrigger, SplitText, Lenis, SVG |
 | 170 | Ardent Bespoke | esrbespoke.au | Next.js, GSAP ScrollTrigger, CustomEase, Lenis, Canvas 2D, CSS sticky |
+| 171 | Driftway | lightshiprv.com | Next.js, GSAP ScrollTrigger, Lenis, CSS sticky, SVG mask |
 
 ## Testing tools
 
@@ -241,6 +242,7 @@ public/<slug>/thumb.jpg      Index thumbnail (also the book cover)
 - Fernhill Trust (`/sites/groundwork`): `?chapter=N` (1 to 8) skips the intro and lands on a chapter, `?skip=1` only skips the intro (use either for captures). Every survey figure is invented sample data and labelled so; photos are Unsplash (see `public/groundwork/CREDITS.md`).
 
 - Ardent Bespoke: `?intro=0` skips the black wordmark curtain (use it for captures). The wordmark is set in Michroma as a stand-in logotype; photos are Unsplash (see `public/ardent/CREDITS.md`). The workshop, addresses and contacts are samples; marque names imply no endorsement.
+- Driftway: `?intro=0` skips the round-window loader (use it for captures). The mask hero and card stack run only on fine pointers; on touch the hero is a plain photo. The mark is original SVG; photos are Unsplash stock (see `public/driftway/CREDITS.md`), not one real product. The company, figures and journal stories are samples.
 
 ## Lessons (apply to every replica)
 
