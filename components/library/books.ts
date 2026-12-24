@@ -149,6 +149,7 @@ const WING_OF: Record<string, WingId> = {
   fallowmere: "stay",
   dhara: "local",
   groundwork: "culture",
+  ardent: "local",
 };
 
 export function wingOf(slug: string, category: string): WingId {
@@ -333,6 +334,7 @@ const SPINES: Record<string, Spine> = {
   fallowmere: { bg: "#213f30", ink: "#f3eada", font: "serif", band: "#34634f" },
   dhara: { bg: "#604d47", ink: "#f1f1f1", font: "serif", band: "#e9e3e1" },
   groundwork: { bg: "#171310", ink: "#fffcf8", font: "cond", band: "#e7e72b" },
+  ardent: { bg: "#000000", ink: "#ffffff", font: "sans", band: "#2b2b2b" },
 };
 
 export function spineOf(slug: string): Spine {

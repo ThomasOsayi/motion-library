@@ -205,6 +205,7 @@ public/<slug>/thumb.jpg      Index thumbnail (also the book cover)
 | 167 | Fallowmere Country Club | elmridgecc.com | Next.js, GSAP ScrollTrigger, Lenis, CSS transitions, IntersectionObserver, SVG |
 | 168 | Dhara Ayurveda | vaishaliayurveda.com | Next.js, GSAP ScrollTrigger, Lenis, WebGL, CSS sticky, backdrop-filter |
 | 169 | Fernhill Trust | opportunity.waltonfamilyfoundation.org | Next.js, GSAP ScrollTrigger, SplitText, Lenis, SVG |
+| 170 | Ardent Bespoke | esrbespoke.au | Next.js, GSAP ScrollTrigger, CustomEase, Lenis, Canvas 2D, CSS sticky |
 
 ## Testing tools
 
@@ -238,6 +239,8 @@ public/<slug>/thumb.jpg      Index thumbnail (also the book cover)
 - Dhara: the incense smoke is procedural (`lib/patterns/smoke-field.ts`, no photo); the monogram, line icons and arrows are original SVG; photos are Unsplash and the portrait is a stock subject (see `public/dhara/CREDITS.md`). The practice, practitioner, credentials and figures are labelled samples; the footer carries a not-medical-advice disclaimer.
 
 - Fernhill Trust (`/sites/groundwork`): `?chapter=N` (1 to 8) skips the intro and lands on a chapter, `?skip=1` only skips the intro (use either for captures). Every survey figure is invented sample data and labelled so; photos are Unsplash (see `public/groundwork/CREDITS.md`).
+
+- Ardent Bespoke: `?intro=0` skips the black wordmark curtain (use it for captures). The wordmark is set in Michroma as a stand-in logotype; photos are Unsplash (see `public/ardent/CREDITS.md`). The workshop, addresses and contacts are samples; marque names imply no endorsement.
 
 ## Lessons (apply to every replica)
 
