@@ -207,6 +207,7 @@ public/<slug>/thumb.jpg      Index thumbnail (also the book cover)
 | 169 | Fernhill Trust | opportunity.waltonfamilyfoundation.org | Next.js, GSAP ScrollTrigger, SplitText, Lenis, SVG |
 | 170 | Ardent Bespoke | esrbespoke.au | Next.js, GSAP ScrollTrigger, CustomEase, Lenis, Canvas 2D, CSS sticky |
 | 171 | Driftway | lightshiprv.com | Next.js, GSAP ScrollTrigger, Lenis, CSS sticky, SVG mask |
+| 172 | Rootwell Institute | instituteofhealth.com | Next.js, GSAP ScrollTrigger, SplitText, Lenis, CSS transitions |
 
 ## Testing tools
 
@@ -243,6 +244,7 @@ public/<slug>/thumb.jpg      Index thumbnail (also the book cover)
 
 - Ardent Bespoke: `?intro=0` skips the black wordmark curtain (use it for captures). The wordmark is set in Michroma as a stand-in logotype; photos are Unsplash (see `public/ardent/CREDITS.md`). The workshop, addresses and contacts are samples; marque names imply no endorsement.
 - Driftway: `?intro=0` skips the round-window loader (use it for captures). The mask hero and card stack run only on fine pointers; on touch the hero is a plain photo. The mark is original SVG; photos are Unsplash stock (see `public/driftway/CREDITS.md`), not one real product. The company, figures and journal stories are samples.
+- Rootwell Institute: the hero film and testimonial videos are replaced by photo slideshows and labelled sample profile stills (no quotes); photos are Unsplash (see `public/rootwell/CREDITS.md`). Courses, figures and answers are samples, and the footer says it is not medical advice.
 
 ## Lessons (apply to every replica)
 

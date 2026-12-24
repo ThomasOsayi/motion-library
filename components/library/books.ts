@@ -151,6 +151,7 @@ const WING_OF: Record<string, WingId> = {
   groundwork: "culture",
   ardent: "local",
   driftway: "shop",
+  rootwell: "culture",
 };
 
 export function wingOf(slug: string, category: string): WingId {
@@ -337,6 +338,7 @@ const SPINES: Record<string, Spine> = {
   groundwork: { bg: "#171310", ink: "#fffcf8", font: "cond", band: "#e7e72b" },
   ardent: { bg: "#000000", ink: "#ffffff", font: "sans", band: "#2b2b2b" },
   driftway: { bg: "#f2efea", ink: "#000000", font: "sans", band: "#fa5c40" },
+  rootwell: { bg: "#242424", ink: "#f1f1f1", font: "sans", band: "#9b1c24" },
 };
 
 export function spineOf(slug: string): Spine {

@@ -3343,4 +3343,22 @@ export const REPLICAS: Replica[] = [
     thumb: "/driftway/thumb.jpg",
     added: "2026-12-24",
   },
+  {
+    slug: "rootwell",
+    name: "Rootwell Institute",
+    reference: "https://instituteofhealth.com/",
+    category: "Education / Practitioner certification and online courses",
+    stack: ["Next.js", "GSAP ScrollTrigger", "SplitText", "Lenis", "CSS transitions", "IntersectionObserver"],
+    techniques: [
+      "Institute of Health's kit: grey #e6e6e6 page, light #f1f1f1 panels, ink #242424, white cards with 12px radii and 4px buttons whose label sits top left and a corner arrow bottom right (the label rolls on hover); one grotesk at 400 / 500 (Lay Grotesk stood in by Hanken Grotesk) with 51px titles, 45px section heads and 10 to 12px UI; Lenis 1.2s with an expo ease; a fixed header whose ink follows the section under it (data-header light / dark)",
+      "Hero: a photo slideshow standing in for the reference's film (1.4s crossfades with a slow push in), a stats column at the top right where each block rises in 1.2s after the last, its hairline fills over 1.5s, its number counts up over 2s (ease-out cubic) and three 4px dots ping-pong every 400ms; on phones one block shows at a time, cycling every 5s; a frosted Learn More tile",
+      "Focus loop carousel (focus-loop-carousel): an endless row of course cards (three clones each end) that centres the active card (1.1s cubic-bezier(.22,1,.36,1)) every 3.5s, fades the rest to 45%, slides a white Module Overview card up under the active one, resizes a white Seminars pill above it to the card width and rolls its unit counter out and in (.25s / .35s); drag to move",
+      "Certification tabs: a grey control pill whose title drops and returns (.32s), a thumbnail column and a large photo that fades through, and slides whose split lines leave upwards out of focus (yPercent -25, z -140, rotateX -10, blur 12px, .06 stagger) while the next slide's lines arrive out of depth (yPercent 30, z -120, rotateX 10, blur 18px), autoplay every 8s",
+      "Blur line sequence (blur-line-sequence): a 4000px pinned stage over a red cell field where each statement's lines arrive out of depth (blur 18px, z -200, rotateX 10, 2 units, .08 stagger) and leave upwards (blur 14px, z -300), six feelings arrive in pairs from the middle outwards and leave from the outside in, a counter in a circle steps 1 to 3 and three hairlines fill along the bottom",
+      "Two-sided statement with a hairline divider, grey tags and a dark button; a 3.5-per-view snap slider of sample practitioner profiles (stock portraits, clearly labelled, no quotes) with a progress rule and arrows; an FAQ whose answers open on a grid-row transition with a plus that turns to a minus; a red closing panel with a white button; a dark footer with link columns, social chips and a design replica note",
+      "Phones: hamburger with Menu / Close and a sheet that wipes down, one stat at a time, single course card, stacked tabs with a thumbnail row, wrapped feelings; reduced motion stops the slideshows and shows the pinned statements statically; no horizontal overflow at 390px",
+    ],
+    thumb: "/rootwell/thumb.jpg",
+    added: "2026-12-24",
+  },
 ];
