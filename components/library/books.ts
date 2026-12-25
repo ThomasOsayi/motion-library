@@ -152,6 +152,7 @@ const WING_OF: Record<string, WingId> = {
   ardent: "local",
   driftway: "shop",
   rootwell: "culture",
+  nocte: "shop",
 };
 
 export function wingOf(slug: string, category: string): WingId {
@@ -339,6 +340,7 @@ const SPINES: Record<string, Spine> = {
   ardent: { bg: "#000000", ink: "#ffffff", font: "sans", band: "#2b2b2b" },
   driftway: { bg: "#f2efea", ink: "#000000", font: "sans", band: "#fa5c40" },
   rootwell: { bg: "#242424", ink: "#f1f1f1", font: "sans", band: "#9b1c24" },
+  nocte: { bg: "#000000", ink: "#ffffff", font: "sans", band: "#ffffff" },
 };
 
 export function spineOf(slug: string): Spine {
