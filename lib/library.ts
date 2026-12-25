@@ -3381,4 +3381,28 @@ export const REPLICAS: Replica[] = [
     thumb: "/nocte/thumb.jpg",
     added: "2026-12-25",
   },
+  {
+    slug: "plinth",
+    name: "Plinth Studio",
+    reference: "https://monolith.nyc/",
+    category: "Luxury / Collectible stone furniture catalogue",
+    stack: ["Next.js", "GSAP", "Lenis (infinite)", "three.js (offline renders)", "CSS transitions", "IntersectionObserver"],
+    techniques: [
+      "Monolith's kit: stone #eceae5 page, ink #28282a, image ground #dfd9d3, ink panels #0e0e0e and a dark theme behind the header dot; a display grotesk at 500 (Inter Tight stands in) with mono labels (DM Mono for ABC Monument Grotesk Mono), all sized off a rem of 10px at 1400px (10px at 375px on phones)",
+      "Slot wordmark loader (slot-wordmark-loader): a small PLI | NTH wordmark with a slot between the I and the N where pieces flick through every 180ms, (LOADING) and a 00% counter in the corners and letters that darken; at 100% the slot closes to the letter gap and the full-width wordmark flies down from the loader's rect onto its place (1.2s power3.inOut), so the big SVG is never scaled up",
+      "Original blocky PLINTH letterforms drawn from rounded rectangles (one mask for the P's counter), fitted edge to edge between 2.1rem gutters",
+      "Clock and percent header (clock-percent-header): PLINTH, a mono studio clock in Europe/Lisbon whose colon blinks each second, the city, a two-digit scroll percent that wraps with the loop, the hovered piece's code and name at 40% in mono, Trade, Information and a theme dot",
+      "Catalogue grid (catalogue-grid): 48 numbered pieces (16 originals in Ash Limestone, Basalt and Travertine) on a five-column grid of equal-height cards (column width x 344/258) where wide pieces span two and seeded spacer cells hang the rows loosely; each picture wipes up out of its frame on first view (two counter-moving transforms, 1.2s cubic-bezier(.16,1,.3,1)) and creeps in a little on hover",
+      "Endless page: Lenis infinite plus a last screen that clones the wordmark and the first rows (reusing lap-palette's makeLoopLenis), so scrolling past the end lands back on top and the percent restarts at 00%",
+      "Crosshair cursor (crosshair-cursor): an 18px difference-blended crosshair whose mono caption rolls up under it (Explore over pieces, Dbl-Click to Expand on a piece's stage, Dbl-Click to Close in the zoom)",
+      "Box wipe (box-wipe): an ink panel grows up from the bottom edge with Collectible Furniture / Made In Porto captions rising at the screen edges, the page swaps underneath and the panel leaves upwards",
+      "Information and Trade drawer: an ink panel scales down from the top (1.2s power3.inOut) over a page that fades to 60%, the about text and finishes rise in .1s apart, product renders wipe up through a polygon one after another beside a grayscale still; on phones a full-screen menu with the clock and big Trade / Information rows",
+      "Piece pages: a wide stage with a black finish chip that opens a full-screen finish switcher (drag or arrows, 460ms cubic-bezier(.22,.72,.24,1), the off slides at .9), double-click to zoom (a box that grows from the bottom), a 3D view tile that opens a turntable of four renders scrubbed by the pointer, About text, spec rows whose rules draw in, a black material dropdown, an Inquire button whose ink fills from the left, a form study of three views and a More Plinths drag rail with inertia that names the card at the centre",
+      "Renders: every piece is an original blocky design built from rounded boxes, drums and domes and rendered in three.js (procedural stone textures, soft shadow, warm grey sweep) at three finishes plus side, rear and top views, in place of the reference's studio photography",
+      "Phones and touch: two-column grid without spacers, Menu instead of Trade / Information, a square stage, stacked specs and the rail swiped; reduced motion drops the loader, the wipes, the reveals and Lenis; no horizontal overflow at 390px",
+    ],
+    thumb: "/plinth/thumb.jpg",
+    added: "2026-12-25",
+  },
 ];
+
