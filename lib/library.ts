@@ -3404,5 +3404,24 @@ export const REPLICAS: Replica[] = [
     thumb: "/plinth/thumb.jpg",
     added: "2026-12-25",
   },
+  {
+    slug: "ledra",
+    name: "Ledra",
+    reference: "https://www.patike.ch/",
+    category: "Retail / Leather goods workshop shop",
+    stack: ["Next.js", "three.js", "Lenis", "Canvas 2D", "CSS transitions"],
+    techniques: [
+      "Patike's frame: the page sits in a rounded window (inset 12 / 16px, radius 2 / 2.5rem) over a dark #1c1a17 ground, one frosted pill nav (min(400px, 92vw), 62px, blur 20px) with the mark, a 3x3 dot menu button and a bag with a count; display caps in Gadner (Outfit 600 stands in), editions in the Devina Garden script (Satisfy stands in), UI in Inter",
+      "Split preloader (split-curtain-preloader): a navy radial ground with grain, the cursive L wiping up from the bottom first as an outline (0 to 50%) then as a solid fill (50 to 100%) on an ease-in-out cubic of the load (at least 1.8s), sharpening from blur(6px) over 1.4s; then both halves slide out (translateX -100 / 100% with the inner ground counter-moving 50%, .9s cubic-bezier(.625,.05,0,1)) while the nav pill grows from scale(.04)",
+      "Sky thread film (sky-thread): a 760vh section with a sticky three.js stage; one glass thread (fresnel rim, bright core, fwidth-widened specular) draws the original cursive L in six phases (spark 80, seam 100, contour 110, bond 100, monogram 130, ember 80vh) while a chase camera rides its white tip at per-phase back / height / side offsets in the tip's own frame (damped 5 / 6 per second), sparkles shed from the tip, puff clouds and a far bank drift, the sky turns day, sunset, night (stars, clouds gone) and sunrise on HSL lerps, and in the logo phase the camera pulls to a frontal view; the scroll is mapped piecewise so the logo lands at 90% of the 540vh draw",
+      "Autoplay on the first wheel, key or swipe: Lenis glides to the end of the drawing in 3.3s (2.1s on later visits, remembered), holds .15s and hands over to the shop in 3.2s with a 0.35 linear + 0.65 cosine ease, a Skip pill (.9s) and Escape; wheel up on the first product returns to the finished logo",
+      "Hand-over: the shop fades in through staggered custom properties on the transfer (bg .3 to .5 smoothstep, giant name .42 to .68, row .46 to .76 sliding from 26vw and scale .9, chips .6 to .82, HUD .64 to .88), the camera flies through the logo while the field of view swells 9deg, and the WebGL loop pauses once the shop covers it",
+      "Depth row carousel (depth-row-carousel): every product in one row, spaced by its own visual width, scaled and faded by a gaussian of its distance (opacity .55 to 1, z-index by weight), pushed apart round the centre with a tanh, eased with frame-rate independent damping (6/s, 18/s while dragging); wheel moves .004 per pixel and settles after 160ms, drag with a 6px threshold and a velocity flick, arrow keys, hover grows 15%; each cut-out casts a soft silhouette shadow drawn once on a canvas (alpha-shadow)",
+      "Per-product colour: a stack of radial gradients (dark items: light centre to deep ring to #0b0908; light items: white to the product's ground) crossfading over .7s, ink and chip colours flipping for light items, a giant outlined family name behind the row (min(88 / letters / .6 vw, 32vh), 11% opacity, rising 28px), filter chips with counts, a 01 / 20 counter, unit label, title, script edition, round arrows and a Discover pill",
+      "Product view with Back / Overview / Details tabs, Front and Back, colourway swatches, facts, a quantity stepper, a tan Buy now that fills a sample cart in the nav drawer; the menu drawer opens on a grid-row transition into glass tiles with a submenu that scales in; locked and sold-out items (sample)",
+      "Products are original SVG renders (leather grain from turbulence and diffuse lighting, stitching, brass, a foil mark) rasterised to cut-out WebP; phones get the same film, a swipe hint and a compact HUD; reduced motion, ?film=0 and software WebGL skip the film and the preloader for the plain shop; no horizontal overflow at 390px",
+    ],
+    thumb: "/ledra/thumb.jpg",
+    added: "2026-12-25",
+  },
 ];
-

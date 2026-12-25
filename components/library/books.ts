@@ -154,6 +154,7 @@ const WING_OF: Record<string, WingId> = {
   rootwell: "culture",
   nocte: "shop",
   plinth: "lux",
+  ledra: "shop",
 };
 
 export function wingOf(slug: string, category: string): WingId {
@@ -343,6 +344,7 @@ const SPINES: Record<string, Spine> = {
   rootwell: { bg: "#242424", ink: "#f1f1f1", font: "sans", band: "#9b1c24" },
   nocte: { bg: "#000000", ink: "#ffffff", font: "sans", band: "#ffffff" },
   plinth: { bg: "#eceae5", ink: "#28282a", font: "display", band: "#8b8883" },
+  ledra: { bg: "#22152d", ink: "#e3daec", font: "display", band: "#a9835f" },
 };
 
 export function spineOf(slug: string): Spine {

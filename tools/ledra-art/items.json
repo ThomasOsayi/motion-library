@@ -1,0 +1,22 @@
+[
+ {"key":"cardholder-lilac","kind":"cardholder","color":"#b8a6d4"},
+ {"key":"cardholder-ember","kind":"cardholder","color":"#e0582c"},
+ {"key":"cardholder-moss","kind":"cardholder","color":"#1f6a49"},
+ {"key":"cardholder-sky","kind":"cardholder","color":"#a7d2e6"},
+ {"key":"cardholder-chalk","kind":"cardholder","color":"#e8dfca"},
+ {"key":"keyfob-sand","kind":"keyfob","color":"#d3bf9b"},
+ {"key":"keyfob-ember","kind":"keyfob","color":"#e0582c"},
+ {"key":"keyfob-moss","kind":"keyfob","color":"#1f6a49"},
+ {"key":"keyfob-sky","kind":"keyfob","color":"#a7d2e6"},
+ {"key":"tray-ink","kind":"tray","color":"#262422"},
+ {"key":"pouch-ink","kind":"pouch","color":"#22201e"},
+ {"key":"wallet-cognac","kind":"wallet","color":"#9a5a2f"},
+ {"key":"wallet-espresso","kind":"wallet","color":"#4b2f20"},
+ {"key":"belt-cognac","kind":"belt","color":"#a0602f"},
+ {"key":"lanyard-chalk","kind":"lanyard","color":"#e8dfca"},
+ {"key":"lanyard-ink","kind":"lanyard","color":"#232120"},
+ {"key":"apron-tan","kind":"apron","color":"#a8724a"},
+ {"key":"apron-ink","kind":"apron","color":"#272523"},
+ {"key":"tote-natural","kind":"tote","color":"#e6dac2"},
+ {"key":"tote-wine","kind":"tote","color":"#7a1f33"}
+]

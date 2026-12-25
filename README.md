@@ -210,6 +210,7 @@ public/<slug>/thumb.jpg      Index thumbnail (also the book cover)
 | 172 | Rootwell Institute | instituteofhealth.com | Next.js, GSAP ScrollTrigger, SplitText, Lenis, CSS transitions |
 | 173 | Nocte Parfums | omrbeauty.com | Next.js, CSS transitions and keyframes, Pointer Events |
 | 174 | Plinth Studio | monolith.nyc | Next.js, GSAP, Lenis infinite, three.js renders, CSS transitions |
+| 175 | Ledra | patike.ch | Next.js, three.js, Lenis, Canvas 2D, CSS transitions |
 
 ## Testing tools
 
@@ -249,6 +250,7 @@ public/<slug>/thumb.jpg      Index thumbnail (also the book cover)
 - Rootwell Institute: the hero film and testimonial videos are replaced by photo slideshows and labelled sample profile stills (no quotes); photos are Unsplash (see `public/rootwell/CREDITS.md`). Courses, figures and answers are samples, and the footer says it is not medical advice.
 - Nocte Parfums: Add to cart on the Ember spotlight fills an in-memory sample cart and opens the drawer (nothing is sent anywhere); the hero film and teaser films are stills with a slow drift, and the teaser play buttons pause it. Photos are Unsplash (see `public/nocte/CREDITS.md`); the brand, products, prices and copy are samples.
 - Plinth Studio: `?piece=p05&m=ash` (p01 to p16; ash, basalt or trav) opens a piece page and skips the loader. Every piece is an original design rendered in three.js by `tools/plinth-renders/` (run `node tools/plinth-renders/drive.js public/plinth/pieces`); no photos. The studio, pieces, figures and lead times are samples.
+- Ledra: `?film=0` skips the sky film for the plain shop (as reduced motion and software WebGL do), `?film=1` forces it (headless SwiftShader), `?intro=0` skips the preloader and `?p=0.5` jumps into the film (0 to 1). The first wheel, key or swipe autoplays the film; Skip or Escape jumps to the shop. Every product is an original SVG render (`public/ledra/CREDITS.md`); the workshop, products, prices and editions are samples and the cart takes no orders.
 
 ## Lessons (apply to every replica)
 
