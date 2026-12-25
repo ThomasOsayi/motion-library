@@ -737,3 +737,29 @@ of this shape), and a professional certification and course provider whose long 
 | sharebien.com | Honorable Mention Jul 13 2026 | 4 | 2 | 2 | 4 | rejected | Influencer agency with a teal glow and a scrolling talent list; agencies are well covered. |
 | aerodynamics.nl, blastation.com, mavehealth.com, vibebevvy.com, sotz.org | Honorable Mention / listing | ? | ? | ? | 1 | rejected | Blank, black or single-screen renders headless (private jets, office furniture, a neurofeedback headset, a drink, a nonprofit). |
 | upsunday.co, maisonauge.com, driessenarchitectuur.nl, newcastleartgallery.nsw.gov.au, goshuin (aestudio.studio) | Honorable Mention | 3 | 2 | 2 | 4 | rejected | Studio, architect, gallery and app pages the catalog already covers (Kerrow, Ostrander, Lanterna, the SaaS wing). |
+
+## 2026-12-25 (scheduled daily run, 3 picks)
+
+The Sites of the Year list (pages 1 and 2, read through stored copies) is fully logged by earlier runs, so this run read stored copies of the
+E-commerce Honors winners, the Fashion and Beauty category listings and the Sites of the Day / Developer / Honorable Mention listings (Nov 24 to
+Dec 25 2026), and opened 12 unused candidates live in headless Chromium at 1280x800 (six scroll steps each) and the four finalists at 390x844.
+Picks fill gaps the catalog has none of: a small-batch leather goods maker whose whole shop is one full-screen product carousel with a colour that
+shifts per product (no leather, accessories or one-screen carousel shop yet), a fragrance and candle shop in bold grotesk caps (no perfume,
+fragrance or beauty storefront yet), and a collectible furniture studio whose home page is a numbered catalogue index under a giant blocky
+wordmark with a live clock and scroll percentage (the Luxury & Machines wing is the thinnest shelf, and there is no catalogue index page type).
+Claimed up front so parallel runs skip them; scores and notes are filled in as each replica ships.
+
+| Site | Award | C | R | N | P | Decision | Why |
+|---|---|---|---|---|---|---|---|
+| patike.ch | Honorable Mention Nov 18 2026 (Fashion) | 4 | 4 | 5 | 4 | queued (ledra) | Handmade leather goods, Zurich: a single-screen shop where products slide across a backdrop that changes colour per item, a giant outlined product name behind, category filter chips with counts, a frosted pill nav and a script edition name. Fills the small-batch maker / accessories / one-screen carousel shop gap. |
+| omrbeauty.com | Honorable Mention Feb 03 2026 (Beauty) | 4 | 5 | 4 | 5 | queued (nocte) | Fragrance, perfume oil and candle shop: a full-bleed photo hero with giant grotesk caps, an italic-mixed manifesto line, a split product spotlight, tall image tiles with caps labels, rail product rows and a photo strip. Fills the fragrance / beauty storefront gap. |
+| monolith.nyc | E-commerce Honors Nov 2024, Developer Award and SOTD Dec 11 2024 | 4 | 4 | 4 | 5 | queued (plinth) | Collectible furniture and lighting: a giant blocky wordmark, a live city clock and scroll percentage in the header, and an irregular numbered catalogue grid of stone pieces in two materials. Fills the catalogue index page type and the thin Luxury & Machines wing. |
+| telepathicinstruments.com | E-commerce Honors Mar 2025, Developer Award and SOTD Mar 28 2025 | 5 | 2 | 5 | 3 | rejected | Software synth sold through a CRT monitor that types a line and zooms out to a blue screen; striking but narrow (retro tech launches only). Revisit for the CRT intro alone. |
+| qudrix.com | E-commerce Honors Jan 2025, Developer Award and SOTD Jan 22 2025 | 4 | 3 | 3 | 5 | queued | Backyard office pod with a mixed italic serif headline and use-case photo grids; Driftway covers single product launches. Revisit as a fourth pick. |
+| und-ny.com | E-commerce Honors Jul 2024, Developer Award and SOTD | 4 | 3 | 3 | 4 | rejected | Japanese matcha brand with a giant lime wordmark and woodblock illustrations; food wing is full and the look rests on licensed artwork. |
+| ouraring.com | E-commerce Honors Apr 2025 | 4 | 3 | 2 | 4 | rejected | Health wearable; a polished but standard corporate store (Evermore covers health subscriptions), member quotes and app screens. |
+| sailracing.com | Fashion listing | 3 | 3 | 2 | 3 | rejected | Technical apparel store behind a cookie wall on every frame; standard category tiles and product rows. |
+| keanis.co.uk | Fashion listing | 3 | 3 | 2 | 2 | rejected | Lab-grown jewellery; a welcome-offer modal covers every frame after the first. |
+| lab46.de | E-commerce Honors Jan 2026 | 3 | 2 | 2 | 4 | rejected | Intimate wellness supplements; standard store, and not a category to reuse for client demos. |
+| madeinevolve.com | Fashion listing | 3 | 1 | 2 | 4 | rejected | Shopify agency; agencies are well covered. |
+| kheiro.gr | Fashion listing | ? | ? | ? | 1 | rejected | Blank page headless. |
