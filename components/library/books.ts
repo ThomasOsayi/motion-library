@@ -155,6 +155,9 @@ const WING_OF: Record<string, WingId> = {
   nocte: "shop",
   plinth: "lux",
   ledra: "shop",
+  tallon: "local",
+  sparkplum: "local",
+  sovrane: "lux",
 };
 
 export function wingOf(slug: string, category: string): WingId {
@@ -345,6 +348,9 @@ const SPINES: Record<string, Spine> = {
   nocte: { bg: "#000000", ink: "#ffffff", font: "sans", band: "#ffffff" },
   plinth: { bg: "#eceae5", ink: "#28282a", font: "display", band: "#8b8883" },
   ledra: { bg: "#22152d", ink: "#e3daec", font: "display", band: "#a9835f" },
+  tallon: { bg: "#ffffff", ink: "#072343", font: "sans", band: "#072343" },
+  sparkplum: { bg: "#fcd7f3", ink: "#fe3144", font: "display", band: "#fe3144" },
+  sovrane: { bg: "#4c181a", ink: "#ded9d7", font: "serif", band: "#df5616" },
 };
 
 export function spineOf(slug: string): Spine {

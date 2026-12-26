@@ -211,6 +211,9 @@ public/<slug>/thumb.jpg      Index thumbnail (also the book cover)
 | 173 | Nocte Parfums | omrbeauty.com | Next.js, CSS transitions and keyframes, Pointer Events |
 | 174 | Plinth Studio | monolith.nyc | Next.js, GSAP, Lenis infinite, three.js renders, CSS transitions |
 | 175 | Ledra | patike.ch | Next.js, three.js, Lenis, Canvas 2D, CSS transitions |
+| 176 | Tallon | armoiresmathurin.com | Next.js, GSAP, CSS transitions, Pointer Events |
+| 177 | Sparkplum | driveberry.fr | Next.js, GSAP + ScrollTrigger, Lenis, WAAPI |
+| 178 | Sovrane Events | monarque-evenements.com | Next.js, GSAP ScrollTrigger + SplitText + Draggable, Lenis, SVG |
 
 ## Testing tools
 
@@ -251,6 +254,9 @@ public/<slug>/thumb.jpg      Index thumbnail (also the book cover)
 - Nocte Parfums: Add to cart on the Ember spotlight fills an in-memory sample cart and opens the drawer (nothing is sent anywhere); the hero film and teaser films are stills with a slow drift, and the teaser play buttons pause it. Photos are Unsplash (see `public/nocte/CREDITS.md`); the brand, products, prices and copy are samples.
 - Plinth Studio: `?piece=p05&m=ash` (p01 to p16; ash, basalt or trav) opens a piece page and skips the loader. Every piece is an original design rendered in three.js by `tools/plinth-renders/` (run `node tools/plinth-renders/drive.js public/plinth/pieces`); no photos. The studio, pieces, figures and lead times are samples.
 - Ledra: `?film=0` skips the sky film for the plain shop (as reduced motion and software WebGL do), `?film=1` forces it (headless SwiftShader), `?intro=0` skips the preloader and `?p=0.5` jumps into the film (0 to 1). The first wheel, key or swipe autoplays the film; Skip or Escape jumps to the shop. Every product is an original SVG render (`public/ledra/CREDITS.md`); the workshop, products, prices and editions are samples and the cart takes no orders.
+- Tallon: `?intro=0` skips the grey load curtain (use it for captures); `?project=harbour` (or larch, fernmoor, slate, linden, moss) opens the sample project page. The wordmark, partner marks and icons are original SVG (`components/sites/tallon/art.tsx`); photos are Unsplash (see `public/tallon/CREDITS.md`). Projects, people, partner associations, addresses and figures are samples.
+- Sparkplum: `?intro=0` skips the percent loader (it plays once per tab; use it for captures). The phone screens, logo, icons, tick gauge and region map are original SVG / CSS (`components/sites/sparkplum/art.tsx`, map cells in `mapdata.ts`); photos are Unsplash (see `public/sparkplum/CREDITS.md`). Garages, people, reviews (all labelled Sample review), figures and contact details are samples.
+- Sovrane Events: `?intro=0` skips the crest and wordmark loader (use it for captures), `?form=1` or `#plan` opens the Plan your event modal. The crest, arches, sun, ray bars and partner marks are original SVG (`components/sites/sovrane/art.tsx`); photos are Unsplash and the founder portrait is a stock subject (see `public/sovrane/CREDITS.md`). The founder, project, venue, partners and figures are samples and the form sends nothing.
 
 ## Lessons (apply to every replica)
 
