@@ -763,3 +763,28 @@ Claimed up front so parallel runs skip them; scores and notes are filled in as e
 | lab46.de | E-commerce Honors Jan 2026 | 3 | 2 | 2 | 4 | rejected | Intimate wellness supplements; standard store, and not a category to reuse for client demos. |
 | madeinevolve.com | Fashion listing | 3 | 1 | 2 | 4 | rejected | Shopify agency; agencies are well covered. |
 | kheiro.gr | Fashion listing | ? | ? | ? | 1 | rejected | Blank page headless. |
+
+## 2026-12-26 (scheduled daily run, 3 picks)
+
+The Sites of the Year list asked for an approval nobody was there to give, and its pool is fully logged by earlier runs, so this run read stored copies of
+nine colour-filtered Awwwards nominee listings (Jun 2024 to Dec 2026 winners and nominees) and opened 26 unused candidates live in headless Chromium at
+1280x800 (five scroll steps each) and the three finalists at 390x844 end to end. Picks fill gaps the catalog has none of: a family custom kitchen and
+bathroom cabinetmaker that sells by projects and an eight-step process (no kitchen, cabinetry, joinery or renovation trade yet), a car diagnostic and
+partner garage network with an online diagnosis funnel (no auto repair, mechanic or service marketplace yet), and an upscale corporate and private event
+planner (no event planner or event production house yet; the Luxury & Machines wing is still the thinnest shelf). Claimed up front so parallel runs skip
+them; scores and notes are filled in as each replica ships.
+
+| Site | Award | C | R | N | P | Decision | Why |
+|---|---|---|---|---|---|---|---|
+| armoiresmathurin.com | Honorable Mention Jul 29 2025 | 4 | 5 | 5 | 5 | queued (ormand) | Family kitchen and bathroom cabinetmaker. Fills the kitchen / cabinetry / renovation trade gap. |
+| driveberry.fr | Honorable Mention Sep 01 2026 | 4 | 5 | 5 | 4 | queued (sparkplum) | Car diagnostic and partner garage network. Fills the auto repair / mechanic / service marketplace gap. |
+| monarque-evenements.com | Honorable Mention Aug 25 2026 | 4 | 4 | 5 | 5 | queued (sovrane) | Corporate and private event planner and producer. Fills the event planner gap and the thin Luxury & Machines wing. |
+| casacorpo.com | Honorable Mention Mar 28 2025 | 3 | 4 | 2 | 5 | rejected | Reformer Pilates and yoga studio with cafe and spa; Ilse Marsh, Still Hour and Forma cover studios. |
+| johannis.it/en | Honorable Mention Jul 02 2025 | ? | 4 | 2 | 3 | rejected | Feel-good resort; a "closed for renovation" modal sits over every frame and stays are well covered. |
+| landgoedvanmaurik.nl | listing (nominee) | 4 | 3 | 2 | 4 | rejected | Estate building plots over aerial photos with a plot map; three real estate replicas already. Revisit for the plot map alone. |
+| ceragres.ca | listing (nominee) | 3 | 3 | 2 | 4 | rejected | Tile and plumbing supplier with a project grid; cookie wall over every frame, standard layout. |
+| matters.sg, homerun.today, brewitty.com, neuv.fr, grigoletti.ch | Honorable Mention / SOTD | 4 | 1 | 2 | 4 | rejected | Agency and studio sites; agencies are well covered. |
+| motorvalley.it | Honorable Mention Mar 11 2025 | 3 | 2 | 2 | 3 | rejected | Regional motor tourism portal behind a cookie modal on every frame. |
+| orabcs.com | listing (nominee) | 4 | 3 | 3 | 4 | rejected | Kids English school in Japanese with bold illustrated flowers; Alder and Calloway cover schools and the look rests on illustration. |
+| epioneskincare.com, latentelight.com, housesofbandra.com, prestigeoffices.co.uk, 911rennsport.co.uk, brigadeoverland.com | listing / Honorable Mention | 3 | 3 | 2 | 4 | rejected | Skincare, lighting, a Mumbai bakery, serviced offices and two car builders; shop and food wings already cover each. |
+| foothillspt.com, paintiteasy.ch, messy-but-us.life, passandoper.com, myshaky.com, thebutchery.studio | listing / Honorable Mention | ? | ? | ? | 1 | rejected | 502, 503 or a single blank screen headless. |
