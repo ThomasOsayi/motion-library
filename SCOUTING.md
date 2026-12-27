@@ -788,3 +788,28 @@ them; scores and notes are filled in as each replica ships.
 | orabcs.com | listing (nominee) | 4 | 3 | 3 | 4 | rejected | Kids English school in Japanese with bold illustrated flowers; Alder and Calloway cover schools and the look rests on illustration. |
 | epioneskincare.com, latentelight.com, housesofbandra.com, prestigeoffices.co.uk, 911rennsport.co.uk, brigadeoverland.com | listing / Honorable Mention | 3 | 3 | 2 | 4 | rejected | Skincare, lighting, a Mumbai bakery, serviced offices and two car builders; shop and food wings already cover each. |
 | foothillspt.com, paintiteasy.ch, messy-but-us.life, passandoper.com, myshaky.com, thebutchery.studio | listing / Honorable Mention | ? | ? | ? | 1 | rejected | 502, 503 or a single blank screen headless. |
+
+## 2026-12-27 (scheduled daily run, 3 picks)
+
+The Sites of the Year page asked for an approval nobody was there to give, and its pool is fully logged by earlier runs, so this run read stored copies of
+four colour-filtered Awwwards nominee listings (Aug to Oct 2026 winners and nominees) and opened 15 unused candidates live in headless Chromium at
+1280x800 (six scroll steps each) and the three finalists at 390x844 end to end. Picks fill gaps the catalog has none of: a private chef who cooks in the
+client's home (no private chef, caterer or in-home service yet), a pallet manufacturer and recycler (an industrial supplier with product cards, a big
+counter, certification cards and a contact-person widget; the catalog's B2B makers are a textile mill and a biotech lab), and a historic house museum
+with a loader, an interactive floor plan and room stories (no historic house, heritage site or floor-plan tour yet). Claimed up front so parallel runs
+skip them; scores and notes are filled in as each replica ships.
+
+| Site | Award | C | R | N | P | Decision | Why |
+|---|---|---|---|---|---|---|---|
+| latabledejoakim.fr | Honorable Mention Aug 13 2026 | 4 | 5 | 5 | 5 | queued | Private chef at home. Claimed for this run. |
+| apc-pallets.nl | Honorable Mention Sep 12 2026 | 4 | 4 | 4 | 5 | queued | Pallet maker and recycler. Claimed for this run. |
+| governorsmansion.org | Honorable Mention Aug 24 2026 | 4 | 4 | 5 | 4 | queued | Historic house museum with a floor plan tour. Claimed for this run. |
+| dsgninterior.se | Honorable Mention Sep 07 2026 | 4 | 3 | 2 | 4 | rejected | Interior architecture studio; full-screen project titles over stacked videos. Larchmere and the interior design studio replica cover it. |
+| tour-kyrgyzstan.com | Honorable Mention Sep 06 2026 | 4 | 3 | 2 | 4 | rejected | Tour operator with mono labels and crop-mark frames; the tailor-made tour operator replica covers the type. |
+| reelmotion.fit | listing (nominee) | 3 | 3 | 2 | 5 | rejected | Workout app landing with pricing cards; the SaaS wing has several app launches. |
+| sigma-imaging.se | Honorable Mention Aug 26 2026 | 3 | 3 | 2 | 3 | rejected | Camera and lens distributor; cookie bar over every frame, standard store grid. |
+| cocoonblanket.com | Honorable Mention Aug 25 2026 | 3 | 3 | 2 | 2 | rejected | Blanket shop; a sign-up modal covers every frame after the first. |
+| breadandboxers.com | listing (nominee) | 3 | 3 | 2 | 4 | rejected | Basics apparel store; standard product grid, Coutumes and Argent cover apparel. |
+| havu.cc, inks.studio, daqconsulting.com | listing (nominee) | 3 | 2 | 2 | 4 | rejected | Agency and consulting sites; well covered. |
+| skanvi.com | listing (nominee) | ? | ? | ? | 1 | rejected | Single 800px screen headless. |
+| ownitt.fr, nightkidz.shop | Honorable Mention | ? | ? | ? | 1 | rejected | Vercel security checkpoint blocks headless. |
