@@ -158,6 +158,7 @@ const WING_OF: Record<string, WingId> = {
   tallon: "local",
   sparkplum: "local",
   sovrane: "lux",
+  marrow: "culture",
 };
 
 export function wingOf(slug: string, category: string): WingId {
@@ -351,6 +352,7 @@ const SPINES: Record<string, Spine> = {
   tallon: { bg: "#ffffff", ink: "#072343", font: "sans", band: "#072343" },
   sparkplum: { bg: "#fcd7f3", ink: "#fe3144", font: "display", band: "#fe3144" },
   sovrane: { bg: "#4c181a", ink: "#ded9d7", font: "serif", band: "#df5616" },
+  marrow: { bg: "#090f0e", ink: "#e7e9d8", font: "cond", band: "#d9b47b" },
 };
 
 export function spineOf(slug: string): Spine {

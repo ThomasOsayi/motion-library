@@ -214,6 +214,7 @@ public/<slug>/thumb.jpg      Index thumbnail (also the book cover)
 | 176 | Tallon | armoiresmathurin.com | Next.js, GSAP, CSS transitions, Pointer Events |
 | 177 | Sparkplum | driveberry.fr | Next.js, GSAP + ScrollTrigger, Lenis, WAAPI |
 | 178 | Sovrane Events | monarque-evenements.com | Next.js, GSAP ScrollTrigger + SplitText + Draggable, Lenis, SVG |
+| 179 | Haunted Marrow Flats | hauntedbouldercity.com | Next.js, Lenis, CSS keyframes, IntersectionObserver, WAAPI |
 
 ## Testing tools
 
@@ -257,6 +258,7 @@ public/<slug>/thumb.jpg      Index thumbnail (also the book cover)
 - Tallon: `?intro=0` skips the grey load curtain (use it for captures); `?project=harbour` (or larch, fernmoor, slate, linden, moss) opens the sample project page. The wordmark, partner marks and icons are original SVG (`components/sites/tallon/art.tsx`); photos are Unsplash (see `public/tallon/CREDITS.md`). Projects, people, partner associations, addresses and figures are samples.
 - Sparkplum: `?intro=0` skips the percent loader (it plays once per tab; use it for captures). The phone screens, logo, icons, tick gauge and region map are original SVG / CSS (`components/sites/sparkplum/art.tsx`, map cells in `mapdata.ts`); photos are Unsplash (see `public/sparkplum/CREDITS.md`). Garages, people, reviews (all labelled Sample review), figures and contact details are samples.
 - Sovrane Events: `?intro=0` skips the crest and wordmark loader (use it for captures), `?form=1` or `#plan` opens the Plan your event modal. The crest, arches, sun, ray bars and partner marks are original SVG (`components/sites/sovrane/art.tsx`); photos are Unsplash and the founder portrait is a stock subject (see `public/sovrane/CREDITS.md`). The founder, project, venue, partners and figures are samples and the form sends nothing.
+- Haunted Marrow Flats: `?intro=0` skips the mist loader (use it for captures), `?tickets=1` opens the sample box office. The fog bitmap and spirit orb are generated (`public/marrow/fog.webp`, `spirit.webp`); the Hollow Pint mark, stars and sample media marks are original SVG (`components/sites/marrow/art.tsx`); photos are Unsplash and the guide portrait is a stock subject (see `public/marrow/CREDITS.md`). The tour, taproom, guide, nearby spots, nights and rating are samples and the box office books nothing.
 
 ## Lessons (apply to every replica)
 
