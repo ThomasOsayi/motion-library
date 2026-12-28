@@ -215,6 +215,7 @@ public/<slug>/thumb.jpg      Index thumbnail (also the book cover)
 | 177 | Sparkplum | driveberry.fr | Next.js, GSAP + ScrollTrigger, Lenis, WAAPI |
 | 178 | Sovrane Events | monarque-evenements.com | Next.js, GSAP ScrollTrigger + SplitText + Draggable, Lenis, SVG |
 | 179 | Haunted Marrow Flats | hauntedbouldercity.com | Next.js, Lenis, CSS keyframes, IntersectionObserver, WAAPI |
+| 180 | Les Garances | coquelicots.nl | Next.js, GSAP ScrollTrigger, Lenis, SVG goo filter |
 
 ## Testing tools
 
@@ -259,6 +260,7 @@ public/<slug>/thumb.jpg      Index thumbnail (also the book cover)
 - Sparkplum: `?intro=0` skips the percent loader (it plays once per tab; use it for captures). The phone screens, logo, icons, tick gauge and region map are original SVG / CSS (`components/sites/sparkplum/art.tsx`, map cells in `mapdata.ts`); photos are Unsplash (see `public/sparkplum/CREDITS.md`). Garages, people, reviews (all labelled Sample review), figures and contact details are samples.
 - Sovrane Events: `?intro=0` skips the crest and wordmark loader (use it for captures), `?form=1` or `#plan` opens the Plan your event modal. The crest, arches, sun, ray bars and partner marks are original SVG (`components/sites/sovrane/art.tsx`); photos are Unsplash and the founder portrait is a stock subject (see `public/sovrane/CREDITS.md`). The founder, project, venue, partners and figures are samples and the form sends nothing.
 - Haunted Marrow Flats: `?intro=0` skips the mist loader (use it for captures), `?tickets=1` opens the sample box office. The fog bitmap and spirit orb are generated (`public/marrow/fog.webp`, `spirit.webp`); the Hollow Pint mark, stars and sample media marks are original SVG (`components/sites/marrow/art.tsx`); photos are Unsplash and the guide portrait is a stock subject (see `public/marrow/CREDITS.md`). The tour, taproom, guide, nearby spots, nights and rating are samples and the box office books nothing.
+- Les Garances: the house mark, heart, arrows and footer wild flowers are original SVG (`components/sites/garance/art.tsx`); section edges are generated (`lib/patterns/cloud-edge.tsx`); photos are Unsplash and the hosts are a stock couple (see `public/garance/CREDITS.md`). The hosts, address, reviews (labelled samples), availability and prices are samples and the booking form sends nothing.
 
 ## Lessons (apply to every replica)
 

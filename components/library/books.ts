@@ -159,6 +159,7 @@ const WING_OF: Record<string, WingId> = {
   sparkplum: "local",
   sovrane: "lux",
   marrow: "culture",
+  garance: "stay",
 };
 
 export function wingOf(slug: string, category: string): WingId {
@@ -353,6 +354,7 @@ const SPINES: Record<string, Spine> = {
   sparkplum: { bg: "#fcd7f3", ink: "#fe3144", font: "display", band: "#fe3144" },
   sovrane: { bg: "#4c181a", ink: "#ded9d7", font: "serif", band: "#df5616" },
   marrow: { bg: "#090f0e", ink: "#e7e9d8", font: "cond", band: "#d9b47b" },
+  garance: { bg: "#b4cdf0", ink: "#121d5e", font: "sans", band: "#f0e87e" },
 };
 
 export function spineOf(slug: string): Spine {
