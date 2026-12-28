@@ -813,3 +813,28 @@ skip them; scores and notes are filled in as each replica ships.
 | havu.cc, inks.studio, daqconsulting.com | listing (nominee) | 3 | 2 | 2 | 4 | rejected | Agency and consulting sites; well covered. |
 | skanvi.com | listing (nominee) | ? | ? | ? | 1 | rejected | Single 800px screen headless. |
 | ownitt.fr, nightkidz.shop | Honorable Mention | ? | ? | ? | 1 | rejected | Vercel security checkpoint blocks headless. |
+
+## 2026-12-28 (scheduled daily run, 3 picks)
+
+awwwards.com still refuses the shell, and the Sites of the Year page asked for an approval nobody was there to give, so this run read stored copies of
+seven colour-filtered Awwwards nominee listings (Aug to Dec 2026 winners and nominees) through the fetch tool and opened 14 unused candidates live in
+headless Chromium at 1280x800 (six scroll steps each) and the three finalists at 390x844 end to end. Picks fill gaps the catalog has none of: a ghost and
+UFO walking tour that starts at a bar (no tours, experiences or night-out activity yet, and no dark, foggy horror mood), a family holiday home with
+blob-framed photos and a working stay calendar (no single holiday home or self-catering cottage with a date-range booking flow yet), and a student
+apartment community with floor plan cards, prices and a schedule-a-tour flow (no apartment leasing or property management yet). Claimed up front so
+parallel runs skip them; scores and notes are filled in as each replica ships.
+
+| Site | Award | C | R | N | P | Decision | Why |
+|---|---|---|---|---|---|---|---|
+| hauntedbouldercity.com | Honorable Mention Sep 26 2026 | 4 | 4 | 5 | 5 | queued | Ghost and UFO walking tour. Claimed for this run. |
+| coquelicots.nl | Honorable Mention Aug 26 2026 | 4 | 5 | 4 | 5 | queued | Family holiday home with a stay calendar. Claimed for this run. |
+| 21oaks.org | Honorable Mention Sep 02 2026 | 4 | 5 | 4 | 5 | queued | Student apartments with floor plans and tours. Claimed for this run. |
+| lujoliving.com | Honorable Mention Oct 01 2026 | 4 | 4 | 2 | 5 | rejected | Outdoor lounge furniture store; calm and polished but a standard shop layout the shop wing already covers. Revisit as a fourth pick. |
+| rollers.com.au | listing (nominee) | 3 | 3 | 3 | 4 | rejected | Civil equipment hire with an orange header bar; hero stays static on scroll and apc-pallets is already queued for the industrial gap. |
+| foodnia.co.jp | Honorable Mention Sep 16 2026 | 4 | 2 | 3 | 3 | rejected | Food product developer with a 3D teal lab intro and a mascot; the look rests on licensed renders and the copy is Japanese only. |
+| chetwoods.com | listing (nominee) | 4 | 2 | 3 | 3 | rejected | Architects with a particle sphere hero behind a cookie wall; Kerrow and Lightwell cover architects. |
+| gross-zerkleinerer.de, miljofyrtarn.no | listing (nominee) | ? | ? | ? | 2 | rejected | Cookie walls over every frame (industrial shredders, an environmental certification body). |
+| doordennis.nl, wolfwhale.com | Honorable Mention / listing | 3 | 1 | 2 | 4 | rejected | Agency sites; well covered. |
+| routedurhum.com | listing (nominee) | 3 | 2 | 2 | 4 | rejected | Sailing race destination guide; a standard event and tourism portal. |
+| konkelectrical.com | listing (nominee) | ? | ? | ? | 1 | rejected | Blank 800px screen headless. |
+| quintadamalia.com | Honorable Mention Sep 16 2026 | ? | ? | ? | 1 | rejected | Navigates away during load headless (age or language gate). |
