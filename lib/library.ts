@@ -3533,4 +3533,23 @@ export const REPLICAS: Replica[] = [
     thumb: "/garance/thumb.jpg",
     added: "2026-12-28",
   },
+  {
+    slug: "twelvepines",
+    name: "Twelve Pines",
+    reference: "https://21oaks.org/",
+    category: "Hospitality / Student apartment community with floor plans and tours",
+    stack: ["Next.js", "GSAP ScrollTrigger", "Lenis", "SVG hotspots", "CSS clip-path"],
+    techniques: [
+      "21Oaks' kit: white page, ink #292929, lilac #e8ceff with a pink #feb7b9 and a sand #efe7e0, near-black footer #121214; one soft text serif for everything (205TF Exposure stood in by Newsreader) on a 1vw base so the whole page scales with the viewport; Lenis on desktop only; hand-drawn scribble underlines under one word of every heading (scribble-underline)",
+      "Header that switches mode with the section under it: white logo and a glass blur menu pill over the hero, dark logo and a solid dark pill over light sections; the pill opens a lilac menu panel with two columns of links and a white Contact button; phones move the pill to a bottom bar",
+      "Swap-arrow buttons (swap-arrow-button): text pill plus square hook-arrow box; on hover the text slides back and the arrow swaps from the right box to a new left box with a -45deg turn",
+      "Hero (circle-switch, photo-zones): three room photos that change every 10s or by thumbnail, the next one growing out of a circle on the right edge (1.3s power3.out) while the active thumbnail fills; furniture hotspots light up with tooltips and a vertical slider sets a lamp's glow on the first photo",
+      "Gather gallery (gather-gallery): under Everything student living should be, a centre photo grows as the heading leaves and six satellites fade in, drift and fly off sideways during a 300% pin",
+      "Sides: big full-height photos with sticky small photo cards and lilac dot captions; Closer than you think: a rounded aerial photo that settles from 1.15 with drifting line clouds and a pin that drops in",
+      "Floor plans (wobble-track): a 430% pin where the heading lifts, a lilac gradient fades in, the scribble darkens and six sample floor plan cards (tags, sample prices) wobble across the screen; phones get a swipe slider",
+      "Sample walking-time bars that fill to 35 / 55 / 70% on view, an amenities slider (3 / 2 / 1 per view, 800ms, arrows and pagination bars), sticky How it works with three colour cards, ring-timed quotes (ring-quotes) from labelled sample residents, an accordion FAQ, a full-screen photo CTA with a lilac card and a dark footer with a flickering lamp in a furniture line drawing; reduced motion drops pins and scrubs; no horizontal overflow at 390px",
+    ],
+    thumb: "/twelvepines/thumb.jpg",
+    added: "2026-12-28",
+  },
 ];
