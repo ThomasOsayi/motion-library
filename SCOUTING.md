@@ -838,3 +838,28 @@ parallel runs skip them; scores and notes are filled in as each replica ships.
 | routedurhum.com | listing (nominee) | 3 | 2 | 2 | 4 | rejected | Sailing race destination guide; a standard event and tourism portal. |
 | konkelectrical.com | listing (nominee) | ? | ? | ? | 1 | rejected | Blank 800px screen headless. |
 | quintadamalia.com | Honorable Mention Sep 16 2026 | ? | ? | ? | 1 | rejected | Navigates away during load headless (age or language gate). |
+
+## 2026-12-29 (scheduled daily run, 3 picks)
+
+The Sites of the Year page asked for an approval nobody was there to give, so this run read stored copies of eight colour-filtered Awwwards nominee
+listings (Mar to Dec 2026 winners and nominees) through the fetch tool, skipped everything already logged, and opened 14 unused candidates live in
+headless Chromium at 1280x800 (six scroll steps each) and the four finalists at 390x844 end to end. Picks fill gaps the catalog has none of: a city
+restaurant fortnight and dining guide with a pixel mosaic photo reveal and a restaurant index (no restaurant week, food festival or city dining guide
+yet), an accounting, payroll and tax consultancy (no accountant or bookkeeper at all), and a tensile fabric canopy designer and builder for schools,
+markets, stadiums and hospitality (no outdoor structures or fabrication contractor). Claimed up front so parallel runs skip them; scores and notes are
+filled in as each replica ships.
+
+| Site | Award | C | R | N | P | Decision | Why |
+|---|---|---|---|---|---|---|---|
+| thessalonikistopiato.gr | Honorable Mention Mar 10 2026 | 4 | 4 | 5 | 5 | queued (harbourtable) | City restaurant fortnight and dining guide. Claimed for this run. |
+| sincro.es | Honorable Mention Sep 26 2026 | 4 | 5 | 5 | 5 | queued (tallyforth) | Accounting, payroll and tax consultancy. Claimed for this run. |
+| basestructures.com | listing (nominee) | 4 | 4 | 4 | 4 | queued (spanwell) | Tensile fabric canopy designer and builder. Claimed for this run. |
+| mdntevents.com | listing (nominee) | 4 | 3 | 3 | 5 | rejected | Experiential marketing agency in Nashville: neon green on black, arc text CTA, case cards. Agency and events wings already cover it; arc text is worth a single-pattern pull later. |
+| palladiogroup.com | Honorable Mention May 13 2026 | 4 | 3 | 3 | 4 | rejected | Pharmaceutical packaging maker; blue corporate B2B with a marquee footer, close to Cellara and the industrial wing. |
+| schumms.com | Honorable Mention Nov 29 2025 | 3 | 3 | 3 | 3 | rejected | Office fit-out designers; a Cookiebot wall covers every frame and the layout is a standard studio page. |
+| capezzonearchitecture.com | listing (nominee) | 4 | 3 | 2 | 4 | rejected | Alpine luxury interior architects; Larchmere and the interior studio replicas cover it. |
+| vaonis.com | Honorable Mention Nov 20 2026 | 4 | 3 | 2 | 3 | rejected | Smart telescope store; product renders carry the page, standard hardware launch. |
+| supadupa.nl, delucks.com, nirvanacanada.com | Honorable Mention / listing | 3 | 2 | 2 | 4 | rejected | Agency sites; well covered. |
+| thepush.com.au | Honorable Mention Apr 29 2026 | 3 | 2 | 2 | 4 | rejected | Youth music charity; short page, little motion. |
+| francouvertes.com | Honorable Mention May 23 2026 | ? | ? | ? | 2 | rejected | Consent wall over every frame (music competition). |
+| lithuania.travel | listing (nominee) | ? | ? | ? | 1 | rejected | Shows an outdated browser page to headless Chromium. |
