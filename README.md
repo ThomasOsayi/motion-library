@@ -218,6 +218,7 @@ public/<slug>/thumb.jpg      Index thumbnail (also the book cover)
 | 180 | Les Garances | coquelicots.nl | Next.js, GSAP ScrollTrigger, Lenis, SVG goo filter |
 | 181 | Twelve Pines | 21oaks.org | Next.js, GSAP ScrollTrigger, Lenis, SVG hotspots |
 | 182 | Harbour Table Fortnight | thessalonikistopiato.gr | Next.js, GSAP ScrollTrigger, Lenis, SVG pixel art |
+| 183 | Tallyforth | sincro.es | Next.js, GSAP ScrollTrigger + SplitText, Lenis, WebGL, CSS sticky |
 
 ## Testing tools
 
@@ -265,6 +266,7 @@ public/<slug>/thumb.jpg      Index thumbnail (also the book cover)
 - Les Garances: the house mark, heart, arrows and footer wild flowers are original SVG (`components/sites/garance/art.tsx`); section edges are generated (`lib/patterns/cloud-edge.tsx`); photos are Unsplash and the hosts are a stock couple (see `public/garance/CREDITS.md`). The hosts, address, reviews (labelled samples), availability and prices are samples and the booking form sends nothing.
 - Twelve Pines: hero hotspots live in `components/sites/twelvepines/content.ts` (SLIDES, drawn in each photo's 2000x1125 space). Icons, scribbles, clouds, pin and the footer line drawing are original SVG (`art.tsx`, `lib/patterns/scribble-underline.tsx`); photos are Unsplash and the residents are stock portraits (see `public/twelvepines/CREDITS.md`). The community, university, floor plans, prices, walking times, quotes (labelled samples) and contact details are samples; buttons go nowhere.
 - Harbour Table Fortnight (`/sites/harbourtable`): `?intro=0` skips the mosaic drop on load (use it for captures). The hero mosaic map is `HERO_MAP` in `components/sites/harbourtable/Site.tsx`; the pixel logo, lighthouse mark, pixel icons, sticker, partner marks and footer mosaic wordmark are original SVG (`art.tsx`); photos are Unsplash and the chefs are stock portraits (see `public/harbourtable/CREDITS.md`). The city of Saltmere, the fortnight, its dates, restaurants, chefs, recipes, patrons and partners are samples; the desktop Menu button only shows on the compact header (as on the reference), and buttons go nowhere.
+- Tallyforth: the tally mark, news icons, sample client marks and partner mark are original SVG (`components/sites/tallyforth/art.tsx`); the Careers water is generated in WebGL (`lib/patterns/caustic-water.ts`, a CSS gradient when WebGL is missing); photos are Unsplash and the people are stock subjects (see `public/tallyforth/CREDITS.md`). The firm, figures, clients, quotes (labelled Sample quote), articles, carbon badge and partner are samples; tiles and links jump in page.
 
 ## Lessons (apply to every replica)
 
