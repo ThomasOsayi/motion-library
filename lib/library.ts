@@ -3552,4 +3552,23 @@ export const REPLICAS: Replica[] = [
     thumb: "/twelvepines/thumb.jpg",
     added: "2026-12-28",
   },
+  {
+    slug: "harbourtable",
+    name: "Harbour Table Fortnight",
+    reference: "https://thessalonikistopiato.gr/",
+    category: "Food & drink / City restaurant fortnight and dining guide",
+    stack: ["Next.js", "GSAP ScrollTrigger", "Lenis", "SVG pixel art", "CSS grid mosaics"],
+    techniques: [
+      "Thessaloniki sto Piato's kit: chocolate brown #2d1711 page, terracotta #d85a45 header and accents, pale grey #e5e1dc index and recipe sections, lilac #b69aec, sage #a9b791, sand #f2d69c, pink #ce8dbd and a maroon #55291f mosaic; one geometric sans throughout (TT Commons Pro stood in by Figtree 300 for display, 600 for UI) on the reference's fluid clamp() scale (150px display titles, 140px dates); Lenis smooth scroll on the GSAP ticker",
+      "Header that starts tall (325px pixel logo HTF plus a line lighthouse mark, two nav columns with growing underlines) and shrinks into a 42px bar with a Menu button after 30px of downward scroll, opening again after 30px up or while hovered (.4s padding, logo width, gap and line-height transitions); phones keep the bar; Menu slides a brown panel in from the right (.8s cubic-bezier(.16,1,.3,1)) over a 10% red mosaic with big links, socials and the wordmark",
+      "Hero mosaic (pixel-drop-mosaic): a 19-column grid of square cells drawn from a string map over the top of the hero, solid terracotta cells over the harbour photo and the brown half, every cell dropping in from -100px after a random .1 to 1s delay (.5s power3.out) on load; under it an asymmetric 57.9 / 42.1 grid with the photo, big 06.03 with a rule, a market photo with 21.03 cut into its corner, a bread strip and the sample patron marks; phones reorder it into the same two columns",
+      "Intro with three pixel-art tiles (fork, fish, anchor) drifting from +20% to -20% while scrolled (scrub 1); pill buttons with a square lilac box and a 3 x 5 pixel chevron whose letters hop out of their word masks and back while the chevron pixels blink (pixel-arrow-button)",
+      "Kitchens of Saltmere: an 8-card loop slider (2 per view, 1.2 on phones, 300ms) of square food photos with a lilac or sand label block; hovering a card makes a strip of lilac pixels fade in at random delays from its edge and mend on leave (pixel-hover-reveal), static on phones; pixel chevron arrows",
+      "Hosts: a centred index of 31 sample restaurants and their cuisine on pale grey where each name slides in from -100% and each cuisine from +100%, scrubbed between 90% and 50% of the viewport, so low rows sit pulled apart (split-index); hover underlines the name and tints the cuisine",
+      "Top Recipes: loop slider (3 / 2 / 1.2 per view) of sample recipe cards whose sage, cream, sand or pink text box grows from 52% to cover the photo on hover (.5s); Stories + Interviews: a collage of two tilted photos, a pixel lantern and a gold sample seal that settle from their own offsets and tilts (scrub), a 3-column grid of sample chef portraits that pixelate into a lilac 14 x 14 grid leaving a bust silhouette on hover",
+      "Footer: five red-framed tilted photos peeking out of a pocket that lift 30 to 55px on hover, the closing line, socials, HARBOUR TABLE over a giant maroon mosaic HTF wordmark, sample partner marks, an organiser mark and the design replica footnote; reduced motion drops Lenis, the drop, scrubs and hovers; no horizontal overflow at 390px; ?intro=0 skips the mosaic drop",
+    ],
+    thumb: "/harbourtable/thumb.jpg",
+    added: "2026-12-29",
+  },
 ];

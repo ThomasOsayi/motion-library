@@ -217,6 +217,7 @@ public/<slug>/thumb.jpg      Index thumbnail (also the book cover)
 | 179 | Haunted Marrow Flats | hauntedbouldercity.com | Next.js, Lenis, CSS keyframes, IntersectionObserver, WAAPI |
 | 180 | Les Garances | coquelicots.nl | Next.js, GSAP ScrollTrigger, Lenis, SVG goo filter |
 | 181 | Twelve Pines | 21oaks.org | Next.js, GSAP ScrollTrigger, Lenis, SVG hotspots |
+| 182 | Harbour Table Fortnight | thessalonikistopiato.gr | Next.js, GSAP ScrollTrigger, Lenis, SVG pixel art |
 
 ## Testing tools
 
@@ -263,6 +264,7 @@ public/<slug>/thumb.jpg      Index thumbnail (also the book cover)
 - Haunted Marrow Flats: `?intro=0` skips the mist loader (use it for captures), `?tickets=1` opens the sample box office. The fog bitmap and spirit orb are generated (`public/marrow/fog.webp`, `spirit.webp`); the Hollow Pint mark, stars and sample media marks are original SVG (`components/sites/marrow/art.tsx`); photos are Unsplash and the guide portrait is a stock subject (see `public/marrow/CREDITS.md`). The tour, taproom, guide, nearby spots, nights and rating are samples and the box office books nothing.
 - Les Garances: the house mark, heart, arrows and footer wild flowers are original SVG (`components/sites/garance/art.tsx`); section edges are generated (`lib/patterns/cloud-edge.tsx`); photos are Unsplash and the hosts are a stock couple (see `public/garance/CREDITS.md`). The hosts, address, reviews (labelled samples), availability and prices are samples and the booking form sends nothing.
 - Twelve Pines: hero hotspots live in `components/sites/twelvepines/content.ts` (SLIDES, drawn in each photo's 2000x1125 space). Icons, scribbles, clouds, pin and the footer line drawing are original SVG (`art.tsx`, `lib/patterns/scribble-underline.tsx`); photos are Unsplash and the residents are stock portraits (see `public/twelvepines/CREDITS.md`). The community, university, floor plans, prices, walking times, quotes (labelled samples) and contact details are samples; buttons go nowhere.
+- Harbour Table Fortnight (`/sites/harbourtable`): `?intro=0` skips the mosaic drop on load (use it for captures). The hero mosaic map is `HERO_MAP` in `components/sites/harbourtable/Site.tsx`; the pixel logo, lighthouse mark, pixel icons, sticker, partner marks and footer mosaic wordmark are original SVG (`art.tsx`); photos are Unsplash and the chefs are stock portraits (see `public/harbourtable/CREDITS.md`). The city of Saltmere, the fortnight, its dates, restaurants, chefs, recipes, patrons and partners are samples; the desktop Menu button only shows on the compact header (as on the reference), and buttons go nowhere.
 
 ## Lessons (apply to every replica)
 
