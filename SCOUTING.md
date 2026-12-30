@@ -863,3 +863,28 @@ filled in as each replica ships.
 | thepush.com.au | Honorable Mention Apr 29 2026 | 3 | 2 | 2 | 4 | rejected | Youth music charity; short page, little motion. |
 | francouvertes.com | Honorable Mention May 23 2026 | ? | ? | ? | 2 | rejected | Consent wall over every frame (music competition). |
 | lithuania.travel | listing (nominee) | ? | ? | ? | 1 | rejected | Shows an outdated browser page to headless Chromium. |
+
+## 2026-12-30 (scheduled daily run, 3 picks)
+
+The Sites of the Year page and awwwards.com listing pages still could not be opened from the cloud (the shell is refused and the fetch tool asked for an
+approval nobody was there to give), and the Sites of the Year pool is fully logged by earlier runs, so this run read stored copies of four colour-filtered
+Awwwards nominee listings (Jun to Nov 2026 winners and nominees) found through search, skipped everything already logged, and opened 17 unused
+candidates live in headless Chromium at 1280x800 (six scroll steps each) and the finalists at 390x844. Picks fill gaps the catalog has none of: a civil
+construction and earthworks contractor (no excavation, site works or infrastructure contractor yet), a personal author, educator and speaker site (no
+author, speaker or personal brand site for a non-designer yet), and a coming-soon waitlist teaser for a self-care textiles label whose background walks
+through the day from sunrise to dusk as you scroll (no pre-launch brand teaser or time-of-day scroll yet). Claimed up front so parallel runs skip them;
+scores and notes are filled in as each replica ships.
+
+| Site | Award | C | R | N | P | Decision | Why |
+|---|---|---|---|---|---|---|---|
+| metriccivil.ca | Honorable Mention Jul 30 2026 | 4 | 5 | 4 | 5 | queued (benchcut) | Civil construction and earthworks contractor. Claimed for this run. |
+| dawnsaunders.com | listing (nominee) | 4 | 5 | 4 | 5 | queued (junebright) | Author, retired teacher and speaker. Claimed for this run. |
+| lunasol-ts.webflow.io | Honorable Mention Jul 12 2026 | 4 | 4 | 5 | 5 | queued (solenne) | Coming-soon self-care textiles label with a sunrise-to-dusk scroll. Claimed for this run. |
+| kelvin.8b.com | Honorable Mention Oct 20 2026 | 5 | 3 | 3 | 4 | rejected | Music festival with thermal-camera photography and colour-temperature passes; striking, but Brightside and the festival wing cover the page type. Worth a single-pattern pull (gradient wordmark, temperature pass cards) later. |
+| units.gr | Site of the Day Jul 02 2026 | 4 | 4 | 3 | 3 | rejected | Student homes in bold colour tiles; Twelve Pines covers student housing and a cookie wall covers every frame. |
+| arresteddevelopmentmusic.com | listing (nominee) | 3 | 3 | 4 | 3 | rejected | Band site with tour dates and merch; a consent wall covers every frame and the look rests on the band's own logo and photos. |
+| getblue.com | Honorable Mention Jul 17 2026 | 4 | 3 | 2 | 4 | rejected | Longevity health platform; the health and clinic wings cover it. |
+| checkpointresearch.ca | Honorable Mention Sep 21 2026 | 3 | 3 | 2 | 5 | rejected | Tax credit consultants; Tallyforth covers professional advisory. |
+| greenlock.io, north.cloud, prolibu.com | Honorable Mention / listing | 3 | 3 | 2 | 4 | rejected | B2B finance and SaaS landings; the SaaS and finance wings cover them. |
+| iper.com.au, onlines.com.ar, seekanddeploy.com | Honorable Mention | 3 | 2 | 2 | 4 | rejected | Video production and studio sites; well covered (seekanddeploy renders a single 800px screen headless). |
+| craft.wild.as, fieldrank.run, pigeonsmission.com | Honorable Mention / listing | 3 | 2 | 3 | 3 | rejected | A product craft story, a single-screen rankings app and a pixel platformer game; little a client site would reuse. |
