@@ -163,6 +163,7 @@ const WING_OF: Record<string, WingId> = {
   twelvepines: "stay",
   harbourtable: "food",
   tallyforth: "soft",
+  aubeline: "shop",
 };
 
 export function wingOf(slug: string, category: string): WingId {
@@ -361,6 +362,7 @@ const SPINES: Record<string, Spine> = {
   twelvepines: { bg: "#e8ceff", ink: "#292929", font: "serif", band: "#292929" },
   harbourtable: { bg: "#2d1711", ink: "#e5e1dc", font: "sans", band: "#d85a45" },
   tallyforth: { bg: "#ffffff", ink: "#081423", font: "sans", band: "#3366ff" },
+  aubeline: { bg: "#9fb0db", ink: "#232323", font: "sans", band: "#ffa070" },
 };
 
 export function spineOf(slug: string): Spine {
