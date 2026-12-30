@@ -165,6 +165,7 @@ const WING_OF: Record<string, WingId> = {
   tallyforth: "soft",
   aubeline: "shop",
   junebright: "culture",
+  benchcut: "local",
 };
 
 export function wingOf(slug: string, category: string): WingId {
@@ -365,6 +366,7 @@ const SPINES: Record<string, Spine> = {
   tallyforth: { bg: "#ffffff", ink: "#081423", font: "sans", band: "#3366ff" },
   aubeline: { bg: "#9fb0db", ink: "#232323", font: "sans", band: "#ffa070" },
   junebright: { bg: "#f7bc35", ink: "#000000", font: "sans", band: "#000000" },
+  benchcut: { bg: "#fff5e8", ink: "#1d1d1d", font: "display", band: "#0057a5" },
 };
 
 export function spineOf(slug: string): Spine {
