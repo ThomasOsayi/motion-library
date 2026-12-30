@@ -220,6 +220,7 @@ public/<slug>/thumb.jpg      Index thumbnail (also the book cover)
 | 182 | Harbour Table Fortnight | thessalonikistopiato.gr | Next.js, GSAP ScrollTrigger, Lenis, SVG pixel art |
 | 183 | Tallyforth | sincro.es | Next.js, GSAP ScrollTrigger + SplitText, Lenis, WebGL, CSS sticky |
 | 184 | Aubeline | lunasol-ts.webflow.io | Next.js, GSAP ScrollTrigger, Web Audio, CSS transitions |
+| 185 | June Bright | dawnsaunders.com | Next.js, CSS transitions + keyframes, IntersectionObserver, pointer events, SVG |
 
 ## Testing tools
 
@@ -269,6 +270,7 @@ public/<slug>/thumb.jpg      Index thumbnail (also the book cover)
 - Harbour Table Fortnight (`/sites/harbourtable`): `?intro=0` skips the mosaic drop on load (use it for captures). The hero mosaic map is `HERO_MAP` in `components/sites/harbourtable/Site.tsx`; the pixel logo, lighthouse mark, pixel icons, sticker, partner marks and footer mosaic wordmark are original SVG (`art.tsx`); photos are Unsplash and the chefs are stock portraits (see `public/harbourtable/CREDITS.md`). The city of Saltmere, the fortnight, its dates, restaurants, chefs, recipes, patrons and partners are samples; the desktop Menu button only shows on the compact header (as on the reference), and buttons go nowhere.
 - Tallyforth: the tally mark, news icons, sample client marks and partner mark are original SVG (`components/sites/tallyforth/art.tsx`); the Careers water is generated in WebGL (`lib/patterns/caustic-water.ts`, a CSS gradient when WebGL is missing); photos are Unsplash and the people are stock subjects (see `public/tallyforth/CREDITS.md`). The firm, figures, clients, quotes (labelled Sample quote), articles, carbon badge and partner are samples; tiles and links jump in page.
 - Aubeline (`/sites/aubeline`): no loader (the reference has none). The sound toggle plays a generated Web Audio bed per chapter (`lib/patterns/chapter-ambience.ts`, voices in `components/sites/aubeline/content.ts`), no audio files; the Get Early Access button opens the sliding sheet, Escape closes it. The wordmark, social glyphs, sound and close icons are original SVG (`art.tsx`); photos are Unsplash and every person is a stock subject (see `public/aubeline/CREDITS.md`); the footer photo stands in for the reference's video with a slow CSS drift. The label, its founders story, collection and gift are samples and the three email forms send nothing.
+- June Bright: `?intro=0` skips the sunrise loader (it plays once per tab; use it for captures), `?intro=1` replays it. The hero portrait is an Unsplash stock subject cut out of its studio backdrop with OpenCV GrabCut (`june.webp`); the two book covers are original SVG (`components/sites/junebright/art.tsx`); photos are Unsplash (see `public/junebright/CREDITS.md`). June Bright, her books, rating, reviews (all labelled Sample review), letters and FAQ answers are samples; buttons jump in page and nothing is sent.
 
 ## Lessons (apply to every replica)
 
