@@ -223,6 +223,7 @@ public/<slug>/thumb.jpg      Index thumbnail (also the book cover)
 | 185 | June Bright | dawnsaunders.com | Next.js, CSS transitions + keyframes, IntersectionObserver, pointer events, SVG |
 | 186 | Benchcut | metriccivil.ca | Next.js, GSAP ScrollTrigger + SplitText, Lenis, CSS sticky |
 | 187 | Saddlecut | krakenindustries.co | Next.js, React state + localStorage, CSS transitions, IntersectionObserver, Canvas 2D, SVG |
+| 188 | Fieldday Rewind | decathlonyestalgia.com | Next.js, GSAP ScrollTrigger + SplitText, Lenis, SVG, CSS clip-path |
 
 ## Testing tools
 
