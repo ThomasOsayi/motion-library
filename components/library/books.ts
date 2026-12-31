@@ -166,6 +166,7 @@ const WING_OF: Record<string, WingId> = {
   aubeline: "shop",
   junebright: "culture",
   benchcut: "local",
+  saddlecut: "shop",
 };
 
 export function wingOf(slug: string, category: string): WingId {
@@ -367,6 +368,7 @@ const SPINES: Record<string, Spine> = {
   aubeline: { bg: "#9fb0db", ink: "#232323", font: "sans", band: "#ffa070" },
   junebright: { bg: "#f7bc35", ink: "#000000", font: "sans", band: "#000000" },
   benchcut: { bg: "#fff5e8", ink: "#1d1d1d", font: "display", band: "#0057a5" },
+  saddlecut: { bg: "#212422", ink: "#d6df24", font: "cond", band: "#d6df24" },
 };
 
 export function spineOf(slug: string): Spine {

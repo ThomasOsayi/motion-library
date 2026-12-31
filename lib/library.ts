@@ -3654,4 +3654,23 @@ export const REPLICAS: Replica[] = [
     thumb: "/benchcut/thumb.jpg",
     added: "2026-12-30",
   },
+  {
+    slug: "saddlecut",
+    name: "Saddlecut",
+    reference: "https://krakenindustries.co/",
+    category: "Commerce / One-person leather maker, made-to-order wallets and luggage tags",
+    stack: ["Next.js", "React state + localStorage", "CSS transitions + keyframes", "IntersectionObserver", "Canvas 2D", "SVG"],
+    techniques: [
+      "Kraken Industries' kit: charcoal #212422 page, #272a28 rail, #1a1c1b fields, acid #d6df24 on #1e211f, text #eceee6 / #c4c9bc / #9aa096 / #6e746a and hairlines of rgba(230,235,220,.1 to .3); Big Shoulders 800 stands in for HWT Artz headlines (clamp 52 to 92px, .96 leading), Space Mono for the Ellograph CF copy and JetBrains Mono for the Config Mono labels (10px, .24em); square corners everywhere, native scroll (the reference runs no smooth scroll and no custom cursor)",
+      "Fixed topographic backdrop (topo-lines in still mode): two contour canvases 1100px wide pinned top right at .18 opacity, the second drawing every fourth level thicker as index contours, plus a survey cross and scattered squares",
+      "Sticky left rail (clamp(200px,16.5vw,238px)): the SADDLECUT wordmark, tag lines, two order CTAs (acid and outlined) whose stitch line sews itself in every 6s from 1.6s / 2.4s while the arrow nudges 5px, running dashes and a 5px arrow shift on hover (stitch-button), an order counter once something is added, then BACK TO START and 01 / 02 / 03 step rows inside a flow; on phones it becomes a sticky top bar with short WALLET / TAGS buttons",
+      "Entrances (reveal-kit): every block fades up 14px (.6s, 70ms steps), kickers type on in 24 steps, headings rise word by word out of masks (.7s, 80ms), hairline rules draw from the left and between columns from the top (.8s), photos wipe open from the left as their inner layer settles from 1.06, swatches pop (.35s, 30ms) and the guarantee band wipes in; screens cross in with a .35s fade-up; all on cubic-bezier(.23,1,.32,1)",
+      "Home: kicker row, a 62% wide sea photo with a slow 16s swell drift that fades in (1.2s) under a giant acid headline anchored bottom left, a lede, two three-step tracks (wallets, luggage tags) under acid-tinted heads with an original wallet line-up, a mini swatch board, a line-art engraved tag and a mini request form, a 10 YR guarantee band with an original shield badge, a commissions grid (auto-fill 190px, brightness .92 lifting on hover) and a Start an order CTA",
+      "Wallet configurator: step 1 is a sticky 52% media column of generated sample renders crossfading (.5s) with arrows and bar dots, the model name rising in, price, chips, a five-row model list with an acid left bar on the picked one; step 2 picks an exterior and an optional interior from 14 generated leather textures (swatch-pair-picker: EXT / INT badges, swap, same-as-exterior fallback) shown as two big live slots",
+      "Luggage tag designer (engrave-tag): up to eight tags as accordion cards with name (required), town, phone and email fields, a Badge / Wordmark / Island emblem picker, a head crop and a full strap preview that engrave as you type in IBM Plex Sans SemiBold, re-centre, shrink to fit before the waist and warn when a line will not fit; Continue jumps to the first tag with an issue; step 2 picks one leather for the whole set and redraws every tag",
+      "Order review: line items with thumbnails, leather chips and engraved tag previews, sample tag pricing ($24 each, four for $84), a subtotal estimate, Add a wallet / Add luggage tags, and a name plus email-or-handle form that validates and shows a sample Request sent screen; nothing is sent; state survives reloads in localStorage and each screen has its own ?s= URL with back button support; reduced motion drops every entrance, the drift and the sewing; no horizontal overflow at 390px",
+    ],
+    thumb: "/saddlecut/thumb.jpg",
+    added: "2026-12-31",
+  },
 ];
