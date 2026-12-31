@@ -888,3 +888,25 @@ scores and notes are filled in as each replica ships.
 | greenlock.io, north.cloud, prolibu.com | Honorable Mention / listing | 3 | 3 | 2 | 4 | rejected | B2B finance and SaaS landings; the SaaS and finance wings cover them. |
 | iper.com.au, onlines.com.ar, seekanddeploy.com | Honorable Mention | 3 | 2 | 2 | 4 | rejected | Video production and studio sites; well covered (seekanddeploy renders a single 800px screen headless). |
 | craft.wild.as, fieldrank.run, pigeonsmission.com | Honorable Mention / listing | 3 | 2 | 3 | 3 | rejected | A product craft story, a single-screen rankings app and a pixel platformer game; little a client site would reuse. |
+
+## 2026-12-31 (scheduled daily run, 3 picks)
+
+The Sites of the Year page and awwwards.com listing pages still refuse the cloud shell, so this run read stored copies of three colour-filtered
+Awwwards nominee listings (Jul to Oct 2026 winners and nominees) through the fetch tool, took the tensile canopy builder queued on 2026-12-29,
+skipped everything already logged, and opened 8 candidates live in headless Chromium at 1280x800 (six scroll steps each) and the finalists at
+390x844. Picks fill gaps the catalog has none of: an outdoor structures and fabric canopy contractor (queued 2026-12-29), a retro capsule
+collection campaign for a sportswear brand with Memphis-style sticker shapes and condensed poster type (no product drop / capsule campaign in
+a nostalgic 80s and 90s mood yet), and a one-person leather maker's made-to-order page with step-by-step wallet and tag configurators (no
+maker, bespoke craft or order configurator page yet). Claimed up front so parallel runs skip them; scores and notes are filled in as each
+replica ships.
+
+| Site | Award | C | R | N | P | Decision | Why |
+|---|---|---|---|---|---|---|---|
+| basestructures.com | listing (nominee) | 4 | 4 | 4 | 4 | queued (spanwell) | Tensile fabric canopy designer and builder. Claimed for this run. |
+| decathlonyestalgia.com | Developer Award, Site of the Day Aug 28 2026 | 5 | 4 | 5 | 4 | queued (rewind) | Retro capsule campaign. Claimed for this run. |
+| krakenindustries.co | Honorable Mention Aug 03 2026 | 4 | 5 | 5 | 5 | queued (saddlecut) | Leather maker's made-to-order configurator page. Claimed for this run. |
+| seasats.com | Developer Award, Site of the Day Sep 08 2026 | 5 | 2 | 4 | 3 | rejected | Ocean drone maker: a 30,000px scroll of rendered vessels over sky gradients and a product switcher; striking but bespoke 3D renders carry it and Orrery and Floe cover heavy product scenes. Worth a single-pattern pull (scroll odometer footer) later. |
+| asklex.law | Honorable Mention Oct 07 2026 | 5 | 2 | 4 | 2 | rejected | Legal history journey through a full 3D diorama per era behind a loader; far too heavy and bespoke for client reuse. |
+| kohenavocats.com | listing (nominee) | 3 | 4 | 2 | 4 | rejected | Family lawyer landing with an intake form and paid review; a consent wall covers every frame and Halberg covers law firms. |
+| omni.org | Honorable Mention Oct 11 2026 | 3 | 3 | 2 | 5 | rejected | Nonprofit research consultancy; a clean corporate page with colour block art, little motion beyond the professional advisory replicas. |
+| wearebou.com | Honorable Mention Sep 11 2026 | 4 | 2 | 2 | 4 | rejected | Brand and PR agency with a client logo wall; agency sites are well covered. |
