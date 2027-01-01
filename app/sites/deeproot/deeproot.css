@@ -113,7 +113,8 @@
 .deeproot .dr-lbl { position: absolute; left: 0; top: 0; opacity: 0; translate: -100% -50%; display: flex; align-items: center; gap: .7em; padding: .35em 0; font-family: var(--font-mono); font-size: var(--t-label); letter-spacing: .15em; text-transform: uppercase; color: var(--on-dark); white-space: nowrap; }
 .deeproot .dr-lbl::after { content: ""; width: clamp(24px, 4vw, 60px); height: 1px; background: var(--on-dark-mute); }
 .deeproot .dr-lbl::before { content: ""; order: 3; width: 5px; height: 5px; border-radius: 50%; border: 1px solid var(--on-dark); }
-.deeproot .dr-lbl.is-left { translate: 0 -50%; flex-direction: row-reverse; }
+.deeproot .dr-lbl.is-left { translate: 0 -50%; }
+.deeproot .dr-lbl.is-left::after { order: -1; } .deeproot .dr-lbl.is-left::before { order: -2; }
 .deeproot .dr-lbl b { color: var(--clay-lift); font-weight: 400; }
 .deeproot .dr-lbl i { color: var(--on-dark-mute); letter-spacing: .12em; font-style: normal; }
 .deeproot .dr-lbl.is-tech b { color: var(--soil); background: var(--limestone); letter-spacing: .08em; border-radius: 1px; padding: .15em .5em; }
