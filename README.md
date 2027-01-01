@@ -224,6 +224,7 @@ public/<slug>/thumb.jpg      Index thumbnail (also the book cover)
 | 186 | Benchcut | metriccivil.ca | Next.js, GSAP ScrollTrigger + SplitText, Lenis, CSS sticky |
 | 187 | Saddlecut | krakenindustries.co | Next.js, React state + localStorage, CSS transitions, IntersectionObserver, Canvas 2D, SVG |
 | 188 | Fieldday Rewind | decathlonyestalgia.com | Next.js, GSAP ScrollTrigger + SplitText, Lenis, SVG, CSS clip-path |
+| 189 | Aveline Sorel | melinegobet.fr | Next.js, GSAP ScrollTrigger + SplitText, Lenis, SVG textPath, CSS sticky |
 
 ## Testing tools
 
@@ -239,6 +240,8 @@ public/<slug>/thumb.jpg      Index thumbnail (also the book cover)
 - LULL.: the can label is painted in code (`components/sites/lull/label.ts`) and the shop / phone card cans are PNG snapshots of the same three.js stage taken at load (`makeCanStage(...).snapshot()`).
 
 - Brockley: `?intro=1` replays the hero film (it plays once per tab), `?intro=0` lands on the finished drawing (use it for captures).
+
+- Sorel: `?intro=0` skips the pill loader (it plays on every desktop visit, like the reference; never on phones). The swallow, emblems, flourish and wordmark are original SVG in `components/sites/sorel/art.tsx`; the watercolour flowers are generated; photos are Unsplash (see `public/sorel/CREDITS.md`).
 
 - Nodewell: `?intro=0` skips the 000% loader (it plays once per tab, never on phones).
 
