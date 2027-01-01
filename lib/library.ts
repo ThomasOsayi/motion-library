@@ -3717,4 +3717,22 @@ export const REPLICAS: Replica[] = [
     thumb: "/sorel/thumb.jpg",
     added: "2027-01-01",
   },
+  {
+    slug: "deeproot",
+    name: "Deeproot Gardens",
+    reference: "https://rapidkert.com/",
+    category: "Local services / Garden building and irrigation contractor",
+    stack: ["Next.js", "three.js", "CSS 3D", "SVG", "native scroll + rAF"],
+    techniques: [
+      "Rapidkert's kit: soil #171814 and limestone #e8e5da with paper #f4f2ec, moss #627056 / #7c8c6c accents, clay #a56f52 kickers and water #6e8794; the platform sans (-apple-system, Segoe UI, Helvetica Neue, Arial) at 600 for uppercase display lines with tight -.035 to -.055em tracking, the platform monospace for .688rem labels at .15 to .18em; native scroll smoothed inside each scene, as on the reference",
+      "The ground film (strata-block): a 100svh sticky three.js stage over a 760svh runway (640 / 600svh on phones) films a 9 x 6.4 block of five strata (turf, topsoil, root zone, gravel drainage, base) whose faces wander with value noise and carry painted canvas textures, with instanced grass, stepping stones and a terrace slab, roots, a drip line that breaks out of the front face and wet bulbs around its emitters; the camera flies the reference's 14 keyframes on centripetal Catmull-Rom curves with a screen pan, ACES tone mapping, exp2 fog and the reference's keyed light curves; scroll is lerped .085 per frame and remapped to scene time so every chapter holds",
+      "On the film: the hero's surface is pinned to the gap in the headline, a horizon line follows the projected surface with a live depth readout, numbered layer labels ride projected anchors, the strata explode apart with A to F tech labels, dashed corner lines and a dimension rig, a five-step rail (Ground, Water, Structure, Planting, Finished garden) strips the turf and lifts the paving back in, and at the end a real garden photo grows out of the block's projected top face to full screen; pointer parallax on fine pointers; a once-per-load drop-in of the layers with a masked headline rise",
+      "Built work (plate-shrink, depth-flythrough): the same photo insets from full screen into a framed drawing sheet with corner ticks, hairline rules, a title block and a sheet / trade / place / status spec row, then a 340svh CSS 3D flythrough of seven sample plates at depths of -11000 x run px with datum ticks on the floor line, a sheet counter and progress bar, a veil as near plates pass the lens, a View chip that follows the cursor and a last plate crushed flat into the datum line",
+      "Services, process and proof (section-world): three pinned sections over one SVG cross-section whose camera (centre, visible height, tilt, grade position) and per-layer fades run off scroll: contours and levels, cut and fill, strata stacking band by band, gravel, pipes, emitters, wetting bulbs, roots and sprouting turf; services cycle three big names and turn the stage dark under ground, the process runs a marker along five stations while the section builds from bare ground to turf and the stage lights up, and the proof slots (One crew, 40 km, up to 60%, 1 working day, Full warranty) each get their own diagram",
+      "Where we work copy with invented sample supplier wordmarks, an FAQ sheet of six details rows with a clay tick and a plus that turns to a minus, a Let's start band where a rail grows down to a moss surface line with turf and a subsurface strip whose water head runs a dashed pipe, and a soil footer with a design replica footnote",
+      "Nav: fixed mono links with a limestone Free site visit button and a Menu burger; it switches to dark ink over light sections (services, proof, FAQ) and the menu clips down full screen with six numbered big links that slide on hover; reduced motion or no WebGL gives a stacked layout with the worlds resting on a finished frame; no horizontal overflow at 390px",
+    ],
+    thumb: "/deeproot/thumb.jpg",
+    added: "2027-01-01",
+  },
 ];
