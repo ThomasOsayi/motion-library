@@ -226,6 +226,7 @@ public/<slug>/thumb.jpg      Index thumbnail (also the book cover)
 | 188 | Fieldday Rewind | decathlonyestalgia.com | Next.js, GSAP ScrollTrigger + SplitText, Lenis, SVG, CSS clip-path |
 | 189 | Aveline Sorel | melinegobet.fr | Next.js, GSAP ScrollTrigger + SplitText, Lenis, SVG textPath, CSS sticky |
 | 190 | Deeproot Gardens | rapidkert.com | Next.js, three.js, CSS 3D, SVG |
+| 191 | Paceline | day1-run.webflow.io | Next.js, GSAP ScrollTrigger + SplitText + DrawSVG, Lenis, SVG masks |
 
 ## Testing tools
 
@@ -250,6 +251,8 @@ public/<slug>/thumb.jpg      Index thumbnail (also the book cover)
 - Ampleaf: press P (or Learn more) to run the guided tour; any wheel, touch or key stops it.
 
 - Deeproot Gardens: the ground film is three.js (`lib/patterns/strata-block.ts`); it needs WebGL, and headless Chromium renders it with `--use-angle=swiftshader --enable-unsafe-swiftshader`. Reduced motion or no WebGL gives the stacked layout. Photos are Unsplash (see `public/deeproot/CREDITS.md`).
+
+- Paceline: `?intro=0` skips the someday to paceline loader (it plays on every hard load, never under reduced motion; use it for captures).
 
 - Homeroom: `?guide=1` opens the guide popup right away, `?guide=0` never shows it (use it for captures).
 

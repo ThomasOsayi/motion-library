@@ -170,6 +170,7 @@ const WING_OF: Record<string, WingId> = {
   rewind: "shop",
   sorel: "local",
   deeproot: "local",
+  paceline: "culture",
 };
 
 export function wingOf(slug: string, category: string): WingId {
@@ -375,6 +376,7 @@ const SPINES: Record<string, Spine> = {
   rewind: { bg: "#eaa0cd", ink: "#000000", font: "cond", band: "#d7dd44" },
   sorel: { bg: "#f4f1e8", ink: "#6d7056", font: "serif", band: "#6d7056" },
   deeproot: { bg: "#171814", ink: "#e8e5da", font: "cond", band: "#627056" },
+  paceline: { bg: "#0e0d0d", ink: "#ffffff", font: "sans", band: "#c75d5f" },
 };
 
 export function spineOf(slug: string): Spine {
