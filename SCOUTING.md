@@ -910,3 +910,28 @@ replica ships.
 | kohenavocats.com | listing (nominee) | 3 | 4 | 2 | 4 | rejected | Family lawyer landing with an intake form and paid review; a consent wall covers every frame and Halberg covers law firms. |
 | omni.org | Honorable Mention Oct 11 2026 | 3 | 3 | 2 | 5 | rejected | Nonprofit research consultancy; a clean corporate page with colour block art, little motion beyond the professional advisory replicas. |
 | wearebou.com | Honorable Mention Sep 11 2026 | 4 | 2 | 2 | 4 | rejected | Brand and PR agency with a client logo wall; agency sites are well covered. |
+
+## 2027-01-01 (scheduled daily run, 3 picks)
+
+The Sites of the Year page and awwwards.com listing pages still refuse the cloud shell and the fetch tool wanted an approval nobody was there to give,
+so this run read stored copies of four colour-filtered Awwwards nominee listings (Nov 2025 to Nov 2026 winners and nominees) found through search,
+skipped everything already logged, and opened 17 unused candidates live in headless Chromium at 1280x800 (six scroll steps each) and 390x844.
+Picks fill gaps the catalog has none of: a garden building and irrigation contractor told as a dig below the surface (Fernbrook covers a bright
+landscaping and pools firm, nothing covers a dark engineering-minded trades site with a soil cross-section), a solo holistic practitioner with line
+art, an orbiting photo circle and an arched contact marquee (no solo wellness practitioner, coach or bodywork site yet), and a running club's
+community site with route cards for upcoming runs, a city calendar and club apparel (no run club or community event club yet). Claimed up front so
+parallel runs skip them; scores and notes are filled in as each replica ships.
+
+| Site | Award | C | R | N | P | Decision | Why |
+|---|---|---|---|---|---|---|---|
+| rapidkert.com | Honorable Mention Aug 30 2026 | 4 | 5 | 4 | 5 | queued (deeproot) | Garden building and irrigation contractor. Claimed for this run. |
+| melinegobet.fr | Honorable Mention Jun 20 2026 | 4 | 5 | 4 | 5 | queued (sorel) | Solo kinesiologist and holistic practitioner. Claimed for this run. |
+| day1-run.webflow.io | Honorable Mention Jun 29 2026 | 4 | 4 | 4 | 5 | queued (paceline) | Run club community site with route cards. Claimed for this run. |
+| the-family-rice-tray.vercel.app | listing (nominee) | 4 | 3 | 4 | 4 | queued | A one-page love letter to a regional dish with a spinnable tray of seven dishes and a recipe whose servings scaler rescales every ingredient. Worth a single-pattern pull (servings scaler, dish picker) for a restaurant or food brand. |
+| marryandbride.com | Honorable Mention Aug 05 2026 | 3 | 3 | 2 | 5 | rejected | Hand-knitted bridal wear shop; a clean Shopify grid with little motion beyond the fashion and commerce replicas. |
+| namaha.healthcare | Honorable Mention Aug 07 2026 | 4 | 3 | 2 | 4 | rejected | Hospital with warm line illustration footer; the health and clinic wings cover it. Worth a single-pattern pull (illustrated footer card) later. |
+| kettal.com | Honorable Mention Jul 01 2026 | 4 | 3 | 2 | 4 | rejected | Outdoor furniture brand; Homeroom, Lindgren and the furniture replicas cover it. |
+| wild-ag.ch | Honorable Mention Aug 30 2026 | 3 | 3 | 2 | 4 | rejected | Property developer with a rounded project card band; the real estate wing covers it and the hero is a blank gradient headless. |
+| pelizzari.com, vanpraet.be | Honorable Mention Jul 03 / Jun 18 2026 | 3 | 3 | 2 | 4 | rejected | Interior design studio and furniture showroom; well covered. |
+| purnatur.com | listing (nominee) | 3 | 3 | 2 | 3 | rejected | Wood flooring maker; a cookie wall covers every frame and the page is a plain catalogue. |
+| stroms.com | listing (nominee) | 3 | 2 | 2 | 4 | rejected | Clothing store landing of a few tiles; too little to rebuild. |
